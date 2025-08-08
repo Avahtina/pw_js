@@ -1,93 +1,101 @@
-# s21-platform-tests
+# E2E Playwright [![Team: QA](https://img.shields.io/static/v1?label=Team:&message=QA&color=blue)](https://git.sbereducation.site/sbo/e2e-tests)
 
+## Установка и запуск тестов
 
+1. [Настройте Git и Teleport](https://confluence.pcbltools.ru/confluence/pages/viewpage.action?spaceKey=~a.lazarev&title=Gitlab)
+   для возможности работы с кодом.
+2. Склонируйте репозиторий на свой локальный компьютер командой `git clone git@git.sbereducation.site:automation/platform-e2e-tests.git`
+3. Установите Node.js 18 и yarn, если они еще не установлены. Рекомендуется использовать NVM.
+4. Установите зависимости командой `yarn install`.
+5. Запустите тесты:
+   -  `yarn test-all` для запуска всех тестов;
+   -  `yarn test-api` для запуска API тестов;
+   -  `yarn test-ui` для запуска UI тестов.
 
-## Getting started
+[Дополнительные команды можно посмотреть здесь](https://confluence.pcbltools.ru/confluence/pages/viewpage.action?pageId=62725244)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Прежде чем приступать к работе с кодом необходимо ознакомиться
+с [Тех. Соглашениями](https://confluence.pcbltools.ru/confluence/pages/viewpage.action?pageId=62724847)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Поддерживаемые окружения
 
-## Add your files
+В данный момент набор тестов поддерживает следующие окружения:
+- DEV;
+- QA1 | QA2 | QA3;
+- STAGE.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Для переключения используется переменная окружения ENV.
+Пример:
+- MacOS: `ENV=qa1 npx playwright test --config=tests-ui/playwright.config.ts`;
+- Windows: `.\\node_modules\.bin\\cross-env ENV=qa1 npx playwright test --config=tests-ui/playwright.config.ts`.
 
-```
-cd existing_repo
-git remote add origin https://gitlab.shared.sdp.21-school.ru/s21_qa/s21-platform-tests.git
-git branch -M main
-git push -uf origin main
-```
+## Добавление новых окружений
 
-## Integrate with your tools
+Для добавления новых окружений необходимо выполнить следующие шаги:
 
-- [ ] [Set up project integrations](https://gitlab.shared.sdp.21-school.ru/s21_qa/s21-platform-tests/-/settings/integrations)
+1. Добавить новую конфигурацию в файл `.env.{название окружения}`, заполнить его по аналогии ссылками на других
+   окружениях.
+2. Выполнять запуск тест с использованием переменной окружения `ENV={название окружения}`.
 
-## Collaborate with your team
+## Запуск тестов на CI/CD системе
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Для запуска тестов на CI/CD системе необходимо выполнить следующие шаги:
 
-## Test and Deploy
+1. Для прогона тестов в CI используется [оркестратор Moon](https://aerokube.com/moon/latest/).
+2. Открыть [страницу Pipeline](https://git.sbereducation.site/sbo/e2e-tests/-/pipelines) репозитория в GitLab.
+3. Нажать Run pipeline.
+4. Заполнить переменные запуска (переменные окружения) или оставить по умолчанию для полного прогона на QA.
+5. Нажать Run pipeline в нижней части страницы.
 
-Use the built-in continuous integration in GitLab.
+## Ссылки
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+- [Playwright](https://playwright.dev/)
+- [Confluence QAA](https://confluence.pcbltools.ru/confluence/pages/viewpage.action?pageId=62724839)
+- [Чат QAA по всем вопросам](https://mm.pcbltools.ru/slack-export/channels/sbo-qaa)
 
-***
+## Настройка ESlint и Prettier в WebStorm
 
-# Editing this README
+Для использования ESlint и Prettier в WebStorm необходимо выполнить следующие действия:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+1. Установить плагины ESlint и Prettier в WebStorm.
+2. Настроить ESlint и Prettier в WebStorm.
+3. Включить форматирование по сохранению.
+4. Убедиться, что выбранный проект использует Node.js.
 
-## Suggestions for a good README
+### Настройка ESlint и Prettier
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Для настройки ESlint и Prettier в WebStorm необходимо выполнить следующие действия:
 
-## Name
-Choose a self-explaining name for your project.
+1. Открыть WebStorm.
+2. Перейти в
+   раздел `File` -> `Settings` -> `Languages & Frameworks` -> `JavaScript` -> `Code Quality Tools` -> `ESLint`.
+3. Включить опцию `Automatic ESLint configuration`.
+4. В поле `ESLint package` указать путь к установленному модулю ESlint.
+5. В поле `Path to ESLint configuration file` указать путь к конфигурационному файлу `.eslintrc.js`, который находится в
+   корневой директории проекта.
+6. Перейти в раздел `File` -> `Settings` -> `Editor` -> `Code Style` -> `Prettier`.
+7. Включить опцию `Enable`.
+8. В поле `Prettier package` указать путь к установленному модулю Prettier.
+9. В поле `Configuration file` указать путь к конфигурационному файлу `.prettierrc.js`, который находится в корневой
+   директории проекта.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Включение форматирования по сохранению
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Чтобы включить форматирование по сохранению в WebStorm, необходимо выполнить следующие действия:
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+1. Открыть WebStorm.
+2. Перейти в раздел `File` -> `Settings` -> `Editor` -> `General` -> `Auto Save`.
+3. Включить опцию `Save files on frame deactivation` и `Trigger autosave in...` и выбрать `1000ms`.
+4. Перейти в раздел `File` -> `Settings` -> `Appearance & Behavior` -> `System Settings`.
+5. Включить опцию `Synchronize files on frame or editor tab activation`.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Установка и использование Node.js
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Для работы ESlint и Prettier необходимо, чтобы выбранный проект использовал Node.js.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+1. Установить Node.js 16.15 на свой компьютер. (рекомендуется NVM)
+2. Открыть WebStorm.
+3. Перейти в раздел `File` -> `Settings` -> `Languages & Frameworks` -> `Node.js and NPM`.
+4. Выбрать установленную версию Node.js в списке `Node interpreter`.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Теперь ESlint и Prettier будут работать в WebStorm, и код будет автоматически форматироваться при сохранении.

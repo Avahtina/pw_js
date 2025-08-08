@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "outDir": "./.tsbuild/",
+    "sourceMap": true,
+    "target": "es2019",
+    "module": "commonjs",
+    "removeComments": true,
+    "noImplicitAny": true,
+    "strictPropertyInitialization": true,
+    "strictNullChecks": true,
+    "baseUrl": "./tests-ui",
+    "types": [
+      "node"
+    ],
+    "allowSyntheticDefaultImports": true
+  },
+  "include": [
+    "tests-ui",
+    "tests-api",
+    ".eslintrc.js",
+    "playwright.config.ts",
+    "global-setup.ts",
+    "global-teardown.ts"
+  ]
+}

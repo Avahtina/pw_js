@@ -1,0 +1,34 @@
+run_new_tests_API:
+  stage: test
+  image: harbor.edu-infra.ru/mcr.microsoft.com/playwright:focal
+  interruptible: true
+  before_script:
+    - !reference [ '.utils', install_deps ]
+  script:
+    - git fetch origin main
+    - |
+      if git diff --name-only origin/main...origin/$CI_COMMIT_REF_NAME -- | grep -q '.api.spec.ts'; then
+        changed_files=$(git diff --name-only origin/main...origin/$CI_COMMIT_REF_NAME -- | grep '.api.spec.ts')
+      else
+        echo "Git diff is empty, skipping"
+        exit 0
+      fi
+    - echo "$changed_files"
+    - |
+      if [[ "$$changed_files" ]]; then
+        export NEW_TESTS=1
+        echo "$CI_COMMIT_REF_NAME"
+        cd tests-api
+        ENV=dev npx playwright test --retries=0 --repeat-each=2 -- $changed_files
+      fi
+    - echo "$CI_COMMIT_REF_NAME"
+  timeout: 30 minutes
+  artifacts:
+    paths:
+      - playwright-report/
+      - test-results/
+    expire_in: 1 week
+    when: always
+  when: manual
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'

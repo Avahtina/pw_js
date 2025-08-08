@@ -1,0 +1,38 @@
+run_new_tests_E2E:
+  stage: test
+  image: harbor.edu-infra.ru/mcr.microsoft.com/playwright:focal
+  interruptible: true
+  before_script:
+    - !reference ['.utils', install_deps]
+  script:
+    - git fetch origin main
+    - |-
+      if git diff --name-only origin/main...origin/$CI_COMMIT_REF_NAME -- | grep -q '.e2e.spec.ts'; then
+        changed_files=$(git diff --name-only origin/main...origin/$CI_COMMIT_REF_NAME -- | grep '.e2e.spec.ts')
+      else
+        echo "Git diff is empty, skipping"
+        exit 0
+      fi
+    - echo "$changed_files"
+    - |-
+      if [[ "$$changed_files" ]]; then
+        export NEW_TESTS=1
+        echo "$CI_COMMIT_REF_NAME"
+        echo -e "${BOLD_GREEN}==================================${RESET}"
+        echo -e "${BOLD_GREEN}   TRACE VIEWER LINK   ${RESET}"
+        echo -e "${BOLD_GREEN}   https://trace.playwright.dev/"
+        echo -e "${BOLD_GREEN}==================================${RESET}"
+        cd tests-ui
+        ENV=dev npx playwright test --trace=retain-on-failure --retries=0 --workers=1 -- $changed_files
+      fi
+    - echo "$CI_COMMIT_REF_NAME"
+  timeout: 30 minutes
+  artifacts:
+    paths:
+      - playwright-report
+      - test-results
+    expire_in: 1 week
+    when: always
+  when: manual
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
