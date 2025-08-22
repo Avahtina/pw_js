@@ -24,12 +24,10 @@ export interface GraphQLServerResponse<Data> {
   errors?: GraphQLError[];
 }
 
-// === Основной класс ===
 export class TypedGraphQLApi extends BaseRequests {
   async graphql<Output>(request: GraphQLRequest<Output>): Promise<BaseActionsApi<Output>> {
     const { operation, operationName, input, fields } = request;
 
-    // Формируем GraphQL-запрос как строку
     const query = `
       ${operation} ${operationName}($input: any) {
         ${operationName}(input: $input) {
