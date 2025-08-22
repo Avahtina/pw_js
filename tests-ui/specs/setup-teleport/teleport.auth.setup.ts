@@ -2,7 +2,6 @@ import { test, expect } from 'base/fixtures/teleport/teleport.fixtures';
 
 import ENV from '../../../utils/ENV';
 
-
 test('Произвести аутентификацию в Teleport', async ({ teleportAuthPage }) => {
   await teleportAuthPage.openTeleportAuth();
   await teleportAuthPage.ssoButton.click();

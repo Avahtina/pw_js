@@ -1,5 +1,5 @@
 import { expect as baseExpect } from '@playwright/test';
-import { BaseActionsApi } from '../../tests-api/actions/base-actions.api';
+import { BaseActionsApi } from '../../tests-api/api-methods/base-actions.api';
 
 export const expect = baseExpect.extend({
   toBeApiStatus<T>(received: BaseActionsApi<T>, expectedStatus: number = 200) {

@@ -1,5 +1,5 @@
 import { APIRequestContext, APIResponse } from '@playwright/test';
-import { BaseActionsApi } from '../actions/base-actions.api';
+import { BaseActionsApi } from './base-actions.api';
 
 export interface ResponseData<T> {
   status: number;
@@ -229,7 +229,8 @@ export abstract class BaseRequests {
     }
   }
 
-  private parseCookies(setCookieHeaders: string | string[]): { [key: string]: string } {
+  // eslint-disable-next-line
+  parseCookies(setCookieHeaders: string | string[]): { [key: string]: string } {
     const cookies: { [key: string]: string } = {};
     const cookieArray = Array.isArray(setCookieHeaders) ? setCookieHeaders : [setCookieHeaders];
     cookieArray.forEach(cookieStr => {

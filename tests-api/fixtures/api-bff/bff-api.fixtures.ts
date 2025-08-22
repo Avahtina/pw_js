@@ -3,7 +3,6 @@ import { test as base, expect } from '../../../tests-ui/base/fixtures/base.fixtu
 import ENV from '../../../utils/ENV';
 import { ApiInit } from '../../contexts/apiInit';
 
-
 export interface AllApiHelpers {
   bffInit: APIRequestContext;
 }
