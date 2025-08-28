@@ -1,8 +1,8 @@
 # Включение внешних шаблонов и файлов
-include:
-  - project: 'ci-cd/templates'
-    ref: master
-    file: 'build.buildah.gitlab-ci.yml'
+# include:
+#  - project: 'ci-cd/templates'
+#    ref: master
+#    file: 'build.buildah.gitlab-ci.yml'
 
 #  # TestIt create test-run
 #  - project: 'automation/ci-cd'
@@ -41,6 +41,9 @@ variables:
   TAG:
     value: ''
     description: 'Тэг для запуска определенного набора UI(@smoke, @CrossBrowser)'
+  NEXUS_URL:
+     value: 'https://nexus.sdp.21-school.ru/repository'
+     description: 'Nexus URL' 
 
 # Шаблон для установки зависимостей
 .utils:
@@ -70,7 +73,7 @@ variables:
 # Джоба для проверки ошибок в коде с использованием ESLint
 eslint:
   stage: lint
-  image: harbor.edu-infra.ru/hub/library/node:18
+  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.14-alpine
   before_script:
     - !reference ['.utils', install_deps]
   script: 'npm run eslint:check'
@@ -79,7 +82,7 @@ eslint:
 # Джоба для проверки форматирования кода с использованием Prettier
 prettier:
   stage: lint
-  image: harbor.edu-infra.ru/hub/library/node:18
+  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.14-alpine
   before_script:
     - !reference ['.utils', install_deps]
   script: 'npm run prettier:check'
@@ -88,10 +91,26 @@ prettier:
 # Джоба для сборки проекта с использованием Docker
 build:
   stage: build
-  variables:
-    DOCKERFILE: ./deploy/docker/build/Dockerfile
-    DOCKERFILE_DIR: ./
-  extends: .build
+  before_script:
+    - !reference ['.utils', install_deps]
+  script:
+    - echo "Сборка завершена"
+    - docker push ${NEXUS_URL}/build-artifacts-${CI_COMMIT_REF_SLUG}
+#  variables:
+#    DOCKERFILE: ./deploy/docker/build/Dockerfile
+#    DOCKERFILE_DIR: ./
+#  extends: .build
+  artifacts:
+    name: "build-artifacts-${CI_COMMIT_REF_SLUG}"
+    paths:
+      - node_modules/
+      - tests-ui/**/*.js
+      - tests-ui/**/*.map
+      - tests-api/**/*.js
+      - tests-api/**/*.map
+      - playwright.config.ts
+    expire_in: 1 week
+    when: always
   rules:
     - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE != "web" && $CI_PIPELINE_SOURCE != "trigger"'
       when: always
