@@ -117,14 +117,14 @@ build:
     - when: never
 
 # Джоба для создания тестового прогона в TestIT
-testit-create-run:
-  extends:
-    - .testit-create-run
-    - .common_rules
-  rules:
-    - if: '$TRIGGER_PAYLOAD == null || $TRIGGER_PAYLOAD == ""'
-      when: on_success
-    - when: never
+# testit-create-run:
+#  extends:
+#    - .testit-create-run
+#    - .common_rules
+#  rules:
+#    - if: '$TRIGGER_PAYLOAD == null || $TRIGGER_PAYLOAD == ""'
+#      when: on_success
+#    - when: never
 
 # Джоба для запуска тестов UI и API с параллельным разделением на шардовые части
 pages:
