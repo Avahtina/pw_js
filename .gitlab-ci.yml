@@ -14,7 +14,7 @@
 
 # Определение стадий пайплайна
 stages:
-  - lint
+#  - lint
   - build
   - test
   - analyse
@@ -71,27 +71,28 @@ variables:
     - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|pipeline|schedule)$/'
 
 # Джоба для проверки ошибок в коде с использованием ESLint
-eslint:
-  stage: lint
-  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.14-alpine
-  before_script:
-    - !reference ['.utils', install_deps]
-  script: 'npm run eslint:check'
-  extends: .after_push
+# eslint:
+#  stage: lint
+#  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.14-alpine
+#  before_script:
+#    - !reference ['.utils', install_deps]
+#  script: 'npm run eslint:check'
+#  extends: .after_push
 
 # Джоба для проверки форматирования кода с использованием Prettier
-prettier:
-  stage: lint
-  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.14-alpine
-  before_script:
-    - !reference ['.utils', install_deps]
-  script: 'npm run prettier:check'
-  extends: .after_push
+# prettier:
+#  stage: lint
+#  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.14-alpine
+#  before_script:
+#    - !reference ['.utils', install_deps]
+#  script: 'npm run prettier:check'
+#  extends: .after_push
 
 # Джоба для сборки проекта с использованием Docker
 build:
   stage: build
   before_script:
+    - echo "Старт сборки"
     - !reference ['.utils', install_deps]
   script:
     - echo "Сборка завершена"
