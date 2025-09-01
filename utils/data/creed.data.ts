@@ -7,8 +7,8 @@ export class CreedsData {
     };
   }
 
-  static get defaultBffUserPassword(): string {
-    return 'P@ssWord!=00';
+  static get defaultStudentPassword(): string {
+    return 'uqKu$PWNs5';
   }
 
   static get verifyActionCode(): string {

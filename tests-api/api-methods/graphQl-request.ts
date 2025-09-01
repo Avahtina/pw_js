@@ -4,7 +4,7 @@ import { APIResponse } from '@playwright/test';
 import { BaseRequests } from './base-requests';
 
 interface GraphQLRequest<Output> {
-  operation: 'query' | 'mutation';
+  operation: 'query' | 'mutation'; // subscription
   operationName: string;
   input?: any;
   fields: readonly (keyof Output)[];
@@ -18,7 +18,7 @@ export interface GraphQLError {
     [key: string]: any;
   };
 }
-
+// ToDo - посмотреть вес таки либы на ОТПРАВКУ
 export interface GraphQLServerResponse<Data> {
   data?: Record<string, Data>;
   errors?: GraphQLError[];

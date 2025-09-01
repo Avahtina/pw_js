@@ -14,7 +14,7 @@
 
 # Определение стадий пайплайна
 stages:
-#  - lint
+  - lint
   - build
   - test
   - analyse
@@ -49,7 +49,7 @@ variables:
 .utils:
   install_deps:
     - echo "Before yarn install"
-#    - yarn install
+    - yarn install
     - echo "After yarn install"
 
 # Шаблон с набором правил для джоб после пуша

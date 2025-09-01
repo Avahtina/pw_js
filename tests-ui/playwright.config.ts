@@ -5,13 +5,20 @@ import ENV from '../utils/ENV';
 const testURL = ENV.ADMIN_APP_URL;
 
 const moonConfig = {
-  chrome: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/chrome/playwright-1.50.0' },
-  firefox: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/firefox/playwright-1.50.0' },
-  webkit: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/webkit/playwright-1.50.0' },
+  chrome: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/chrome/playwright-1.54.2' },
+  firefox: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/firefox/playwright-1.54.2' },
+  webkit: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/webkit/playwright-1.54.2' },
 };
 
 const argsConfig = {
-  local: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-setuid-sandbox', '--start-fullscreen'],
+  local: [
+    '--no-sandbox',
+    '--disable-dev-shm-usage',
+    '--disable-setuid-sandbox',
+    '--start-fullscreen',
+    '--disable-site-isolation-trials',
+    '--ignore-certificate-errors',
+  ],
   ci: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-setuid-sandbox', '--start-maximized'],
 };
 
@@ -20,7 +27,7 @@ function generateLocalTestConfig(): PlaywrightTestConfig {
     use: {
       viewport: { width: 1600, height: 900 },
       channel: 'chrome',
-      userAgent: 'SBO-QA-ENGINEER',
+      userAgent: 'SH21-QA-ENGINEER',
       headless: true,
       ignoreHTTPSErrors: true,
       locale: 'ru',
@@ -39,7 +46,7 @@ function generateCITestConfig(): PlaywrightTestConfig {
     use: {
       viewport: { width: 1920, height: 1080 },
       channel: 'chrome',
-      userAgent: 'SBO-QA-ENGINEER',
+      userAgent: 'SH21-QA-ENGINEER',
       headless: !process.env.NEW_TESTS,
       connectOptions: moonConfig.chrome,
       ignoreHTTPSErrors: true,
@@ -60,49 +67,9 @@ const config: PlaywrightTestConfig = {
   ...testConfig,
   projects: [
     {
-      name: 'Preload-dictionaries',
-      testDir: '../utils/dictionary-cache',
-      testMatch: ['dictionary-preload-cache.preload.ts'],
+      name: 'S21',
+      testDir: 's21/specs',
     },
-    {
-      name: 'ClientApp',
-      testDir: 'specs/client-app',
-      dependencies: ['Preload-dictionaries'],
-    },
-    {
-      name: 'ManagerApp',
-      testDir: 'specs/manager-app',
-      dependencies: ['Preload-dictionaries'],
-    },
-    {
-      name: 'AuthApp',
-      testDir: 'specs/auth-app',
-      dependencies: ['Preload-dictionaries'],
-    },
-    {
-      name: 'PublicApp',
-      testDir: 'specs/public-app',
-      dependencies: ['Preload-dictionaries'],
-    },
-    {
-      name: 'AdminApp',
-      testDir: 'specs/admin-app',
-      dependencies: ['Preload-dictionaries'],
-    },
-    /**
-     * Для использования механизма обхода Teleport необходимо:
-     *  1. Добавить в зависимость для конкретного проекта, и использование сформированного local storage
-     *      dependencies: ['SetupTeleport'],
-     *      use: { storageState: '../utils/teleport.local-storage.json' },
-     *
-     *  2. Раскомментировать SetupTeleport:
-     *  {
-     *    name: 'SetupTeleport',
-     *    testDir: 'specs/setup-teleport',
-     *    testMatch: /setup\.ts/,
-     *    retries: 3,
-     *  },
-     */
     {
       name: 'firefox',
       testDir: process.env.NEW_TESTS ? 'no_tests' : 'tests/specs/',
@@ -125,7 +92,7 @@ const config: PlaywrightTestConfig = {
     },
   ],
   reporter: process.env.CI
-    ? [
+      ? [
         ['junit', { outputFile: 'results-ui.xml' }],
         ['testit-adapter-playwright'],
         [
@@ -133,7 +100,7 @@ const config: PlaywrightTestConfig = {
           {
             outputFolder: '../public/allure-results',
             environmentInfo: {
-              PROJECT: 'Edutoria',
+              PROJECT: 'LMS SH21',
               ENV: process.env.ENV as string,
               OS: process.platform,
               TRACE_VIEWER_LINK: 'https://trace.playwright.dev/',
@@ -142,8 +109,8 @@ const config: PlaywrightTestConfig = {
         ],
         ['list'],
       ]
-    : [['html', { open: 'never' }], ['list']],
-  testDir: 'specs',
+      : [['html', { open: 'never' }], ['list']],
+  testDir: '.',
   forbidOnly: !!process.env.CI,
   maxFailures: 200,
   expect: { timeout: 20_000 },
