@@ -92,7 +92,7 @@ const config: PlaywrightTestConfig = {
     },
   ],
   reporter: process.env.CI
-      ? [
+    ? [
         ['junit', { outputFile: 'results-ui.xml' }],
         ['testit-adapter-playwright'],
         [
@@ -109,7 +109,7 @@ const config: PlaywrightTestConfig = {
         ],
         ['list'],
       ]
-      : [['html', { open: 'never' }], ['list']],
+    : [['html', { open: 'never' }], ['list']],
   testDir: '.',
   forbidOnly: !!process.env.CI,
   maxFailures: 200,

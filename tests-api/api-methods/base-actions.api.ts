@@ -27,15 +27,15 @@ export class BaseActionsApi<T> {
     const raw = this.response.body as GraphQLServerResponse<unknown>;
     return raw?.errors;
   }
-  
+
   getGraphQLErrorCode(): string | undefined {
     return this.getGraphQLErrors()?.[0]?.extensions?.code;
   }
-  
+
   getGraphQLErrorMessage(): string | undefined {
     return this.getGraphQLErrors()?.[0]?.message;
   }
-  
+
   getCookieValue(name: string): string | undefined {
     return this.response.cookies[name];
   }

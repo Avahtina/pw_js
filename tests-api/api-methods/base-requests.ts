@@ -20,7 +20,7 @@ export interface GraphQLError {
   };
 }
 
-export interface GraphQLServerResponse<Data>  {
+export interface GraphQLServerResponse<Data> {
   data?: Data;
   errors?: GraphQLError[];
 }
@@ -34,7 +34,6 @@ export abstract class BaseRequests {
     this.context = context;
   }
 
-  
   async post<T>(
     endpoint: string,
     data: Object,
@@ -133,7 +132,6 @@ export abstract class BaseRequests {
     }
   }
 
-
   async delete<T>(
     endpoint: string,
     headers: Record<string, string> = {
@@ -198,33 +196,31 @@ export abstract class BaseRequests {
     query: string,
     variables?: Record<string, unknown>,
     headers: Record<string, string> = {
-      Accept: "*/*",
-      "Content-Type": "application/json",
+      Accept: '*/*',
+      'Content-Type': 'application/json',
     },
-    operationName?: string
+    operationName?: string,
   ): Promise<BaseActionsApi<T>> {
     const payload: Record<string, unknown> = { query, variables };
     if (operationName) {
       payload.operationName = operationName;
     }
-  
-    console.log("GraphQL Request:", JSON.stringify(payload, null, 2));
-    console.log("Headers:", headers);
-  
+
+    console.log('GraphQL Request:', JSON.stringify(payload, null, 2));
+    console.log('Headers:', headers);
+
     try {
       // Playwright / axios-like API использует data, а не body
       const response = await this.context.post(this.baseURL, {
         headers,
         data: payload, // <-- заменили body на data
       });
-  
+
       const responseBody = await this.tryParseResponseBody<{ data: T }>(response);
-      const responseCookies = this.parseCookies(
-        response.headers()["set-cookie"] || []
-      );
-  
-      console.log("GraphQL Response:", responseBody);
-  
+      const responseCookies = this.parseCookies(response.headers()['set-cookie'] || []);
+
+      console.log('GraphQL Response:', responseBody);
+
       return new BaseActionsApi<T>({
         status: response.status(),
         body: responseBody?.data as T,
@@ -232,29 +228,24 @@ export abstract class BaseRequests {
         cookies: responseCookies,
       });
     } catch (error) {
-      console.error("GraphQL request failed:", {
+      console.error('GraphQL request failed:', {
         error,
         query,
         variables,
         headers,
         operationName,
       });
-  
+
       const responseBody = await this.tryParseErrorResponse(error);
-  
+
       return new BaseActionsApi<T>({
         status: error instanceof Response ? error.status : 0,
         body: responseBody as T,
         headers: {},
-        cookies:
-          error instanceof Response
-            ? this.parseCookies(
-                error.headers.get("set-cookie")?.split(",") || []
-              )
-            : {},
+        cookies: error instanceof Response ? this.parseCookies(error.headers.get('set-cookie')?.split(',') || []) : {},
       });
     }
-  }  
+  }
 
   async head<T>(
     endpoint: string,

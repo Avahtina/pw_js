@@ -8,5 +8,4 @@ export class DrawerElement extends BasePage {
     super(page);
     this.drawer = this.page.getByTestId('drawer').last();
   }
-
 }

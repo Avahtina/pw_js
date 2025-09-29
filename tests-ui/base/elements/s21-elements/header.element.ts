@@ -14,7 +14,4 @@ export class HeaderElement extends BasePage {
   get block(): Block {
     return new Block(this.header, 'Хедер страницы');
   }
-
-
-
 }

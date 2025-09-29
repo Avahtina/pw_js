@@ -9,19 +9,19 @@ export class BaseElement extends BasePage {
   }
 
   get searchButton(): Button {
-    return new Button(this.page.getByTestId("globalSearchButton"), 'поиск');
+    return new Button(this.page.getByTestId('globalSearchButton'), 'поиск');
   }
 
   get graphButton(): Button {
-    return new Button(this.page.getByTestId("Header.GraphButton"), 'Граф баттон');
+    return new Button(this.page.getByTestId('Header.GraphButton'), 'Граф баттон');
   }
 
   get notificationButton(): Button {
-    return new Button(this.page.getByTestId("Header.NotificationsButton"), 'Уведомления'); 
+    return new Button(this.page.getByTestId('Header.NotificationsButton'), 'Уведомления');
   }
 
   get menuButton(): Button {
-    return new Button(this.page.getByTestId("UserMenuWidget.MoreInfoButton"), 'Управление профилем'); 
+    return new Button(this.page.getByTestId('UserMenuWidget.MoreInfoButton'), 'Управление профилем');
   }
 
   get headingBlock(): Block {
