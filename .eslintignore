@@ -1,2 +1,5 @@
 tests/test-attachments/*
 *.json
+graphql.d.ts
+utils/*
+tests-api/gql-shemas/generated/graphql-types.ts

@@ -1,5 +1,6 @@
-import { RegistrationResponse } from '../../tests-api/models';
-
+/**
+ * Класс для управления данными дял тестов (символьные и тд проверки, проверка массивов)
+ */
 export class DataHelper {
   static getRandomEnumValue<T extends { [key: string]: string | number }>(enumObj: T): T[keyof T] {
     const enumValues = Object.values(enumObj) as T[keyof T][];
@@ -54,90 +55,4 @@ export class DataHelper {
     return variants[2];
   };
 
-  /**
-   * Возвращает строку с фактическим количеством баллов и корректной формой слова "балл".
-   *
-   * @param {number} maxScore - Максимальное количество баллов.
-   * @returns {string} - Строка в формате "{максимальное значение с правильной формой слова}".
-   *
-   * Пример использования:
-   * getScoreLabel(5); // "5 баллов"
-   * getScoreLabel(1); // "1 балл"
-   */
-  static getScoreLabel(maxScore: number): string {
-    const text = this.getPluralByNumber(maxScore, ['балл', 'балла', 'баллов']);
-    return `${maxScore} ${text}`;
-  }
-
-  /**
-   * Возвращает уровень знания языка на основе максимального балла.
-   *
-   * @param {number} maxScore - Максимальное количество баллов.
-   * @returns {string} - Строка в формате "B1".
-   *
-   * Пример использования:
-   * getProficiencyLevelLabel(50); // "B1"
-   * getProficiencyLevelLabel(81); // "C1"
-   */
-  static getProficiencyLevelLabel(maxScore: number): string {
-    return maxScore >= 50 && maxScore <= 80 ? 'B2' : maxScore >= 81 ? 'C1' : '';
-  }
-
-  /**
-   * Возвращает строку полного имени пользователя в формате lastName+firstName+middleName.
-   *
-   * @param {number} dataUser - RegistrationResponse ответ пользователя
-   * @returns {string} - Строка с полным именем
-   *
-   * Пример использования:
-   * getFullName(dataUser); // "Данил Сергеевич Карасюк"
-   */
-  static getFullName(dataUser: RegistrationResponse): string {
-    return dataUser.lastName + ' ' + dataUser.firstName + ' ' + dataUser.middleName;
-  }
-
-  /**
-   * Возвращает строку с инициалами пользователя в формате "Фамилия И.О."
-   *
-   * @param {RegistrationResponse} userData - RegistrationResponse
-   * @returns {string} - Строка с инициалами
-   *
-   * Пример использования:
-   * getShortName(userData); // "Карасюк Д.С."
-   */
-  static getShortName(userData: RegistrationResponse): string {
-    const firstInitial = userData.firstName?.charAt(0) || '';
-    const middleInitial = userData.middleName?.charAt(0) || '';
-    return `${userData.lastName} ${firstInitial}. ${middleInitial}.`;
-  }
-
-  /**
-   * Возвращает строку с фактическим количеством попыток и корректной формой слова "попытка".
-   *
-   * @param {number} attempts - Количество попыток.
-   * @returns {string} - Строка в формате "{Кол-во попыток с правильной формой слова}".
-   *
-   * Пример использования:
-   * getAttemptLabel(5); // "5 попыток"
-   * getAttemptLabel(1); // "1 попытка"
-   */
-  static getAttemptLabel(attempts: number): string {
-    const text = this.getPluralByNumber(attempts, ['попытка', 'попытки', 'попыток']);
-    return `${attempts} ${text}`;
-  }
-
-  /**
-   * Возвращает строку с фактическим количеством попыток и корректной формой слова "обучающийся".
-   *
-   * @param {number} students - Количество обучающийся.
-   * @returns {string} - Строка в формате "{Кол-во попыток с правильной формой слова}".
-   *
-   * Пример использования:
-   * getAttemptLabel(5); // "5 обучающихся"
-   * getAttemptLabel(1); // "1 обучающийся"
-   */
-  static getStudentLabel(students: number): string {
-    const text = this.getPluralByNumber(students, ['обучающийся', 'обучающихся', 'обучающихся']);
-    return `${students} ${text}`;
-  }
 }

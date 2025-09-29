@@ -1,0 +1,38 @@
+mutation SaveCourseMeta($courseMeta: CourseMetaInput!) {
+  systemAdmin {
+    saveCourseMeta(courseMeta: $courseMeta) {
+      ...CourseMeta
+    }
+  }
+}
+
+fragment CourseMeta on CourseMeta {
+  courseId
+  name
+  description
+  contentTags {
+    tagId
+    tagType
+    tagName
+  }
+  subject {
+    id
+    name
+    fullName
+  }
+  experience
+  percentageOfCompletion
+  courseType
+  createTime
+  modifyTime
+  createUser {
+    login
+  }
+  modifyUser {
+    login
+  }
+  isArchived
+  attemptCountingFormula
+  isUnlimitedAttempts
+  attemptsCount
+}

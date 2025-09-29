@@ -1,10 +1,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import * as Model from '../../tests-api/models';
-import { ProductKindEnum } from '../enums';
 
 export class DictionaryHelper {
-  static async get<T>(key: string): T[] {
+  static async get<T>(key: string): Promise<T[]> {
     const filePath = path.resolve(__dirname, '../data/dictionaries.json');
 
     if (!fs.existsSync(filePath)) {

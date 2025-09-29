@@ -2,46 +2,38 @@ import { Page } from '@playwright/test';
 import { BasePage } from '../page-objects/base-page';
 import { Block, Button, Input } from '../../locators';
 
-//ToDo разобрать и удалит ненужные методы
+// ToDo разобрать и удалит ненужные методы
 export class BaseElement extends BasePage {
   constructor(page: Page) {
     super(page);
   }
 
-  get addButton(): Button {
-    return new Button(this.page.locator('button:has-text("Добавить")'), 'Добавить');
+  get searchButton(): Button {
+    return new Button(this.page.getByTestId("globalSearchButton"), 'поиск');
   }
 
-  get resetFilterButton(): Button {
-    return new Button(this.page.locator('button:has-text("Сбросить фильтры")'), 'Сбросить фильтры');
+  get graphButton(): Button {
+    return new Button(this.page.getByTestId("Header.GraphButton"), 'Граф баттон');
   }
 
-  get searchByTitleField(): Input {
-    return new Input(this.page.getByPlaceholder('Начните вводить название...'), 'Начните вводить название...');
+  get notificationButton(): Button {
+    return new Button(this.page.getByTestId("Header.NotificationsButton"), 'Уведомления'); 
   }
 
-  get lastNameField(): Input {
-    return new Input(this.page.locator('[name="lastName"]'), 'Фамилия');
-  }
-
-  get firstNameField(): Input {
-    return new Input(this.page.locator('[name="firstName"]'), 'Имя');
-  }
-
-  get middleNameField(): Input {
-    return new Input(this.page.locator('[name="middleName"]'), 'Отчество');
+  get menuButton(): Button {
+    return new Button(this.page.getByTestId("UserMenuWidget.MoreInfoButton"), 'Управление профилем'); 
   }
 
   get headingBlock(): Block {
-    return new Block(this.page.locator(`[data-testid="heading"]`), `Шапка страницы`);
+    return new Button(this.page.locator('h2'), 'Название страницы');
   }
 
-  get breadcrumbsBlock(): Block {
-    return new Block(this.page.locator(`[data-testid="breadcrumbs"]`), `Хлебные крошки`);
+  get searchByTitleField(): Input {
+    return new Input(this.page.getByPlaceholder('Search'), 'Search');
   }
 
   headingTitleBlock(text: string): Block {
-    return new Block(this.headingBlock.getLocator.getByTestId('title').getByText(text), `Заголовок «${text}»`);
+    return new Block(this.page.locator('h2').getByText(text), `Заголовок «${text}»`);
   }
 
   headingSubTitleBlock(text: string): Block {
@@ -88,9 +80,9 @@ export class BaseElement extends BasePage {
     return new Button(this.page.getByText(text).first(), `Текст: "${text}"`);
   }
 
-  breadcrumbsButton(name: string): Button {
-    return new Button(this.breadcrumbsBlock.getLocator.locator(`:text-is("${name}")`), `Хлебная крошка «${name}»`);
-  }
+  // breadcrumbsButton(name: string): Button {
+  //   return new Button(this.breadcrumbsBlock.getLocator.locator(`:text-is("${name}")`), `Хлебная крошка «${name}»`);
+  // }
 
   boxBlock(header: string): Block {
     return new Block(
