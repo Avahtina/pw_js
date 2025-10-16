@@ -18,6 +18,7 @@ generates:
                 interface: interface
       withHooks: false
       withHOC: false
+      maybeValue: T | undefined | null
       withComponent: false
       enumsAsTypes: false
       scalars:

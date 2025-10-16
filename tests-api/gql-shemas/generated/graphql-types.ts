@@ -1,7 +1,7 @@
 import { DocumentNode } from 'graphql';
 import gql from 'graphql-tag';
-export type Maybe<T> = T | null;
-export type InputMaybe<T> = Maybe<T>;
+export type Maybe<T> = T | undefined | null;
+export type InputMaybe<T> = T | undefined | null;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
 export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
@@ -10393,7 +10393,6 @@ export enum ICourseType {
   Marathon = 'MARATHON',
   ModuleProject = 'MODULE_PROJECT',
   SeparateProjects = 'SEPARATE_PROJECTS',
-  COURSE = 'COURSE',
 }
 
 export interface ICoursesSearchResult {
@@ -41068,61 +41067,64 @@ export type IProjectModuleSaveMainInfoMutationVariables = Exact<{
 
 export type IProjectModuleSaveMainInfoMutation = {
   __typename?: 'Mutation';
-  teacher?: {
-    __typename?: 'TeacherMutations';
-    saveModule: {
-      __typename?: 'StudyModule';
-      id: string;
-      title: string;
-      idea: string;
-      isStartedByStudents?: boolean | null;
-      scope?: IScopeEnum | null;
-      executionType?: IModuleExecutionType | null;
-      duration: number;
-      archived?: boolean | null;
-      createTime: Date;
-      modifyTime?: Date | null;
-      subject: { __typename?: 'Subject'; id: string };
-      stage: { __typename?: 'Stage'; id: string };
-      createUser: { __typename?: 'User'; id: string; login?: string | null };
-      modifyUser?: { __typename?: 'User'; id: string; login?: string | null } | null;
-      levels: Array<{
-        __typename?: 'StudyModuleLevel';
-        id: string;
-        level: number;
-        levelId: string;
-        goalElements: Array<{ __typename?: 'StudyModuleGoalElement'; id: string; letter: string; number: string }>;
-      }>;
-      taskSets: Array<{
-        __typename?: 'TaskSet';
-        id: string;
-        taskSetId: string;
-        slots: Array<{
-          __typename?: 'TaskSetSlot';
+  teacher?:
+    | {
+        __typename?: 'TeacherMutations';
+        saveModule: {
+          __typename?: 'StudyModule';
           id: string;
-          slotId: string;
-          minimumNumberOfTasks: number;
-          isCheck: boolean;
-          goalElementId: string;
-          tasks: Array<{
-            __typename?: 'TaskIntoSlot';
+          title: string;
+          idea: string;
+          isStartedByStudents?: boolean | undefined | null;
+          scope?: IScopeEnum | undefined | null;
+          executionType?: IModuleExecutionType | undefined | null;
+          duration: number;
+          archived?: boolean | undefined | null;
+          createTime: Date;
+          modifyTime?: Date | undefined | null;
+          subject: { __typename?: 'Subject'; id: string };
+          stage: { __typename?: 'Stage'; id: string };
+          createUser: { __typename?: 'User'; id: string; login?: string | undefined | null };
+          modifyUser?: { __typename?: 'User'; id: string; login?: string | undefined | null } | undefined | null;
+          levels: Array<{
+            __typename?: 'StudyModuleLevel';
             id: string;
-            taskIntoSlotId: string;
-            order: string;
-            task: {
-              __typename?: 'Task';
-              id: string;
-              title: string;
-              tags: Array<string>;
-              assignmentType: ITaskAssignmentEnum;
-              contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | null;
-            };
+            level: number;
+            levelId: string;
+            goalElements: Array<{ __typename?: 'StudyModuleGoalElement'; id: string; letter: string; number: string }>;
           }>;
-        }>;
-      }>;
-      contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | null;
-    };
-  } | null;
+          taskSets: Array<{
+            __typename?: 'TaskSet';
+            id: string;
+            taskSetId: string;
+            slots: Array<{
+              __typename?: 'TaskSetSlot';
+              id: string;
+              slotId: string;
+              minimumNumberOfTasks: number;
+              isCheck: boolean;
+              goalElementId: string;
+              tasks: Array<{
+                __typename?: 'TaskIntoSlot';
+                id: string;
+                taskIntoSlotId: string;
+                order: string;
+                task: {
+                  __typename?: 'Task';
+                  id: string;
+                  title: string;
+                  tags: Array<string>;
+                  assignmentType: ITaskAssignmentEnum;
+                  contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
+                };
+              }>;
+            }>;
+          }>;
+          contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
+        };
+      }
+    | undefined
+    | null;
 };
 
 export type IModuleConstructorStudyModuleFragment = {
@@ -41130,17 +41132,17 @@ export type IModuleConstructorStudyModuleFragment = {
   id: string;
   title: string;
   idea: string;
-  isStartedByStudents?: boolean | null;
-  scope?: IScopeEnum | null;
-  executionType?: IModuleExecutionType | null;
+  isStartedByStudents?: boolean | undefined | null;
+  scope?: IScopeEnum | undefined | null;
+  executionType?: IModuleExecutionType | undefined | null;
   duration: number;
-  archived?: boolean | null;
+  archived?: boolean | undefined | null;
   createTime: Date;
-  modifyTime?: Date | null;
+  modifyTime?: Date | undefined | null;
   subject: { __typename?: 'Subject'; id: string };
   stage: { __typename?: 'Stage'; id: string };
-  createUser: { __typename?: 'User'; id: string; login?: string | null };
-  modifyUser?: { __typename?: 'User'; id: string; login?: string | null } | null;
+  createUser: { __typename?: 'User'; id: string; login?: string | undefined | null };
+  modifyUser?: { __typename?: 'User'; id: string; login?: string | undefined | null } | undefined | null;
   levels: Array<{
     __typename?: 'StudyModuleLevel';
     id: string;
@@ -41170,15 +41172,15 @@ export type IModuleConstructorStudyModuleFragment = {
           title: string;
           tags: Array<string>;
           assignmentType: ITaskAssignmentEnum;
-          contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | null;
+          contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
         };
       }>;
     }>;
   }>;
-  contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | null;
+  contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
 };
 
-export type IModuleEditorFragment = { __typename?: 'User'; id: string; login?: string | null };
+export type IModuleEditorFragment = { __typename?: 'User'; id: string; login?: string | undefined | null };
 
 export type IModuleConstructorLevelFragment = {
   __typename?: 'StudyModuleLevel';
@@ -41210,7 +41212,7 @@ export type IModuleConstructorTaskSetFragment = {
         title: string;
         tags: Array<string>;
         assignmentType: ITaskAssignmentEnum;
-        contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | null;
+        contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
       };
     }>;
   }>;
@@ -41222,7 +41224,7 @@ export type IModuleConstructorTaskFragment = {
   title: string;
   tags: Array<string>;
   assignmentType: ITaskAssignmentEnum;
-  contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | null;
+  contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
 };
 
 export type ISaveCourseMetaMutationVariables = Exact<{
@@ -41231,28 +41233,31 @@ export type ISaveCourseMetaMutationVariables = Exact<{
 
 export type ISaveCourseMetaMutation = {
   __typename?: 'Mutation';
-  systemAdmin?: {
-    __typename?: 'SystemAdminMutations';
-    saveCourseMeta: {
-      __typename?: 'CourseMeta';
-      courseId: string;
-      name: string;
-      description: string;
-      experience: number;
-      percentageOfCompletion: number;
-      courseType: ICourseType;
-      createTime: Date;
-      modifyTime?: Date | null;
-      isArchived?: boolean | null;
-      attemptCountingFormula?: IAttemptCountingFormulaEnum | null;
-      isUnlimitedAttempts?: boolean | null;
-      attemptsCount?: number | null;
-      contentTags: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }>;
-      subject: { __typename?: 'Subject'; id: string; name: string; fullName?: string | null };
-      createUser: { __typename?: 'User'; login?: string | null };
-      modifyUser?: { __typename?: 'User'; login?: string | null } | null;
-    };
-  } | null;
+  systemAdmin?:
+    | {
+        __typename?: 'SystemAdminMutations';
+        saveCourseMeta: {
+          __typename?: 'CourseMeta';
+          courseId: string;
+          name: string;
+          description: string;
+          experience: number;
+          percentageOfCompletion: number;
+          courseType: ICourseType;
+          createTime: Date;
+          modifyTime?: Date | undefined | null;
+          isArchived?: boolean | undefined | null;
+          attemptCountingFormula?: IAttemptCountingFormulaEnum | undefined | null;
+          isUnlimitedAttempts?: boolean | undefined | null;
+          attemptsCount?: number | undefined | null;
+          contentTags: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }>;
+          subject: { __typename?: 'Subject'; id: string; name: string; fullName?: string | undefined | null };
+          createUser: { __typename?: 'User'; login?: string | undefined | null };
+          modifyUser?: { __typename?: 'User'; login?: string | undefined | null } | undefined | null;
+        };
+      }
+    | undefined
+    | null;
 };
 
 export type ICourseMetaFragment = {
@@ -41264,15 +41269,15 @@ export type ICourseMetaFragment = {
   percentageOfCompletion: number;
   courseType: ICourseType;
   createTime: Date;
-  modifyTime?: Date | null;
-  isArchived?: boolean | null;
-  attemptCountingFormula?: IAttemptCountingFormulaEnum | null;
-  isUnlimitedAttempts?: boolean | null;
-  attemptsCount?: number | null;
+  modifyTime?: Date | undefined | null;
+  isArchived?: boolean | undefined | null;
+  attemptCountingFormula?: IAttemptCountingFormulaEnum | undefined | null;
+  isUnlimitedAttempts?: boolean | undefined | null;
+  attemptsCount?: number | undefined | null;
   contentTags: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }>;
-  subject: { __typename?: 'Subject'; id: string; name: string; fullName?: string | null };
-  createUser: { __typename?: 'User'; login?: string | null };
-  modifyUser?: { __typename?: 'User'; login?: string | null } | null;
+  subject: { __typename?: 'Subject'; id: string; name: string; fullName?: string | undefined | null };
+  createUser: { __typename?: 'User'; login?: string | undefined | null };
+  modifyUser?: { __typename?: 'User'; login?: string | undefined | null } | undefined | null;
 };
 
 export const ModuleEditorFragmentDoc = gql`
@@ -41401,7 +41406,7 @@ export const CourseMetaFragmentDoc = gql`
   }
 `;
 export const ProjectModuleSaveMainInfoDocument = gql`
-  mutation ProjectModuleSaveMainInfo($moduleId: ID, $module: StudyModuleMetaInput!, $levels: [StudyModuleLevelInput!]!) {
+  mutation projectModuleSaveMainInfo($moduleId: ID, $module: StudyModuleMetaInput!, $levels: [StudyModuleLevelInput!]!) {
     teacher {
       saveModule(moduleId: $moduleId, module: $module, levels: $levels) {
         ...ModuleConstructorStudyModule
@@ -41411,7 +41416,7 @@ export const ProjectModuleSaveMainInfoDocument = gql`
   ${ModuleConstructorStudyModuleFragmentDoc}
 `;
 export const SaveCourseMetaDocument = gql`
-  mutation SaveCourseMeta($courseMeta: CourseMetaInput!) {
+  mutation saveCourseMeta($courseMeta: CourseMetaInput!) {
     systemAdmin {
       saveCourseMeta(courseMeta: $courseMeta) {
         ...CourseMeta
@@ -41423,14 +41428,14 @@ export const SaveCourseMetaDocument = gql`
 export type Requester<C = {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R> | AsyncIterable<R>;
 export function getSdk<C>(requester: Requester<C>) {
   return {
-    ProjectModuleSaveMainInfo(variables: IProjectModuleSaveMainInfoMutationVariables, options?: C): Promise<IProjectModuleSaveMainInfoMutation> {
+    projectModuleSaveMainInfo(variables: IProjectModuleSaveMainInfoMutationVariables, options?: C): Promise<IProjectModuleSaveMainInfoMutation> {
       return requester<IProjectModuleSaveMainInfoMutation, IProjectModuleSaveMainInfoMutationVariables>(
         ProjectModuleSaveMainInfoDocument,
         variables,
         options,
       ) as Promise<IProjectModuleSaveMainInfoMutation>;
     },
-    SaveCourseMeta(variables: ISaveCourseMetaMutationVariables, options?: C): Promise<ISaveCourseMetaMutation> {
+    saveCourseMeta(variables: ISaveCourseMetaMutationVariables, options?: C): Promise<ISaveCourseMetaMutation> {
       return requester<ISaveCourseMetaMutation, ISaveCourseMetaMutationVariables>(
         SaveCourseMetaDocument,
         variables,

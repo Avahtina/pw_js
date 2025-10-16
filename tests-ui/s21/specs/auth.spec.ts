@@ -1,7 +1,7 @@
-import { ICourseType, IAttemptCountingFormulaEnum } from '../../../tests-api/gql-shemas/generated/graphql-types';
-import { SaveCourseMetaRequestModel } from '../../../tests-api/gql-shemas/models/project.models';
+import * as gqlModels from '../../../tests-api/gql-shemas/models';
 import { test, expect } from '../fixtures/auth.fixtures';
 import { USERS } from '../../../utils/enums/auth-data';
+import * as gqlTypes from '../../../tests-api/gql-shemas/generated/graphql-types';
 
 test.describe('Авторизация', () => {
   test.beforeEach(async ({ authPage }) => {
@@ -20,26 +20,49 @@ test.describe('Авторизация', () => {
     await authPage.usernameField.fill(USERS.admin.username);
     await authPage.passwordField.fill(USERS.admin.password);
     await authPage.loginButton.click();
-
-    await authPage.page.waitForTimeout(10000);
-
-    const saveCourseMetaModel = new SaveCourseMetaRequestModel({
+    //ToDO ввести 2fa код
+    const saveCourseMetaModel = new gqlModels.SaveCourseMetaRequestModel({
       courseMeta: {
-        name: 'вотаолтолуфeа',
-        description: 'олфтыоeлытуао',
         subjectId: '761',
         experience: 1,
-        percentageOfCompletion: 100,
-        courseType: ICourseType.Intensive,
-        tags: [],
-        attemptCountingFormula: IAttemptCountingFormulaEnum.Average,
-        isUnlimitedAttempts: false,
-        attemptsCount: 0,
       },
     });
 
-    const result = await gqlHelper.saveCourseMeta(saveCourseMetaModel);
+    const level = new gqlModels.StudyModuleLevelModel({
+      level: 3,
+      goalElements: [
+        {
+          letter: 'А',
+          number: '',
+          studentDescription: '3.0',
+          studentExample: '3.0',
+          order: 1,
+        },
+      ],
+    });
 
-    expect(result.getStatus).toBe(200);
+    const module = new gqlModels.StudyModuleMetaModel({
+      subjectId: '761',
+      stageId: 104,
+      duration: 10,
+      problem: '1',
+      mandatory: true,
+      landingTemplateId: '1',
+      moduleType: gqlTypes.IModuleType.PmoSimple,
+      executionType: gqlTypes.IModuleExecutionType.Individual,
+    });
+
+    const vars: gqlTypes.IProjectModuleSaveMainInfoMutationVariables = {
+      moduleId: null,
+      module,
+      levels: [level],
+    };
+
+    await gqlHelper.useCookiesFromBrowser(authPage.context, {
+      'x-edu-org-unit-id': '96098f4b-5708-4c42-a62c-6893419169b3',
+      'x-edu-product-id': '96098f4b-5708-4c42-a62c-6893419169b3',
+    });
+    await gqlHelper.saveCourseMeta(saveCourseMetaModel);
+    await gqlHelper.projectModuleSaveMainInfo(vars);
   });
 });

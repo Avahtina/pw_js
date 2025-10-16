@@ -3,3 +3,4 @@ tests/test-attachments/*
 graphql.d.ts
 utils/*
 tests-api/gql-shemas/generated/graphql-types.ts
+tests-api/api-methods/graphql-client-adapter.ts

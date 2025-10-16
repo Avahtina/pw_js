@@ -43,5 +43,8 @@
     "prettier:fix": "prettier tests-*/** --write",
     "prepare": "husky",
     "deleteTestData": "TEARDOWN=1 npx playwright test --config=tests-ui/playwright.config.ts --project=teardown"
+  },
+  "dependencies": {
+    "otpauth": "^9.4.1"
   }
 }
