@@ -37,6 +37,7 @@ test.describe('Авторизация', () => {
       goalElements: [
         {
           letter: 'А',
+          //eslint-ignore
           number: '',
           studentDescription: '3.0',
           studentExample: '3.0',
@@ -69,7 +70,5 @@ test.describe('Авторизация', () => {
 
     await gqlHelper.saveCourseMeta(saveCourseMetaModel);
     await gqlHelper.projectModuleSaveMainInfo(vars);
-
-
   });
 });

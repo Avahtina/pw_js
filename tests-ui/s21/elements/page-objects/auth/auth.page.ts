@@ -32,7 +32,7 @@ export class AuthPage extends BasePage {
   }
 
   get doneButton(): Button {
-    return new Button(this.page.locator('[type="submit"]'), 'Кнопка Done')
+    return new Button(this.page.locator('[type="submit"]'), 'Кнопка Done');
   }
 
   get otpField(): Input {
