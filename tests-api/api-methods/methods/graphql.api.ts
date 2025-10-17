@@ -20,8 +20,7 @@ export class GraphQLApi extends BaseRequests {
 
   constructor(baseURL: string, context: APIRequestContext) {
     super(`${baseURL}/services/graphql`, context);
-    const requester = createGraphQLRequester(this);
-    const typedRequester: <R, V>(doc: DocumentNode, vars: V, options?: {}) => Promise<R> = requester;
+    const typedRequester: <R, V>(doc: DocumentNode, vars: V, options?: {}) => Promise<R> = createGraphQLRequester(this);
 
     this.sdk = getSdk(typedRequester);
   }
@@ -52,7 +51,6 @@ export class GraphQLApi extends BaseRequests {
     const cookies = await browserContext.cookies();
     const cookieHeader = cookies.map(c => `${c.name}=${c.value}`).join('; ');
 
-    // Только базовые HTTP-заголовки, необходимые для корректной работы
     const baseHeaders = {
       Cookie: cookieHeader,
       'Content-Type': 'application/json',
@@ -70,8 +68,7 @@ export class GraphQLApi extends BaseRequests {
     }
     this.context = newApiContext;
 
-    const requester = createGraphQLRequester(this);
-    const typedRequester: <R, V>(doc: DocumentNode, vars: V, options?: {}) => Promise<R> = requester;
+    const typedRequester: <R, V>(doc: DocumentNode, vars: V, options?: {}) => Promise<R> = createGraphQLRequester(this);
 
     this.sdk = getSdk(typedRequester);
   }

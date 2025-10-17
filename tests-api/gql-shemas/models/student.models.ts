@@ -42,8 +42,24 @@ export class StudyModuleMetaModel {
     this.stageId = input.stageId;
 
     this.mainIdea = input.mainIdea ?? undefined;
-    this.note = input.note ?? GeneratorHelper.paragraph(1);
+    this.note = input.note ?? undefined;
     this.possibleDifficulties = this.possibleDifficulties ?? undefined;
     this.typicalLessonDistribution = this.typicalLessonDistribution ?? undefined;
+  }
+
+  toProjectInput(): graphqlTypes.IStudyModuleMetaInput {
+    return {
+      title: this.title,
+      idea: this.idea,
+      subjectId: this.subjectId,
+      stageId: this.stageId,
+      duration: this.duration,
+      problem: this.problem,
+      mandatory: this.mandatory,
+      landingTemplateId: this.landingTemplateId,
+      moduleType: this.moduleType,
+      executionType: this.executionType,
+      scope: this.scope,
+    };
   }
 }

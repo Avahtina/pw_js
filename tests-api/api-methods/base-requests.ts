@@ -215,8 +215,6 @@ export abstract class BaseRequests {
       const responseBody = await this.tryParseResponseBody<{ data: T }>(response);
       const responseCookies = this.parseCookies(response.headers()['set-cookie'] || []);
 
-      console.log('GraphQL Response:', responseBody);
-
       return new BaseActionsApi<T>({
         status: response.status(),
         body: responseBody?.data as T,
@@ -224,13 +222,6 @@ export abstract class BaseRequests {
         cookies: responseCookies,
       });
     } catch (error) {
-      console.error('GraphQL request failed:', {
-        error,
-        query,
-        variables,
-        headers,
-        operationName,
-      });
 
       const responseBody = await this.tryParseErrorResponse(error);
 

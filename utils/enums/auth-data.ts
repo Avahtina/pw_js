@@ -2,6 +2,7 @@
 export interface AuthUser {
     username: string;
     password: string;
+    otpSecret?: string;
 }
   
 export const USERS = {
@@ -11,7 +12,8 @@ export const USERS = {
     },
     admin: {
         username: "danil.krasiuk",
-        password: "ZoKM3!p?8iv*"
+        otpSecret: "MNDVMS3IJBIWOYLHNU2XKMBVMV3TKTTI",
+        password: "Whoi@3333!01"
       },
     student2: {
         username: "josiesho",

@@ -20,15 +20,6 @@ export function createGraphQLRequester(baseRequests: BaseRequests) {
 
     try {
       const response: BaseActionsApi<R> = await baseRequests.graphql<R>(query, vars as Record<string, unknown>, options?.headers, operationName);
-
-      if (!response.getBody) {
-        throw new Error('GraphQL response body is empty');
-      }
-
-      if (response.getGraphQLErrors()) {
-        throw new Error(`GraphQL errors: ${JSON.stringify(response.getGraphQLErrors())}`);
-      }
-
       return response.getBody;
     } catch (error) {
       console.error('GraphQL request failed:', {
