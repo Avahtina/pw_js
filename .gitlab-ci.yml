@@ -138,4 +138,4 @@ pages:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
     - cd ${CI_PROJECT_DIR}/result
     - allure generate allure-results -o result
-    - cp -r ./public ${CI_PROJECT_DIR}/public
+    - cp -r ./result ${CI_PROJECT_DIR}/public
