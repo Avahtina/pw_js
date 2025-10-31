@@ -105,9 +105,9 @@ pages:
     name: '$CI_JOB_NAME $SHARD'
     untracked: true
     paths:
-      - public
+      - results
     reports:
-      junit: public/results.xml
+      junit: results/results.xml
     expire_in: 1 week
   extends:
     - .common_rules
@@ -131,9 +131,10 @@ pages:
         cd ..
       fi
 
-
     - ls -la
     - cp -r results ${CI_PROJECT_DIR}/public/
+    - cd results
+    - ls -la
 
 ## Джоба для генерации отчета Allure на основе результатов тестов
 #generate-allure:
