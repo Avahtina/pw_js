@@ -141,5 +141,4 @@ pages:
       dotenv: allure.env
   script:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
-    - cd ${CI_PROJECT_DIR}/public
-    - allure generate allure-results -o ./
+    - allure generate allure-results -o public --clean
