@@ -127,12 +127,6 @@ pages:
         cd ..
       fi
 
-    # ==================== ПОДГОТОВКА АРТЕФАКТОВ ====================
-    - echo "=== ПОДГОТОВКА РЕЗУЛЬТАТОВ ==="
-    - echo "Содержимое папки allure-results:"
-    - ls -la allure-results/ || echo "Папка allure-results пуста или не существует"
-    - cp -r allure-results ${CI_PROJECT_DIR}/public/
-
 # Джоба для генерации отчета Allure на основе результатов тестов
 generate-allure:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
@@ -151,6 +145,5 @@ generate-allure:
   script:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
     - ls -la
-    - cd ${CI_PROJECT_DIR}/results
     - allure generate allure-results -o public
     - cp -r ./public ${CI_PROJECT_DIR}/report
