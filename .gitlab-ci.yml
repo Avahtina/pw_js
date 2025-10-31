@@ -94,7 +94,7 @@ prettier:
 # Джоба для запуска тестов UI и API с параллельным разделением на шардовые части
 test:
   stage: test
-  image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
+  image: harbor.sdp.21-school.ru/qa/playwright:v1.56.1
   before_script:
     - !reference [ '.utils', extract_payload ]
   parallel:
