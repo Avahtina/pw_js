@@ -222,7 +222,6 @@ export abstract class BaseRequests {
         cookies: responseCookies,
       });
     } catch (error) {
-
       const responseBody = await this.tryParseErrorResponse(error);
 
       return new BaseActionsApi<T>({

@@ -2,7 +2,7 @@ import * as gqlModels from '../../../tests-api/gql-shemas/models';
 import { test, expect } from '../fixtures/auth.fixtures';
 import { USERS } from '../../../utils/enums/auth-data';
 import * as gqlTypes from '../../../tests-api/gql-shemas/generated/graphql-types';
-import {OtpHelper} from "../../../utils/helpers";
+import { OtpHelper } from '../../../utils/helpers';
 
 test.describe('Авторизация', () => {
   test.beforeEach(async ({ authPage }) => {

@@ -36,7 +36,7 @@ export class AuthPage extends BasePage {
   }
 
   get otpField(): Input {
-    return new Input(this.page.locator('[name="otp"]'), "OTP ввод");
+    return new Input(this.page.locator('[name="otp"]'), 'OTP ввод');
   }
 
   async openAuth(): Promise<void> {
