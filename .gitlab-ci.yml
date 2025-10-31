@@ -114,15 +114,15 @@ pages:
     - .extract_payload
   script:
     - echo "Запускаем тесты для ENV=$ENV и SHARD=$SHARD"
-    - yarn install
     - mkdir results
+    - yarn install
+    - npx playwright install chrome
 
     - |
       if [[ -n "$SUITE_API" ]]; then
         cd tests-api
         ENV=${ENV} npx playwright test $SUITE_API --workers=${THREADS} --grep=${TAG} --shard=$SHARD || true
         cd ..
-        cp tests-api/results-api.xml results/ || echo "results-api.xml not found"
       fi
 
     - |
@@ -130,11 +130,11 @@ pages:
         cd tests-ui
         ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD || true
         cd ..
-        cp tests-ui/results-ui.xml results/ || echo "results-ui.xml not found"
       fi
 
 
-    - cp -r ./public ${CI_PROJECT_DIR}/public/
+    - ls - la
+    - cp -r allure-results ${CI_PROJECT_DIR}/public/
 
 ## Джоба для генерации отчета Allure на основе результатов тестов
 #generate-allure:
