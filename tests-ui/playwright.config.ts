@@ -84,11 +84,11 @@ const config: PlaywrightTestConfig = {
   ],
   reporter: process.env.CI
     ? [
-        ['junit', { outputFile: '../results-ui.xml' }],
+        ['junit', { outputFile: '../public/results-ui.xml' }],
         [
           'allure-playwright',
           {
-            outputFolder: 'allure-results',
+            outputFolder: '../public/allure-results',
             environmentInfo: {
               PROJECT: 'SH21',
               ENV: process.env.ENV as string,
