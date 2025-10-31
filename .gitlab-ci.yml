@@ -126,12 +126,12 @@ pages:
 # Джоба для генерации отчета Allure на основе результатов тестов
 generate-allure:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
+  allow_failure: true
   extends: .common_rules
   stage: report
   needs:
     - job: pages
       artifacts: true
-  allow_failure: true
   artifacts:
     paths:
       - public
@@ -139,5 +139,6 @@ generate-allure:
     reports:
       dotenv: allure.env
   script:
-  - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
-  - allure generate allure-results -o public
+    - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
+    - allure generate allure-results -o public
+
