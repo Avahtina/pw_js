@@ -30,8 +30,27 @@ variables:
 
 # Шаблон для установки зависимостей
 .utils:
+  # Шаблон для установки зависимостей
   install_deps:
     - yarn install
+  # Шаблон для извлечения переменных из $TRIGGER_PAYLOAD для работы TestIt
+  extract_payload:
+    - |
+      if [[ -f "$TRIGGER_PAYLOAD" ]]; then
+        echo "Reading payload from: $TRIGGER_PAYLOAD"
+        PAYLOAD_JSON=$(cat "$TRIGGER_PAYLOAD")
+        echo "PAYLOAD_JSON=$PAYLOAD_JSON"
+        export TMS_TEST_RUN_ID=$(echo "$PAYLOAD_JSON" | jq -r '.TestRunId')
+        echo "TMS_TEST_RUN_ID=$TMS_TEST_RUN_ID"
+        export TMS_CONFIGURATION_ID=$(echo "$PAYLOAD_JSON" | jq -r '.Configurations[0].Id // empty')
+        echo "TMS_CONFIGURATION_ID=$TMS_CONFIGURATION_ID"
+        export ENV=$(echo "$PAYLOAD_JSON" | jq -r '.variables.ENV // empty')
+        echo "ENV=$ENV"
+        export TAG=$(echo "$PAYLOAD_JSON" | jq -r '.AutoTests[].Name' | grep -o '#ID-[0-9]\+' | paste -sd "|" -)
+        echo "TAG=$TAG"
+      fi
+    - echo "Запуск тестов для ENV:$ENV (SHARD:$SHARD)"
+
 
 # Шаблон с набором правил для джоб после пуша
 .after_push:
@@ -52,25 +71,6 @@ variables:
 .common_rules:
   rules:
     - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|pipeline|schedule)$/'
-
-# Шаблон для извлечения переменных из $TRIGGER_PAYLOAD для работы TestIt
-.extract_payload:
-  before_script:
-    - |
-      if [[ -f "$TRIGGER_PAYLOAD" ]]; then
-        echo "Reading payload from: $TRIGGER_PAYLOAD"
-        PAYLOAD_JSON=$(cat "$TRIGGER_PAYLOAD")
-        echo "PAYLOAD_JSON=$PAYLOAD_JSON"
-        export TMS_TEST_RUN_ID=$(echo "$PAYLOAD_JSON" | jq -r '.TestRunId')
-        echo "TMS_TEST_RUN_ID=$TMS_TEST_RUN_ID"
-        export TMS_CONFIGURATION_ID=$(echo "$PAYLOAD_JSON" | jq -r '.Configurations[0].Id // empty')
-        echo "TMS_CONFIGURATION_ID=$TMS_CONFIGURATION_ID"
-        export ENV=$(echo "$PAYLOAD_JSON" | jq -r '.variables.ENV // empty')
-        echo "ENV=$ENV"
-        export TAG=$(echo "$PAYLOAD_JSON" | jq -r '.AutoTests[].Name' | grep -o '#ID-[0-9]\+' | paste -sd "|" -)
-        echo "TAG=$TAG"
-      fi
-    - echo "Запуск тестов для ENV:$ENV (SHARD:$SHARD)"
 
 # Джоба для проверки ошибок в коде с использованием ESLint
 eslint:
@@ -94,6 +94,8 @@ prettier:
 pages:
   stage: test
   image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
+  before_script:
+    - !reference [ '.utils', extract_payload ]
   parallel:
     matrix:
       - SHARD: [ '1/8', '2/8', '3/8', '4/8', '5/8', '6/8', '7/8', '8/8' ]
@@ -102,13 +104,11 @@ pages:
   artifacts:
     name: '$CI_JOB_NAME $SHARD'
     paths:
-      - results
+      - allure-results
     expire_in: 1 week
   extends:
     - .common_rules
-    - .extract_payload
   script:
-    - mkdir results
     - yarn install --silent
 
     # ==================== ЗАПУСК API ТЕСТОВ ====================
@@ -129,9 +129,9 @@ pages:
 
     # ==================== ПОДГОТОВКА АРТЕФАКТОВ ====================
     - echo "=== ПОДГОТОВКА РЕЗУЛЬТАТОВ ==="
-    - echo "Содержимое папки results:"
-    - ls -la results/ || echo "Папка results пуста или не существует"
-    - cp -r results ${CI_PROJECT_DIR}/public/
+    - echo "Содержимое папки allure-results:"
+    - ls -la allure-results/ || echo "Папка allure-results пуста или не существует"
+    - cp -r allure-results ${CI_PROJECT_DIR}/public/
 
 # Джоба для генерации отчета Allure на основе результатов тестов
 generate-allure:
