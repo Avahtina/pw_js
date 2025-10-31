@@ -94,7 +94,7 @@ test:
   artifacts:
     name: '$CI_JOB_NAME $SHARD'
     paths:
-      - allure-results 
+      - public
     expire_in: 1 week
   extends:
     - .common_rules
