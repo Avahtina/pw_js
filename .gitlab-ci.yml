@@ -131,10 +131,15 @@ generate-allure:
   extends: .common_rules
   stage: deploy
   pages: true
+  needs:
+    - job: pages
+      artifacts: true
   artifacts:
     paths:
-      - public
+      - report
     expire_in: 1 week
+    reports:
+      dotenv: allure.env
   script:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
     - allure generate allure-results -o public
