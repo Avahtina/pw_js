@@ -2,7 +2,7 @@
 stages:
   - lint
   - test
-  - report
+  - analyse
 
 # Глобальные переменные
 variables:
@@ -24,9 +24,6 @@ variables:
   TAG:
     value: ''
     description: 'Тэг для запуска определенного набора UI(@smoke, @CrossBrowser)'
-  NEXUS_URL:
-    value: 'https://nexus.sdp.21-school.ru/repository'
-    description: 'Nexus URL'
 
 # Шаблон для установки зависимостей
 .utils:
@@ -111,27 +108,24 @@ pages:
   script:
     - yarn install --silent
 
-    # ==================== ЗАПУСК API ТЕСТОВ ====================
+    # Запуск API тестов
     - |
       if [[ -n "$SUITE_API" ]]; then
         ENV=${ENV} npx playwright test $SUITE_API --workers=${THREADS} --grep=${TAG} --shard=$SHARD --config=tests-api/playwright.config.ts || true
       fi
 
-    # ==================== ЗАПУСК UI ТЕСТОВ ====================
+    # Запуск UI тестов
     - |
       if [[ -n "$SUITE" ]]; then
         ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD --config=tests-ui/playwright.config.ts || true
       fi
-    - ls -la
-    - cd tests-ui
-    - ls -la
 
 # Джоба для генерации отчета Allure на основе результатов тестов
 generate-allure:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
   allow_failure: true
   extends: .common_rules
-  stage: report
+  stage: analyse
   needs:
     - job: pages
       artifacts: true
