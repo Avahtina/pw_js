@@ -125,7 +125,9 @@ test:
       fi
 
     - ls -la
-    - cp -r ./public ${CI_PROJECT_DIR}/public/
+    - cp -r ./public/* ${CI_PROJECT_DIR}/public/
+    - cd public
+    - ls -la
 
 # Джоба для генерации отчета Allure на основе результатов тестов
 pages:
