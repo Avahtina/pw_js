@@ -20,7 +20,7 @@ function generateLocalTestConfig(): PlaywrightTestConfig {
   return {
     use: {
       viewport: { width: 1600, height: 900 },
-      channel: 'chrome',
+      channel: 'chromium',
       userAgent: 'SH21-QA-ENGINEER',
       headless: true,
       ignoreHTTPSErrors: true,
@@ -39,12 +39,12 @@ function generateCITestConfig(): PlaywrightTestConfig {
   return {
     use: {
       viewport: { width: 1920, height: 1080 },
-      channel: 'chrome',
+      channel: 'chromium',
       userAgent: 'SH21-QA-ENGINEER',
       headless: !process.env.NEW_TESTS,
       ignoreHTTPSErrors: true,
       locale: 'ru',
-      launchOptions: { args: argsConfig.ci },
+      launchOptions: { args: argsConfig.local },
       baseURL: testURL,
       screenshot: 'only-on-failure',
       trace: { mode: 'on-first-retry', snapshots: true, screenshots: false, sources: true, attachments: true },
@@ -85,7 +85,6 @@ const config: PlaywrightTestConfig = {
   reporter: process.env.CI
     ? [
         ['junit', { outputFile: 'results-ui.xml' }],
-        // ['testit-adapter-playwright'],
         [
           'allure-playwright',
           {

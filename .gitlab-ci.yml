@@ -115,8 +115,7 @@ pages:
   script:
     - echo "Запускаем тесты для ENV=$ENV и SHARD=$SHARD"
     - mkdir results
-    - yarn install
-    - npx playwright install chrome
+    - yarn install --silent --frozen-lockfile --prefer-offline
 
     - |
       if [[ -n "$SUITE_API" ]]; then
