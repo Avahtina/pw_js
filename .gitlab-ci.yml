@@ -124,6 +124,7 @@ test:
         ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD --config=tests-ui/playwright.config.ts || true
       fi
 
+    - ls -la
     - cp -r ./public ${CI_PROJECT_DIR}/public/
 
 # Джоба для генерации отчета Allure на основе результатов тестов
@@ -147,4 +148,3 @@ pages:
     - cd ${CI_PROJECT_DIR}/public
     - allure generate allure-results -o public
     - cp -r ./public ${CI_PROJECT_DIR}/report
-
