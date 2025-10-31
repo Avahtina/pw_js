@@ -1,3 +1,8 @@
+# Включение внешних шаблонов и файлов
+include:
+  - 'tests-api/.gitlab-ci.api.yml'
+  - 'tests-ui/.gitlab-ci.ui.yml'
+
 # Определение стадий пайплайна
 stages:
   - lint
