@@ -2,7 +2,7 @@
 stages:
   - lint
   - test
-  - analyse
+  - deploy
 
 # Глобальные переменные
 variables:
@@ -129,7 +129,7 @@ generate-allure:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
   allow_failure: true
   extends: .common_rules
-  stage: analyse
+  stage: deploy
   pages: true
   artifacts:
     paths:
