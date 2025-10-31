@@ -41,7 +41,7 @@ function generateCITestConfig(): PlaywrightTestConfig {
       viewport: { width: 1920, height: 1080 },
       channel: 'chromium',
       userAgent: 'SH21-QA-ENGINEER',
-      headless: !process.env.NEW_TESTS,
+      headless: true,
       ignoreHTTPSErrors: true,
       locale: 'ru',
       launchOptions: { args: argsConfig.local },
