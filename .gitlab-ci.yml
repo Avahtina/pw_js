@@ -122,6 +122,9 @@ pages:
       if [[ -n "$SUITE" ]]; then
         ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD --config=tests-ui/playwright.config.ts || true
       fi
+    - ls -la
+    - cd tests-ui
+    - ls -la
 
 # Джоба для генерации отчета Allure на основе результатов тестов
 generate-allure:
