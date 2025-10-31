@@ -31,6 +31,7 @@ export class StudyModuleGoalElementModel {
   id?: string;
   letter?: string;
   levelId?: string;
+  // eslint-disable-next-line id-blacklist
   number?: string;
   order?: number;
   studentDescription!: string;
@@ -39,6 +40,7 @@ export class StudyModuleGoalElementModel {
   constructor(input: Partial<graphqlTypes.IStudyModuleGoalElementInput>) {
     const defaults: graphqlTypes.IStudyModuleGoalElementInput = {
       letter: GeneratorHelper.word(1),
+      // eslint-disable-next-line id-blacklist
       number: GeneratorHelper.word(2),
       studentDescription: GeneratorHelper.word(3),
       studentExample: GeneratorHelper.word(4),

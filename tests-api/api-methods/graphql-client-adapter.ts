@@ -22,13 +22,7 @@ export function createGraphQLRequester(baseRequests: BaseRequests) {
       const response: BaseActionsApi<R> = await baseRequests.graphql<R>(query, vars as Record<string, unknown>, options?.headers, operationName);
       return response.getBody;
     } catch (error) {
-      console.error('GraphQL request failed:', {
-        error,
-        query,
-        variables: vars,
-        headers: options?.headers,
-        operationName,
-      });
+      console.error('GraphQL request failed:');
 
       throw error;
     }

@@ -17,11 +17,11 @@ test.describe('Авторизация', () => {
     await authPage.loginButton.click();
   });
 
+  // eslint-disable-next-line playwright/expect-expect
   test('Должен сохранить мета-информацию курса', async ({ authPage, gqlHelper }) => {
     await authPage.usernameField.fill(USERS.admin.username);
     await authPage.passwordField.fill(USERS.admin.password);
     await authPage.loginButton.click();
-    //const c = 0;
 
     await authPage.otpField.fill(OtpHelper.generateCode(USERS.admin.otpSecret));
     await authPage.doneButton.click();
@@ -38,7 +38,7 @@ test.describe('Авторизация', () => {
       goalElements: [
         {
           letter: 'А',
-          //eslint-ignore
+          // eslint-disable-next-line id-blacklist
           number: '',
           studentDescription: '3.0',
           studentExample: '3.0',
