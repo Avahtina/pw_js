@@ -28,5 +28,4 @@ run_new_tests_E2E:
     - echo "$CI_COMMIT_REF_NAME"
   timeout: 30 minutes
   when: manual
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  extends: .after_push
