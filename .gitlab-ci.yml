@@ -144,6 +144,6 @@ generate-allure:
       dotenv: allure.env
   script:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
-    - ls -la
+    - cd ${CI_PROJECT_DIR}
     - allure generate allure-results -o public
     - cp -r ./public ${CI_PROJECT_DIR}/report
