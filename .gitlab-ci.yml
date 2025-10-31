@@ -132,7 +132,8 @@ pages:
       fi
 
 
-    - cp -r allure-results ${CI_PROJECT_DIR}/public/
+    - ls -la
+    - cp -r ./public ${CI_PROJECT_DIR}/public/
 
 ## Джоба для генерации отчета Allure на основе результатов тестов
 #generate-allure:

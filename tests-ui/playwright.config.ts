@@ -88,9 +88,9 @@ const config: PlaywrightTestConfig = {
         [
           'allure-playwright',
           {
-            outputFolder: 'allure-results',
+            outputFolder: '../results/allure-results',
             environmentInfo: {
-              PROJECT: 'LMS SH21',
+              PROJECT: 'SH21',
               ENV: process.env.ENV as string,
               OS: process.platform,
               TRACE_VIEWER_LINK: 'https://trace.playwright.dev/',
