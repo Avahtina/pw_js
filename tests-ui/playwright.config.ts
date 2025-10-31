@@ -4,12 +4,6 @@ import ENV from '../utils/ENV';
 
 const testURL = ENV.ADMIN_APP_URL;
 
-const moonConfig = {
-  chrome: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/chrome/playwright-1.54.2' },
-  firefox: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/firefox/playwright-1.54.2' },
-  webkit: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/webkit/playwright-1.54.2' },
-};
-
 const argsConfig = {
   local: [
     '--no-sandbox',
@@ -48,7 +42,6 @@ function generateCITestConfig(): PlaywrightTestConfig {
       channel: 'chrome',
       userAgent: 'SH21-QA-ENGINEER',
       headless: !process.env.NEW_TESTS,
-      connectOptions: moonConfig.chrome,
       ignoreHTTPSErrors: true,
       locale: 'ru',
       launchOptions: { args: argsConfig.ci },
@@ -77,7 +70,6 @@ const config: PlaywrightTestConfig = {
       use: {
         channel: 'firefox',
         browserName: 'firefox',
-        connectOptions: process.env.CI && !process.env.NEW_TESTS ? moonConfig.firefox : undefined,
       },
     },
     {
@@ -87,7 +79,6 @@ const config: PlaywrightTestConfig = {
       use: {
         channel: 'webkit',
         browserName: 'webkit',
-        connectOptions: process.env.CI && !process.env.NEW_TESTS ? moonConfig.webkit : undefined,
       },
     },
   ],
