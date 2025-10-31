@@ -1,3 +1,8 @@
+# Включение внешних шаблонов и файлов
+include:
+  - 'tests-api/.gitlab-ci.api.yml'
+  - 'tests-ui/.gitlab-ci.ui.yml'
+
 # Определение стадий пайплайна
 stages:
   - lint
@@ -94,7 +99,7 @@ test:
   artifacts:
     name: '$CI_JOB_NAME $SHARD'
     paths:
-      - public
+      - result
     expire_in: 1 week
   extends:
     - .common_rules
@@ -125,10 +130,12 @@ pages:
       artifacts: true
   artifacts:
     paths:
-      - public
+      - report
     expire_in: 1 week
     reports:
       dotenv: allure.env
   script:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
-    - allure generate allure-results -o public --clean
+    - cd ${CI_PROJECT_DIR}/result
+    - allure generate allure-results -o result
+    - cp -r ./public ${CI_PROJECT_DIR}/public
