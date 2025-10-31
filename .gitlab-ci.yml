@@ -16,8 +16,12 @@ variables:
     value: ''
     description: 'Сьют для запуска авто-тестов API (--project=projectName)'
   ENV:
-    value: 'dev'
-    description: 'Окружение для запуска тестов (dev qa1 qa2 qa3)'
+    value: "dev"
+    options:
+      - "dev"
+      - "qa"
+      - "stage"
+    description: "Окружение для запуска тестов (dev | qa | stage)"
   THREADS:
     value: '2'
     description: 'Количество потоков для запуска, умножается на количество шардов(8)'
@@ -131,11 +135,12 @@ generate-allure:
       artifacts: true
   artifacts:
     paths:
-      - public
+      - report
     expire_in: 1 week
     reports:
       dotenv: allure.env
   script:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
     - allure generate allure-results -o public
+    - cp -r ./public ${CI_PROJECT_DIR}/report
 
