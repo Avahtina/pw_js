@@ -85,7 +85,7 @@ const config: PlaywrightTestConfig = {
   reporter: process.env.CI
     ? [
         ['junit', { outputFile: 'results-ui.xml' }],
-        ['testit-adapter-playwright'],
+        // ['testit-adapter-playwright'],
         [
           'allure-playwright',
           {
