@@ -1,4 +1,4 @@
-mutation ProjectModuleSaveMainInfo($moduleId: ID, $module: StudyModuleMetaInput!, $levels: [StudyModuleLevelInput!]!) {
+mutation projectModuleSaveMainInfo($moduleId: ID, $module: StudyModuleMetaInput!, $levels: [StudyModuleLevelInput!]!) {
   teacher {
     saveModule(moduleId: $moduleId, module: $module, levels: $levels) {
       ...ModuleConstructorStudyModule

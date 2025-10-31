@@ -1,4 +1,4 @@
-mutation SaveCourseMeta($courseMeta: CourseMetaInput!) {
+mutation saveCourseMeta($courseMeta: CourseMetaInput!) {
   systemAdmin {
     saveCourseMeta(courseMeta: $courseMeta) {
       ...CourseMeta

@@ -1,3 +1,8 @@
+# Включение внешних шаблонов и файлов
+include:
+  - 'tests-api/.gitlab-ci.api.yml'
+  - 'tests-ui/.gitlab-ci.ui.yml'
+
 # Определение стадий пайплайна
 stages:
   - lint
@@ -52,21 +57,10 @@ variables:
       fi
     - echo "Запуск тестов для ENV:$ENV (SHARD:$SHARD)"
 
-
 # Шаблон с набором правил для джоб после пуша
 .after_push:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web"'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "trigger"'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: never
-    - when: always
+    - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_NAME
 
 # Шаблон с базовыми правилами
 .common_rules:
@@ -76,7 +70,7 @@ variables:
 # Джоба для проверки ошибок в коде с использованием ESLint
 eslint:
   stage: lint
-  image: harbor.sdp.21-school.ru/base_images_pcbl/node:20-alpine
+  image: harbor.sdp.21-school.ru/hub/library/node:20
   before_script:
     - !reference [ '.utils', install_deps ]
   script: 'npm run eslint:check'
@@ -85,7 +79,7 @@ eslint:
 # Джоба для проверки форматирования кода с использованием Prettier
 prettier:
   stage: lint
-  image: harbor.sdp.21-school.ru/base_images_pcbl/node:20-alpine
+  image: harbor.sdp.21-school.ru/hub/library/node:20
   before_script:
     - !reference [ '.utils', install_deps ]
   script: 'npm run prettier:check'
@@ -99,13 +93,13 @@ test:
     - !reference [ '.utils', extract_payload ]
   parallel:
     matrix:
-      - SHARD: [ '1/8', '2/8', '3/8', '4/8', '5/8', '6/8', '7/8', '8/8' ]
+      - SHARD: [ '1/4', '2/4', '3/4', '4/4' ]
   allow_failure: true
   timeout: 160m
   artifacts:
     name: '$CI_JOB_NAME $SHARD'
     paths:
-      - allure-results 
+      - result
     expire_in: 1 week
   extends:
     - .common_rules
@@ -136,10 +130,12 @@ pages:
       artifacts: true
   artifacts:
     paths:
-      - public
+      - report
     expire_in: 1 week
     reports:
       dotenv: allure.env
   script:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
-    - allure generate allure-results -o public --clean
+    - cd ${CI_PROJECT_DIR}/result
+    - allure generate allure-results -o result
+    - cp -r ./result ${CI_PROJECT_DIR}/public

@@ -13,9 +13,9 @@ interface AuthAppFixtures {
 export const test = base.extend<AuthAppFixtures>({
   authAppInit: [
     async ({ browser }, use): Promise<void> => {
-      const studentInit = await AuthAppInit.create(browser);
-      await use(studentInit);
-      await studentInit.currentContext.close();
+      const authInit = await AuthAppInit.create(browser);
+      await use(authInit);
+      await authInit.currentContext.close();
     },
     { auto: true },
   ],

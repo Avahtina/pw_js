@@ -206,20 +206,14 @@ export abstract class BaseRequests {
       payload.operationName = operationName;
     }
 
-    console.log('GraphQL Request:', JSON.stringify(payload, null, 2));
-    console.log('Headers:', headers);
-
     try {
-      // Playwright / axios-like API использует data, а не body
       const response = await this.context.post(this.baseURL, {
         headers,
-        data: payload, // <-- заменили body на data
+        data: payload,
       });
 
       const responseBody = await this.tryParseResponseBody<{ data: T }>(response);
       const responseCookies = this.parseCookies(response.headers()['set-cookie'] || []);
-
-      console.log('GraphQL Response:', responseBody);
 
       return new BaseActionsApi<T>({
         status: response.status(),
@@ -228,14 +222,6 @@ export abstract class BaseRequests {
         cookies: responseCookies,
       });
     } catch (error) {
-      console.error('GraphQL request failed:', {
-        error,
-        query,
-        variables,
-        headers,
-        operationName,
-      });
-
       const responseBody = await this.tryParseErrorResponse(error);
 
       return new BaseActionsApi<T>({
@@ -266,7 +252,6 @@ export abstract class BaseRequests {
         cookies: responseCookies,
       });
     } catch (error) {
-      // Попробуем вернуть тело ответа, даже если оно не соответствует ожидаемому типу
       const responseBody = await this.tryParseErrorResponse(error);
       return new BaseActionsApi<T>({
         status: error instanceof Response ? error.status : 0,

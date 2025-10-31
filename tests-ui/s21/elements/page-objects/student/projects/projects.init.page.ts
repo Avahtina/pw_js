@@ -3,11 +3,6 @@ import { Button } from 'base/locators';
 import { BasePage } from '../../../../../base/elements/page-objects/base-page';
 // import ENV from '../../../../../utils/ENV';
 import { BaseElement } from '../../../../../base/elements/s21-elements/base.element';
-import { GraphQLClient } from 'graphql-request';
-
-const client = new GraphQLClient('/graphql', {
-  customFetch: (url, options) => myRequestContext.fetch(url, options),
-});
 
 export class ProjectsInitPage extends BasePage {
   baseURL: string;

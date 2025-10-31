@@ -1,7 +1,6 @@
 import { BrowserContext, Page } from '@playwright/test';
 import { Block, Input, Button } from 'base/locators';
 import { BasePage } from '../../../../base/elements/page-objects/base-page';
-import ENV from '../../../../../utils/ENV';
 import { BaseElement } from '../../../../base/elements/s21-elements/base.element';
 
 export class AuthPage extends BasePage {
@@ -30,6 +29,14 @@ export class AuthPage extends BasePage {
 
   get loginButton(): Button {
     return new Button(this.page.locator('button:has-text("Log in")'), 'Логин');
+  }
+
+  get doneButton(): Button {
+    return new Button(this.page.locator('[type="submit"]'), 'Кнопка Done');
+  }
+
+  get otpField(): Input {
+    return new Input(this.page.locator('[name="otp"]'), 'OTP ввод');
   }
 
   async openAuth(): Promise<void> {

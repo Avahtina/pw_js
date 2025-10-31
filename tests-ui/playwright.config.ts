@@ -41,7 +41,7 @@ function generateCITestConfig(): PlaywrightTestConfig {
       viewport: { width: 1920, height: 1080 },
       channel: 'chromium',
       userAgent: 'SH21-QA-ENGINEER',
-      headless: !process.env.NEW_TESTS,
+      headless: true,
       ignoreHTTPSErrors: true,
       locale: 'ru',
       launchOptions: { args: argsConfig.local },
@@ -84,11 +84,11 @@ const config: PlaywrightTestConfig = {
   ],
   reporter: process.env.CI
     ? [
-        ['junit', { outputFile: '../public/results-ui.xml' }],
+        ['junit', { outputFile: '../result/results-ui.xml' }],
         [
           'allure-playwright',
           {
-            outputFolder: 'public/allure-results',
+            outputFolder: 'result/allure-results',
             environmentInfo: {
               PROJECT: 'SH21',
               ENV: process.env.ENV as string,
