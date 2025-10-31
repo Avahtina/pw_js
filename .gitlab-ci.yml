@@ -1,11 +1,8 @@
 # Определение стадий пайплайна
 stages:
   - lint
-  - build
   - test
-  - analyse
-  - deploy
-  - cleanup
+  - report
 
 # Глобальные переменные
 variables:
@@ -73,6 +70,7 @@ variables:
         export TAG=$(echo "$PAYLOAD_JSON" | jq -r '.AutoTests[].Name' | grep -o '#ID-[0-9]\+' | paste -sd "|" -)
         echo "TAG=$TAG"
       fi
+    - echo "Запуск тестов для ENV:$ENV (SHARD:$SHARD)"
 
 # Джоба для проверки ошибок в коде с использованием ESLint
 eslint:
@@ -94,8 +92,8 @@ prettier:
 
 # Джоба для запуска тестов UI и API с параллельным разделением на шардовые части
 pages:
-  image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
   stage: test
+  image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
   parallel:
     matrix:
       - SHARD: [ '1/8', '2/8', '3/8', '4/8', '5/8', '6/8', '7/8', '8/8' ]
@@ -103,20 +101,17 @@ pages:
   timeout: 160m
   artifacts:
     name: '$CI_JOB_NAME $SHARD'
-    untracked: true
     paths:
       - results
-    reports:
-      junit: results/results.xml
     expire_in: 1 week
   extends:
     - .common_rules
     - .extract_payload
   script:
-    - echo "Запускаем тесты для ENV=$ENV и SHARD=$SHARD"
     - mkdir results
-    - yarn install --silent --frozen-lockfile --prefer-offline
+    - yarn install --silent
 
+    # ==================== ЗАПУСК API ТЕСТОВ ====================
     - |
       if [[ -n "$SUITE_API" ]]; then
         cd tests-api
@@ -124,6 +119,7 @@ pages:
         cd ..
       fi
 
+    # ==================== ЗАПУСК UI ТЕСТОВ ====================
     - |
       if [[ -n "$SUITE" ]]; then
         cd tests-ui
@@ -131,35 +127,30 @@ pages:
         cd ..
       fi
 
-    - ls -la
+    # ==================== ПОДГОТОВКА АРТЕФАКТОВ ====================
+    - echo "=== ПОДГОТОВКА РЕЗУЛЬТАТОВ ==="
+    - echo "Содержимое папки results:"
+    - ls -la results/ || echo "Папка results пуста или не существует"
     - cp -r results ${CI_PROJECT_DIR}/public/
-    - cd results
-    - ls -la
 
-## Джоба для генерации отчета Allure на основе результатов тестов
-#generate-allure:
-#  stage: analyse
-#  needs:
-#    - job: pages
-#      artifacts: true
-#  allow_failure: true
-#  artifacts:
-#    paths:
-#      - report
-#    expire_in: 1 week
-#    reports:
-#      dotenv: allure.env
-#  tags:
-#    - sh01
-#  image:
-#    name: harbor.edu-infra.ru/automation/platform-e2e-tests:latest
-#  extends: .common_rules
-#  script:
-#    - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
-#    - cd ${CI_PROJECT_DIR}/public
-#    - allure generate allure-results -o public
-#    - cp -r ./public ${CI_PROJECT_DIR}/report
-#    - |
-#      if [[ "$CI_PIPELINE_SOURCE" == "schedule" ]]; then
-#        mc cp --recursive ${CI_PROJECT_DIR}/report/history sbercloud/sch21-development-internal/edutoria-platform/ || echo "Allure history not found in S3"
-#      fi
+# Джоба для генерации отчета Allure на основе результатов тестов
+generate-allure:
+  image: harbor.sdp.21-school.ru/qa/allure-cli:latest
+  extends: .common_rules
+  stage: report
+  needs:
+    - job: pages
+      artifacts: true
+  allow_failure: true
+  artifacts:
+    paths:
+      - report
+    expire_in: 1 week
+    reports:
+      dotenv: allure.env
+  script:
+    - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
+    - ls -la
+    - cd ${CI_PROJECT_DIR}/results
+    - allure generate allure-results -o public
+    - cp -r ./public ${CI_PROJECT_DIR}/report
