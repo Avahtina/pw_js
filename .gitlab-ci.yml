@@ -114,6 +114,7 @@ pages:
     - .extract_payload
   script:
     - echo "Запускаем тесты для ENV=$ENV и SHARD=$SHARD"
+    - yarn install
     - mkdir results
 
     - |
@@ -131,10 +132,6 @@ pages:
         cd ..
         cp tests-ui/results-ui.xml results/ || echo "results-ui.xml not found"
       fi
-
-    - |
-      jrm results.xml results/*.xml || echo "Error generating XML report"
-      cp results.xml ./public || echo "results.xml not found"
 
 
     - cp -r ./public ${CI_PROJECT_DIR}/public/
