@@ -129,7 +129,7 @@ pages:
   extends: .common_rules
   stage: report
   needs:
-    - job: pages
+    - job: test
       artifacts: true
   allow_failure: true
   artifacts:
