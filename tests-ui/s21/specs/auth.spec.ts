@@ -21,6 +21,7 @@ test.describe('Авторизация', () => {
     await authPage.usernameField.fill(USERS.admin.username);
     await authPage.passwordField.fill(USERS.admin.password);
     await authPage.loginButton.click();
+    const c = 0;
 
     await authPage.otpField.fill(OtpHelper.generateCode(USERS.admin.otpSecret));
     await authPage.doneButton.click();
