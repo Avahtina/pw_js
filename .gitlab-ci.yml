@@ -1,39 +1,22 @@
-# Включение внешних шаблонов и файлов
-# include:
-#  - project: 'ci-cd/templates'
-#    ref: master
-#    file: 'build.buildah.gitlab-ci.yml'
-
-#  # TestIt create test-run
-#  - project: 'automation/ci-cd'
-#    ref: main
-#    file: 'create-test-run.testit.yml'
-#
-#  - 'tests-api/.gitlab-ci.api.yml'
-#  - 'tests-ui/.gitlab-ci.ui.yml'
-
 # Определение стадий пайплайна
 stages:
   - lint
-  - build
   - test
-  - analyse
-  - deploy
-  - cleanup
+  - report
 
 # Глобальные переменные
 variables:
   TMS_TESTRUN_NAME:
-    value: 'Platform E2E'
+    value: 'SH21 E2E'
     description: 'Название Testrun в TestIt (итоговое название включает ENV)'
   SUITE:
-    value: '--project=AdminApp --project=ManagerApp --project=ClientApp --project=AuthApp --project=PublicApp'
+    value: '--project=S21'
     description: 'Сьют для запуска авто-тестов E2E'
   SUITE_API:
-    value: '--project=Bff-tests'
+    value: ''
     description: 'Сьют для запуска авто-тестов API (--project=projectName)'
   ENV:
-    value: 'qa1'
+    value: 'dev'
     description: 'Окружение для запуска тестов (dev qa1 qa2 qa3)'
   THREADS:
     value: '2'
@@ -42,15 +25,32 @@ variables:
     value: ''
     description: 'Тэг для запуска определенного набора UI(@smoke, @CrossBrowser)'
   NEXUS_URL:
-     value: 'https://nexus.sdp.21-school.ru/repository'
-     description: 'Nexus URL' 
+    value: 'https://nexus.sdp.21-school.ru/repository'
+    description: 'Nexus URL'
 
 # Шаблон для установки зависимостей
 .utils:
+  # Шаблон для установки зависимостей
   install_deps:
-    - echo "Before yarn install"
     - yarn install
-    - echo "After yarn install"
+  # Шаблон для извлечения переменных из $TRIGGER_PAYLOAD для работы TestIt
+  extract_payload:
+    - |
+      if [[ -f "$TRIGGER_PAYLOAD" ]]; then
+        echo "Reading payload from: $TRIGGER_PAYLOAD"
+        PAYLOAD_JSON=$(cat "$TRIGGER_PAYLOAD")
+        echo "PAYLOAD_JSON=$PAYLOAD_JSON"
+        export TMS_TEST_RUN_ID=$(echo "$PAYLOAD_JSON" | jq -r '.TestRunId')
+        echo "TMS_TEST_RUN_ID=$TMS_TEST_RUN_ID"
+        export TMS_CONFIGURATION_ID=$(echo "$PAYLOAD_JSON" | jq -r '.Configurations[0].Id // empty')
+        echo "TMS_CONFIGURATION_ID=$TMS_CONFIGURATION_ID"
+        export ENV=$(echo "$PAYLOAD_JSON" | jq -r '.variables.ENV // empty')
+        echo "ENV=$ENV"
+        export TAG=$(echo "$PAYLOAD_JSON" | jq -r '.AutoTests[].Name' | grep -o '#ID-[0-9]\+' | paste -sd "|" -)
+        echo "TAG=$TAG"
+      fi
+    - echo "Запуск тестов для ENV:$ENV (SHARD:$SHARD)"
+
 
 # Шаблон с набором правил для джоб после пуша
 .after_push:
@@ -73,232 +73,71 @@ variables:
     - if: '$CI_PIPELINE_SOURCE =~ /^(web|trigger|pipeline|schedule)$/'
 
 # Джоба для проверки ошибок в коде с использованием ESLint
-# eslint:
-#  stage: lint
-#  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.14-alpine
-#  before_script:
-#    - !reference ['.utils', install_deps]
-#  script: 'npm run eslint:check'
-#  extends: .after_push
+eslint:
+  stage: lint
+  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.18-alpine
+  before_script:
+    - !reference [ '.utils', install_deps ]
+  script: 'npm run eslint:check'
+  extends: .after_push
 
 # Джоба для проверки форматирования кода с использованием Prettier
-# prettier:
-#  stage: lint
-#  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.14-alpine
-#  before_script:
-#    - !reference ['.utils', install_deps]
-#  script: 'npm run prettier:check'
-#  extends: .after_push
-
-# Джоба для сборки проекта с использованием Docker
-build:
-  stage: build
+prettier:
+  stage: lint
+  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.18-alpine
   before_script:
-    - echo "Старт сборки"
-    - !reference ['.utils', install_deps]
-  script:
-    - echo "Сборка завершена"
-    - docker push ${NEXUS_URL}/build-artifacts-${CI_COMMIT_REF_SLUG}
-#  variables:
-#    DOCKERFILE: ./deploy/docker/build/Dockerfile
-#    DOCKERFILE_DIR: ./
-#  extends: .build
-  artifacts:
-    name: "build-artifacts-${CI_COMMIT_REF_SLUG}"
-    paths:
-      - node_modules/
-      - tests-ui/**/*.js
-      - tests-ui/**/*.map
-      - tests-api/**/*.js
-      - tests-api/**/*.map
-      - playwright.config.ts
-    expire_in: 1 week
-    when: always
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE != "web" && $CI_PIPELINE_SOURCE != "trigger"'
-      when: always
-    - when: never
-
-# Джоба для создания тестового прогона в TestIT
-# testit-create-run:
-#  extends:
-#    - .testit-create-run
-#    - .common_rules
-#  rules:
-#    - if: '$TRIGGER_PAYLOAD == null || $TRIGGER_PAYLOAD == ""'
-#      when: on_success
-#    - when: never
+    - !reference [ '.utils', install_deps ]
+  script: 'npm run prettier:check'
+  extends: .after_push
 
 # Джоба для запуска тестов UI и API с параллельным разделением на шардовые части
-pages:
+test:
   stage: test
-  needs:
-    - job: testit-create-run
-      optional: true
-      artifacts: true
+  image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
+  before_script:
+    - !reference [ '.utils', extract_payload ]
   parallel:
     matrix:
-      - SHARD: ['1/8', '2/8', '3/8', '4/8', '5/8', '6/8', '7/8', '8/8']
+      - SHARD: [ '1/8', '2/8', '3/8', '4/8', '5/8', '6/8', '7/8', '8/8' ]
   allow_failure: true
   timeout: 160m
   artifacts:
     name: '$CI_JOB_NAME $SHARD'
-    untracked: true
     paths:
-      - public
-    reports:
-      junit: public/results.xml
+      - allure-results
     expire_in: 1 week
-  tags:
-    - sh02
-  image:
-    name: harbor.edu-infra.ru/automation/platform-e2e-tests:latest
   extends:
     - .common_rules
   script:
-    - |
-      if [[ -f "$TRIGGER_PAYLOAD" ]]; then
-        echo "Reading payload from: $TRIGGER_PAYLOAD"
-        PAYLOAD_JSON=$(cat "$TRIGGER_PAYLOAD")
-        echo "PAYLOAD_JSON=$PAYLOAD_JSON"
-        export TMS_TEST_RUN_ID=$(echo "$PAYLOAD_JSON" | jq -r '.TestRunId')
-        echo "TMS_TEST_RUN_ID=$TMS_TEST_RUN_ID"
-        export TMS_CONFIGURATION_ID=$(echo "$PAYLOAD_JSON" | jq -r '.Configurations[0].Id // empty')
-        echo "TMS_CONFIGURATION_ID=$TMS_CONFIGURATION_ID"
-        export ENV=$(echo "$PAYLOAD_JSON" | jq -r --arg cfg_id "$TMS_CONFIGURATION_ID" '.Configurations[] | select(.Id == $cfg_id) | .Parameters.env // empty')
-        echo "ENV=$ENV"
-        export TAG=$(echo "$PAYLOAD_JSON" | jq -r '.AutoTests[].Name' | grep -o '#ID-[0-9]\+' | paste -sd "|" -)
-        echo "TAG=$TAG"
-      fi
+    - yarn install --silent
 
-    - echo "Запускаем тесты для ENV=$ENV и SHARD=$SHARD"
-    - cd /app
-    - mkdir results
-
+    # ==================== ЗАПУСК API ТЕСТОВ ====================
     - |
       if [[ -n "$SUITE_API" ]]; then
-        cd tests-api
-        ENV=${ENV} npx playwright test $SUITE_API --workers=${THREADS} --grep=${TAG} --shard=$SHARD || true
-        cd ..
-        cp tests-api/results-api.xml results/ || echo "results-api.xml not found"
+        ENV=${ENV} npx playwright test $SUITE_API --workers=${THREADS} --grep=${TAG} --shard=$SHARD --config=tests-api/playwright.config.ts || true
       fi
 
+    # ==================== ЗАПУСК UI ТЕСТОВ ====================
     - |
       if [[ -n "$SUITE" ]]; then
-        cd tests-ui
-        ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD || true
-        cd ..
-        cp tests-ui/results-ui.xml results/ || echo "results-ui.xml not found"
+        ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD --config=tests-ui/playwright.config.ts || true
       fi
-
-    - |
-      jrm results.xml results/*.xml || echo "Error generating XML report"
-      cp results.xml ./public || echo "results.xml not found"
-
-    - mc ls sbercloud/sch21-development-internal/edutoria-platform/history || echo "edutoria-platform/history not found"
-    - mc ls sbercloud/sch21-development-internal/edutoria-platform || echo "edutoria-platform not found"
-
-    - |
-      if [[ "$ENV" == "qa1" ]]; then
-        mc cp --recursive sbercloud/sch21-development-internal/edutoria-platform/history ./public/allure-results/ || echo "Allure history not found in S3"
-      fi
-
-    - cp -r ./public ${CI_PROJECT_DIR}/public/
-
-
-# Джоба для очистки окружения после выполнения тестов
-#teardown:
-#  stage: test
-#  allow_failure: true
-#  needs:
-#    - job: pages
-#  timeout: 10m
-#  tags:
-#    - sh02
-#  image:
-#    name: harbor.edu-infra.ru/automation/platform-e2e-tests:latest
-#  extends:
-#    - .common_rules
-#  script:
-#    - cd /app
-#    - TEARDOWN=1 npx playwright test --project=teardown || true
 
 # Джоба для генерации отчета Allure на основе результатов тестов
-generate-allure:
-  stage: analyse
+pages:
+  image: harbor.sdp.21-school.ru/qa/allure-cli:latest
+  extends: .common_rules
+  stage: report
   needs:
-    - job: pages
+    - job: test
       artifacts: true
   allow_failure: true
   artifacts:
     paths:
-      - report
+      - public
     expire_in: 1 week
     reports:
       dotenv: allure.env
-  tags:
-    - sh01
-  image:
-    name: harbor.edu-infra.ru/automation/platform-e2e-tests:latest
-  extends: .common_rules
   script:
-    - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
-    - cd ${CI_PROJECT_DIR}/public
-    - allure generate allure-results -o public
-    - cp -r ./public ${CI_PROJECT_DIR}/report
-    - |
-      if [[ "$CI_PIPELINE_SOURCE" == "schedule" ]]; then
-        mc cp --recursive ${CI_PROJECT_DIR}/report/history sbercloud/sch21-development-internal/edutoria-platform/ || echo "Allure history not found in S3"
-      fi
-
-# Джоба для отправки уведомления в Mattermost с результатами тестов
-notify:
-  stage: deploy
-  needs:
-    - job: testit-create-run
-      optional: true
-      artifacts: true
-    - job: generate-allure
-      artifacts: true
-  allow_failure: true
-  image: harbor.edu-infra.ru/automation/e2e-notifier-mattermost:latest
-  script:
-    - echo "$ALLURE_JOB_ID"
-    - mkdir -p ./public/export
-    - cp ./report/export/influxDbData.txt ./public/export/influxDbData.txt || echo "influxDbData.txt not found"
-    - python3 /app/platform-e2e-notify.py
-  extends: .common_rules
-# Получение секретов из Vault'а (не используется)
-#.vault-item:
-#  variables:
-#    VAULT_SERVER_URL: https://vault.vault.svc.cluster.local:8200
-#    VAULT_AUTH_PATH: gitlab-jwt
-#    VAULT_AUTH_ROLE: e2e-tests
-#  id_tokens:
-#    VAULT_ID_TOKEN:
-#      aud: https://git.sbereducation.site/
-#  secrets:
-#    DOSKA_API_SERVICE_B_AUTH_SECRET:
-#      vault: DOSKA_API-QA/B_AUTH_SECRET@sbo-marketplace
-#      file: false
-#  tags:
-#    - sh02
-
-# Экспорт результатов в InfluxDB (не используется)
-#export-results-influx:
-#  image: harbor.edu-infra.ru/hub/library/node:16.15
-#  rules:
-#    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-#  stage: deploy
-#  tags:
-#    - mgmt02
-#  script:
-#    - echo "Собираю результаты прогона в influx"
-#    - git config --global user.email "$GITLAB_USER_EMAIL"
-#    - git config --global user.name "$GITLAB_USER_LOGIN"
-#    - git clone https://gitlab-ci-token:${GITOPS_TOKEN}@$CI_SERVER_HOST/sbo_x/devmon.git ./devmon
-#    - cp ./report/export/influxDbData.txt ./devmon || echo influxDbData.txt not found $?
-#    - cd ./devmon
-#    - npm i
-#    - node measurements/e2e-stability-log.js
-
+  - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
+  - allure generate allure-results -o public

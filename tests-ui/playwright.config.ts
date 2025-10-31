@@ -4,12 +4,6 @@ import ENV from '../utils/ENV';
 
 const testURL = ENV.ADMIN_APP_URL;
 
-const moonConfig = {
-  chrome: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/chrome/playwright-1.54.2' },
-  firefox: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/firefox/playwright-1.54.2' },
-  webkit: { wsEndpoint: 'ws://moon.qa.internal.edu-sandbox.ru/playwright/webkit/playwright-1.54.2' },
-};
-
 const argsConfig = {
   local: [
     '--no-sandbox',
@@ -26,7 +20,7 @@ function generateLocalTestConfig(): PlaywrightTestConfig {
   return {
     use: {
       viewport: { width: 1600, height: 900 },
-      channel: 'chrome',
+      channel: 'chromium',
       userAgent: 'SH21-QA-ENGINEER',
       headless: true,
       ignoreHTTPSErrors: true,
@@ -45,13 +39,12 @@ function generateCITestConfig(): PlaywrightTestConfig {
   return {
     use: {
       viewport: { width: 1920, height: 1080 },
-      channel: 'chrome',
+      channel: 'chromium',
       userAgent: 'SH21-QA-ENGINEER',
       headless: !process.env.NEW_TESTS,
-      connectOptions: moonConfig.chrome,
       ignoreHTTPSErrors: true,
       locale: 'ru',
-      launchOptions: { args: argsConfig.ci },
+      launchOptions: { args: argsConfig.local },
       baseURL: testURL,
       screenshot: 'only-on-failure',
       trace: { mode: 'on-first-retry', snapshots: true, screenshots: false, sources: true, attachments: true },
@@ -77,7 +70,6 @@ const config: PlaywrightTestConfig = {
       use: {
         channel: 'firefox',
         browserName: 'firefox',
-        connectOptions: process.env.CI && !process.env.NEW_TESTS ? moonConfig.firefox : undefined,
       },
     },
     {
@@ -87,20 +79,18 @@ const config: PlaywrightTestConfig = {
       use: {
         channel: 'webkit',
         browserName: 'webkit',
-        connectOptions: process.env.CI && !process.env.NEW_TESTS ? moonConfig.webkit : undefined,
       },
     },
   ],
   reporter: process.env.CI
     ? [
         ['junit', { outputFile: 'results-ui.xml' }],
-        ['testit-adapter-playwright'],
         [
           'allure-playwright',
           {
-            outputFolder: '../public/allure-results',
+            outputFolder: '../allure-results',
             environmentInfo: {
-              PROJECT: 'LMS SH21',
+              PROJECT: 'SH21',
               ENV: process.env.ENV as string,
               OS: process.platform,
               TRACE_VIEWER_LINK: 'https://trace.playwright.dev/',

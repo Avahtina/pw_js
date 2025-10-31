@@ -6,7 +6,7 @@
     "@graphql-codegen/typescript-generic-sdk": "^4.0.2",
     "@graphql-codegen/typescript-graphql-request": "^6.3.0",
     "@graphql-codegen/typescript-operations": "^5.0.0",
-    "@playwright/test": "1.50.0",
+    "@playwright/test": "1.53.0",
     "@types/lodash": "^4.17.0",
     "@types/node": "^20.11.29",
     "@typescript-eslint/eslint-plugin": "^7.3.1",
@@ -27,7 +27,7 @@
     "jwt-decode": "^4.0.0",
     "lodash": "^4.17.21",
     "prettier": "^3.2.5",
-    "testit-adapter-playwright": "^3.0.0",
+    "testit-adapter-playwright": "^3.4.5",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.2"
   },
