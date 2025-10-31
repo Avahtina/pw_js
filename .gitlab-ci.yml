@@ -52,21 +52,10 @@ variables:
       fi
     - echo "Запуск тестов для ENV:$ENV (SHARD:$SHARD)"
 
-
 # Шаблон с набором правил для джоб после пуша
 .after_push:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web"'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "trigger"'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "pipeline"'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: never
-    - when: always
+    - if: $CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_REF_NAME
 
 # Шаблон с базовыми правилами
 .common_rules:
@@ -94,7 +83,7 @@ prettier:
 # Джоба для запуска тестов UI и API с параллельным разделением на шардовые части
 test:
   stage: test
-  image: harbor.sdp.21-school.ru/hub/library/playwright:v1.56.1
+  image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
   before_script:
     - !reference [ '.utils', extract_payload ]
   parallel:
