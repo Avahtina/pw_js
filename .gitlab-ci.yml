@@ -93,7 +93,7 @@ test:
     - !reference [ '.utils', extract_payload ]
   parallel:
     matrix:
-      - SHARD: [ '1/8', '2/8', '3/8', '4/8', '5/8', '6/8', '7/8', '8/8' ]
+      - SHARD: [ '1/4', '2/4', '3/4', '4/4' ]
   allow_failure: true
   timeout: 160m
   artifacts:
@@ -138,4 +138,4 @@ pages:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
     - cd ${CI_PROJECT_DIR}/result
     - allure generate allure-results -o result
-    - cp -r ./public ${CI_PROJECT_DIR}/public
+    - cp -r ./result ${CI_PROJECT_DIR}/public
