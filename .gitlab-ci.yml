@@ -76,7 +76,7 @@ variables:
 # Джоба для проверки ошибок в коде с использованием ESLint
 eslint:
   stage: lint
-  image: harbor.sdp.21-school.ru/base_images_pcbl/node:20-alpine
+  image: harbor.sdp.21-school.ru/hub/library/node:18
   before_script:
     - !reference [ '.utils', install_deps ]
   script: 'npm run eslint:check'
@@ -85,7 +85,7 @@ eslint:
 # Джоба для проверки форматирования кода с использованием Prettier
 prettier:
   stage: lint
-  image: harbor.sdp.21-school.ru/base_images_pcbl/node:20-alpine
+  image: harbor.sdp.21-school.ru/hub/library/node:18
   before_script:
     - !reference [ '.utils', install_deps ]
   script: 'npm run prettier:check'
