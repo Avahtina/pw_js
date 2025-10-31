@@ -17,13 +17,6 @@ test.describe('Авторизация', () => {
     await authPage.loginButton.click();
   });
 
-  test('проверка отображения 2 -delete', async ({ authPage }) => {
-    await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
-    await authPage.usernameField.fill(USERS.admin.username);
-    await authPage.passwordField.fill(USERS.admin.password);
-    await authPage.loginButton.click();
-  });
-
   // eslint-disable-next-line playwright/expect-expect
   test('Должен сохранить мета-информацию курса', async ({ authPage, gqlHelper }) => {
     await authPage.usernameField.fill(USERS.admin.username);
