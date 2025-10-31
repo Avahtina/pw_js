@@ -88,7 +88,7 @@ const config: PlaywrightTestConfig = {
         [
           'allure-playwright',
           {
-            outputFolder: '../allure-results',
+            outputFolder: 'allure-results',
             environmentInfo: {
               PROJECT: 'SH21',
               ENV: process.env.ENV as string,
