@@ -114,8 +114,7 @@ pages:
     - .extract_payload
   script:
     - echo "Запускаем тесты для ENV=$ENV и SHARD=$SHARD"
-    - mkdir -p app results
-    - cd app
+    - mkdir results
 
     - |
       if [[ -n "$SUITE_API" ]]; then
