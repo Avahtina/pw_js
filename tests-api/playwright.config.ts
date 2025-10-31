@@ -23,8 +23,8 @@ const config: PlaywrightTestConfig = {
   ],
   reporter: process.env.CI
     ? [
-        ['junit', { outputFile: 'results-api.xml' }],
-        ['allure-playwright', { outputFolder: '../public/allure-results' }],
+        ['junit', { outputFile: '../results-api.xml' }],
+        ['allure-playwright', { outputFolder: 'allure-results' }],
         ['testit-adapter-playwright'],
         ['list'],
         ['html', { open: 'never' }],

@@ -2,7 +2,7 @@
 stages:
   - lint
   - test
-  - report
+  - deploy
 
 # Глобальные переменные
 variables:
@@ -16,17 +16,18 @@ variables:
     value: ''
     description: 'Сьют для запуска авто-тестов API (--project=projectName)'
   ENV:
-    value: 'dev'
-    description: 'Окружение для запуска тестов (dev qa1 qa2 qa3)'
+    value: "dev"
+    options:
+      - "dev"
+      - "qa"
+      - "stage"
+    description: "Окружение для запуска тестов (dev | qa | stage)"
   THREADS:
     value: '2'
     description: 'Количество потоков для запуска, умножается на количество шардов(8)'
   TAG:
     value: ''
     description: 'Тэг для запуска определенного набора UI(@smoke, @CrossBrowser)'
-  NEXUS_URL:
-    value: 'https://nexus.sdp.21-school.ru/repository'
-    description: 'Nexus URL'
 
 # Шаблон для установки зависимостей
 .utils:
@@ -75,7 +76,7 @@ variables:
 # Джоба для проверки ошибок в коде с использованием ESLint
 eslint:
   stage: lint
-  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.18-alpine
+  image: harbor.sdp.21-school.ru/base_images_pcbl/node:20-alpine
   before_script:
     - !reference [ '.utils', install_deps ]
   script: 'npm run eslint:check'
@@ -84,14 +85,14 @@ eslint:
 # Джоба для проверки форматирования кода с использованием Prettier
 prettier:
   stage: lint
-  image: harbor.sdp.21-school.ru/base_images_pcbl/node:18.18-alpine
+  image: harbor.sdp.21-school.ru/base_images_pcbl/node:20-alpine
   before_script:
     - !reference [ '.utils', install_deps ]
   script: 'npm run prettier:check'
   extends: .after_push
 
 # Джоба для запуска тестов UI и API с параллельным разделением на шардовые части
-pages:
+test:
   stage: test
   image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
   before_script:
@@ -104,34 +105,35 @@ pages:
   artifacts:
     name: '$CI_JOB_NAME $SHARD'
     paths:
-      - allure-results
+      - allure-results 
     expire_in: 1 week
   extends:
     - .common_rules
   script:
     - yarn install --silent
 
-    # ==================== ЗАПУСК API ТЕСТОВ ====================
+    # Запуск API тестов
     - |
       if [[ -n "$SUITE_API" ]]; then
         ENV=${ENV} npx playwright test $SUITE_API --workers=${THREADS} --grep=${TAG} --shard=$SHARD --config=tests-api/playwright.config.ts || true
       fi
 
-    # ==================== ЗАПУСК UI ТЕСТОВ ====================
+    # Запуск UI тестов
     - |
       if [[ -n "$SUITE" ]]; then
         ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD --config=tests-ui/playwright.config.ts || true
       fi
 
 # Джоба для генерации отчета Allure на основе результатов тестов
-generate-allure:
+pages:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
-  extends: .common_rules
-  stage: report
-  needs:
-    - job: pages
-      artifacts: true
+  stage: deploy
   allow_failure: true
+  extends: .common_rules
+  pages: true
+  needs:
+    - job: test
+      artifacts: true
   artifacts:
     paths:
       - public
@@ -139,5 +141,5 @@ generate-allure:
     reports:
       dotenv: allure.env
   script:
-  - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
-  - allure generate allure-results -o public
+    - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
+    - allure generate allure-results -o public --clean
