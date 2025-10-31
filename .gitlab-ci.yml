@@ -91,7 +91,7 @@ prettier:
   extends: .after_push
 
 # Джоба для запуска тестов UI и API с параллельным разделением на шардовые части
-pages:
+test:
   stage: test
   image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
   before_script:
@@ -114,21 +114,17 @@ pages:
     # ==================== ЗАПУСК API ТЕСТОВ ====================
     - |
       if [[ -n "$SUITE_API" ]]; then
-        cd tests-api
-        ENV=${ENV} npx playwright test $SUITE_API --workers=${THREADS} --grep=${TAG} --shard=$SHARD || true
-        cd ..
+        ENV=${ENV} npx playwright test $SUITE_API --workers=${THREADS} --grep=${TAG} --shard=$SHARD --config=tests-api/playwright.config.ts || true
       fi
 
     # ==================== ЗАПУСК UI ТЕСТОВ ====================
     - |
       if [[ -n "$SUITE" ]]; then
-        cd tests-ui
-        ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD || true
-        cd ..
+        ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD --config=tests-ui/playwright.config.ts || true
       fi
 
 # Джоба для генерации отчета Allure на основе результатов тестов
-generate-allure:
+pages:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
   extends: .common_rules
   stage: report
