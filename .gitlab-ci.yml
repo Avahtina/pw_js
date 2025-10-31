@@ -91,7 +91,7 @@ prettier:
   extends: .after_push
 
 # Джоба для запуска тестов UI и API с параллельным разделением на шардовые части
-test:
+pages:
   stage: test
   image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
   before_script:
@@ -124,12 +124,12 @@ test:
       fi
 
 # Джоба для генерации отчета Allure на основе результатов тестов
-pages:
+generate-allure:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
   extends: .common_rules
   stage: report
   needs:
-    - job: test
+    - job: pages
       artifacts: true
   allow_failure: true
   artifacts:
