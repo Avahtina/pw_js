@@ -130,17 +130,12 @@ generate-allure:
   allow_failure: true
   extends: .common_rules
   stage: analyse
-  needs:
-    - job: pages
-      artifacts: true
+  pages: true
   artifacts:
     paths:
-      - report
+      - public
     expire_in: 1 week
-    reports:
-      dotenv: allure.env
   script:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
     - allure generate allure-results -o public
-    - cp -r ./public ${CI_PROJECT_DIR}/report
 
