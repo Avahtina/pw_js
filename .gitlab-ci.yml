@@ -115,7 +115,7 @@ pages:
   script:
     - echo "Запускаем тесты для ENV=$ENV и SHARD=$SHARD"
     - mkdir -p app results
-    - cd /app
+    - cd app
 
     - |
       if [[ -n "$SUITE_API" ]]; then
