@@ -1,6 +1,6 @@
 run_new_tests_API:
   stage: test
-  image: harbor.edu-infra.ru/mcr.microsoft.com/playwright:focal
+  image: harbor.sdp.21-school.ru/qa/playwright:v1.53.0-noble
   interruptible: true
   before_script:
     - !reference [ '.utils', install_deps ]
@@ -23,12 +23,6 @@ run_new_tests_API:
       fi
     - echo "$CI_COMMIT_REF_NAME"
   timeout: 30 minutes
-  artifacts:
-    paths:
-      - playwright-report/
-      - test-results/
-    expire_in: 1 week
-    when: always
   when: manual
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
