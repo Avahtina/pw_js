@@ -130,6 +130,7 @@ pages:
   stage: deploy
   allow_failure: true
   extends: .common_rules
+  pages: true
   needs:
     - job: test
       artifacts: true
