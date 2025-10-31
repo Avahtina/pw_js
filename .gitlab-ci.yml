@@ -124,11 +124,6 @@ test:
         ENV=${ENV} npx playwright test $SUITE --workers=${THREADS} --grep="${TAG}" --shard=$SHARD --config=tests-ui/playwright.config.ts || true
       fi
 
-    - ls -la
-    - cp -r ./public/* ${CI_PROJECT_DIR}/public/
-    - cd public
-    - ls -la
-
 # Джоба для генерации отчета Allure на основе результатов тестов
 pages:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
