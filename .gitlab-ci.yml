@@ -138,4 +138,5 @@ generate-allure:
   script:
     - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
     - allure generate allure-results -o public
+    - cp -r ./public ${CI_PROJECT_DIR}/report
 
