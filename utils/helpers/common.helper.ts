@@ -1,7 +1,7 @@
 import format from 'date-fns/format';
 import { ru } from 'date-fns/locale';
 
-import { DateFormatEnum } from '../enums';
+import { DateEnum } from '../enums';
 import { GeneratorHelper } from './generator.helper';
 
 export class CommonHelper {
@@ -16,12 +16,6 @@ export class CommonHelper {
     return `test ${value} ${GeneratorHelper.numberStr(4)}`;
   }
 
-  static generateCredentials(addWord = '', staticPass = true): { email: string; password: string } {
-    const email = `testshaiku2${addWord}${GeneratorHelper.numberStr(8)}@gmail.com`;
-    const password = staticPass ? 'Password122@' : GeneratorHelper.password();
-    return { email, password };
-  }
-
   /**
    * Метод для получения суммы объекта
    */
@@ -33,7 +27,7 @@ export class CommonHelper {
     return result;
   }
 
-  static getDateInFormat(date: Date, dateFormat: DateFormatEnum): string {
+  static getDateInFormat(date: Date, dateFormat: DateEnum): string {
     return format(date, dateFormat.toString(), { locale: ru });
   }
 

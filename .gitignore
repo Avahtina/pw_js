@@ -1,5 +1,4 @@
-/tests-ui/teleport.local-storage.json
-/utils/data/dictionaries.json
+/utils/envs
 /utils/attachments
 /node_modules
 /playwright-report

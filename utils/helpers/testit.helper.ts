@@ -1,6 +1,5 @@
 import { testit } from 'testit-adapter-playwright';
 
-// ToDo
 export class TestItHelper {
   static async setWorkItemIds(title: string): Promise<void> {
     const id = title.match(/#ID-(\d+)/)?.[1];

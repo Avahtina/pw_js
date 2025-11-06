@@ -1,2 +1,2 @@
-export * from './creed.data';
+export * from './auth.data';
 export * from './file.data';

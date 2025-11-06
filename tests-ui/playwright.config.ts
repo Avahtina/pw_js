@@ -60,8 +60,8 @@ const config: PlaywrightTestConfig = {
   ...testConfig,
   projects: [
     {
-      name: 'S21',
-      testDir: 's21/specs',
+      name: 'Platform',
+      testDir: 'platform/specs',
     },
     {
       name: 'firefox',

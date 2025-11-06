@@ -2,7 +2,7 @@ import { expect as baseExpect } from '@playwright/test';
 import { BaseActionsApi } from '../../tests-api/api-methods/base-actions.api';
 
 export const expect = baseExpect.extend({
-  toBeApiStatus<T>(received: BaseActionsApi<T>, expectedStatus: number = 200) {
+  toBeApiStatus<T>(received: BaseActionsApi<T>, expectedStatus = 200) {
     const actualStatus = received.getStatus;
     const body = received.getBody;
     const pass = actualStatus === expectedStatus;
@@ -13,6 +13,7 @@ export const expect = baseExpect.extend({
 
       return {
         pass: false,
+        // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
         message: () => failureLog,
         actual: actualStatus,
         expected: expectedStatus,
@@ -21,6 +22,7 @@ export const expect = baseExpect.extend({
 
     return {
       pass: true,
+      // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
       message: () => '',
       actual: actualStatus,
       expected: expectedStatus,

@@ -24,35 +24,4 @@ export class DataHelper {
   static getAllExceptByProperty<T, K extends keyof T>(data: T[], key: K, value: T[K]): T[] {
     return data.filter(item => item[key] !== value);
   }
-
-  /**
-   * Возвращает корректную форму слова в зависимости от числительного.
-   *
-   * @param {number} num - Число, для которого необходимо определить форму.
-   * @param {string[]} variants - Массив из трёх вариантов слова в порядке:
-   *                             ["единичная форма", "множественная (2-4)", "множественная (5 и более)"].
-   * @returns {string} - Соответствующая форма слова.
-   *
-   * Пример использования: getPluralByNumber(1, ["яблоко", "яблока", "яблок"]); // "яблоко"
-   */
-  static getPluralByNumber = (num: number, variants: string[]): string => {
-    let n = Math.abs(num);
-
-    n %= 100;
-    if (n >= 5 && n <= 20) {
-      return variants[2];
-    }
-
-    n %= 10;
-    if (n === 1) {
-      return variants[0];
-    }
-
-    if (n >= 2 && n <= 4) {
-      return variants[1];
-    }
-
-    return variants[2];
-  };
-
 }
