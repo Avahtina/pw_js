@@ -1,7 +1,7 @@
-import { expect, test } from '../../fixtures/auth.fixtures';
+import { test, expect } from '../fixtures/auth.fixtures';
 
-import { USERS } from '../../../../utils/data';
-import { OtpHelper } from '../../../../utils/helpers';
+import { USERS } from '../../../utils/data';
+import { OtpHelper } from '../../../utils/helpers';
 
 test.describe('Авторизация', () => {
   test('#ID-88047 Войти под студентом', async ({ authPage }) => {

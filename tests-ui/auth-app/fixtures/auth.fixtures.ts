@@ -1,9 +1,9 @@
 import ENV from '../../../utils/ENV';
 import { expect, test as base } from '../../base/fixtures/base.fixtures';
 
-import { AuthPage } from '../elements/page-objects/auth/auth/auth.page';
-import { AuthInit } from '../elements/page-objects/auth/auth.init';
-import { ApiHelper } from '../../../utils/helpers/api.helper';
+import { AuthPage } from '../elements/page-objects/auth/auth.page';
+import { AuthInit } from '../elements/page-objects/auth.init';
+import { ApiHelper } from '../../../utils/helpers';
 
 interface AuthFixtures {
   authAppInit: AuthInit;

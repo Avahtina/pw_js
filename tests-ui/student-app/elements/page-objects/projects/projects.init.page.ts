@@ -1,7 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 import { Button } from 'base/locators';
 
-import { BasePage } from '../../../../../base/elements/page-objects/base-page';
+import { BasePage } from '../../../../base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements/base.element';
 
 export class ProjectsInitPage extends BasePage {

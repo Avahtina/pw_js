@@ -69,7 +69,7 @@ test.describe('Сценарии для отладки', () => {
       'x-edu-product-id': '96098f4b-5708-4c42-a62c-6893419169b3',
     });
 
-    await apiHelper.user.saveCourseMeta(saveCourseMetaModel);
-    await apiHelper.user.projectModuleSaveMainInfo(vars);
+    await apiHelper.systemAdmin.saveCourseMeta(saveCourseMetaModel);
+    await apiHelper.systemAdmin.projectModuleSaveMainInfo(vars);
   });
 });
