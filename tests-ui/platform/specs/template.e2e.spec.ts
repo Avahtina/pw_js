@@ -18,7 +18,7 @@ test.describe('Сценарии для отладки', () => {
   });
 
   // eslint-disable-next-line playwright/expect-expect
-  test('Должен сохранить мета-информацию курса', async ({ authPage, gqlHelper }) => {
+  test('Должен сохранить мета-информацию курса', async ({ authPage, apiHelper }) => {
     await authPage.usernameField.fill(USERS.admin.username);
     await authPage.passwordField.fill(USERS.admin.password);
     await authPage.loginButton.click();
@@ -64,12 +64,12 @@ test.describe('Сценарии для отладки', () => {
       levels: [level],
     };
 
-    await gqlHelper.useCookiesFromBrowser(authPage.context, {
+    await apiHelper.user.useCookiesFromBrowser(authPage.context, {
       'x-edu-org-unit-id': '96098f4b-5708-4c42-a62c-6893419169b3',
       'x-edu-product-id': '96098f4b-5708-4c42-a62c-6893419169b3',
     });
 
-    await gqlHelper.saveCourseMeta(saveCourseMetaModel);
-    await gqlHelper.projectModuleSaveMainInfo(vars);
+    await apiHelper.user.saveCourseMeta(saveCourseMetaModel);
+    await apiHelper.user.projectModuleSaveMainInfo(vars);
   });
 });

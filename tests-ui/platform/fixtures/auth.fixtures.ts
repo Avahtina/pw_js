@@ -1,13 +1,15 @@
+import ENV from '../../../utils/ENV';
 import { expect, test as base } from '../../base/fixtures/base.fixtures';
+
 import { AuthPage } from '../elements/page-objects/auth/auth/auth.page';
 import { AuthInit } from '../elements/page-objects/auth/auth.init';
-import { GraphQLApi } from '../../../tests-api/api-methods/methods/graphql.api';
-import ENV from '../../../utils/ENV';
+import { ApiHelper } from '../../../utils/helpers/api.helper';
 
 interface AuthFixtures {
-  authPage: AuthPage;
   authAppInit: AuthInit;
-  gqlHelper: GraphQLApi;
+  apiHelper: ApiHelper;
+
+  authPage: AuthPage;
 }
 
 export const test = base.extend<AuthFixtures>({
@@ -24,8 +26,8 @@ export const test = base.extend<AuthFixtures>({
     await use(new AuthPage(authAppInit.page, authAppInit.context, ENV.PLATFORM_URL));
   },
 
-  gqlHelper: async ({ authAppInit }, use) => {
-    await use(new GraphQLApi(ENV.PLATFORM_URL, authAppInit.requestContext));
+  apiHelper: async ({ authAppInit }, use) => {
+    await use(new ApiHelper(ENV.PLATFORM_URL, authAppInit.requestContext));
   },
 });
 

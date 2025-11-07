@@ -1,6 +1,8 @@
 import { APIRequestContext, APIResponse } from '@playwright/test';
 import { BaseActionsApi } from './base-actions.api';
 
+const DEFAULT_HEADERS = { 'Content-Type': 'application/json' };
+
 export interface ResponseData<T> {
   status: number;
   // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
@@ -34,14 +36,7 @@ export abstract class BaseRequests {
     this.context = context;
   }
 
-  async post<T>(
-    endpoint: string,
-    data: Object,
-    headers: Record<string, string> = {
-      Accept: '*/*',
-      'Content-Type': 'application/json',
-    },
-  ): Promise<BaseActionsApi<T>> {
+  async post<T>(endpoint: string, data: Object, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
       const response = await this.context.post(`${this.baseURL}${endpoint}`, {
         data: data,
@@ -68,12 +63,7 @@ export abstract class BaseRequests {
     }
   }
 
-  async get<T>(
-    endpoint: string,
-    headers: Record<string, string> = {
-      Accept: '*/*',
-    },
-  ): Promise<BaseActionsApi<T>> {
+  async get<T>(endpoint: string, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
       const response = await this.context.get(`${this.baseURL}${endpoint}`, {
         headers: headers,
@@ -99,14 +89,7 @@ export abstract class BaseRequests {
     }
   }
 
-  async put<T>(
-    endpoint: string,
-    data: Object,
-    headers: Record<string, string> = {
-      Accept: '*/*',
-      'Content-Type': 'application/json',
-    },
-  ): Promise<BaseActionsApi<T>> {
+  async put<T>(endpoint: string, data: Object, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
       const response = await this.context.put(`${this.baseURL}${endpoint}`, {
         data: data,
@@ -132,12 +115,7 @@ export abstract class BaseRequests {
     }
   }
 
-  async delete<T>(
-    endpoint: string,
-    headers: Record<string, string> = {
-      Accept: '*/*',
-    },
-  ): Promise<BaseActionsApi<T>> {
+  async delete<T>(endpoint: string, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
       const response = await this.context.delete(`${this.baseURL}${endpoint}`, {
         headers: headers,
@@ -159,14 +137,7 @@ export abstract class BaseRequests {
     }
   }
 
-  async patch<T>(
-    endpoint: string,
-    data: Object,
-    headers: Record<string, string> = {
-      Accept: '*/*',
-      'Content-Type': 'application/json',
-    },
-  ): Promise<BaseActionsApi<T>> {
+  async patch<T>(endpoint: string, data: Object, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
       const response = await this.context.patch(`${this.baseURL}${endpoint}`, {
         data: data,
@@ -192,34 +163,24 @@ export abstract class BaseRequests {
       });
     }
   }
+
   async graphql<T>(
     query: string,
     variables?: Record<string, unknown>,
-    headers: Record<string, string> = {
-      Accept: '*/*',
-      'Content-Type': 'application/json',
-    },
+    headers: Record<string, string> = DEFAULT_HEADERS,
     operationName?: string,
   ): Promise<BaseActionsApi<T>> {
-    const payload: Record<string, unknown> = { query, variables };
-    if (operationName) {
-      payload.operationName = operationName;
-    }
+    const payload = { query, variables, operationName };
 
     try {
-      const response = await this.context.post(this.baseURL, {
-        headers,
-        data: payload,
-      });
-
+      const response = await this.context.post(this.baseURL, { headers, data: payload });
       const responseBody = await this.tryParseResponseBody<{ data: T }>(response);
-      const responseCookies = this.parseCookies(response.headers()['set-cookie'] || []);
 
       return new BaseActionsApi<T>({
         status: response.status(),
         body: responseBody?.data as T,
         headers: response.headers(),
-        cookies: responseCookies,
+        cookies: this.parseCookies(response.headers()['set-cookie'] || []),
       });
     } catch (error) {
       const responseBody = await this.tryParseErrorResponse(error);
@@ -233,12 +194,7 @@ export abstract class BaseRequests {
     }
   }
 
-  async head<T>(
-    endpoint: string,
-    headers: Record<string, string> = {
-      Accept: '*/*',
-    },
-  ): Promise<BaseActionsApi<T>> {
+  async head<T>(endpoint: string, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
       const response = await this.context.head(`${this.baseURL}${endpoint}`, {
         headers: headers,

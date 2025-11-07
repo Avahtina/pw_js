@@ -1,23 +1,15 @@
-import { APIRequestContext, BrowserContext, expect, request, test } from '@playwright/test';
-import {
-  getSdk,
-  IGetCurrentUserQuery,
-  IGetCurrentUserQueryVariables,
-  IProjectModuleSaveMainInfoMutation,
-  IProjectModuleSaveMainInfoMutationVariables,
-  ISaveCourseMetaMutation,
-  ISaveCourseMetaMutationVariables,
-  ISetTemporaryPasswordsAndReturnPairsMutation,
-  ISetTemporaryPasswordsAndReturnPairsMutationVariables,
-} from '../../gql-shemas/generated/graphql-types';
-import { BaseActionsApi } from '../base-actions.api';
-import { BaseRequests } from '../base-requests';
-import { createGraphQLRequester } from '../graphql-client-adapter';
 import { DocumentNode } from 'graphql';
+import { APIRequestContext, BrowserContext, request, test } from '@playwright/test';
+
+import { BaseRequests } from '../base-requests';
+import { BaseActionsApi } from '../base-actions.api';
+import { expect } from '../../../utils/extensions/expect';
+import { getSdk } from '../../gql-shemas/generated/graphql-types';
+import { createGraphQLRequester } from '../adapter/graphql.adapter';
 
 /**
  * GraphQL API helper через Playwright APIRequestContext
- * сюда добавляются методы которые будут использоваться берутся они из сгенерированных типов
+ * сюда добавляются методы, которые будут использоваться берутся они из сгенерированных типов
  */
 export class GraphQLApi extends BaseRequests {
   sdk: ReturnType<typeof getSdk>;
@@ -27,38 +19,6 @@ export class GraphQLApi extends BaseRequests {
     const typedRequester: <R, V>(doc: DocumentNode, vars: V, options?: {}) => Promise<R> = createGraphQLRequester(this);
 
     this.sdk = getSdk(typedRequester);
-  }
-
-  /**
-   * Мутация: ProjectModuleSaveMainInfo
-   */
-  async projectModuleSaveMainInfo(vars: IProjectModuleSaveMainInfoMutationVariables): Promise<BaseActionsApi<IProjectModuleSaveMainInfoMutation>> {
-    return this.callMutation(this.sdk.projectModuleSaveMainInfo, vars, 200);
-  }
-
-  /**
-   * Мутация: SaveCourseMeta
-   */
-  async saveCourseMeta(vars: ISaveCourseMetaMutationVariables): Promise<BaseActionsApi<ISaveCourseMetaMutation>> {
-    return this.callMutation(this.sdk.saveCourseMeta, vars, 200);
-  }
-
-  /**
-   * Мутация: SetTemporaryPasswordsAndReturnPairs
-   * Устанавливает временные пароли переданным пользователям. Выдает список связок логинов паролей
-   */
-  async setTemporaryPasswordsAndReturnPairs(
-    vars: ISetTemporaryPasswordsAndReturnPairsMutationVariables,
-  ): Promise<BaseActionsApi<ISetTemporaryPasswordsAndReturnPairsMutation>> {
-    return this.callMutation(this.sdk.setTemporaryPasswordsAndReturnPairs, vars);
-  }
-
-  /**
-   * Запрос: GetCurrentUser
-   * Получить данные по текущему пользователю
-   */
-  async getCurrentUser(vars: IGetCurrentUserQueryVariables): Promise<BaseActionsApi<IGetCurrentUserQuery>> {
-    return this.callMutation(this.sdk.getCurrentUser, vars);
   }
 
   /**
@@ -91,22 +51,16 @@ export class GraphQLApi extends BaseRequests {
   }
 
   /**
-   * Универсальный метод для всех мутаций SDK
+   * Универсальный метод для всех мутаций и запросов SDK
    */
-  async callMutation<T, V>(mutation: (vars: V) => Promise<T>, vars: V, expectedStatus = 200): Promise<BaseActionsApi<T>> {
-    const operationName = mutation.name || 'Unknown GraphQL Operation';
+  async call<T, V>(mutation: (vars: V) => Promise<T>, vars: V, expectedStatus = 200): Promise<BaseActionsApi<T>> {
+    const operationName = mutation.name || 'Неизвестная graphQL операция';
 
-    return test.step(`GraphQL: ${operationName}`, async () => {
-      const body = await mutation(vars);
-      const result = new BaseActionsApi<T>({
-        status: expectedStatus,
-        body,
-        headers: {},
-        cookies: {},
-      });
+    return test.step(`Вызов graphQL операции: ${operationName}`, async () => {
+      const response = (await mutation(vars)) as BaseActionsApi<T>;
 
-      expect(result.getStatus).toBe(expectedStatus);
-      return result;
+      expect(response).toBeApiStatus(expectedStatus);
+      return response;
     });
   }
 }

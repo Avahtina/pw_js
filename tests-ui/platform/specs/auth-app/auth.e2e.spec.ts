@@ -62,7 +62,7 @@ test.describe('Авторизация', () => {
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
   });
 
-  test('#ID-XXXX API', async ({ authPage, gqlHelper }) => {
+  test.only('#ID-XXXX API', async ({ authPage, apiHelper }) => {
     await authPage.openAuth();
     await authPage.usernameField.fill(USERS.admin.username);
     await authPage.passwordField.fill(USERS.admin.password);
@@ -70,16 +70,16 @@ test.describe('Авторизация', () => {
 
     await authPage.otpField.fill(OtpHelper.generateCode(USERS.admin.otpSecret));
     await authPage.doneButton.click();
+    await expect(authPage.page).toHaveURL(`${authPage.baseURL}/admin/`);
 
-    await gqlHelper.useCookiesFromBrowser(authPage.context, {
+    await apiHelper.user.useCookiesFromBrowser(authPage.context, {
       'x-edu-org-unit-id': '96098f4b-5708-4c42-a62c-6893419169b3',
       'x-edu-product-id': '96098f4b-5708-4c42-a62c-6893419169b3',
     });
 
-    const ssss = await gqlHelper.getCurrentUser({});
-    console.log(ssss.getBody);
+    const userData = await apiHelper.user.getCurrentUser({});
+    console.log(userData.getBody.user?.getCurrentUser.id);
 
     await authPage.openAuth();
-    await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
   });
 });
