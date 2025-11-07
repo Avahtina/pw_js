@@ -41,8 +41,8 @@
     "eslint:check": "eslint 'tests-*/**' --cache --ext .js,.jsx,.ts,.tsx tests-ui",
     "prettier:check": "prettier tests-*/** --check",
     "prettier:fix": "prettier tests-*/** --write",
-    "prepare": "husky",
-    "codegen": "graphql-codegen"
+    "codegen": "graphql-codegen",
+    "prepare": "husky"
   },
   "dependencies": {
     "otpauth": "^9.4.1"

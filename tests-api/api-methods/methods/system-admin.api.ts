@@ -8,7 +8,9 @@ export class SystemAdminApi extends GraphQLApi {
    * Мутация: ProjectModuleSaveMainInfo
    * Описание:
    */
-  async projectModuleSaveMainInfo(vars: GraphqlTypes.IProjectModuleSaveMainInfoMutationVariables): Promise<BaseActionsApi<GraphqlTypes.IProjectModuleSaveMainInfoMutation>> {
+  async projectModuleSaveMainInfo(
+    vars: GraphqlTypes.IProjectModuleSaveMainInfoMutationVariables,
+  ): Promise<BaseActionsApi<GraphqlTypes.IProjectModuleSaveMainInfoMutation>> {
     return this.call(this.sdk.projectModuleSaveMainInfo, vars, 200);
   }
 
@@ -19,5 +21,4 @@ export class SystemAdminApi extends GraphQLApi {
   async saveCourseMeta(vars: GraphqlTypes.ISaveCourseMetaMutationVariables): Promise<BaseActionsApi<GraphqlTypes.ISaveCourseMetaMutation>> {
     return this.call(this.sdk.saveCourseMeta, vars, 200);
   }
-
 }

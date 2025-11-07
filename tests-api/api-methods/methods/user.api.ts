@@ -8,7 +8,9 @@ export class UserApi extends GraphQLApi {
    * Мутация: SetTemporaryPasswordsAndReturnPairs
    * Описание: Устанавливает временные пароли переданным пользователям. Выдает список связок логинов паролей
    */
-  async setTemporaryPasswordsAndReturnPairs(vars: GraphqlTypes.ISetTemporaryPasswordsAndReturnPairsMutationVariables): Promise<BaseActionsApi<GraphqlTypes.ISetTemporaryPasswordsAndReturnPairsMutation>> {
+  async setTemporaryPasswordsAndReturnPairs(
+    vars: GraphqlTypes.ISetTemporaryPasswordsAndReturnPairsMutationVariables,
+  ): Promise<BaseActionsApi<GraphqlTypes.ISetTemporaryPasswordsAndReturnPairsMutation>> {
     return this.call(this.sdk.setTemporaryPasswordsAndReturnPairs, vars);
   }
 
