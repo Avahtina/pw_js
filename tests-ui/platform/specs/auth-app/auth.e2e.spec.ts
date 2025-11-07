@@ -62,7 +62,7 @@ test.describe('Авторизация', () => {
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
   });
 
-  test.only('#ID-XXXX API', async ({ authPage, apiHelper }) => {
+  test('#ID-XXXX API', async ({ authPage, apiHelper }) => {
     await authPage.openAuth();
     await authPage.usernameField.fill(USERS.admin.username);
     await authPage.passwordField.fill(USERS.admin.password);
