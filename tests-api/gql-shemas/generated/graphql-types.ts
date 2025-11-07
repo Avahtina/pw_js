@@ -9,18 +9,18 @@ export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> =
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** All built-in and custom scalars, mapped to their actual values */
 export interface Scalars {
-  ID: { input: string; output: string };
-  String: { input: string; output: string };
-  Boolean: { input: boolean; output: boolean };
-  Int: { input: number; output: number };
-  Float: { input: number; output: number };
-  Date: { input: Date; output: Date };
-  DateTime: { input: Date; output: Date };
-  JSON: { input: any; output: any };
-  JsonNode: { input: any; output: any };
-  Time: { input: any; output: any };
-  URL: { input: any; output: any };
-  UUID: { input: string; output: string };
+  ID: { input: string; output: string; }
+  String: { input: string; output: string; }
+  Boolean: { input: boolean; output: boolean; }
+  Int: { input: number; output: number; }
+  Float: { input: number; output: number; }
+  Date: { input: Date; output: Date; }
+  DateTime: { input: Date; output: Date; }
+  JSON: { input: any; output: any; }
+  JsonNode: { input: any; output: any; }
+  Time: { input: any; output: any; }
+  URL: { input: any; output: any; }
+  UUID: { input: string; output: string; }
 }
 
 export interface IAsapMessage {
@@ -46,13 +46,16 @@ export interface IAsapMutations {
   updateASAPWidget: IAsapWidgetDetails;
 }
 
+
 export interface IAsapMutationsCreateAsapWidgetArgs {
   input: IAsapWidgetDetailsInput;
 }
 
+
 export interface IAsapMutationsDeleteAsapWidgetArgs {
   widgetId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IAsapMutationsUpdateAsapWidgetArgs {
   input: IAsapWidgetDetailsInput;
@@ -68,6 +71,7 @@ export interface IAsapQueries {
   getASAPWidgetImages: Array<IAsapWidgetImage>;
 }
 
+
 export interface IAsapQueriesFindAsapWidgetsByFilterArgs {
   finishDate?: InputMaybe<Scalars['DateTime']['input']>;
   page: IPagingInput;
@@ -79,6 +83,7 @@ export interface IAsapQueriesFindAsapWidgetsByFilterArgs {
   startDate?: InputMaybe<Scalars['DateTime']['input']>;
 }
 
+
 export interface IAsapQueriesFindAsapWidgetsByFilterCountArgs {
   finishDate?: InputMaybe<Scalars['DateTime']['input']>;
   schoolIds?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
@@ -88,9 +93,11 @@ export interface IAsapQueriesFindAsapWidgetsByFilterCountArgs {
   startDate?: InputMaybe<Scalars['DateTime']['input']>;
 }
 
+
 export interface IAsapQueriesGetAsapWidgetByIdArgs {
   widgetId: Scalars['ID']['input'];
 }
+
 
 export interface IAsapQueriesGetAsapWidgetImagesArgs {
   imageTypes?: InputMaybe<Array<InputMaybe<IAsapWidgetImageTypeEnum>>>;
@@ -152,13 +159,13 @@ export interface IAsapWidgetImage {
 
 export enum IAsapWidgetImageTypeEnum {
   Big = 'BIG',
-  Small = 'SMALL',
+  Small = 'SMALL'
 }
 
 export enum IAsapWidgetTypeEnum {
   Link = 'LINK',
   PopupImg = 'POPUP_IMG',
-  PopupTxt = 'POPUP_TXT',
+  PopupTxt = 'POPUP_TXT'
 }
 
 export interface IAbility {
@@ -262,20 +269,20 @@ export interface IAcceleratorJoinCheckResult {
 export enum IAcceleratorMemberStatus {
   Individual = 'INDIVIDUAL',
   Loser = 'LOSER',
-  Winner = 'WINNER',
+  Winner = 'WINNER'
 }
 
 export enum IAcceleratorMetric {
   Csat = 'CSAT',
   Csatsc = 'CSATSC',
-  Nps = 'NPS',
+  Nps = 'NPS'
 }
 
 export enum IAcceleratorMilestone {
   First = 'FIRST',
   Fourth = 'FOURTH',
   Second = 'SECOND',
-  Third = 'THIRD',
+  Third = 'THIRD'
 }
 
 export interface IAcceleratorMutations {
@@ -341,68 +348,84 @@ export interface IAcceleratorMutations {
   updateProjectFiles?: Maybe<Scalars['UUID']['output']>;
 }
 
+
 export interface IAcceleratorMutationsAcceptTeamInviteArgs {
   inviteId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorMutationsAddNotificationItemToQueueArgs {
   notificationItem: IAcceleratorNotificationItemInput;
 }
 
+
 export interface IAcceleratorMutationsAddOrUpdateAccNotesArgs {
   noteInputModels: Array<IAccNoteInput>;
 }
+
 
 export interface IAcceleratorMutationsApproveRequestsArgs {
   agreementType: Scalars['String']['input'];
   requestIds: Array<InputMaybe<Scalars['UUID']['input']>>;
 }
 
+
 export interface IAcceleratorMutationsBlockStudentInAcceleratorSchoolArgs {
   accSchoolId: Scalars['UUID']['input'];
   userEmail: Scalars['String']['input'];
 }
 
+
 export interface IAcceleratorMutationsCancelNotificationArgs {
   notificationId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorMutationsChangeRequestStatusArgs {
   requestId: Scalars['UUID']['input'];
   status: Scalars['String']['input'];
 }
 
+
 export interface IAcceleratorMutationsChangeStatusResumeArgs {
   status: Scalars['String']['input'];
 }
+
 
 export interface IAcceleratorMutationsCreateOrUpdateResumeArgs {
   resumeInput: IResumeInput;
 }
 
+
 export interface IAcceleratorMutationsCreateProjectArgs {
   project: IProjectInput;
 }
+
 
 export interface IAcceleratorMutationsDeleteAccNotesByIdsArgs {
   noteIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IAcceleratorMutationsDeleteAcceleratorSurveyArgs {
   surveyId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorMutationsDeleteProjectFlowByIdArgs {
   projectFlowId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorMutationsDeleteProjectRoleArgs {
   vacancyId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorMutationsEditAccMobileArgs {
   newMobileNumber: Scalars['String']['input'];
 }
+
 
 export interface IAcceleratorMutationsFailJoinToProjectArgs {
   reasonId?: InputMaybe<Scalars['UUID']['input']>;
@@ -410,13 +433,16 @@ export interface IAcceleratorMutationsFailJoinToProjectArgs {
   requestId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorMutationsGenerateRegLinkArgs {
   stageGroupId: Scalars['Int']['input'];
 }
 
+
 export interface IAcceleratorMutationsGenerateRegReferralLinkArgs {
   referralTypeId: Scalars['String']['input'];
 }
+
 
 export interface IAcceleratorMutationsJoinToAcceleratorArgs {
   referralCode?: InputMaybe<Scalars['UUID']['input']>;
@@ -425,10 +451,12 @@ export interface IAcceleratorMutationsJoinToAcceleratorArgs {
   userTypeId: IAcceleratorUserType;
 }
 
+
 export interface IAcceleratorMutationsJoinToCalendarEventArgs {
   eventId: Scalars['UUID']['input'];
   participantGroupId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorMutationsJoinToProjectArgs {
   requestReason?: InputMaybe<Scalars['String']['input']>;
@@ -436,18 +464,22 @@ export interface IAcceleratorMutationsJoinToProjectArgs {
   vacancyId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IAcceleratorMutationsMarkRequestAsReadArgs {
   requestId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorMutationsProjectTransferToNextStageArgs {
   projectStageInput: IProjectStageInput;
 }
 
+
 export interface IAcceleratorMutationsRejectCalendarEventArgs {
   eventId: Scalars['UUID']['input'];
   participantGroupId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorMutationsRejectRequestToProjectArgs {
   reasonId?: InputMaybe<Scalars['UUID']['input']>;
@@ -455,66 +487,82 @@ export interface IAcceleratorMutationsRejectRequestToProjectArgs {
   requestId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorMutationsRejectTeamInviteArgs {
   inviteId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorMutationsRemoveCalendarEventArgs {
   eventId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorMutationsRemoveProjectFilesArgs {
   id: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IAcceleratorMutationsRevokeTeamInviteArgs {
   inviteId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorMutationsSaveAccCalendarEventArgs {
   accOnlineCalendarEventInput: IAccOnlineCalendarEventInput;
 }
+
 
 export interface IAcceleratorMutationsSaveAcceleratorProfileArgs {
   acceleratorProfileInput: IAcceleratorProfileInput;
 }
 
+
 export interface IAcceleratorMutationsSaveAcceleratorProjectAssessmentArgs {
   projectAssessmentInput: IProjectAssessmentInput;
 }
+
 
 export interface IAcceleratorMutationsSaveAcceleratorSurveyArgs {
   acceleratorSurveyInput: IAcceleratorSurveyInput;
 }
 
+
 export interface IAcceleratorMutationsSaveAcceleratorSurveyUserAnswerArgs {
   userSurveyAnswerInput: IUserSurveyAnswerInput;
 }
+
 
 export interface IAcceleratorMutationsSaveCalendarEventArgs {
   onlineCalendarEventInput: IOnlineCalendarEventInput;
 }
 
+
 export interface IAcceleratorMutationsSaveNotificationArgs {
   acceleratorNotificationInput: IAcceleratorNotificationInput;
 }
+
 
 export interface IAcceleratorMutationsSaveOrUpdateProjectFlowArgs {
   projectFlowSaveOrUpdate: IProjectFlowSaveOrUpdate;
 }
 
+
 export interface IAcceleratorMutationsSaveOrUpdateProjectRoleArgs {
   projectRoleInput?: InputMaybe<IProjectRoleInput>;
 }
+
 
 export interface IAcceleratorMutationsSendNtoScoreArgs {
   activity: Scalars['String']['input'];
   userIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IAcceleratorMutationsSendTeamInviteArgs {
   inviteRequestInput: IInviteRequestInput;
 }
+
 
 export interface IAcceleratorMutationsSetInfoArgs {
   countryId?: InputMaybe<Scalars['UUID']['input']>;
@@ -524,39 +572,47 @@ export interface IAcceleratorMutationsSetInfoArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorMutationsStudentTransferToSecondStageArgs {
   projectFlowId?: InputMaybe<Scalars['UUID']['input']>;
   secondSchoolId: Scalars['UUID']['input'];
   secondStageId: Scalars['Int']['input'];
 }
 
+
 export interface IAcceleratorMutationsSuccessJoinToProjectArgs {
   requestId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorMutationsTransferAccStudentToAccLearnerSchoolArgs {
   birthdate?: InputMaybe<Scalars['String']['input']>;
   userEmail: Scalars['String']['input'];
 }
 
+
 export interface IAcceleratorMutationsUpdateAccNoteCompletenessArgs {
   isCompleted: Scalars['Boolean']['input'];
   noteId: Scalars['ID']['input'];
 }
 
+
 export interface IAcceleratorMutationsUpdateParentEmailArgs {
   newParentEmail: Scalars['String']['input'];
 }
+
 
 export interface IAcceleratorMutationsUpdateProjectArgs {
   id: Scalars['UUID']['input'];
   project: IProjectInput;
 }
 
+
 export interface IAcceleratorMutationsUpdateProjectAvailableForRequestsArgs {
   availableForRequest: Scalars['Boolean']['input'];
   projectId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorMutationsUpdateProjectFilesArgs {
   projectFileInput?: InputMaybe<IProjectFileInput>;
@@ -613,7 +669,7 @@ export interface IAcceleratorNotificationReceiverGroup {
 
 export enum IAcceleratorNotificationReceiverGroupType {
   ProjectTeams = 'PROJECT_TEAMS',
-  StageGroups = 'STAGE_GROUPS',
+  StageGroups = 'STAGE_GROUPS'
 }
 
 export interface IAcceleratorNotificationShortModel {
@@ -631,7 +687,7 @@ export enum IAcceleratorNotificationStatus {
   Error = 'ERROR',
   Finished = 'FINISHED',
   Queued = 'QUEUED',
-  Sending = 'SENDING',
+  Sending = 'SENDING'
 }
 
 export interface IAcceleratorProfile {
@@ -704,7 +760,7 @@ export interface IAcceleratorProfileInput {
 export enum IAcceleratorProjectGrade {
   Fail = 'FAIL',
   Success = 'SUCCESS',
-  Undefined = 'UNDEFINED',
+  Undefined = 'UNDEFINED'
 }
 
 export interface IAcceleratorQueries {
@@ -838,101 +894,124 @@ export interface IAcceleratorQueries {
   notificationReceiversCount: Scalars['Int']['output'];
 }
 
+
 export interface IAcceleratorQueriesCheckProfileArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesCreateModulesReportXlsArgs {
   filter: IModulesReportFilter;
 }
 
+
 export interface IAcceleratorQueriesCreateUniversityModulesReportXlsArgs {
   filter: IUniversityModulesReportFilter;
 }
+
 
 export interface IAcceleratorQueriesDownloadFileArgs {
   fileId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesExportGigaChatReportToXlsArgs {
   filter?: InputMaybe<IGigaChatHistoryRequest>;
 }
+
 
 export interface IAcceleratorQueriesExportMetricReportToXlsArgs {
   endDate: Scalars['DateTime']['input'];
   metricId: IAcceleratorMetric;
 }
 
+
 export interface IAcceleratorQueriesExportMilestoneReportToXlsArgs {
   filter: IMilestoneReportFilter;
 }
 
+
 export interface IAcceleratorQueriesExportModulesReportToXlsArgs {
   filter: IModulesReportFilter;
 }
+
 
 export interface IAcceleratorQueriesExportRegistrationReportToXlsArgs {
   beginDate: Scalars['String']['input'];
   endDate?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IAcceleratorQueriesExportUniversityModulesReportToXlsArgs {
   filter: IUniversityModulesReportFilter;
 }
+
 
 export interface IAcceleratorQueriesFindAccCalendarEventsByFilterArgs {
   filter: ICalendarEventFilterInput;
   page?: InputMaybe<IPagingInput>;
 }
 
+
 export interface IAcceleratorQueriesFindCalendarEventsByFilterArgs {
   filter: ICalendarEventFilterInput;
   page?: InputMaybe<IPagingInput>;
 }
+
 
 export interface IAcceleratorQueriesGetAccGigaChatPresentationArgs {
   fileName: Scalars['String']['input'];
   filePath: Scalars['String']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetAccGigaChatResponseArgs {
   conversationId?: InputMaybe<Scalars['UUID']['input']>;
   messages: Array<IAccGigaChatMessageInput>;
 }
 
+
 export interface IAcceleratorQueriesGetAccModuleByIdArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetAccNotesByDateArgs {
   atDate: Scalars['Date']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetAcceleratorMemberStatusArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IAcceleratorQueriesGetAgreementDataByRequestIdArgs {
   requestId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetAllNotificationsArgs {
   filter?: InputMaybe<IAcceleratorNotificationFilter>;
   orgUnitId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IAcceleratorQueriesGetAllProjectFlowsWithPagingArgs {
   page: IPagingInput;
 }
+
 
 export interface IAcceleratorQueriesGetAllProjectsArgs {
   orgUnitId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IAcceleratorQueriesGetAllProjectsForEmailNotificationArgs {
   orgUnitId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface IAcceleratorQueriesGetAllReferralsForReferrerForConfiguratorArgs {
   page: IPagingInput;
@@ -940,14 +1019,17 @@ export interface IAcceleratorQueriesGetAllReferralsForReferrerForConfiguratorArg
   referrerUserId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetAllReferralsForUserArgs {
   referralType?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IAcceleratorQueriesGetAllReferrersForConfiguratorArgs {
   page: IPagingInput;
   referralType?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IAcceleratorQueriesGetAllRequestsByStatusArgs {
   paging: IPagingInput;
@@ -955,44 +1037,54 @@ export interface IAcceleratorQueriesGetAllRequestsByStatusArgs {
   status: Scalars['String']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetAllResumesByFiltersArgs {
   paging: IPagingInput;
   resumeFilter: IResumeFilterInput;
 }
 
+
 export interface IAcceleratorQueriesGetAllStageGroupsArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IAcceleratorQueriesGetAllStageGroupsForEmailNotificationArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface IAcceleratorQueriesGetAvailableEventTypesByUserIdArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetAvailableGroupTypesByEventTypeIdsArgs {
   eventTypeIds: Array<Scalars['Int']['input']>;
 }
+
 
 export interface IAcceleratorQueriesGetBranchByIdArgs {
   id: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetCalendarEventsByParticipantGroupArgs {
   groupId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetCalendarEventsByTypeArgs {
   eventTypeId: Scalars['Int']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetCalendarEventsByTypeAndPartGroupArgs {
   eventTypeId: Scalars['Int']['input'];
   groupId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetCalendarEventsByTypeAndPartGroupAndStatusArgs {
   eventTypeId: Scalars['Int']['input'];
@@ -1000,11 +1092,13 @@ export interface IAcceleratorQueriesGetCalendarEventsByTypeAndPartGroupAndStatus
   status?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IAcceleratorQueriesGetCalendersScheduleTasksByUserIdArgs {
   endTime?: InputMaybe<Scalars['DateTime']['input']>;
   startTime?: InputMaybe<Scalars['DateTime']['input']>;
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetCountsToSecondStageTransferArgs {
   projectFlowId?: InputMaybe<Scalars['UUID']['input']>;
@@ -1012,162 +1106,199 @@ export interface IAcceleratorQueriesGetCountsToSecondStageTransferArgs {
   secondStageId: Scalars['Int']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetCustomerByIdArgs {
   id: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetGroupsByUserIdArgs {
   groupTypeId?: InputMaybe<Scalars['Int']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetGroupsByUserIdWithGroupTypesArgs {
   groupTypeIds: Array<Scalars['Int']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetLastCapitanActivityArgs {
   projectId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetMilestoneByOrgUnitIdArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IAcceleratorQueriesGetNextCaptainCandidateArgs {
   teamId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetNotificationByIdArgs {
   id: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetNtoScoreArgs {
   filterAvailable?: InputMaybe<Scalars['Boolean']['input']>;
   paging: IPagingInput;
 }
 
+
 export interface IAcceleratorQueriesGetParticipantGroupsByEventArgs {
   eventId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetProfileByIdArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetProjectByIdArgs {
   id: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetProjectFlowByIdArgs {
   projectFlowId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetProjectFlowByUserIdArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IAcceleratorQueriesGetProjectFlowStageGroupsArgs {
   projectFlowId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface IAcceleratorQueriesGetProjectPageByFilterArgs {
   paging: IPagingInput;
   projectFilter: IProjectFilterInput;
 }
 
+
 export interface IAcceleratorQueriesGetProjectPageInvitedByFilterArgs {
   paging: IPagingInput;
   projectFilter: IProjectFilterInput;
 }
+
 
 export interface IAcceleratorQueriesGetProjectPageRequestByFilterArgs {
   paging: IPagingInput;
   projectFilter: IProjectFilterInput;
 }
 
+
 export interface IAcceleratorQueriesGetProjectPageViewedByFilterArgs {
   paging: IPagingInput;
   projectFilter: IProjectFilterInput;
 }
 
+
 export interface IAcceleratorQueriesGetProjectRoleByVacancyIdArgs {
   vacancyId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetProjectRolesByProjectIdArgs {
   isOpen?: InputMaybe<Scalars['Boolean']['input']>;
   projectId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetProjectVacanciesForCapitanArgs {
   projectId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetProjectsByFiltersArgs {
   page?: InputMaybe<IPagingInput>;
   projectFilter: IProjectFilterInput;
 }
 
+
 export interface IAcceleratorQueriesGetProjectsByUserStageFiltersArgs {
   page?: InputMaybe<IPagingInput>;
   projectFilter: IProjectFilterInput;
 }
+
 
 export interface IAcceleratorQueriesGetProjectsInvitedUserByFilterArgs {
   paging: IPagingInput;
   projectFilter: IProjectFilterInput;
 }
 
+
 export interface IAcceleratorQueriesGetProjectsViewedUserByFilterArgs {
   paging: IPagingInput;
   projectFilter: IProjectFilterInput;
 }
 
+
 export interface IAcceleratorQueriesGetRequestByIdArgs {
   requestId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetRequestsByTeamArgs {
   teamId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetRequestsByUserArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetResumeByIdForCapitanArgs {
   resumeId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetResumeByIdForStudentArgs {
   resumeId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesGetTeamInviteByTeamIdArgs {
   teamId: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesGetTeamInvitesByFiltersArgs {
   paging: IPagingInput;
   resumeFilter: IResumeFilterInput;
 }
 
+
 export interface IAcceleratorQueriesGetTechnologyByIdArgs {
   id: Scalars['UUID']['input'];
 }
+
 
 export interface IAcceleratorQueriesIsProjectAvailableForRequestArgs {
   projectId: Scalars['UUID']['input'];
 }
 
+
 export interface IAcceleratorQueriesIsUserAlreadyJoinedAcceleratorArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IAcceleratorQueriesLoadEducationalOrganizationsArgs {
   filter: IEducationalOrganizationFilter;
 }
+
 
 export interface IAcceleratorQueriesLoadMetricsArgs {
   endDate: Scalars['DateTime']['input'];
@@ -1176,19 +1307,23 @@ export interface IAcceleratorQueriesLoadMetricsArgs {
   sort?: InputMaybe<Array<ISortingField>>;
 }
 
+
 export interface IAcceleratorQueriesLoadMilestoneReportArgs {
   filter: IMilestoneReportFilter;
   page?: InputMaybe<IPagingInput>;
   sort?: InputMaybe<ISortingField>;
 }
 
+
 export interface IAcceleratorQueriesLoadOrganizationsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IAcceleratorQueriesLoadRegionsArgs {
   searchText?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IAcceleratorQueriesNotificationReceiversCountArgs {
   receiversIds: Array<Scalars['String']['input']>;
@@ -1215,7 +1350,7 @@ export enum IAcceleratorUserType {
   AccSchoolStage_0 = 'ACC_SCHOOL_STAGE_0',
   AccUniversityStage_0 = 'ACC_UNIVERSITY_STAGE_0',
   School = 'SCHOOL',
-  University = 'UNIVERSITY',
+  University = 'UNIVERSITY'
 }
 
 export interface IAcceptAnswerResponse {
@@ -1440,7 +1575,7 @@ export interface IAdditionalCheckInitiationInputModel {
 
 export enum IAdditionalCheckType {
   Extra = 'EXTRA',
-  Priority = 'PRIORITY',
+  Priority = 'PRIORITY'
 }
 
 export interface IAdditionalChecklist {
@@ -1452,7 +1587,7 @@ export interface IAdditionalChecklist {
 
 export enum IAdditionalContentFormat {
   Offline = 'OFFLINE',
-  Online = 'ONLINE',
+  Online = 'ONLINE'
 }
 
 export enum IAdditionalContentStage {
@@ -1468,7 +1603,7 @@ export enum IAdditionalContentStage {
   Seventh = 'SEVENTH',
   Sixth = 'SIXTH',
   Tenth = 'TENTH',
-  Third = 'THIRD',
+  Third = 'THIRD'
 }
 
 export enum IAdditionalContentType {
@@ -1494,7 +1629,7 @@ export enum IAdditionalContentType {
   Scorm = 'SCORM',
   Task = 'TASK',
   TrainingIntegration = 'TRAINING_INTEGRATION',
-  Video = 'VIDEO',
+  Video = 'VIDEO'
 }
 
 export interface IAdminBusinessPublicProfile {
@@ -1516,7 +1651,7 @@ export interface IAgendaAdditionalInfo {
 export enum IAgendaEntityType {
   Booking = 'BOOKING',
   Event = 'EVENT',
-  StudentGoal = 'STUDENT_GOAL',
+  StudentGoal = 'STUDENT_GOAL'
 }
 
 export interface IAgendaEvent {
@@ -1548,7 +1683,7 @@ export enum IAgendaEventType {
   StaffCheckForVerifiable = 'STAFF_CHECK_FOR_VERIFIABLE',
   StaffExtraForVerifiable = 'STAFF_EXTRA_FOR_VERIFIABLE',
   StaffPriorityForVerifiable = 'STAFF_PRIORITY_FOR_VERIFIABLE',
-  TeamCheckForVerifier = 'TEAM_CHECK_FOR_VERIFIER',
+  TeamCheckForVerifier = 'TEAM_CHECK_FOR_VERIFIER'
 }
 
 export interface IAgendaItemContext {
@@ -1595,13 +1730,13 @@ export enum IAmountTasksInStatusesEnum {
   NeedCheck = 'NEED_CHECK',
   NeedCheckOverdue = 'NEED_CHECK_OVERDUE',
   OverdueTasks = 'OVERDUE_TASKS',
-  TryAgain = 'TRY_AGAIN',
+  TryAgain = 'TRY_AGAIN'
 }
 
 export enum IAnalyticsAccessLevel {
   Disabled = 'DISABLED',
   Region = 'REGION',
-  School = 'SCHOOL',
+  School = 'SCHOOL'
 }
 
 export interface IAnalyticsDataAcademicPerformance {
@@ -1648,7 +1783,7 @@ export enum IAnswerStatusEnum {
   RejectedFinal = 'REJECTED_FINAL',
   RejectedTryAgain = 'REJECTED_TRY_AGAIN',
   WaitingForReviewers = 'WAITING_FOR_REVIEWERS',
-  Withdrawn = 'WITHDRAWN',
+  Withdrawn = 'WITHDRAWN'
 }
 
 export interface IAnswerToWidgetInput {
@@ -1702,33 +1837,40 @@ export interface IApiMigrationMutations {
   taskToCatalogItem: IMigrationToCatalogResult;
 }
 
+
 export interface IApiMigrationMutationsAcceptTaskBatchArgs {
   migrationCallName: Scalars['String']['input'];
   pairs: Array<IStudent2TaskPairForAcceptInput>;
 }
 
+
 export interface IApiMigrationMutationsBookToCatalogItemArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IApiMigrationMutationsChangeTaskStatusAndAnswerStatusBatchArgs {
   migrationCallName: Scalars['String']['input'];
   taskStatusAndAnswerStatusList: Array<InputMaybe<ITaskStatusAndAnswerStatusForChangeInput>>;
 }
 
+
 export interface IApiMigrationMutationsCreateTaskMessageReadFactsArgs {
   dateUntil: Scalars['Date']['input'];
   messageCount: Scalars['Int']['input'];
 }
 
+
 export interface IApiMigrationMutationsDeleteQueueArgs {
   entityType: IContentMigrationEntityType;
 }
+
 
 export interface IApiMigrationMutationsDirectAchieveBatchArgs {
   goalId: Scalars['ID']['input'];
   students: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IApiMigrationMutationsExternalTaskToCatalogItemArgs {
   dateFrom?: InputMaybe<Scalars['Date']['input']>;
@@ -1737,6 +1879,7 @@ export interface IApiMigrationMutationsExternalTaskToCatalogItemArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IApiMigrationMutationsFixCatalogSubjectArgs {
   contentId?: InputMaybe<Scalars['Int']['input']>;
@@ -1747,10 +1890,12 @@ export interface IApiMigrationMutationsFixCatalogSubjectArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IApiMigrationMutationsGlobalTaskCatalogItemTenantFixArgs {
   end?: InputMaybe<Scalars['Date']['input']>;
   start?: InputMaybe<Scalars['Date']['input']>;
 }
+
 
 export interface IApiMigrationMutationsInitQueueArgs {
   dateFrom?: InputMaybe<Scalars['Date']['input']>;
@@ -1758,15 +1903,18 @@ export interface IApiMigrationMutationsInitQueueArgs {
   entityType: IContentMigrationEntityType;
 }
 
+
 export interface IApiMigrationMutationsMigrateGameTasksArgs {
   batchSize: Scalars['Int']['input'];
   migrationCallName: Scalars['String']['input'];
 }
 
+
 export interface IApiMigrationMutationsMigrateGoalNotesFromMongoToPgArgs {
   batchSize: Scalars['Int']['input'];
   migrationCallName: Scalars['String']['input'];
 }
+
 
 export interface IApiMigrationMutationsMigrateGoalTenantArgs {
   batchSize: Scalars['Int']['input'];
@@ -1774,11 +1922,13 @@ export interface IApiMigrationMutationsMigrateGoalTenantArgs {
   migrationCallName: Scalars['String']['input'];
 }
 
+
 export interface IApiMigrationMutationsMigrateGoalsToCatalogArgs {
   batchSize: Scalars['Int']['input'];
   catalogPageSize?: InputMaybe<Scalars['Int']['input']>;
   migrationCallName: Scalars['String']['input'];
 }
+
 
 export interface IApiMigrationMutationsMigratePythonTasksArgs {
   batchSize: Scalars['Int']['input'];
@@ -1788,6 +1938,7 @@ export interface IApiMigrationMutationsMigratePythonTasksArgs {
   tenantIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
 }
 
+
 export interface IApiMigrationMutationsMigrateScormTasksArgs {
   batchSize: Scalars['Int']['input'];
   goalIds?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -1796,18 +1947,22 @@ export interface IApiMigrationMutationsMigrateScormTasksArgs {
   tenantIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
 }
 
+
 export interface IApiMigrationMutationsMigrateStartBatchArgs {
   migrationCallName: Scalars['String']['input'];
 }
+
 
 export interface IApiMigrationMutationsMigrateStudentAnswerContentsFromPgToMongoArgs {
   amount: Scalars['Int']['input'];
 }
 
+
 export interface IApiMigrationMutationsMigrateStudentTaskAttemptToStudentAnswersShowcaseArgs {
   batchSize: Scalars['Int']['input'];
   migrationCallName: Scalars['String']['input'];
 }
+
 
 export interface IApiMigrationMutationsMigrateSurveyHtmlContentToGenericArgs {
   batchSize: Scalars['Int']['input'];
@@ -1817,6 +1972,7 @@ export interface IApiMigrationMutationsMigrateSurveyHtmlContentToGenericArgs {
   tenantIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
 }
 
+
 export interface IApiMigrationMutationsMigrateSurveyJsonContentToGenericArgs {
   batchSize: Scalars['Int']['input'];
   goalIds?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -1825,15 +1981,18 @@ export interface IApiMigrationMutationsMigrateSurveyJsonContentToGenericArgs {
   tenantIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
 }
 
+
 export interface IApiMigrationMutationsMigrateTaskContentToPostgresArgs {
   batchSize: Scalars['Int']['input'];
   migrationCallName: Scalars['String']['input'];
 }
 
+
 export interface IApiMigrationMutationsMigrateTaskNotesFromMongoToPgArgs {
   batchSize: Scalars['Int']['input'];
   migrationCallName: Scalars['String']['input'];
 }
+
 
 export interface IApiMigrationMutationsMigrateTaskTenantArgs {
   batchSize: Scalars['Int']['input'];
@@ -1841,16 +2000,19 @@ export interface IApiMigrationMutationsMigrateTaskTenantArgs {
   migrationCallName: Scalars['String']['input'];
 }
 
+
 export interface IApiMigrationMutationsMigrateTasksToCatalogArgs {
   batchSize: Scalars['Int']['input'];
   catalogPageSize?: InputMaybe<Scalars['Int']['input']>;
   migrationCallName: Scalars['String']['input'];
 }
 
+
 export interface IApiMigrationMutationsMigrateUsingQueueArgs {
   entityType: IContentMigrationEntityType;
   limit?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IApiMigrationMutationsModuleToCatalogItemArgs {
   dateFrom?: InputMaybe<Scalars['Date']['input']>;
@@ -1862,19 +2024,23 @@ export interface IApiMigrationMutationsModuleToCatalogItemArgs {
   periodAsDateModify?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IApiMigrationMutationsProcessPersonalObjectiveRelatedEventsManuallyArgs {
   eventIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IApiMigrationMutationsRetryCountRecalculationArgs {
   migrationCallName: Scalars['String']['input'];
   studentTaskIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IApiMigrationMutationsSyncGoalsArgs {
   goalIds: Array<Scalars['Int']['input']>;
   syncTasks: Scalars['Boolean']['input'];
 }
+
 
 export interface IApiMigrationMutationsTaskToCatalogItemArgs {
   dateFrom?: InputMaybe<Scalars['Date']['input']>;
@@ -1894,15 +2060,18 @@ export interface IApiMigrationQueries {
   countTasksNotSyncedWithCatalog: Scalars['Int']['output'];
 }
 
+
 export interface IApiMigrationQueriesCountModulesNotSyncedWithCatalogArgs {
   dateTimeFrom?: InputMaybe<Scalars['DateTime']['input']>;
   dateTimeTo?: InputMaybe<Scalars['DateTime']['input']>;
   periodAsDateModify?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IApiMigrationQueriesCountTaskMessagesForCreationReadFactArgs {
   dateUntil: Scalars['Date']['input'];
 }
+
 
 export interface IApiMigrationQueriesCountTasksNotSyncedWithCatalogArgs {
   dateTimeFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -1999,7 +2168,7 @@ export interface IAssistantDisplayType3D {
 
 export enum IAssistantPosition {
   Right = 'RIGHT',
-  Up = 'UP',
+  Up = 'UP'
 }
 
 export enum IAssistantState {
@@ -2048,7 +2217,7 @@ export enum IAssistantState {
   ModuleNoTasksNoMail = 'MODULE_NO_TASKS_NO_MAIL',
   ModuleNoTasksWithMail = 'MODULE_NO_TASKS_WITH_MAIL',
   ModuleWithTrajectoryNotMuchTimeLeft = 'MODULE_WITH_TRAJECTORY_NOT_MUCH_TIME_LEFT',
-  ModuleWithTrajectorySoftNoTime = 'MODULE_WITH_TRAJECTORY_SOFT_NO_TIME',
+  ModuleWithTrajectorySoftNoTime = 'MODULE_WITH_TRAJECTORY_SOFT_NO_TIME'
 }
 
 export enum IAssistantType {
@@ -2068,7 +2237,7 @@ export enum IAssistantType {
   NextGoal = 'NEXT_GOAL',
   NotMuchLeft = 'NOT_MUCH_LEFT',
   YouAreSmart = 'YOU_ARE_SMART',
-  YouAreSmartAndNotMuchLeft = 'YOU_ARE_SMART_AND_NOT_MUCH_LEFT',
+  YouAreSmartAndNotMuchLeft = 'YOU_ARE_SMART_AND_NOT_MUCH_LEFT'
 }
 
 export enum IAssistantType3D {
@@ -2083,7 +2252,7 @@ export enum IAssistantType3D {
   AssistantNervous = 'ASSISTANT_NERVOUS',
   AssistantOk = 'ASSISTANT_OK',
   AssistantShrekEyes = 'ASSISTANT_SHREK_EYES',
-  AssistantThinking = 'ASSISTANT_THINKING',
+  AssistantThinking = 'ASSISTANT_THINKING'
 }
 
 export interface IAsyncExecutionData {
@@ -2111,7 +2280,7 @@ export interface IAsyncReportColumn {
 export enum IAsyncReportGroup {
   Content = 'CONTENT',
   DiscoverUnknown_2021 = 'DISCOVER_UNKNOWN_2021',
-  UsersActivity = 'USERS_ACTIVITY',
+  UsersActivity = 'USERS_ACTIVITY'
 }
 
 export interface IAsyncReportInputParamModel {
@@ -2166,11 +2335,13 @@ export interface IAsyncReportMutations {
   updateReportScheduleRecipients: Scalars['Boolean']['output'];
 }
 
+
 export interface IAsyncReportMutationsCreateAsyncReportArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   params: Array<IAsyncReportInputParamModel>;
   report?: InputMaybe<IAsyncReportName>;
 }
+
 
 export interface IAsyncReportMutationsCreateReportScheduleArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -2183,31 +2354,38 @@ export interface IAsyncReportMutationsCreateReportScheduleArgs {
   scheduleCron: IScheduleCron;
 }
 
+
 export interface IAsyncReportMutationsDeleteAsyncReportArgs {
   reportId: Scalars['Int']['input'];
 }
+
 
 export interface IAsyncReportMutationsDeleteScheduleArgs {
   reportScheduleId: Scalars['Int']['input'];
 }
 
+
 export interface IAsyncReportMutationsPauseScheduleArgs {
   reportScheduleId: Scalars['Int']['input'];
 }
+
 
 export interface IAsyncReportMutationsSendReportToUserArgs {
   asyncReportId: Scalars['Int']['input'];
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IAsyncReportMutationsSendReportToUsersArgs {
   asyncReportId: Scalars['Int']['input'];
   userIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IAsyncReportMutationsStartScheduleArgs {
   reportScheduleId: Scalars['Int']['input'];
 }
+
 
 export interface IAsyncReportMutationsUpdateReportScheduleArgs {
   firstRun: Scalars['DateTime']['input'];
@@ -2219,6 +2397,7 @@ export interface IAsyncReportMutationsUpdateReportScheduleArgs {
   reportScheduleId: Scalars['Int']['input'];
   reportType: IAsyncReportName;
 }
+
 
 export interface IAsyncReportMutationsUpdateReportScheduleRecipientsArgs {
   recipientsToAdd?: InputMaybe<Array<Scalars['UUID']['input']>>;
@@ -2242,7 +2421,7 @@ export enum IAsyncReportName {
   /** @deprecated Не используется */
   SchoolUsersActivity = 'SCHOOL_USERS_ACTIVITY',
   SchoolUsersMonitoringByRegions = 'SCHOOL_USERS_MONITORING_BY_REGIONS',
-  TaskSkills = 'TASK_SKILLS',
+  TaskSkills = 'TASK_SKILLS'
 }
 
 export interface IAsyncReportNameModel {
@@ -2275,7 +2454,7 @@ export enum IAsyncReportParamType {
   Stages = 'STAGES',
   String = 'STRING',
   Subjects = 'SUBJECTS',
-  Timestamp = 'TIMESTAMP',
+  Timestamp = 'TIMESTAMP'
 }
 
 export interface IAsyncReportQueries {
@@ -2297,55 +2476,68 @@ export interface IAsyncReportQueries {
   getNewAsyncReportSchedule: IAsyncReportSchedule;
 }
 
+
 export interface IAsyncReportQueriesGetAsyncReportArgs {
   reportId: Scalars['Int']['input'];
 }
+
 
 export interface IAsyncReportQueriesGetAsyncReportItemArgs {
   reportId: Scalars['Int']['input'];
 }
 
+
 export interface IAsyncReportQueriesGetAsyncReportMailingStatusArgs {
   reportId: Scalars['Int']['input'];
 }
+
 
 export interface IAsyncReportQueriesGetAsyncReportMailingStatusesArgs {
   reportId: Scalars['Int']['input'];
 }
 
+
 export interface IAsyncReportQueriesGetAsyncReportNamesArgs {
   asyncReportGroup?: InputMaybe<IAsyncReportGroup>;
 }
+
 
 export interface IAsyncReportQueriesGetAsyncReportParamsArgs {
   reportName: IAsyncReportName;
 }
 
+
 export interface IAsyncReportQueriesGetAsyncReportScheduleArgs {
   reportScheduleId: Scalars['Int']['input'];
 }
+
 
 export interface IAsyncReportQueriesGetAsyncReportScheduleHistoryArgs {
   reportScheduleId: Scalars['Int']['input'];
 }
 
+
 export interface IAsyncReportQueriesGetAsyncReportScheduleStatusArgs {
   reportId: Scalars['Int']['input'];
 }
+
 
 export interface IAsyncReportQueriesGetAsyncReportScheduleStatusesArgs {
   reportId: Scalars['Int']['input'];
 }
 
+
 export interface IAsyncReportQueriesGetAsyncReportSchedulesArgs {
   reportType?: InputMaybe<IAsyncReportName>;
 }
+
 
 export interface IAsyncReportQueriesGetAsyncReportsArgs {
   asyncReportGroup?: InputMaybe<IAsyncReportGroup>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportType?: InputMaybe<IAsyncReportName>;
 }
+
 
 export interface IAsyncReportQueriesGetNewAsyncReportScheduleArgs {
   reportName: IAsyncReportName;
@@ -2384,7 +2576,7 @@ export enum IAsyncReportScheduleState {
   Active = 'ACTIVE',
   Archived = 'ARCHIVED',
   Closed = 'CLOSED',
-  Paused = 'PAUSED',
+  Paused = 'PAUSED'
 }
 
 export interface IAsyncReportScheduleStatusByUser {
@@ -2399,7 +2591,7 @@ export enum IAsyncReportScheduleStatusByUserEnum {
   New = 'NEW',
   Sent = 'SENT',
   StatusMonitoringDisabled = 'STATUS_MONITORING_DISABLED',
-  Warning = 'WARNING',
+  Warning = 'WARNING'
 }
 
 export enum IAsyncReportScheduleStatusEnum {
@@ -2408,7 +2600,7 @@ export enum IAsyncReportScheduleStatusEnum {
   New = 'NEW',
   StatusMonitoringDisabled = 'STATUS_MONITORING_DISABLED',
   Success = 'SUCCESS',
-  Warning = 'WARNING',
+  Warning = 'WARNING'
 }
 
 export enum IAsyncReportStatus {
@@ -2416,11 +2608,11 @@ export enum IAsyncReportStatus {
   Complete = 'COMPLETE',
   Error = 'ERROR',
   Waiting = 'WAITING',
-  Working = 'WORKING',
+  Working = 'WORKING'
 }
 
 export enum IAsyncReportType {
-  SchoolUsersActivity = 'SCHOOL_USERS_ACTIVITY',
+  SchoolUsersActivity = 'SCHOOL_USERS_ACTIVITY'
 }
 
 export interface IAsyncTask {
@@ -2442,7 +2634,7 @@ export enum IAsyncTaskStatus {
   Error = 'ERROR',
   Processing = 'PROCESSING',
   Queued = 'QUEUED',
-  Success = 'SUCCESS',
+  Success = 'SUCCESS'
 }
 
 export interface IAsyncTasksStatusCount {
@@ -2471,7 +2663,7 @@ export enum IAttemptCountingFormulaEnum {
   Average = 'AVERAGE',
   Last = 'LAST',
   Max = 'MAX',
-  Min = 'MIN',
+  Min = 'MIN'
 }
 
 export interface IAttemptWithChecks {
@@ -2493,6 +2685,7 @@ export interface IAttendanceAndAchievementQueries {
   __typename?: 'AttendanceAndAchievementQueries';
   getScheduleEventsVisitJournalInfo: IScheduleEventsVisitJournalInfoResponse;
 }
+
 
 export interface IAttendanceAndAchievementQueriesGetScheduleEventsVisitJournalInfoArgs {
   childUserId?: InputMaybe<Scalars['ID']['input']>;
@@ -2556,19 +2749,23 @@ export interface IAttestationPeriodMarkMutations {
   setStudentStageSubjectStudyPeriodMark: IStudentInSubgroup;
 }
 
+
 export interface IAttestationPeriodMarkMutationsAttachExternalWorkFileArgs {
   externalWorkId: Scalars['ID']['input'];
   fileInput: IFileInput;
 }
+
 
 export interface IAttestationPeriodMarkMutationsChangeExternalWorkNameArgs {
   externalWorkId: Scalars['ID']['input'];
   externalWorkName: Scalars['String']['input'];
 }
 
+
 export interface IAttestationPeriodMarkMutationsCreateExternalWorkArgs {
   externalWorkInput: IExternalWorkInput;
 }
+
 
 export interface IAttestationPeriodMarkMutationsCreateExternalWorkForClassSubjectArgs {
   attestationPeriodId: Scalars['ID']['input'];
@@ -2577,14 +2774,17 @@ export interface IAttestationPeriodMarkMutationsCreateExternalWorkForClassSubjec
   name: Scalars['String']['input'];
 }
 
+
 export interface IAttestationPeriodMarkMutationsCreateExternalWorkV2Args {
   externalWorkV2Input: IExternalWorkV2Input;
 }
+
 
 export interface IAttestationPeriodMarkMutationsRecalculateAndUpdateAcademicPerformanceOfStageSubjectGroupStudentsArgs {
   attestationPeriodId: Scalars['ID']['input'];
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IAttestationPeriodMarkMutationsRecalculateAndUpdateAcademicPerformanceOfStudentBySubjectArgs {
   attestationPeriodId: Scalars['ID']['input'];
@@ -2592,19 +2792,23 @@ export interface IAttestationPeriodMarkMutationsRecalculateAndUpdateAcademicPerf
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface IAttestationPeriodMarkMutationsRemoveExternalWorkArgs {
   externalWorkId: Scalars['ID']['input'];
 }
 
+
 export interface IAttestationPeriodMarkMutationsRemoveExternalWorkFileArgs {
   fileId: Scalars['ID']['input'];
 }
+
 
 export interface IAttestationPeriodMarkMutationsSetExternalWorkMarkArgs {
   externalWorkId: Scalars['ID']['input'];
   markId?: InputMaybe<Scalars['ID']['input']>;
   percentageMark?: InputMaybe<Scalars['Float']['input']>;
 }
+
 
 export interface IAttestationPeriodMarkMutationsSetStudentStageSubjectStudyPeriodMarkArgs {
   attestationPeriodId: Scalars['ID']['input'];
@@ -2622,13 +2826,16 @@ export interface IAttestationPeriodMarkQueries {
   getStageSubjectGroupInfo: IStageSubjectGroupInfoForMarks;
 }
 
+
 export interface IAttestationPeriodMarkQueriesGetAttestationPeriodMarksArgs {
   attestationPeriodMarksRequestInput?: InputMaybe<IAttestationPeriodMarksRequestInput>;
 }
 
+
 export interface IAttestationPeriodMarkQueriesGetAttestationPeriodStudentMarksArgs {
   attestationPeriodMarksRequestInput?: InputMaybe<IAttestationPeriodMarksRequestInput>;
 }
+
 
 export interface IAttestationPeriodMarkQueriesGetStageSubjectGroupInfoArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
@@ -2664,17 +2871,21 @@ export interface IAttestationPeriodMutations {
   deleteAttestationPeriodSet?: Maybe<Scalars['Boolean']['output']>;
 }
 
+
 export interface IAttestationPeriodMutationsChangeAttestationPeriodSetArgs {
   attestationPeriodSet: IAttestationPeriodSetInputModel;
 }
+
 
 export interface IAttestationPeriodMutationsChangeStageSubjectGroupAttestationArgs {
   stageSubjectGroupAttestation: Array<IStageSubjectGroupAttestationInputModel>;
 }
 
+
 export interface IAttestationPeriodMutationsCreateAttestationPeriodSetArgs {
   attestationPeriodSet: IAttestationPeriodSetInputModel;
 }
+
 
 export interface IAttestationPeriodMutationsDeleteAttestationPeriodSetArgs {
   attestationPeriodSetId: Scalars['ID']['input'];
@@ -2688,18 +2899,22 @@ export interface IAttestationPeriodQueries {
   getSubjectsByStage: Array<ISubject>;
 }
 
+
 export interface IAttestationPeriodQueriesGetAttestationPeriodSetsArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IAttestationPeriodQueriesGetCurrentAcademicYearAttestationArgs {
   childUserId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IAttestationPeriodQueriesGetStageSubjectGroupAttestationsArgs {
   academicYearId: Scalars['ID']['input'];
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface IAttestationPeriodQueriesGetSubjectsByStageArgs {
   academicYearId: Scalars['ID']['input'];
@@ -2711,7 +2926,7 @@ export enum IAttestationPeriodResponseCode {
   Error = 'ERROR',
   Ok = 'OK',
   StageGroupNotFound = 'STAGE_GROUP_NOT_FOUND',
-  StudyPeriodsNotFound = 'STUDY_PERIODS_NOT_FOUND',
+  StudyPeriodsNotFound = 'STUDY_PERIODS_NOT_FOUND'
 }
 
 export interface IAttestationPeriodSetFinalMarks {
@@ -2770,7 +2985,7 @@ export interface IAttestationPeriodStatisticsMark {
 export enum IAttestationTypeModel {
   ByAttestationPeriods = 'BY_ATTESTATION_PERIODS',
   ByModules = 'BY_MODULES',
-  ByStudyPeriods = 'BY_STUDY_PERIODS',
+  ByStudyPeriods = 'BY_STUDY_PERIODS'
 }
 
 export interface IAuditMessage {
@@ -2798,7 +3013,7 @@ export enum IAuditOperationAction {
   Create = 'CREATE',
   Delete = 'DELETE',
   Read = 'READ',
-  Update = 'UPDATE',
+  Update = 'UPDATE'
 }
 
 export interface IAuditOperationType {
@@ -2936,7 +3151,7 @@ export interface IAvatarGroup {
 export enum IAvatarGroupEnum {
   Discoveries = 'DISCOVERIES',
   Inventions = 'INVENTIONS',
-  People = 'PEOPLE',
+  People = 'PEOPLE'
 }
 
 export interface IAvatarInput {
@@ -2955,18 +3170,18 @@ export interface IAvatarKind {
 export enum IAvatarKindEnum {
   HighKind = 'HIGH_KIND',
   LowKind = 'LOW_KIND',
-  MidKind = 'MID_KIND',
+  MidKind = 'MID_KIND'
 }
 
 export enum IAvatarTaskTypeEnum {
   All = 'ALL',
   NotCheck = 'NOT_CHECK',
-  OnlyCheck = 'ONLY_CHECK',
+  OnlyCheck = 'ONLY_CHECK'
 }
 
 export enum IAvatarTypeEnum {
   ForFree = 'FOR_FREE',
-  Paid = 'PAID',
+  Paid = 'PAID'
 }
 
 export interface IAverageLogtime {
@@ -3086,33 +3301,40 @@ export interface IAwardMutations {
   editEquipmentAward: IAward;
 }
 
+
 export interface IAwardMutationsArchiveAwardArgs {
   awardId: Scalars['ID']['input'];
 }
+
 
 export interface IAwardMutationsCopyBadgeAwardArgs {
   awardId: Scalars['ID']['input'];
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IAwardMutationsCreateBadgeAwardArgs {
   badgeAwardInputModel: IBadgeAwardInput;
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IAwardMutationsCreateEquipmentAwardArgs {
   createAward?: InputMaybe<IAwardInputModel>;
 }
 
+
 export interface IAwardMutationsDeleteEquipmentAwardArgs {
   awardId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IAwardMutationsEditBadgeAwardArgs {
   awardId: Scalars['ID']['input'];
   badgeAwardInputModel: IBadgeAwardInput;
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IAwardMutationsEditEquipmentAwardArgs {
   editAward?: InputMaybe<IAwardInputModel>;
@@ -3133,17 +3355,21 @@ export interface IAwardQueries {
   getUserAwardHistoryByAwardIdCount: Scalars['Int']['output'];
 }
 
+
 export interface IAwardQueriesGetAwardByIdArgs {
   awardId: Scalars['ID']['input'];
 }
+
 
 export interface IAwardQueriesGetAwardInfoForModuleArgs {
   moduleId: Scalars['ID']['input'];
 }
 
+
 export interface IAwardQueriesGetAwardInfoWithModuleInfoArgs {
   awardId: Scalars['ID']['input'];
 }
+
 
 export interface IAwardQueriesGetAwardsArgs {
   assignmentTypeId?: InputMaybe<Scalars['Int']['input']>;
@@ -3154,12 +3380,14 @@ export interface IAwardQueriesGetAwardsArgs {
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
 
+
 export interface IAwardQueriesGetAwardsCountArgs {
   assignmentTypeId?: InputMaybe<Scalars['Int']['input']>;
   awardName?: InputMaybe<Scalars['String']['input']>;
   badgeKindTypeId?: InputMaybe<Scalars['Int']['input']>;
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IAwardQueriesGetAwardsV2Args {
   assignmentTypeId?: InputMaybe<Scalars['Int']['input']>;
@@ -3170,6 +3398,7 @@ export interface IAwardQueriesGetAwardsV2Args {
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
 
+
 export interface IAwardQueriesGetUserAwardHistoryByAwardIdArgs {
   awardId: Scalars['ID']['input'];
   login?: InputMaybe<Scalars['String']['input']>;
@@ -3177,6 +3406,7 @@ export interface IAwardQueriesGetUserAwardHistoryByAwardIdArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   sortingFields: Array<ISortingField>;
 }
+
 
 export interface IAwardQueriesGetUserAwardHistoryByAwardIdCountArgs {
   awardId: Scalars['ID']['input'];
@@ -3186,7 +3416,7 @@ export interface IAwardQueriesGetUserAwardHistoryByAwardIdCountArgs {
 
 export enum IAwardTypeEnum {
   Badge = 'BADGE',
-  Equipment = 'EQUIPMENT',
+  Equipment = 'EQUIPMENT'
 }
 
 export interface IAwardV2 {
@@ -3319,7 +3549,7 @@ export interface IBannerContentInput {
 export enum IBannerContentRolesEnum {
   All = 'ALL',
   Parent = 'PARENT',
-  Student = 'STUDENT',
+  Student = 'STUDENT'
 }
 
 export interface IBannerContentStory {
@@ -3419,17 +3649,20 @@ export interface IBigChallengeMutations {
   declineBigChallengeTrialV2?: Maybe<Scalars['ID']['output']>;
 }
 
+
 export interface IBigChallengeMutationsAcceptBigChallengeTrialV2Args {
   bigChallengeId: Scalars['ID']['input'];
   stageId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IBigChallengeMutationsAcceptBigChallengeV2Args {
   bigChallengeId: Scalars['ID']['input'];
   stageId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IBigChallengeMutationsDeclineBigChallengeTrialV2Args {
   bigChallengeId: Scalars['ID']['input'];
@@ -3442,7 +3675,7 @@ export enum IBigChallengePeriod {
   Summer = 'SUMMER',
   SummerEve = 'SUMMER_EVE',
   Trial = 'TRIAL',
-  WinterChange = 'WINTER_CHANGE',
+  WinterChange = 'WINTER_CHANGE'
 }
 
 export interface IBigChallengeQuery {
@@ -3452,13 +3685,16 @@ export interface IBigChallengeQuery {
   recommendedBigChallenges?: Maybe<Array<Maybe<IBigChallengeV3>>>;
 }
 
+
 export interface IBigChallengeQueryBigChallengesV2Args {
   stageId: Scalars['ID']['input'];
 }
 
+
 export interface IBigChallengeQueryIsEligibleToChangeBigChallengeArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IBigChallengeQueryRecommendedBigChallengesArgs {
   maxCount?: InputMaybe<Scalars['Int']['input']>;
@@ -3497,10 +3733,12 @@ export interface IBigChallengeWithStudentProgressQueryV3 {
   lastActiveBigChallengeInfoWithProgressV2?: Maybe<IBigChallengeWithStudentProgressV3>;
 }
 
+
 export interface IBigChallengeWithStudentProgressQueryV3ActiveBigChallengeInfoWithProgressV3Args {
   stageId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IBigChallengeWithStudentProgressQueryV3BigChallengeInfoWithProgressV3Args {
   bigChallengeId: Scalars['ID']['input'];
@@ -3508,14 +3746,17 @@ export interface IBigChallengeWithStudentProgressQueryV3BigChallengeInfoWithProg
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IBigChallengeWithStudentProgressQueryV3CurrentBigChallengeProgressForStudentArgs {
   bigChallengeId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IBigChallengeWithStudentProgressQueryV3CurrentBigChallengeStateForStudentArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IBigChallengeWithStudentProgressQueryV3LastActiveBigChallengeInfoWithProgressV2Args {
   studentId: Scalars['UUID']['input'];
@@ -3557,7 +3798,7 @@ export enum IBookTypeEnum {
   MethodologicalGuide = 'METHODOLOGICAL_GUIDE',
   Program = 'PROGRAM',
   Textbook = 'TEXTBOOK',
-  Workbook = 'WORKBOOK',
+  Workbook = 'WORKBOOK'
 }
 
 export interface IBookingAttemptStatistic {
@@ -3613,7 +3854,7 @@ export enum IBookingStatusEnum {
   VerifiableCancelledBooking = 'VERIFIABLE_CANCELLED_BOOKING',
   VerifiableWasAbsent = 'VERIFIABLE_WAS_ABSENT',
   VerifierCancelledBooking = 'VERIFIER_CANCELLED_BOOKING',
-  VerifierWasAbsent = 'VERIFIER_WAS_ABSENT',
+  VerifierWasAbsent = 'VERIFIER_WAS_ABSENT'
 }
 
 export interface IBookmarkStatistics {
@@ -3668,7 +3909,7 @@ export interface IBtcAccessTagInputModel {
 
 export enum IBtcAccessTagLevelModel {
   GroupLevel = 'GROUP_LEVEL',
-  TagLevel = 'TAG_LEVEL',
+  TagLevel = 'TAG_LEVEL'
 }
 
 export interface IBtcAccessTagModel {
@@ -3697,19 +3938,19 @@ export interface IBtcAccessTagToUserModel {
 
 export enum IBtcAccessTagsEntityTypeModel {
   Course = 'COURSE',
-  Trajectory = 'TRAJECTORY',
+  Trajectory = 'TRAJECTORY'
 }
 
 export enum IBtcAccessTagsTypeModel {
   Dzo = 'DZO',
   External = 'EXTERNAL',
-  Internal = 'INTERNAL',
+  Internal = 'INTERNAL'
 }
 
 export enum IBtcAssignCourseRefreshScope {
   Completed = 'COMPLETED',
   New = 'NEW',
-  Progress = 'PROGRESS',
+  Progress = 'PROGRESS'
 }
 
 export interface IBtcCertificateTemplateToStudyModel {
@@ -3855,18 +4096,22 @@ export interface IBtcCourseMutations {
   saveTrajectory: IBtcTrajectoryModel;
 }
 
+
 export interface IBtcCourseMutationsAssignCourseToStudentsArgs {
   studyAssignment: IBtcStudyAssignmentInputModel;
 }
+
 
 export interface IBtcCourseMutationsAssignTrajectoryToStudentsArgs {
   studyAssignment: IBtcStudyAssignmentInputModel;
 }
 
+
 export interface IBtcCourseMutationsChangeCourseStatusArgs {
   courseId: Scalars['ID']['input'];
   status: IBtcStudyStatus;
 }
+
 
 export interface IBtcCourseMutationsChangePlanDatesAssignCourseArgs {
   courseId: Scalars['ID']['input'];
@@ -3875,12 +4120,14 @@ export interface IBtcCourseMutationsChangePlanDatesAssignCourseArgs {
   studentIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IBtcCourseMutationsChangePlanDatesAssignCourseByStudentIdsAndCourseIdArgs {
   courseId: Scalars['String']['input'];
   planEndDate: Scalars['Date']['input'];
   planStartDate: Scalars['Date']['input'];
   studentIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IBtcCourseMutationsChangePlanDatesAssignTrajectoryArgs {
   planEndDate: Scalars['Date']['input'];
@@ -3889,10 +4136,12 @@ export interface IBtcCourseMutationsChangePlanDatesAssignTrajectoryArgs {
   trajectoryId: Scalars['ID']['input'];
 }
 
+
 export interface IBtcCourseMutationsChangePulseEventStatusArgs {
   filter: IPulseEventFilterInputModel;
   statusMapping: Array<IMatchPulseEventStatusInputModel>;
 }
+
 
 export interface IBtcCourseMutationsChangeTaskStatusArgs {
   courseId: Scalars['ID']['input'];
@@ -3901,25 +4150,30 @@ export interface IBtcCourseMutationsChangeTaskStatusArgs {
   taskStatus: ITaskStatusEnum;
 }
 
+
 export interface IBtcCourseMutationsChangeTaskStatusByStudentIdAndTaskIdArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
   taskStatus: ITaskStatusEnum;
 }
 
+
 export interface IBtcCourseMutationsChangeTaskStatusByStudentTaskIdArgs {
   studentTaskId: Scalars['ID']['input'];
   taskStatus: ITaskStatusEnum;
 }
 
+
 export interface IBtcCourseMutationsCheckUserAccessToCourseArgs {
   courseId: Scalars['ID']['input'];
 }
+
 
 export interface IBtcCourseMutationsRefreshAssignCourseArgs {
   courseId: Scalars['ID']['input'];
   mode: Array<IBtcAssignCourseRefreshScope>;
 }
+
 
 export interface IBtcCourseMutationsRefreshAssignCourseByStudentIdsArgs {
   courseId: Scalars['ID']['input'];
@@ -3927,10 +4181,12 @@ export interface IBtcCourseMutationsRefreshAssignCourseByStudentIdsArgs {
   studentIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IBtcCourseMutationsSaveCourseArgs {
   certificateTemplate?: InputMaybe<ICertificateTemplateInputModel>;
   course?: InputMaybe<IBtcCourseInputModel>;
 }
+
 
 export interface IBtcCourseMutationsSaveTrajectoryArgs {
   trajectory?: InputMaybe<IBtcTrajectoryInputModel>;
@@ -3960,72 +4216,88 @@ export interface IBtcCourseQueries {
   getTrajectoryById: IBtcTrajectoryModel;
 }
 
+
 export interface IBtcCourseQueriesCountCourseAssignmentsArgs {
   filter: IBtcStudentCourseFilterInputModel;
 }
+
 
 export interface IBtcCourseQueriesCountCoursesByFilterArgs {
   filter: IBtcCourseFilterInputModel;
 }
 
+
 export interface IBtcCourseQueriesCountPulseEventsArgs {
   filter?: InputMaybe<IPulseEventFilterInputModel>;
 }
+
 
 export interface IBtcCourseQueriesCountTrajectoriesByFilterArgs {
   filter: IBtcTrajectoryFilterInputModel;
 }
 
+
 export interface IBtcCourseQueriesCountTrajectoryAssignmentsArgs {
   filter: IBtcStudentTrajectoryFilterInputModel;
 }
+
 
 export interface IBtcCourseQueriesFindCourseAssignmentsArgs {
   filter: IBtcStudentCourseFilterInputModel;
   page: IPagingInput;
 }
 
+
 export interface IBtcCourseQueriesFindCoursesByFilterArgs {
   filter: IBtcCourseFilterInputModel;
   page: IPagingInput;
 }
+
 
 export interface IBtcCourseQueriesFindPulseEventsArgs {
   filter: IPulseEventFilterInputModel;
   page: IPagingInput;
 }
 
+
 export interface IBtcCourseQueriesFindTrajectoriesByFilterArgs {
   filter: IBtcTrajectoryFilterInputModel;
   page: IPagingInput;
 }
+
 
 export interface IBtcCourseQueriesFindTrajectoryAssignmentsArgs {
   filter: IBtcStudentTrajectoryFilterInputModel;
   page: IPagingInput;
 }
 
+
 export interface IBtcCourseQueriesGetAvailableCoursesArgs {
   page: IPagingInput;
 }
+
 
 export interface IBtcCourseQueriesGetCourseByIdArgs {
   courseId: Scalars['ID']['input'];
 }
 
+
 export interface IBtcCourseQueriesGetMyCourseByCourseIdArgs {
   courseId: Scalars['ID']['input'];
 }
 
+
 export interface IBtcCourseQueriesGetMyTrajectoryByTrajectoryIdArgs {
   trajectoryId: Scalars['ID']['input'];
 }
+
 
 export interface IBtcCourseQueriesGetStudyPlanDatesArgs {
   assignPlanEndDate?: InputMaybe<Scalars['Date']['input']>;
   assignPlanStartDate?: InputMaybe<Scalars['Date']['input']>;
   studyItemId: Scalars['ID']['input'];
 }
+
 
 export interface IBtcCourseQueriesGetTrajectoryByIdArgs {
   trajectoryId: Scalars['ID']['input'];
@@ -4034,7 +4306,7 @@ export interface IBtcCourseQueriesGetTrajectoryByIdArgs {
 export enum IBtcDeadlineType {
   Calculate = 'CALCULATE',
   Duration = 'DURATION',
-  PlanDates = 'PLAN_DATES',
+  PlanDates = 'PLAN_DATES'
 }
 
 export interface IBtcExternalTeacherInputModel {
@@ -4230,7 +4502,7 @@ export interface IBtcStudyAssignmentInputModel {
 export enum IBtcStudyAssignmentMode {
   FullRewrite = 'FULL_REWRITE',
   Rewrite = 'REWRITE',
-  Skip = 'SKIP',
+  Skip = 'SKIP'
 }
 
 export interface IBtcStudyDeadlineInputModel {
@@ -4267,7 +4539,7 @@ export interface IBtcStudyInfoModel {
 export enum IBtcStudyStatus {
   Draft = 'DRAFT',
   Inactive = 'INACTIVE',
-  Published = 'PUBLISHED',
+  Published = 'PUBLISHED'
 }
 
 export interface IBtcTagInputModel {
@@ -4309,7 +4581,7 @@ export enum IBtcTagsEntityTypeModel {
   Goal = 'GOAL',
   Subject = 'SUBJECT',
   Task = 'TASK',
-  TrajectoryTemplate = 'TRAJECTORY_TEMPLATE',
+  TrajectoryTemplate = 'TRAJECTORY_TEMPLATE'
 }
 
 export interface IBtcTaskStatusModel {
@@ -4443,7 +4715,7 @@ export enum IBullyingComplaintTypeEnum {
   Other = 'OTHER',
   ParentsProblems = 'PARENTS_PROBLEMS',
   ProfessionChoice = 'PROFESSION_CHOICE',
-  StudiesProblems = 'STUDIES_PROBLEMS',
+  StudiesProblems = 'STUDIES_PROBLEMS'
 }
 
 export interface IBusinessAdmin {
@@ -4691,11 +4963,13 @@ export interface IBusinessAdminMutations {
   updateUserSecondFactorAuth: Scalars['Boolean']['output'];
 }
 
+
 export interface IBusinessAdminMutationsS21CoinsGroupTransactionArgs {
   comment?: InputMaybe<Scalars['String']['input']>;
   logins: Array<Scalars['String']['input']>;
   transactionAmount: Scalars['Int']['input'];
 }
+
 
 export interface IBusinessAdminMutationsS21CoinsGroupTransactionByFilterArgs {
   coalitionId?: InputMaybe<Scalars['ID']['input']>;
@@ -4707,6 +4981,7 @@ export interface IBusinessAdminMutationsS21CoinsGroupTransactionByFilterArgs {
   transactionAmount: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminMutationsS21CoinsGroupTransactionByFilterV2Args {
   coalitionId?: InputMaybe<Scalars['ID']['input']>;
   comment?: InputMaybe<Scalars['String']['input']>;
@@ -4717,17 +4992,20 @@ export interface IBusinessAdminMutationsS21CoinsGroupTransactionByFilterV2Args {
   transactionAmount: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminMutationsS21CoinsGroupTransactionV2Args {
   comment?: InputMaybe<Scalars['String']['input']>;
   logins: Array<Scalars['String']['input']>;
   transactionAmount: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminMutationsS21MassAddAwardToUsersArgs {
   awardId: Scalars['ID']['input'];
   comment?: InputMaybe<Scalars['String']['input']>;
   logins: Array<Scalars['String']['input']>;
 }
+
 
 export interface IBusinessAdminMutationsS21MassAddAwardToUsersByFilterArgs {
   awardId: Scalars['ID']['input'];
@@ -4739,10 +5017,12 @@ export interface IBusinessAdminMutationsS21MassAddAwardToUsersByFilterArgs {
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsActivateBusinessAdminRoleArgs {
   schoolId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsActivateParentRoleArgs {
   childrenIds: Array<Scalars['UUID']['input']>;
@@ -4750,11 +5030,13 @@ export interface IBusinessAdminMutationsActivateParentRoleArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsActivateStudentRoleArgs {
   schoolId: Scalars['ID']['input'];
   stageGroupId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsActivateTeacherRoleArgs {
   schoolId: Scalars['ID']['input'];
@@ -4762,23 +5044,28 @@ export interface IBusinessAdminMutationsActivateTeacherRoleArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsAddExternalTeachersToStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
   userIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsAddLessonArgs {
   lessonInput: IAddLessonInput;
 }
+
 
 export interface IBusinessAdminMutationsAddLessonsArgs {
   lessonInput: Array<IAddLessonInput>;
 }
 
+
 export interface IBusinessAdminMutationsAddStageGroupPsychologistEmailArgs {
   email: Scalars['String']['input'];
   stageGroupIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminMutationsAddStudyStepSubjectLearningActivitiesArgs {
   learningActivitySetElementIds: Array<Scalars['ID']['input']>;
@@ -4786,15 +5073,18 @@ export interface IBusinessAdminMutationsAddStudyStepSubjectLearningActivitiesArg
   subjectIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsAddSubjectLearningActivityArgs {
   learningActivityId: Scalars['ID']['input'];
   schoolId: Scalars['UUID']['input'];
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsAddUsersToUserGroupsArgs {
   request: IManageUserGroupsInput;
 }
+
 
 export interface IBusinessAdminMutationsApproveDeadlineShiftRequestArgs {
   daysToShift: Scalars['Int']['input'];
@@ -4802,9 +5092,11 @@ export interface IBusinessAdminMutationsApproveDeadlineShiftRequestArgs {
   shiftTs?: InputMaybe<Scalars['DateTime']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsArchiveAwardArgs {
   awardId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsAssignBtcAccessTagsToEntityArgs {
   allTagIdsToAssign?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -4812,23 +5104,28 @@ export interface IBusinessAdminMutationsAssignBtcAccessTagsToEntityArgs {
   entityType: IBtcAccessTagsEntityTypeModel;
 }
 
+
 export interface IBusinessAdminMutationsAssignBtcAccessTagsToUserArgs {
   tagIds?: InputMaybe<Array<Scalars['ID']['input']>>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsBlockUsersOfStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsBlockUsersOfStageSubjectGroupArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsChangeClassPlanArgs {
   frames: Array<IClassPlanFrameInput>;
   planId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsChangeClassPlanWithCheckingArgs {
   frames: Array<IClassPlanFrameInput>;
@@ -4836,20 +5133,24 @@ export interface IBusinessAdminMutationsChangeClassPlanWithCheckingArgs {
   planId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsChangeClassroomInFutureLessonsArgs {
   newClassroomId?: InputMaybe<Scalars['ID']['input']>;
   oldClassroomId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsChangeClusterStateArgs {
   clusterId: Scalars['Int']['input'];
   isActive: Scalars['Boolean']['input'];
 }
 
+
 export interface IBusinessAdminMutationsChangeCoalitionMemberPointsArgs {
   changeCoalitionMemberPoints: Array<IChangeCoalitionMemberPointsInput>;
   coalitionId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsChangeCoalitionMemberPointsByFilterArgs {
   amount: Scalars['Int']['input'];
@@ -4861,21 +5162,25 @@ export interface IBusinessAdminMutationsChangeCoalitionMemberPointsByFilterArgs 
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsChangeCoalitionMemberPointsByLoginsArgs {
   amount: Scalars['Int']['input'];
   comment?: InputMaybe<Scalars['String']['input']>;
   logins: Array<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsChangeCoalitionPointsArgs {
   changeCoalitionPoints: Array<IChangeCoalitionPointsInput>;
   tournamentId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsChangeLessonArgs {
   lessonId: Scalars['ID']['input'];
   lessonInput: ILessonInput;
 }
+
 
 export interface IBusinessAdminMutationsChangeStagePlanArgs {
   frames: Array<IStagePlanFrameInput>;
@@ -4883,22 +5188,27 @@ export interface IBusinessAdminMutationsChangeStagePlanArgs {
   status: IPlanStatusEnum;
 }
 
+
 export interface IBusinessAdminMutationsCheckAutoAwardsArgs {
   inputs: Array<ICheckAutoAwardsEventInput>;
 }
 
+
 export interface IBusinessAdminMutationsCloseTournamentArgs {
   tournamentId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsCopyAndActivatePersonalPlansArgs {
   studentId: Scalars['String']['input'];
   trajectorySlug: Scalars['String']['input'];
 }
 
+
 export interface IBusinessAdminMutationsCopyBadgeAwardArgs {
   awardId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsCopyBasePlaylistArgs {
   basePlaylistId: Scalars['ID']['input'];
@@ -4907,6 +5217,7 @@ export interface IBusinessAdminMutationsCopyBasePlaylistArgs {
   studentInSubgroupIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsCopyClassPlanArgs {
   classPlanId: Scalars['ID']['input'];
   classSubjectIds: Array<Scalars['ID']['input']>;
@@ -4914,9 +5225,11 @@ export interface IBusinessAdminMutationsCopyClassPlanArgs {
   studentInSubgroupIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsCopyModuleArgs {
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsCopyStructureToNewYearArgs {
   allStageGroups: Scalars['Boolean']['input'];
@@ -4928,13 +5241,16 @@ export interface IBusinessAdminMutationsCopyStructureToNewYearArgs {
   stageGroupList?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface IBusinessAdminMutationsCreateAvatarArgs {
   avatarInput: IAvatarInput;
 }
 
+
 export interface IBusinessAdminMutationsCreateBadgeAwardArgs {
   badgeInput: IBadgeAwardInput;
 }
+
 
 export interface IBusinessAdminMutationsCreateBuildingArgs {
   address: Scalars['String']['input'];
@@ -4942,20 +5258,24 @@ export interface IBusinessAdminMutationsCreateBuildingArgs {
   name: Scalars['String']['input'];
 }
 
+
 export interface IBusinessAdminMutationsCreateClassPlanArgs {
   classSubjectId: Scalars['ID']['input'];
   frames: Array<IClassPlanFrameInput>;
   status?: InputMaybe<IPlanStatusEnum>;
 }
 
+
 export interface IBusinessAdminMutationsCreateClassRoomArgs {
   buildingID: Scalars['ID']['input'];
   classRoom: IClassRoomInputModel;
 }
 
+
 export interface IBusinessAdminMutationsCreateClassSubjectGroupsArgs {
   inputModels: Array<IClassSubjectBaseInput>;
 }
+
 
 export interface IBusinessAdminMutationsCreateDeadlineArgs {
   deadline: IDeadlineInput;
@@ -4963,9 +5283,11 @@ export interface IBusinessAdminMutationsCreateDeadlineArgs {
   evaluationRules: Array<IEvaluationRuleGroupInput>;
 }
 
+
 export interface IBusinessAdminMutationsCreateExamArgs {
   exam: IExamInput;
 }
+
 
 export interface IBusinessAdminMutationsCreateManualTimeTableDraftArgs {
   academicYearId: Scalars['ID']['input'];
@@ -4974,32 +5296,39 @@ export interface IBusinessAdminMutationsCreateManualTimeTableDraftArgs {
   stageGroupIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsCreateOrUpdateS21ClusterArgs {
   classroomInputModel: IClassRoomInputModel;
   planMeta: Scalars['String']['input'];
 }
 
+
 export interface IBusinessAdminMutationsCreatePeriodLessonPlansArgs {
   periodInput: IPeriodLessonPlanInput;
 }
+
 
 export interface IBusinessAdminMutationsCreateRatingConfigurationArgs {
   ratingConfiguration: IRatingConfigurationInput;
 }
 
+
 export interface IBusinessAdminMutationsCreateSchoolMarkTypeGroupArgs {
   schoolMarkTypeGroup: ISchoolMarkTypeGroupInput;
 }
 
+
 export interface IBusinessAdminMutationsCreateSchoolMarkTypeGroupConfigurationArgs {
   schoolMarkTypeGroupConfiguration: ISchoolMarkTypeGroupConfigurationInput;
 }
+
 
 export interface IBusinessAdminMutationsCreateStageGroupWithAllStageSubjectGroupsArgs {
   academicYearId: Scalars['ID']['input'];
   stageGroup: IStageGroupInput;
   teacherId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsCreateStagePlanArgs {
   frames: Array<IStagePlanFrameInput>;
@@ -5009,57 +5338,70 @@ export interface IBusinessAdminMutationsCreateStagePlanArgs {
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsCreateTimetableDraftLessonsArgs {
   lessonDrafts: Array<IStageGroupTimetableDraftInput>;
   timetableDraftId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsCreateUniversitiesWithDomainsArgs {
   universityInfoInputModel: IUniversityInfoInputModel;
 }
+
 
 export interface IBusinessAdminMutationsCreateUserInvitesArgs {
   userDraftInvites: Array<IUserDraftInvite>;
 }
 
+
 export interface IBusinessAdminMutationsDeactivateClassRoomArgs {
   classRoomId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsDeactivateUserDraftArgs {
   email: Scalars['String']['input'];
   userDraftId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteBuildingArgs {
   buildingID: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsDeleteBusinessAdminRoleArgs {
   schoolId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteClusterDraftArgs {
   clusterId: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteDeadlineArgs {
   deadlineId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsDeleteExternalTeachersFromStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
   userIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsDeleteGameCoalitionArgs {
   gameCoalitionId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteGameTournamentArgs {
   gameTournamentId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsDeleteGitlabProjectsArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
@@ -5069,9 +5411,11 @@ export interface IBusinessAdminMutationsDeleteGitlabProjectsArgs {
   taskId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsDeleteGitlabProjectsByExternalSystemProjectIdsArgs {
   projectIds: Array<Scalars['Int']['input']>;
 }
+
 
 export interface IBusinessAdminMutationsDeleteGitlabProjectsV2Args {
   schoolId: Scalars['UUID']['input'];
@@ -5081,6 +5425,7 @@ export interface IBusinessAdminMutationsDeleteGitlabProjectsV2Args {
   taskId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsDeleteGitlabProjectsV3Args {
   goalId?: InputMaybe<Scalars['Int']['input']>;
   schoolId: Scalars['UUID']['input'];
@@ -5089,41 +5434,50 @@ export interface IBusinessAdminMutationsDeleteGitlabProjectsV3Args {
   studentState?: InputMaybe<IStudentStateEnum>;
 }
 
+
 export interface IBusinessAdminMutationsDeleteLearningActivitySetArgs {
   learningActivitySetId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteLearningActivitySetElementArgs {
   learningActivitySetElementId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsDeleteLessonArgs {
   deleteAllRepeatAtSameDayOfWeek: Scalars['Boolean']['input'];
   lessonId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteParentRoleArgs {
   schoolId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeletePeriodLessonPlanArgs {
   periodLessonPlanId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeletePlatfProjectSolutionsArgs {
   studentAnswerIds: Array<Scalars['Int']['input']>;
 }
+
 
 export interface IBusinessAdminMutationsDeleteSchoolMarkTypeGroupArgs {
   schoolId: Scalars['UUID']['input'];
   schoolMarkTypeGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteSchoolMarkTypeGroupConfigurationArgs {
   schoolId: Scalars['UUID']['input'];
   schoolMarkTypeGroupConfigurationId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsDeleteStudentByMobilePhoneOrEmailOrUtmSourceArgs {
   email?: InputMaybe<Scalars['String']['input']>;
@@ -5131,18 +5485,22 @@ export interface IBusinessAdminMutationsDeleteStudentByMobilePhoneOrEmailOrUtmSo
   utmSource?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsDeleteStudentGitlabIntensiveProjectsArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsDeleteStudentRoleArgs {
   schoolId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteStudyStepSubjectLearningActivityArgs {
   studyStepSubjectLearningActivityId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsDeleteSubjectLearningActivityArgs {
   learningActivityId: Scalars['ID']['input'];
@@ -5150,32 +5508,39 @@ export interface IBusinessAdminMutationsDeleteSubjectLearningActivityArgs {
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteTimetableDraftArgs {
   timetableDraftId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsDeleteTimetableDraftLessonsArgs {
   lessonDraftIds: Array<Scalars['ID']['input']>;
   timetableDraftId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDeleteUserInviteArgs {
   userDraftId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsDropLocalCourseGoalConditionsToGlobalArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsEditAvatarArgs {
   avatarId: Scalars['ID']['input'];
   avatarInput: IAvatarInput;
 }
 
+
 export interface IBusinessAdminMutationsEditBadgeAwardArgs {
   awardId: Scalars['ID']['input'];
   badgeAwardInput: IBadgeAwardInput;
 }
+
 
 export interface IBusinessAdminMutationsEditBuildingArgs {
   address: Scalars['String']['input'];
@@ -5185,40 +5550,49 @@ export interface IBusinessAdminMutationsEditBuildingArgs {
   newClassrooms: Array<IClassRoomInput>;
 }
 
+
 export interface IBusinessAdminMutationsEditExperienceLevelRangeArgs {
   expLevelId: Scalars['ID']['input'];
   rangeInputModel?: InputMaybe<IExperienceLevelRangeInput>;
 }
 
+
 export interface IBusinessAdminMutationsExpelStudentArgs {
   student: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsExpelStudentsArgs {
   students: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsFormTeamsForLocalCourseGoalArgs {
   localCourseGoalId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsFormTeamsForStageSubjectGroupPlanGoalArgs {
   stageSubjectGroupPlanGoalId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsFreezeStudentArgs {
   student: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsFreezeStudentsArgs {
   students: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IBusinessAdminMutationsGenerateInviteCodesArgs {
   comment?: InputMaybe<Scalars['String']['input']>;
   numberOfCodes: Scalars['ID']['input'];
   utmId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsGenerateScheduleArgs {
   academicYearId: Scalars['ID']['input'];
@@ -5230,18 +5604,22 @@ export interface IBusinessAdminMutationsGenerateScheduleArgs {
   stageGroupIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsGraduateStudentsArgs {
   graduateStudents: Array<Scalars['ID']['input']>;
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsInsertNewStudentArgs {
   studentWhiteListInputModel: IStudentWhiteListInputModel;
 }
 
+
 export interface IBusinessAdminMutationsInsertNewStudentInWhitelistArgs {
   studentWhiteListInputModel: IStudentWhiteListInputModel;
 }
+
 
 export interface IBusinessAdminMutationsIssuedWelcomePackArgs {
   organisationName: Scalars['String']['input'];
@@ -5249,14 +5627,17 @@ export interface IBusinessAdminMutationsIssuedWelcomePackArgs {
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsManualExamFinishArgs {
   examEventId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsMarkTimeTableDraftAsViewedArgs {
   timetableDraftId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsMassTransferAsyncArgs {
   copyStageSubjectGroups: Scalars['Boolean']['input'];
@@ -5267,16 +5648,19 @@ export interface IBusinessAdminMutationsMassTransferAsyncArgs {
   stageGroupsToTransfer: Array<ITransferInput>;
 }
 
+
 export interface IBusinessAdminMutationsModifyLessonsArgs {
   deletedLessons?: InputMaybe<Array<Scalars['ID']['input']>>;
   editedLessons?: InputMaybe<Array<ILessonInput>>;
   newLessons?: InputMaybe<Array<ILessonInput>>;
 }
 
+
 export interface IBusinessAdminMutationsMoveToAnotherCoalitionArgs {
   newCoalitionId: Scalars['Int']['input'];
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsReadByObjectArgs {
   objectId: Scalars['String']['input'];
@@ -5284,33 +5668,41 @@ export interface IBusinessAdminMutationsReadByObjectArgs {
   typeIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsReadNotificationArgs {
   notificationId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsReinstateStudentArgs {
   reinstateStudent: IReinstateStudentInput;
 }
 
+
 export interface IBusinessAdminMutationsReinstateStudentsArgs {
   reinstateStudents: Array<IReinstateStudentInput>;
 }
+
 
 export interface IBusinessAdminMutationsRejectDeadlineShiftRequestArgs {
   deadlineShiftRequestId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsRemoveClassSubjectGroupsArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminMutationsRemoveStageGroupPsychologistEmailArgs {
   email: Scalars['String']['input'];
 }
 
+
 export interface IBusinessAdminMutationsRemoveUsersFromUserGroupsArgs {
   request: IManageUserGroupsInput;
 }
+
 
 export interface IBusinessAdminMutationsRenameS21ClusterArgs {
   clusterId: Scalars['Int']['input'];
@@ -5318,30 +5710,37 @@ export interface IBusinessAdminMutationsRenameS21ClusterArgs {
   shortName: Scalars['String']['input'];
 }
 
+
 export interface IBusinessAdminMutationsResetIssuedStatusForWelcomePackArgs {
   comment: Scalars['String']['input'];
   welcomePackId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsRetryS21ClassPlanSavingWithCurrentVersionArgs {
   stageSubjectGroupPlanId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsRevertS21ClassPlanToLastSuccessVersionArgs {
   stageSubjectGroupPlanId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsSaveAndUpdateBtcAccessTagsArgs {
   btcAccessTags: Array<IBtcAccessTagInputModel>;
 }
+
 
 export interface IBusinessAdminMutationsSaveBtcAccessTagsArgs {
   btcAccessTags: Array<IBtcAccessTagInputModel>;
 }
 
+
 export interface IBusinessAdminMutationsSaveBtcStudentInfoArgs {
   studentsInfo: Array<IBtcStudentsInfoInputModel>;
 }
+
 
 export interface IBusinessAdminMutationsSaveBuildingArgs {
   address: Scalars['String']['input'];
@@ -5349,13 +5748,16 @@ export interface IBusinessAdminMutationsSaveBuildingArgs {
   name: Scalars['String']['input'];
 }
 
+
 export interface IBusinessAdminMutationsSaveClassPlanProjectsArgs {
   classPlan: IS21ClassPlanInput;
 }
 
+
 export interface IBusinessAdminMutationsSaveClassSubjectGroupArgs {
   classSubject: IClassSubjectInput;
 }
+
 
 export interface IBusinessAdminMutationsSaveClassSubjectGroupsArgs {
   classSubject: Array<IClassSubjectInput>;
@@ -5363,71 +5765,87 @@ export interface IBusinessAdminMutationsSaveClassSubjectGroupsArgs {
   notDistributedStudents?: InputMaybe<Array<Scalars['UUID']['input']>>;
 }
 
+
 export interface IBusinessAdminMutationsSaveExternalTeacherArgs {
   isEnabled: Scalars['Boolean']['input'];
   stageGroupIdsToSave: Array<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsSaveGameCoalitionArgs {
   gameCoalition: IGameCoalitionInput;
 }
+
 
 export interface IBusinessAdminMutationsSaveGameCoalitionV2Args {
   gameCoalition: IGameCoalitionInputV2;
 }
 
+
 export interface IBusinessAdminMutationsSaveGameCoalitionV3Args {
   gameCoalition: IGameCoalitionInputV3;
 }
+
 
 export interface IBusinessAdminMutationsSaveGameTournamentArgs {
   gameTournament: IGameTournamentInput;
 }
 
+
 export interface IBusinessAdminMutationsSaveLearningActivitySetArgs {
   learningActivitySetInput: ILearningActivitySetInput;
 }
+
 
 export interface IBusinessAdminMutationsSaveModuleAttemptsSettingsArgs {
   goalId: Scalars['ID']['input'];
   moduleAttemptSettings: IModuleAttemptsSettingsInput;
 }
 
+
 export interface IBusinessAdminMutationsSavePrivateFeedbackArgs {
   feedbacks: Array<IPrivateFeedbackInput>;
   filledChecklistId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsSaveS21ClassSubjectGroupArgs {
   classSubject: IClassSubjectInput;
   startDate: Scalars['DateTime']['input'];
 }
 
+
 export interface IBusinessAdminMutationsSaveS21GlobalSchoolViewsArgs {
   s21SchoolViews: Array<IS21SchoolViewSettingsInput>;
 }
+
 
 export interface IBusinessAdminMutationsSaveS21SchoolViewsArgs {
   s21SchoolViews: Array<IS21SchoolViewSettingsInput>;
 }
 
+
 export interface IBusinessAdminMutationsSaveSchoolArgs {
   schoolUpdate: ISchoolUpdateInput;
 }
+
 
 export interface IBusinessAdminMutationsSaveSchoolLearningActivityWeightsArgs {
   learningActivities: Array<ILearningActivityInput>;
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsSaveSchoolMarkTypeGroupArgs {
   schoolMarkTypeGroup: ISchoolMarkTypeGroupInput;
 }
 
+
 export interface IBusinessAdminMutationsSaveSchoolMarkTypeGroupConfigurationArgs {
   schoolMarkTypeGroupConfiguration: ISchoolMarkTypeGroupConfigurationInput;
 }
+
 
 export interface IBusinessAdminMutationsSaveStageGroupArgs {
   formMaster?: InputMaybe<Scalars['ID']['input']>;
@@ -5438,6 +5856,7 @@ export interface IBusinessAdminMutationsSaveStageGroupArgs {
   stageSubjectGroupIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface IBusinessAdminMutationsSaveStageGroupBtcArgs {
   formMaster?: InputMaybe<Scalars['ID']['input']>;
   learningType?: InputMaybe<ILearningTypeEnum>;
@@ -5447,43 +5866,52 @@ export interface IBusinessAdminMutationsSaveStageGroupBtcArgs {
   studentsInfo?: InputMaybe<Array<IBtcStudentsInfoInputModel>>;
 }
 
+
 export interface IBusinessAdminMutationsSaveStageGroupHelpEmailArgs {
   email?: InputMaybe<Scalars['String']['input']>;
   enabled: Scalars['Boolean']['input'];
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsSaveStageGroupsArgs {
   academicYearId: Scalars['ID']['input'];
   stageGroups: Array<IStageGroupInput>;
 }
+
 
 export interface IBusinessAdminMutationsSaveStudyPeriodSetArgs {
   academicYearId: Scalars['ID']['input'];
   updatedStudyPeriodSet: IStudyPeriodSetInput;
 }
 
+
 export interface IBusinessAdminMutationsSaveStudyPeriodSetsArgs {
   academicYearId: Scalars['ID']['input'];
   updatedStudyPeriodSets?: InputMaybe<Array<IStudyPeriodSetInput>>;
 }
 
+
 export interface IBusinessAdminMutationsSaveStudyProgramArgs {
   studyProgram: IStudyProgramInput;
 }
 
+
 export interface IBusinessAdminMutationsSaveSubjectsForBtcArgs {
   subjects: Array<ISubjectInput>;
 }
+
 
 export interface IBusinessAdminMutationsSaveSubjectsForOrganizationArgs {
   orgUnitId: Scalars['String']['input'];
   subjects: Array<ISubjectInput>;
 }
 
+
 export interface IBusinessAdminMutationsSaveTaskAdditionalAttributesArgs {
   additionalAttributes: IAdditionalAttributesInput;
 }
+
 
 export interface IBusinessAdminMutationsSaveTimeSlotSetsArgs {
   deletedTimeSlotSets?: InputMaybe<Array<ITimeSlotSetInput>>;
@@ -5491,62 +5919,76 @@ export interface IBusinessAdminMutationsSaveTimeSlotSetsArgs {
   newTimeSlotSets?: InputMaybe<Array<ITimeSlotSetInput>>;
 }
 
+
 export interface IBusinessAdminMutationsSaveTimetableDraftV2Args {
   lessonDraftVersion: ILessonDraftVersion;
   timetableDraftChanges: Array<ITimetableDraftChangeInput>;
   timetableDraftId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsSaveUserArgs {
   user: IUserInput;
 }
+
 
 export interface IBusinessAdminMutationsSaveUserDraftArgs {
   userDraftInvite: IUserDraftInvite;
 }
 
+
 export interface IBusinessAdminMutationsSaveUserWithUserDraftBusinessCodeArgs {
   businessCode: Scalars['String']['input'];
 }
 
+
 export interface IBusinessAdminMutationsSendInviteAgainAndUpdateUserDraftArgs {
   email: Scalars['String']['input'];
 }
+
 
 export interface IBusinessAdminMutationsSetClassPlanStatusArgs {
   planId: Scalars['ID']['input'];
   status: IPlanStatusEnum;
 }
 
+
 export interface IBusinessAdminMutationsSetExpTaskTypePowerArgs {
   expTaskTypeId: Scalars['ID']['input'];
   power: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminMutationsSetMandatoryDataFilledArgs {
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsSetUserLocaleArgs {
   locale: Scalars['String']['input'];
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsShiftDeadlinesArgs {
   shiftDeadlines: Array<IShiftDeadline>;
 }
+
 
 export interface IBusinessAdminMutationsShiftSingleDeadlineArgs {
   shiftDeadline: IShiftDeadline;
 }
 
+
 export interface IBusinessAdminMutationsStageGroupFromArchiveArgs {
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsStageGroupToArchiveArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsSubstituteAndDeleteTeacherRoleArgs {
   schoolId: Scalars['ID']['input'];
@@ -5554,9 +5996,11 @@ export interface IBusinessAdminMutationsSubstituteAndDeleteTeacherRoleArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsUnfreezeStudentsArgs {
   students: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IBusinessAdminMutationsUpdateAllowedStatusByMobilePhoneOrEmailOrUtmSourceArgs {
   allowed: Scalars['Boolean']['input'];
@@ -5566,6 +6010,7 @@ export interface IBusinessAdminMutationsUpdateAllowedStatusByMobilePhoneOrEmailO
   utmSource?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminMutationsUpdateBuildingArgs {
   address: Scalars['String']['input'];
   buildingID: Scalars['ID']['input'];
@@ -5574,20 +6019,24 @@ export interface IBusinessAdminMutationsUpdateBuildingArgs {
   newClassrooms: Array<IClassRoomInputModel>;
 }
 
+
 export interface IBusinessAdminMutationsUpdateCertificateTemplateForStudentArgs {
   issuedId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsUpdateClassRoomArgs {
   buildingID: Scalars['ID']['input'];
   classRoom: IClassRoomInputModel;
 }
 
+
 export interface IBusinessAdminMutationsUpdateCountInfoArgs {
   countInfo: ICountInfoInput;
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminMutationsUpdateDeadlineArgs {
   deadline: IDeadlineInput;
@@ -5596,36 +6045,44 @@ export interface IBusinessAdminMutationsUpdateDeadlineArgs {
   evaluationRules: Array<IEvaluationRuleGroupInput>;
 }
 
+
 export interface IBusinessAdminMutationsUpdateExamArgs {
   exam: IExamInput;
   examId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsUpdateGlobalPlanGoalPointsArgs {
   goalPoints: Array<IGoalPointInput>;
 }
+
 
 export interface IBusinessAdminMutationsUpdateInviteCodeStatusArgs {
   codeIds: Array<Scalars['ID']['input']>;
   status: IInviteCodeStatus;
 }
 
+
 export interface IBusinessAdminMutationsUpdateIsTwoFactorForUtmSourceArgs {
   isTwoFactor: Scalars['Boolean']['input'];
   utmId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsUpdatePeriodLessonPlanArgs {
   periodInput: IPeriodLessonPlanInput;
 }
+
 
 export interface IBusinessAdminMutationsUpdatePeriodLessonPlanByIdArgs {
   periodLessonPlanId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsUpdatePeriodLessonPlansByIdsArgs {
   periodLessonPlanIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminMutationsUpdateStageGroupsForTimeSlotSetArgs {
   academicYearId: Scalars['ID']['input'];
@@ -5633,27 +6090,33 @@ export interface IBusinessAdminMutationsUpdateStageGroupsForTimeSlotSetArgs {
   timeSlotSetId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsUpdateStudentWhitelistArgs {
   studentWhiteListInputModel: IStudentWhiteListInputModel;
 }
+
 
 export interface IBusinessAdminMutationsUpdateTimetableDraftArgs {
   lessonDrafts: Array<ILessonDraft>;
   timetableDraftId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsUpdateTimetableDraftLessonsArgs {
   lessonDrafts: Array<IStageGroupTimetableDraftInput>;
   timetableDraftId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminMutationsUpdateUniversityWithDomainsArgs {
   universityInfoInputModel: IUniversityInfoInputModel;
 }
 
+
 export interface IBusinessAdminMutationsUpdateUserInviteArgs {
   userDraftInvite: IUserDraftInvite;
 }
+
 
 export interface IBusinessAdminMutationsUpdateUserSecondFactorAuthArgs {
   smsAction?: InputMaybe<IUserSecondFactorAuthSmsAction>;
@@ -6020,30 +6483,37 @@ export interface IBusinessAdminQueries {
   validateUserInvitePhone: IUserDraftOperationsResult;
 }
 
+
 export interface IBusinessAdminQueriesCheckGitlabProjectIdsExistenceArgs {
   projectIds: Array<Scalars['Int']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesCheckGoalsContainTasksArgs {
   goalIds: Array<InputMaybe<Scalars['ID']['input']>>;
 }
 
+
 export interface IBusinessAdminQueriesCheckHowToDeleteClassroomArgs {
   classroomId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesCheckIfCanDeleteClassroomArgs {
   classroomId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesCheckIfCanDeleteStageArgs {
   stageId: Scalars['ID']['input'];
   studyPeriodSetId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesCheckIfCanDeleteStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesCheckIfCanDeleteStudyPeriodsArgs {
   lastStudyPeriod: Scalars['Boolean']['input'];
@@ -6051,42 +6521,52 @@ export interface IBusinessAdminQueriesCheckIfCanDeleteStudyPeriodsArgs {
   studyPeriodSetId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesCheckIfCanDeleteTimeSlotArgs {
   timeSlotId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesCheckIfCanDeleteTimeSlotSetArgs {
   timeSlotSetId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesCheckS21ClassPlanPeriodsRelocatedToPastArgs {
   classPlan: IS21ClassPlanInput;
 }
+
 
 export interface IBusinessAdminQueriesCountAllExternalTeachersArgs {
   btcExternalTeacherInputModel: IBtcExternalTeacherInputModel;
 }
 
+
 export interface IBusinessAdminQueriesCountAllInviteCodesArgs {
   filter: IInviteCodeFilterInputModel;
 }
 
+
 export interface IBusinessAdminQueriesCountAllUniversitiesArgs {
   universityInfoFilter: IUniversityInfoFilterModel;
 }
+
 
 export interface IBusinessAdminQueriesCountExternalTeachersByStageGroupIdArgs {
   btcExternalTeacherInputModel: IBtcExternalTeacherInputModel;
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesCountInviteCodesReportBtcArgs {
   filter: IInviteCodeFilterInputModel;
 }
 
+
 export interface IBusinessAdminQueriesCountWelcomePackReportsArgs {
   welcomePackFilter: IWelcomePackFilterInputModel;
 }
+
 
 export interface IBusinessAdminQueriesDownloadModulesProgressBySubjectAndStageExcelArgs {
   currentRole: Scalars['String']['input'];
@@ -6095,9 +6575,11 @@ export interface IBusinessAdminQueriesDownloadModulesProgressBySubjectAndStageEx
   startDate: Scalars['DateTime']['input'];
 }
 
+
 export interface IBusinessAdminQueriesDownloadStudentJournalPerformanceExcelArgs {
   studentJournalPerformanceExcelInput: IStudentJournalPerformanceExcelInput;
 }
+
 
 export interface IBusinessAdminQueriesDownloadStudentsAcademicPerformanceByAttestationPeriodExpandedExcelArgs {
   closeModuleDate: Scalars['Date']['input'];
@@ -6109,6 +6591,7 @@ export interface IBusinessAdminQueriesDownloadStudentsAcademicPerformanceByAttes
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesDownloadStudentsAcademicPerformanceExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
@@ -6116,6 +6599,7 @@ export interface IBusinessAdminQueriesDownloadStudentsAcademicPerformanceExcelAr
   stageId: Scalars['Int']['input'];
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface IBusinessAdminQueriesDownloadStudentsAcademicPerformanceExpandedExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -6125,6 +6609,7 @@ export interface IBusinessAdminQueriesDownloadStudentsAcademicPerformanceExpande
   startDate: Scalars['DateTime']['input'];
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesDownloadStudentsMarksResultDetailedExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -6137,6 +6622,7 @@ export interface IBusinessAdminQueriesDownloadStudentsMarksResultDetailedExcelAr
   subjectId: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminQueriesDownloadStudyPeriodMarksExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -6145,6 +6631,7 @@ export interface IBusinessAdminQueriesDownloadStudyPeriodMarksExcelArgs {
   stageId: Scalars['Int']['input'];
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesDownloadTasksOnCheckExcelArgs {
   currentRole: Scalars['String']['input'];
@@ -6158,44 +6645,54 @@ export interface IBusinessAdminQueriesDownloadTasksOnCheckExcelArgs {
   tasksDate: Scalars['DateTime']['input'];
 }
 
+
 export interface IBusinessAdminQueriesDownloadTasksOnCheckForMoreThan7DaysDetailedExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportDateTime: Scalars['String']['input'];
 }
+
 
 export interface IBusinessAdminQueriesExportCertificateForStudentArgs {
   issuedId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesExportExternalSummaryStatisticsReportBtcArgs {
   filter: ISummaryStatisticsFilterInput;
 }
+
 
 export interface IBusinessAdminQueriesExportInternalSummaryStatisticsReportBtcArgs {
   filter: ISummaryStatisticsFilterInput;
 }
 
+
 export interface IBusinessAdminQueriesExportInviteCodesReportBtcArgs {
   filter: IInviteCodeFilterInputModel;
 }
+
 
 export interface IBusinessAdminQueriesExportInviteCodesToTransferArgs {
   filter: IInviteCodeFilterInputModel;
 }
 
+
 export interface IBusinessAdminQueriesExportStudentUniversityEmailsArgs {
   universityEmailFilter: IUniversityEmailFilterInputModel;
 }
+
 
 export interface IBusinessAdminQueriesExportWelcomePackReportsArgs {
   welcomePackFilter: IWelcomePackFilterInputModel;
 }
 
+
 export interface IBusinessAdminQueriesFindAllStageSubjectGroupsOfSchoolArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesFindGitlabProjectsArgs {
   paging: IPagingInput;
@@ -6206,6 +6703,7 @@ export interface IBusinessAdminQueriesFindGitlabProjectsArgs {
   taskId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesFindGitlabProjectsV2Args {
   paging: IPagingInput;
   schoolId: Scalars['UUID']['input'];
@@ -6214,6 +6712,7 @@ export interface IBusinessAdminQueriesFindGitlabProjectsV2Args {
   studentState?: InputMaybe<IStudentStateEnum>;
   taskId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesFindGitlabProjectsV3Args {
   goalId?: InputMaybe<Scalars['Int']['input']>;
@@ -6224,6 +6723,7 @@ export interface IBusinessAdminQueriesFindGitlabProjectsV3Args {
   studentState?: InputMaybe<IStudentStateEnum>;
 }
 
+
 export interface IBusinessAdminQueriesFindPlatfProjectSolutionsArgs {
   goalId?: InputMaybe<Scalars['Int']['input']>;
   paging: IPagingInput;
@@ -6233,42 +6733,52 @@ export interface IBusinessAdminQueriesFindPlatfProjectSolutionsArgs {
   studentState?: InputMaybe<IStudentStateEnum>;
 }
 
+
 export interface IBusinessAdminQueriesFindSchoolsByRegionsArgs {
   regionIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
+
 
 export interface IBusinessAdminQueriesFindStageGroupsByGoalIdsFromStageSubjectGroupPlanArgs {
   goalIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesFindStageSubjectGroupPlanByGoalIdsArgs {
   goalIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetAcademicYearsArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetActivityEventFeedbackArgs {
   activityEventId: Scalars['ID']['input'];
   page: IPagingInput;
 }
 
+
 export interface IBusinessAdminQueriesGetActivityEventFeedbackCountArgs {
   activityEventId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetAllAccessTagsByUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetAllBtcAccessTagsArgs {
   filter: IBtcAccessTagFilterInputModel;
 }
 
+
 export interface IBusinessAdminQueriesGetAllExternalTeachersArgs {
   btcExternalTeacherInputModel: IBtcExternalTeacherInputModel;
 }
+
 
 export interface IBusinessAdminQueriesGetAllInStudentWhiteListArgs {
   createDateFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6276,33 +6786,41 @@ export interface IBusinessAdminQueriesGetAllInStudentWhiteListArgs {
   paging?: InputMaybe<IPagingInput>;
 }
 
+
 export interface IBusinessAdminQueriesGetAllInviteCodesArgs {
   filter: IInviteCodeFilterInputModel;
 }
+
 
 export interface IBusinessAdminQueriesGetAllSafeSchoolArgs {
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetAllUniversitiesInfoArgs {
   universityInfoFilter: IUniversityInfoFilterModel;
 }
+
 
 export interface IBusinessAdminQueriesGetAllUtmSourcesArgs {
   filter: IUtmSourceFilterInputModel;
 }
 
+
 export interface IBusinessAdminQueriesGetArchiveStageGroupsArgs {
   stageGroupIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetAvatarByUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetAwardByIdArgs {
   awardId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetAwardsArgs {
   assignmentTypeId?: InputMaybe<Scalars['Int']['input']>;
@@ -6313,6 +6831,7 @@ export interface IBusinessAdminQueriesGetAwardsArgs {
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
 
+
 export interface IBusinessAdminQueriesGetAwardsCountArgs {
   assignmentTypeId?: InputMaybe<Scalars['Int']['input']>;
   awardName?: InputMaybe<Scalars['String']['input']>;
@@ -6320,13 +6839,16 @@ export interface IBusinessAdminQueriesGetAwardsCountArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetBtcStudentsInfoForMyClassesArgs {
   studentIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetBadgesPublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetCalendarEventsCountArgs {
   after?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6338,13 +6860,16 @@ export interface IBusinessAdminQueriesGetCalendarEventsCountArgs {
   statuses?: InputMaybe<Array<InputMaybe<IParticipantEventStatus>>>;
 }
 
+
 export interface IBusinessAdminQueriesGetCertificateForStudentsStageGroupsArgs {
   stageGroupIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetClassRoomByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetClassSubjectPlansByAcademicYearIdArgs {
   academicYearId: Scalars['ID']['input'];
@@ -6354,9 +6879,11 @@ export interface IBusinessAdminQueriesGetClassSubjectPlansByAcademicYearIdArgs {
   filterSubjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetClassSubjectsByAcademicYearIdArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetClassSubjectsByClassNameArgs {
   className?: InputMaybe<Scalars['String']['input']>;
@@ -6364,9 +6891,11 @@ export interface IBusinessAdminQueriesGetClassSubjectsByClassNameArgs {
   offset: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetClassSubjectsByIdsArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetClassSubjectsBySubjectIdAndStageIdArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
@@ -6374,22 +6903,27 @@ export interface IBusinessAdminQueriesGetClassSubjectsBySubjectIdAndStageIdArgs 
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetClassSubjectsExtendedInfoArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetClassroomByIdArgs {
   classroomId: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetClusterPlanStudentsByClusterIdArgs {
   clusterId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetClustersSummaryArgs {
   clusterState: IClusterState;
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
+
 
 export interface IBusinessAdminQueriesGetCoalitionMemberInfoModelsArgs {
   coalitionId: Scalars['Int']['input'];
@@ -6398,14 +6932,17 @@ export interface IBusinessAdminQueriesGetCoalitionMemberInfoModelsArgs {
   sortingFields?: InputMaybe<Array<ISortingField>>;
 }
 
+
 export interface IBusinessAdminQueriesGetCoalitionsByActivityIdArgs {
   activityEventId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetCoalitionsBySchoolIdAndStageIdArgs {
   schoolId: Scalars['UUID']['input'];
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetCoursesArgs {
   courseType?: InputMaybe<ICourseType>;
@@ -6416,17 +6953,21 @@ export interface IBusinessAdminQueriesGetCoursesArgs {
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
 }
 
+
 export interface IBusinessAdminQueriesGetCurrentStudentCountByExamIdArgs {
   examId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetDeadlineArgs {
   deadlineId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetDeadlineShiftRequestArgs {
   shiftRequestId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetDeadlineShiftRequestsArgs {
   createdFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6438,9 +6979,11 @@ export interface IBusinessAdminQueriesGetDeadlineShiftRequestsArgs {
   status?: InputMaybe<IDeadlineShiftRequestStatus>;
 }
 
+
 export interface IBusinessAdminQueriesGetDeadlineStageGroupsArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetDeadlinesArgs {
   createdFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6454,6 +6997,7 @@ export interface IBusinessAdminQueriesGetDeadlinesArgs {
   stageGroupId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetDeadlinesCountArgs {
   createdFrom?: InputMaybe<Scalars['DateTime']['input']>;
   createdTo?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6463,6 +7007,7 @@ export interface IBusinessAdminQueriesGetDeadlinesCountArgs {
   isPersonal?: InputMaybe<Scalars['Boolean']['input']>;
   stageGroupId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetDeadlinesForStudentsArgs {
   createdFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6477,6 +7022,7 @@ export interface IBusinessAdminQueriesGetDeadlinesForStudentsArgs {
   studentLogin?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetDeadlinesForStudentsCountArgs {
   createdFrom?: InputMaybe<Scalars['DateTime']['input']>;
   createdTo?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6488,9 +7034,11 @@ export interface IBusinessAdminQueriesGetDeadlinesForStudentsCountArgs {
   studentLogin?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetEmailbyUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetEventsReportArgs {
   eventCodes: Array<Scalars['String']['input']>;
@@ -6500,24 +7048,29 @@ export interface IBusinessAdminQueriesGetEventsReportArgs {
   to: Scalars['DateTime']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetExamArgs {
   examId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetExamModulesArgs {
   page: IPagingInput;
   textInput?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetExamStudentsArgs {
   examId: Scalars['ID']['input'];
   page: IPagingInput;
 }
 
+
 export interface IBusinessAdminQueriesGetExamsArgs {
   page: IPagingInput;
   sortingField?: InputMaybe<ISortingField>;
 }
+
 
 export interface IBusinessAdminQueriesGetExamsByFilterArgs {
   paging: IPagingInput;
@@ -6525,45 +7078,55 @@ export interface IBusinessAdminQueriesGetExamsByFilterArgs {
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
 
+
 export interface IBusinessAdminQueriesGetExamsByFilterCountArgs {
   params: IExamEventsSearchParametersInput;
 }
+
 
 export interface IBusinessAdminQueriesGetExperienceHistoryDateArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetExperiencePublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetExternalSummaryStatisticsReportBtcArgs {
   filter: ISummaryStatisticsFilterInput;
 }
+
 
 export interface IBusinessAdminQueriesGetExternalTeachersByStageGroupIdArgs {
   btcExternalTeacherInputModel: IBtcExternalTeacherInputModel;
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetFeedbackStatisticsAverageScoreArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetFormMasterStageGroupsArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetFunctionalRolesArgs {
   request: Array<ISchoolFunctionalRoleInput>;
 }
+
 
 export interface IBusinessAdminQueriesGetFunctionalRolesBtcArgs {
   isExternalTeacher?: InputMaybe<Scalars['Boolean']['input']>;
   request: Array<ISchoolFunctionalRoleInput>;
 }
+
 
 export interface IBusinessAdminQueriesGetGoalsByDatePeriodAndStageSubjectGroupArgs {
   endDate?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6571,31 +7134,38 @@ export interface IBusinessAdminQueriesGetGoalsByDatePeriodAndStageSubjectGroupAr
   startDate?: InputMaybe<Scalars['DateTime']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetGoalsByStageAndStageSubjectGroupIdsArgs {
   stageId?: InputMaybe<Scalars['Int']['input']>;
   stageSubjectGroupIds: Array<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetInternalSummaryStatisticsReportBtcArgs {
   filter: ISummaryStatisticsFilterInput;
 }
+
 
 export interface IBusinessAdminQueriesGetInviteCodesAuthorByUtmIdArgs {
   utmId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetInviteCodesReportBtcArgs {
   filter: IInviteCodeFilterInputModel;
 }
+
 
 export interface IBusinessAdminQueriesGetIsExternalTeacherFlagArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetLastGivingsArgs {
   pagingInput: IPagingInput;
   userFilterInput: IUserFilterInput;
 }
+
 
 export interface IBusinessAdminQueriesGetLastGivingsV2Args {
   pagingInput: IPagingInput;
@@ -6603,31 +7173,38 @@ export interface IBusinessAdminQueriesGetLastGivingsV2Args {
   userFilterInput: IUserFilterInput;
 }
 
+
 export interface IBusinessAdminQueriesGetLastGivingsV3Args {
   pagingInput: IPagingInput;
   sortingFields?: InputMaybe<Array<ISortingField>>;
   userFilterInput: IUserFilterInput;
 }
 
+
 export interface IBusinessAdminQueriesGetLastMassTransferTaskArgs {
   sourceAcademicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetLearningActivitiesBySchoolArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetLearningActivitiesBySchoolSubjectsArgs {
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetLessonArgs {
   lessonId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetLessonPlanByIdV2Args {
   lessonPlanId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetLessonsTransferResultArgs {
   changeAllRepetitionsAtSameDayOfWeek: Scalars['Boolean']['input'];
@@ -6637,14 +7214,17 @@ export interface IBusinessAdminQueriesGetLessonsTransferResultArgs {
   repeatType: ICreateLessonRepeat;
 }
 
+
 export interface IBusinessAdminQueriesGetLocalMulticampusSettingAndAllStagesAndStageSubjectGroupsArgs {
   idForFilter?: InputMaybe<Scalars['ID']['input']>;
   isStage?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetModuleAttemptsSettingsArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetModulesProgressBySubjectAndStageReportArgs {
   currentRole: Scalars['String']['input'];
@@ -6653,14 +7233,17 @@ export interface IBusinessAdminQueriesGetModulesProgressBySubjectAndStageReportA
   startDate: Scalars['DateTime']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetNestedClassSubjectsByStageSubjectGroupIdArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetNotificationsArgs {
   paging?: InputMaybe<IPagingInput>;
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetNotificationsByTypesArgs {
   includeOnlyCurrentYearNotifications?: InputMaybe<Scalars['Boolean']['input']>;
@@ -6669,17 +7252,21 @@ export interface IBusinessAdminQueriesGetNotificationsByTypesArgs {
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetNotificationsCountArgs {
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetP2PLeaderBoardArgs {
   filter: IP2PLeaderBoardInput;
 }
 
+
 export interface IBusinessAdminQueriesGetPeriodLessonPlansWithStatusesArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetPlanModulesForDashboardArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -6688,43 +7275,53 @@ export interface IBusinessAdminQueriesGetPlanModulesForDashboardArgs {
   sorting?: InputMaybe<ISortingField>;
 }
 
+
 export interface IBusinessAdminQueriesGetProjectTeamMembersByAnswerIdArgs {
   studentAnswerId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetRecommendedDurationForModulesArgs {
   classSubjectId: Scalars['ID']['input'];
   goalIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetS21ClassPlanByStageSubjectGroupIdArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetS21StageGroupPlanArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   stagePlanId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSafeSchoolsByIdsArgs {
   ids: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetSaveStudyPeriodSetAsyncTaskByAsyncTaskIdArgs {
   asyncTaskId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSaveStudyPeriodSetAsyncTaskByStudyPeriodSetIdArgs {
   studyPeriodSetId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolArgs {
   schoolId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolGameCoalitionArgs {
   gameCoalitionId: Scalars['Int']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolGameCoalitionMembersArgs {
   gameCoalitionId: Scalars['Int']['input'];
@@ -6734,6 +7331,7 @@ export interface IBusinessAdminQueriesGetSchoolGameCoalitionMembersArgs {
   sortingFields?: InputMaybe<Array<ISortingField>>;
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolGameCoalitionTournamentMembersArgs {
   gameCoalitionId: Scalars['Int']['input'];
   gameTournamentId: Scalars['Int']['input'];
@@ -6742,10 +7340,12 @@ export interface IBusinessAdminQueriesGetSchoolGameCoalitionTournamentMembersArg
   sortingFields: Array<ISortingField>;
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolGameCoalitionsArgs {
   limit: Scalars['Int']['input'];
   offset: Scalars['Int']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolGameCoalitionsCountV2Args {
   nameSearch?: InputMaybe<Scalars['String']['input']>;
@@ -6753,9 +7353,11 @@ export interface IBusinessAdminQueriesGetSchoolGameCoalitionsCountV2Args {
   stageId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolGameCoalitionsNotInTournamentArgs {
   gameTournamentId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolGameCoalitionsV2Args {
   nameSearch?: InputMaybe<Scalars['String']['input']>;
@@ -6765,9 +7367,11 @@ export interface IBusinessAdminQueriesGetSchoolGameCoalitionsV2Args {
   stageId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolGameTournamentArgs {
   gameTournamentId: Scalars['Int']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolGameTournamentsArgs {
   limit: Scalars['Int']['input'];
@@ -6775,17 +7379,20 @@ export interface IBusinessAdminQueriesGetSchoolGameTournamentsArgs {
   sortingFields?: InputMaybe<Array<ISortingField>>;
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolGameTournamentsCountV2Args {
   search?: InputMaybe<Scalars['String']['input']>;
   stageId?: InputMaybe<Scalars['ID']['input']>;
   timeStatus: ITimeStatus;
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolGameTournamentsForTimesArgs {
   sortingFields?: InputMaybe<Array<ISortingField>>;
   timeEnd: Scalars['DateTime']['input'];
   timeStart: Scalars['DateTime']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolGameTournamentsV2Args {
   limit: Scalars['Int']['input'];
@@ -6796,34 +7403,42 @@ export interface IBusinessAdminQueriesGetSchoolGameTournamentsV2Args {
   timeStatus: ITimeStatus;
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolIdByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolLearningActivityWeightsArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolMandatoryFilledDataArgs {
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolMarkTypeGroupConfigurationsArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolMarkTypeGroupsBySchoolArgs {
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolMarksByGovernmentMarkTypeArgs {
   governmentMarkTypeId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolMonitoringArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   schoolMonitoringInput?: InputMaybe<ISchoolMonitoringInput>;
 }
+
 
 export interface IBusinessAdminQueriesGetSchoolsArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -6831,9 +7446,11 @@ export interface IBusinessAdminQueriesGetSchoolsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetSchoolsTagsByRegionsArgs {
   regionIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
 }
+
 
 export interface IBusinessAdminQueriesGetShiftRequestsCountArgs {
   createdFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -6843,37 +7460,45 @@ export interface IBusinessAdminQueriesGetShiftRequestsCountArgs {
   status?: InputMaybe<IDeadlineShiftRequestStatus>;
 }
 
+
 export interface IBusinessAdminQueriesGetSoftSkillTypesArgs {
   isArchive?: InputMaybe<Scalars['Boolean']['input']>;
   sortingFields?: InputMaybe<Array<ISortingField>>;
 }
 
+
 export interface IBusinessAdminQueriesGetSoftSkillsByStudentIdArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStageByIdArgs {
   stageId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStageConfigurationsArgs {
   isSchool21?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetStageGroupArgs {
   filterStageSubjectGroupLearningTypes?: InputMaybe<Array<ILearningTypeEnum>>;
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStageGroupS21PublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStageGroupsArgs {
   academicYearId: Scalars['ID']['input'];
   filterStageSubjectGroupLearningTypes?: InputMaybe<Array<ILearningTypeEnum>>;
   isIntergroup?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetStageGroupsByFilterArgs {
   academicYearId: Scalars['ID']['input'];
@@ -6882,55 +7507,67 @@ export interface IBusinessAdminQueriesGetStageGroupsByFilterArgs {
   stageIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface IBusinessAdminQueriesGetStageGroupsBySchoolAndTeacherArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetStageGroupsByTeacherArgs {
   academicYearId: Scalars['ID']['input'];
   teacherId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStageGroupsByTrajectoryTypeArgs {
   trajectoryTypeIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetStageGroupsByUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStageGroupsS21PublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStageGroupsV2Args {
   academicYearId: Scalars['ID']['input'];
   isIntergroup?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetStageGroupsWithTimeslotSetIdsArgs {
   academicYearId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStagePlansByIdsArgs {
   stagePlansIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetStageSubjectGroupsBySchoolIdAndStageIdArgs {
   schoolId: Scalars['UUID']['input'];
   stageId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStageSubjectGroupsByStageGroupAndStageSubjectsArgs {
   stageGroupId: Scalars['ID']['input'];
   stageSubjectIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetStageSubjectGroupsByStageGroupAndSubjectArgs {
   stageGroupId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStageSubjectGroupsByStageGroupIdAndFilterArgs {
   pagingInput: IPagingInput;
@@ -6938,17 +7575,21 @@ export interface IBusinessAdminQueriesGetStageSubjectGroupsByStageGroupIdAndFilt
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStagesArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStagesBySchoolMarkTypeGroupArgs {
   schoolMarkTypeGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStagesWithNamesArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStudentAcademicPerformanceByAttestationPeriodArgs {
   closeModuleDate: Scalars['Date']['input'];
@@ -6959,6 +7600,7 @@ export interface IBusinessAdminQueriesGetStudentAcademicPerformanceByAttestation
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetStudentAcademicPerformanceByAttestationPeriodExpandedArgs {
   closeModuleDate: Scalars['Date']['input'];
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -6967,6 +7609,7 @@ export interface IBusinessAdminQueriesGetStudentAcademicPerformanceByAttestation
   startDate: Scalars['DateTime']['input'];
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetStudentAccountsArgs {
   birthdayEnd?: InputMaybe<Scalars['Date']['input']>;
@@ -6984,23 +7627,28 @@ export interface IBusinessAdminQueriesGetStudentAccountsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetStudentIdByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStudentJournalPerformanceArgs {
   stageId: Scalars['Int']['input'];
   studyPeriodId: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStudentProjectsByStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStudentStageGroupTransferHistoryArgs {
   studentId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStudentTrafficArgs {
   date: Scalars['Date']['input'];
@@ -7008,21 +7656,26 @@ export interface IBusinessAdminQueriesGetStudentTrafficArgs {
   schoolID: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStudentUniversityEmailsArgs {
   universityEmailFilter: IUniversityEmailFilterInputModel;
 }
+
 
 export interface IBusinessAdminQueriesGetStudentUniversityEmailsCountArgs {
   universityEmailFilter: IUniversityEmailFilterInputModel;
 }
 
+
 export interface IBusinessAdminQueriesGetStudentWhitelistByFilterArgs {
   filter: IStudentWhitelistFilterInputModel;
 }
 
+
 export interface IBusinessAdminQueriesGetStudentWhitelistCountByFilterArgs {
   filter: IStudentWhitelistFilterInputModel;
 }
+
 
 export interface IBusinessAdminQueriesGetStudentsAcademicPerformanceArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -7032,12 +7685,14 @@ export interface IBusinessAdminQueriesGetStudentsAcademicPerformanceArgs {
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetStudentsAcademicPerformanceExpandedArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
   stageId: Scalars['Int']['input'];
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStudentsAcademicPerformanceExpandedV2Args {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -7047,15 +7702,18 @@ export interface IBusinessAdminQueriesGetStudentsAcademicPerformanceExpandedV2Ar
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetStudentsByStageSubjectGroupArgs {
   pagingInput: IPagingInput;
   stageSubjectGroupId: Scalars['ID']['input'];
   studentFullNameSearchString?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetStudentsLevelsByActivityIdArgs {
   activityEventId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStudentsMarksResultDetailedArgs {
   stageGroupId: Scalars['Int']['input'];
@@ -7063,6 +7721,7 @@ export interface IBusinessAdminQueriesGetStudentsMarksResultDetailedArgs {
   studyPeriodId: Scalars['Int']['input'];
   subjectId: Scalars['Int']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStudentsMarksResultDetailedByDatesArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -7074,11 +7733,13 @@ export interface IBusinessAdminQueriesGetStudentsMarksResultDetailedByDatesArgs 
   subjectId: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStudentsMarksSubjectsDetailedArgs {
   stageId: Scalars['Int']['input'];
   studentId: Scalars['UUID']['input'];
   studyPeriodId: Scalars['Int']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStudentsMarksSubjectsDetailedByDatesArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -7088,10 +7749,12 @@ export interface IBusinessAdminQueriesGetStudentsMarksSubjectsDetailedByDatesArg
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStudentsProgressBtcArgs {
   isByPrimary: Scalars['Boolean']['input'];
   studentIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetStudentsWithStageSubjectGroupByFilterArgs {
   pagingInput: IPagingInput;
@@ -7100,9 +7763,11 @@ export interface IBusinessAdminQueriesGetStudentsWithStageSubjectGroupByFilterAr
   studentFullNameSearchString?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetStudyPeriodArgs {
   studyPeriodId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStudyPeriodMarksArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -7112,48 +7777,59 @@ export interface IBusinessAdminQueriesGetStudyPeriodMarksArgs {
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetStudyPeriodSetsArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetStudyPeriodsByStudyPeriodSetArgs {
   studyPeriodSetId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetStudyProgramArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSubjectLearningActivitiesArgs {
   schoolId: Scalars['UUID']['input'];
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSubjectsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetSubjectsByAcademicYearIdArgs {
   academicYearId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSubjectsByOrgUnitIdArgs {
   orgUnitId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSubjectsByStageGroupAntSchoolAndTeacherArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSuitableStageSubjectsForExamArgs {
   academicYearId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetSuitableStagesForExamArgs {
   academicYearId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetSystemNotificationsWithoutCommonArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -7161,9 +7837,11 @@ export interface IBusinessAdminQueriesGetSystemNotificationsWithoutCommonArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetTaskAdditionalAttributesArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetTasksOnCheckArgs {
   currentRole: Scalars['String']['input'];
@@ -7176,14 +7854,17 @@ export interface IBusinessAdminQueriesGetTasksOnCheckArgs {
   tasksDate: Scalars['DateTime']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetTasksOnCheckForMoreThan7DaysDetailedArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetTeacherSchoolMetricsArgs {
   currentRole: Scalars['String']['input'];
   teacherSchoolMetricsInput?: InputMaybe<ISchoolMonitoringInput>;
 }
+
 
 export interface IBusinessAdminQueriesGetTeacherSchoolMetricsExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -7192,6 +7873,7 @@ export interface IBusinessAdminQueriesGetTeacherSchoolMetricsExcelArgs {
   showNullable: Scalars['Boolean']['input'];
   teacherSchoolMetricsInput: ISchoolMonitoringInput;
 }
+
 
 export interface IBusinessAdminQueriesGetTeacherSchoolMetricsExcelForBtcArgs {
   reportDateTime: Scalars['String']['input'];
@@ -7202,10 +7884,12 @@ export interface IBusinessAdminQueriesGetTeacherSchoolMetricsExcelForBtcArgs {
   trajectories?: InputMaybe<Array<Scalars['String']['input']>>;
 }
 
+
 export interface IBusinessAdminQueriesGetTeacherStageGroupsArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetTeacherTimetableArgs {
   academicYearId: Scalars['ID']['input'];
@@ -7214,13 +7898,16 @@ export interface IBusinessAdminQueriesGetTeacherTimetableArgs {
   teacherId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetTeachersBySchoolAndFiltersArgs {
   teacherSearchInput: ITeacherSearchInput;
 }
 
+
 export interface IBusinessAdminQueriesGetTeamSettingsGroupFromLocalCourseGoalArgs {
   localCourseGoalId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetTimetableByDaysArgs {
   academicYearId: Scalars['ID']['input'];
@@ -7228,33 +7915,41 @@ export interface IBusinessAdminQueriesGetTimetableByDaysArgs {
   endDate: Scalars['Date']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetTimetableDraftArgs {
   timetableDraftId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetTimetableDraftSummariesPerSchoolArgs {
   schoolId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetTimetableDraftV2Args {
   timetableDraftId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetTournamentResultReportArgs {
   tournamentId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetUnfinishedTournamentsArgs {
   stageGroupId: Scalars['Int']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetUnfinishedTournamentsByStageSubjectGroupArgs {
   stageSubjectGroupId: Scalars['Int']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetUserArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetUserAwardHistoryByAwardIdArgs {
   awardId: Scalars['ID']['input'];
@@ -7262,10 +7957,12 @@ export interface IBusinessAdminQueriesGetUserAwardHistoryByAwardIdArgs {
   paging: IPagingInput;
 }
 
+
 export interface IBusinessAdminQueriesGetUserAwardHistoryByAwardIdCountArgs {
   awardId: Scalars['ID']['input'];
   login?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetUserAwardHistoryByAwardIdV2Args {
   awardId: Scalars['ID']['input'];
@@ -7273,6 +7970,7 @@ export interface IBusinessAdminQueriesGetUserAwardHistoryByAwardIdV2Args {
   paging: IPagingInput;
   sortingFields: Array<ISortingField>;
 }
+
 
 export interface IBusinessAdminQueriesGetUserCoinsArgs {
   coalitionId?: InputMaybe<Scalars['ID']['input']>;
@@ -7283,6 +7981,7 @@ export interface IBusinessAdminQueriesGetUserCoinsArgs {
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetUserCoinsCountArgs {
   coalitionId?: InputMaybe<Scalars['ID']['input']>;
   experienceLevelId?: InputMaybe<Scalars['ID']['input']>;
@@ -7291,13 +7990,16 @@ export interface IBusinessAdminQueriesGetUserCoinsCountArgs {
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetUserCoinsHistoryArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetUserCredentialsInfoArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetUserDraftsArgs {
   birthdayEnd?: InputMaybe<Scalars['Date']['input']>;
@@ -7310,19 +8012,23 @@ export interface IBusinessAdminQueriesGetUserDraftsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetUserGivingsHistoryByUserIdArgs {
   pagingInput: IPagingInput;
   sortingFields: Array<ISortingField>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetUserIdByLoginArgs {
   login: Scalars['String']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetUserParentsInfoArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetUsersArgs {
   birthdayEnd?: InputMaybe<Scalars['Date']['input']>;
@@ -7350,13 +8056,16 @@ export interface IBusinessAdminQueriesGetUsersArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetUsersBtcArgs {
   filter: IBtcGetUserFilterModel;
 }
 
+
 export interface IBusinessAdminQueriesGetUsersByFunctionalRoleArgs {
   functionalRoleId: Scalars['ID']['input'];
 }
+
 
 export interface IBusinessAdminQueriesGetUsersCountArgs {
   birthdayEnd?: InputMaybe<Scalars['Date']['input']>;
@@ -7381,9 +8090,11 @@ export interface IBusinessAdminQueriesGetUsersCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetUsersCountByFilterArgs {
   userFilterInput: IUserFilterInput;
 }
+
 
 export interface IBusinessAdminQueriesGetUsersCountV2Args {
   birthdayEnd?: InputMaybe<Scalars['Date']['input']>;
@@ -7408,6 +8119,7 @@ export interface IBusinessAdminQueriesGetUsersCountV2Args {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetUsersToBadgeAwardArgs {
   awardId: Scalars['ID']['input'];
   coalitionId?: InputMaybe<Scalars['ID']['input']>;
@@ -7418,6 +8130,7 @@ export interface IBusinessAdminQueriesGetUsersToBadgeAwardArgs {
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetUsersToBadgeAwardCountArgs {
   awardId: Scalars['ID']['input'];
   coalitionId?: InputMaybe<Scalars['ID']['input']>;
@@ -7426,6 +8139,7 @@ export interface IBusinessAdminQueriesGetUsersToBadgeAwardCountArgs {
   stageGroupId?: InputMaybe<Scalars['ID']['input']>;
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesGetUsersV2Args {
   birthdayEnd?: InputMaybe<Scalars['Date']['input']>;
@@ -7453,6 +8167,7 @@ export interface IBusinessAdminQueriesGetUsersV2Args {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetUsersWithDeletedRolesArgs {
   paging?: InputMaybe<IPagingInput>;
   sortingFields?: InputMaybe<Array<ISortingField>>;
@@ -7460,18 +8175,22 @@ export interface IBusinessAdminQueriesGetUsersWithDeletedRolesArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetUsersWithDeletedRolesCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesGetWorkstationByLoginArgs {
   login: Scalars['String']['input'];
 }
 
+
 export interface IBusinessAdminQueriesGetWorkstationByUserIdArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesLoadGitlabProjectsAsExcelFileArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
@@ -7481,6 +8200,7 @@ export interface IBusinessAdminQueriesLoadGitlabProjectsAsExcelFileArgs {
   taskId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesLoadGitlabProjectsAsExcelFileV2Args {
   schoolId: Scalars['UUID']['input'];
   stageGroupId: Scalars['ID']['input'];
@@ -7488,6 +8208,7 @@ export interface IBusinessAdminQueriesLoadGitlabProjectsAsExcelFileV2Args {
   studentState?: InputMaybe<IStudentStateEnum>;
   taskId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesLoadGitlabProjectsAsExcelFileV3Args {
   goalId?: InputMaybe<Scalars['Int']['input']>;
@@ -7497,11 +8218,13 @@ export interface IBusinessAdminQueriesLoadGitlabProjectsAsExcelFileV3Args {
   studentState?: InputMaybe<IStudentStateEnum>;
 }
 
+
 export interface IBusinessAdminQueriesLoadStudentsPerformanceS21ReportArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   stageSubjectGroupId: Scalars['Int']['input'];
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesLoadStudentsTeamS21ReportArgs {
   goalId?: InputMaybe<Scalars['ID']['input']>;
@@ -7511,31 +8234,38 @@ export interface IBusinessAdminQueriesLoadStudentsTeamS21ReportArgs {
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesLoadTaskEvaluationRuleGroupsFromLocalCourseArgs {
   conditionType: IConditionType;
   localCourseGoalId: Scalars['ID']['input'];
 }
 
+
 export interface IBusinessAdminQueriesLoadWelcomePackReportsArgs {
   welcomePackFilter: IWelcomePackFilterInputModel;
 }
+
 
 export interface IBusinessAdminQueriesPreventSaveClassSubjectGroupStudentsArgs {
   classSubject: IClassSubjectInput;
 }
 
+
 export interface IBusinessAdminQueriesValidateLoginsForAwardsArgs {
   logins: Array<Scalars['String']['input']>;
 }
+
 
 export interface IBusinessAdminQueriesValidateLoginsForAwardsV2Args {
   logins: Array<Scalars['String']['input']>;
 }
 
+
 export interface IBusinessAdminQueriesValidateUserInviteEmailArgs {
   checkUserDraft?: InputMaybe<Scalars['Boolean']['input']>;
   field: Scalars['String']['input'];
 }
+
 
 export interface IBusinessAdminQueriesValidateUserInvitePhoneArgs {
   checkUserDraft?: InputMaybe<Scalars['Boolean']['input']>;
@@ -7588,7 +8318,7 @@ export interface IBusinessAdminView {
 export enum IBusinessTypeEnum {
   BaseIdea = 'BASE_IDEA',
   MotivationTask = 'MOTIVATION_TASK',
-  ProblematicIssue = 'PROBLEMATIC_ISSUE',
+  ProblematicIssue = 'PROBLEMATIC_ISSUE'
 }
 
 export interface IBusinessWidgetInfo {
@@ -7719,35 +8449,43 @@ export interface ICalendarEventMutations {
   updateCalendarTask: ICalendarTask;
 }
 
+
 export interface ICalendarEventMutationsCreateCalendarEventForSchoolAdministrationArgs {
   event: ICalendarEventInput;
 }
+
 
 export interface ICalendarEventMutationsCreateCalendarEventWithParticipantsArgs {
   event: ICalendarEventInput;
   participants: Array<ICalendarEventParticipantInput>;
 }
 
+
 export interface ICalendarEventMutationsCreateCalendarTaskArgs {
   calendarTask: ICalendarTaskInput;
 }
+
 
 export interface ICalendarEventMutationsDeleteCalendarTaskArgs {
   calendarTaskId: Scalars['UUID']['input'];
 }
 
+
 export interface ICalendarEventMutationsDeleteEventArgs {
   eventId: Scalars['UUID']['input'];
 }
+
 
 export interface ICalendarEventMutationsDeleteEventForSchoolAdministrationArgs {
   eventId: Scalars['UUID']['input'];
 }
 
+
 export interface ICalendarEventMutationsRejectEventArgs {
   eventId: Scalars['UUID']['input'];
   participantGroupIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface ICalendarEventMutationsUpdateCalendarEventArgs {
   event: ICalendarEventInput;
@@ -7755,9 +8493,11 @@ export interface ICalendarEventMutationsUpdateCalendarEventArgs {
   participantsToDeleteByGroupId?: InputMaybe<Array<Scalars['UUID']['input']>>;
 }
 
+
 export interface ICalendarEventMutationsUpdateCalendarEventForSchoolAdministrationArgs {
   event: ICalendarEventInput;
 }
+
 
 export interface ICalendarEventMutationsUpdateCalendarTaskArgs {
   calendarTask: ICalendarTaskInput;
@@ -7789,6 +8529,7 @@ export interface ICalendarEventQueries {
   getParticipantGroupIds: Array<Scalars['UUID']['output']>;
 }
 
+
 export interface ICalendarEventQueriesGetAllUserEventsArgs {
   calendarEventCategoryIds?: InputMaybe<Array<Scalars['Int']['input']>>;
   childUserId?: InputMaybe<Scalars['ID']['input']>;
@@ -7797,26 +8538,32 @@ export interface ICalendarEventQueriesGetAllUserEventsArgs {
   userGroupId: Scalars['UUID']['input'];
 }
 
+
 export interface ICalendarEventQueriesGetAllUserEventsForSchoolAdministrationArgs {
   eventsRangeEndDateTime: Scalars['DateTime']['input'];
   eventsRangeStartDateTime: Scalars['DateTime']['input'];
 }
 
+
 export interface ICalendarEventQueriesGetCalendarEventCategoriesArgs {
   childUserId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ICalendarEventQueriesGetCalendarEventCategoriesByFroleArgs {
   userFroleName: Scalars['String']['input'];
 }
 
+
 export interface ICalendarEventQueriesGetCalendarTasksArgs {
   childUserId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface ICalendarEventQueriesGetEventWithParticipantsArgs {
   eventId: Scalars['UUID']['input'];
 }
+
 
 export interface ICalendarEventQueriesGetParticipantGroupIdsArgs {
   userGroupTypeId: Scalars['Int']['input'];
@@ -7827,6 +8574,7 @@ export interface ICalendarEventS21Mutations {
   __typename?: 'CalendarEventS21Mutations';
   hideEventByStudent?: Maybe<Scalars['Boolean']['output']>;
 }
+
 
 export interface ICalendarEventS21MutationsHideEventByStudentArgs {
   eventId: Scalars['ID']['input'];
@@ -7841,9 +8589,11 @@ export interface ICalendarEventS21Queries {
   getUpcomingEventsForRegistration: Array<Maybe<ICalendarEvent>>;
 }
 
+
 export interface ICalendarEventS21QueriesGetEventSlotDateTimeArgs {
   bookingId: Scalars['ID']['input'];
 }
+
 
 export interface ICalendarEventS21QueriesGetMyAgendaEventsArgs {
   from: Scalars['DateTime']['input'];
@@ -7851,11 +8601,13 @@ export interface ICalendarEventS21QueriesGetMyAgendaEventsArgs {
   to: Scalars['DateTime']['input'];
 }
 
+
 export interface ICalendarEventS21QueriesGetMyCalendarEventsArgs {
   from: Scalars['DateTime']['input'];
   page?: InputMaybe<IPagingInput>;
   to: Scalars['DateTime']['input'];
 }
+
 
 export interface ICalendarEventS21QueriesGetUpcomingEventsForRegistrationArgs {
   eventCodes: Array<Scalars['String']['input']>;
@@ -7881,7 +8633,7 @@ export interface ICalendarEventType {
 
 export enum ICalendarEventUserRole {
   Staff = 'STAFF',
-  Student = 'STUDENT',
+  Student = 'STUDENT'
 }
 
 export interface ICalendarNamelessTimeSlot {
@@ -8060,7 +8812,7 @@ export enum ICatalogSourceSystem {
   DigitalSchoolPlatform = 'DIGITAL_SCHOOL_PLATFORM',
   Hrp = 'HRP',
   Mediateka = 'MEDIATEKA',
-  VirtualSchool = 'VIRTUAL_SCHOOL',
+  VirtualSchool = 'VIRTUAL_SCHOOL'
 }
 
 export interface ICategoryItemPage {
@@ -8168,12 +8920,12 @@ export enum IChangeRequestStatusType {
   Accepted = 'ACCEPTED',
   Cancelled = 'CANCELLED',
   CheckInProgress = 'CHECK_IN_PROGRESS',
-  Rejected = 'REJECTED',
+  Rejected = 'REJECTED'
 }
 
 export enum IChangeRequestType {
   Create = 'CREATE',
-  Update = 'UPDATE',
+  Update = 'UPDATE'
 }
 
 export interface IChangeScopeAndStatusForContentEntitiesRequest {
@@ -8476,7 +9228,7 @@ export interface IClassPlanVersion {
 export enum IClassProgressEnum {
   HighClassProgress = 'HIGH_CLASS_PROGRESS',
   LowClassProgress = 'LOW_CLASS_PROGRESS',
-  MiddleClassProgress = 'MIDDLE_CLASS_PROGRESS',
+  MiddleClassProgress = 'MIDDLE_CLASS_PROGRESS'
 }
 
 export interface IClassProgressQuarter {
@@ -8640,13 +9392,13 @@ export enum IClassSubjectPerformanceErrorEnum {
   NothingFound = 'NOTHING_FOUND',
   StudentsNotFound = 'STUDENTS_NOT_FOUND',
   StudentTasksNotFound = 'STUDENT_TASKS_NOT_FOUND',
-  TrajectoriesNotFound = 'TRAJECTORIES_NOT_FOUND',
+  TrajectoriesNotFound = 'TRAJECTORIES_NOT_FOUND'
 }
 
 export enum IClassSubjectPermission {
   NoPermissions = 'NO_PERMISSIONS',
   ReadAndWrite = 'READ_AND_WRITE',
-  ReadOnly = 'READ_ONLY',
+  ReadOnly = 'READ_ONLY'
 }
 
 export interface IClassSubjectStudentsBySubgroupsPage {
@@ -8659,7 +9411,7 @@ export enum IClassroomDeletionCode {
   CanBeSafelyDeleted = 'CAN_BE_SAFELY_DELETED',
   HasLessonsInTheFuture = 'HAS_LESSONS_IN_THE_FUTURE',
   HasLessonsInThePast = 'HAS_LESSONS_IN_THE_PAST',
-  HasLessonsInThePastAndFuture = 'HAS_LESSONS_IN_THE_PAST_AND_FUTURE',
+  HasLessonsInThePastAndFuture = 'HAS_LESSONS_IN_THE_PAST_AND_FUTURE'
 }
 
 export interface IClassroomPlan {
@@ -8683,7 +9435,7 @@ export enum IClauseValueTypeEnum {
   Number = 'NUMBER',
   Select = 'SELECT',
   SelectMultiple = 'SELECT_MULTIPLE',
-  Text = 'TEXT',
+  Text = 'TEXT'
 }
 
 export interface IClusterPlanStudents {
@@ -8694,7 +9446,7 @@ export interface IClusterPlanStudents {
 
 export enum IClusterState {
   Available = 'AVAILABLE',
-  Draft = 'DRAFT',
+  Draft = 'DRAFT'
 }
 
 export interface IClusterSummaryModel {
@@ -8837,7 +9589,7 @@ export enum ICodeReviewMark {
   CompletelyAgree = 'COMPLETELY_AGREE',
   CompletelyDisagree = 'COMPLETELY_DISAGREE',
   DifficultToAnswer = 'DIFFICULT_TO_ANSWER',
-  Disagree = 'DISAGREE',
+  Disagree = 'DISAGREE'
 }
 
 export interface ICodeReviewProjects {
@@ -8862,7 +9614,7 @@ export interface ICodeReviewRound {
 
 export enum ICodeReviewRoundType {
   FirstRound = 'FIRST_ROUND',
-  SecondRound = 'SECOND_ROUND',
+  SecondRound = 'SECOND_ROUND'
 }
 
 export enum ICodeReviewStatus {
@@ -8873,7 +9625,7 @@ export enum ICodeReviewStatus {
   /** @deprecated Field no longer supported */
   WaitForRound_1 = 'WAIT_FOR_ROUND_1',
   /** @deprecated Field no longer supported */
-  WaitForRound_2 = 'WAIT_FOR_ROUND_2',
+  WaitForRound_2 = 'WAIT_FOR_ROUND_2'
 }
 
 export interface ICodeReviewersMarksInput {
@@ -8896,7 +9648,7 @@ export enum ICodeWidgetLanguageEnum {
   Ruby = 'RUBY',
   Sql = 'SQL',
   Swift = 'SWIFT',
-  TypeScript = 'TYPE_SCRIPT',
+  TypeScript = 'TYPE_SCRIPT'
 }
 
 export interface ICollapsedTaskCommentsInfo {
@@ -8923,7 +9675,7 @@ export enum ICommonFileCode {
   StudentUg = 'STUDENT_UG',
   SystemAdminUg = 'SYSTEM_ADMIN_UG',
   TeacherNotes = 'TEACHER_NOTES',
-  TeacherUg = 'TEACHER_UG',
+  TeacherUg = 'TEACHER_UG'
 }
 
 export interface ICommonFileInput {
@@ -8963,7 +9715,7 @@ export interface IComplaint {
 export enum IComplaintAndSystemErrorStatus {
   InWork = 'IN_WORK',
   Processed = 'PROCESSED',
-  Unprocessed = 'UNPROCESSED',
+  Unprocessed = 'UNPROCESSED'
 }
 
 export interface IComplaintExportFilterInput {
@@ -9027,14 +9779,14 @@ export enum ICompletionResultStatus {
   FailByCalculation = 'FAIL_BY_CALCULATION',
   FailByRegistrationDeadline = 'FAIL_BY_REGISTRATION_DEADLINE',
   FailBySurrender = 'FAIL_BY_SURRENDER',
-  Success = 'SUCCESS',
+  Success = 'SUCCESS'
 }
 
 export enum ICompletionResultStatuses {
   FailByCalculation = 'FAIL_BY_CALCULATION',
   FailByRegistrationDeadline = 'FAIL_BY_REGISTRATION_DEADLINE',
   FailBySurrender = 'FAIL_BY_SURRENDER',
-  Success = 'SUCCESS',
+  Success = 'SUCCESS'
 }
 
 export enum IConditionType {
@@ -9043,7 +9795,7 @@ export enum IConditionType {
   Checked = 'CHECKED',
   Deadline = 'DEADLINE',
   Performing = 'PERFORMING',
-  SequenceLevelAccess = 'SEQUENCE_LEVEL_ACCESS',
+  SequenceLevelAccess = 'SEQUENCE_LEVEL_ACCESS'
 }
 
 export interface IConfiguration {
@@ -9112,7 +9864,7 @@ export enum IConfigurationPropertyInputType {
   MarkRules = 'MARK_RULES',
   Stepper = 'STEPPER',
   Switcher = 'SWITCHER',
-  Text = 'TEXT',
+  Text = 'TEXT'
 }
 
 export interface IConfigurationsOfTariff {
@@ -9220,7 +9972,7 @@ export enum IContentEntityProductionStatus {
   Published = 'PUBLISHED',
   Verified = 'VERIFIED',
   VerifiedByCorrector = 'VERIFIED_BY_CORRECTOR',
-  VerifiedByExpert = 'VERIFIED_BY_EXPERT',
+  VerifiedByExpert = 'VERIFIED_BY_EXPERT'
 }
 
 export interface IContentEntityTagFilterInputModel {
@@ -9231,12 +9983,12 @@ export interface IContentEntityTagFilterInputModel {
 
 export enum IContentEntityType {
   Goal = 'GOAL',
-  Task = 'TASK',
+  Task = 'TASK'
 }
 
 export enum IContentExternalCodeTypeEnum {
   GoalAxaptaId = 'GOAL_AXAPTA_ID',
-  SoftSkillProsveschenieCode = 'SOFT_SKILL_PROSVESCHENIE_CODE',
+  SoftSkillProsveschenieCode = 'SOFT_SKILL_PROSVESCHENIE_CODE'
 }
 
 export interface IContentExternalEntityCode {
@@ -9248,7 +10000,7 @@ export interface IContentExternalEntityCode {
 }
 
 export enum IContentExternalSystemEnum {
-  Prosveschenie = 'PROSVESCHENIE',
+  Prosveschenie = 'PROSVESCHENIE'
 }
 
 export interface IContentFilterData {
@@ -9404,7 +10156,7 @@ export interface IContentItemUpdateInputV2 {
 export enum IContentKind {
   Eor = 'EOR',
   Task = 'TASK',
-  Unsupported = 'UNSUPPORTED',
+  Unsupported = 'UNSUPPORTED'
 }
 
 export interface IContentLoad {
@@ -9456,7 +10208,7 @@ export enum IContentMigrationEntityType {
   EducationalMaterials = 'EDUCATIONAL_MATERIALS',
   ExternalTask = 'EXTERNAL_TASK',
   Module = 'MODULE',
-  Task = 'TASK',
+  Task = 'TASK'
 }
 
 export interface IContentMotivationView {
@@ -9498,53 +10250,64 @@ export interface IContentMutations {
   updateTask: ITask;
 }
 
+
 export interface IContentMutationsChangeContentEntityProductionStatusArgs {
   entityId: Scalars['String']['input'];
   entityType: IContentEntityType;
   status: IContentEntityProductionStatus;
 }
 
+
 export interface IContentMutationsChangeScopeAndStatusForContentEntitiesArgs {
   requests: IChangeScopeAndStatusForContentEntitiesRequest;
 }
+
 
 export interface IContentMutationsChangeScopeGoalAndTaskArgs {
   goalId: Scalars['ID']['input'];
   scope: IScopeEnum;
 }
 
+
 export interface IContentMutationsCopyModuleArgs {
   localTimestamp: Scalars['String']['input'];
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface IContentMutationsCopyModulesArgs {
   localTimestamp: Scalars['String']['input'];
   moduleId: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IContentMutationsCreateContentArgs {
   content?: InputMaybe<IContentInput>;
 }
+
 
 export interface IContentMutationsCreateTaskArgs {
   linkSlot?: InputMaybe<ILinkSlotInput>;
   taskMeta?: InputMaybe<ITaskMetaInput>;
 }
 
+
 export interface IContentMutationsLinkContentToTaskArgs {
   contentId: Scalars['String']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IContentMutationsSaveTaskPrintArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IContentMutationsUpdateContentArgs {
   content?: InputMaybe<IContentInput>;
   contentId: Scalars['String']['input'];
 }
+
 
 export interface IContentMutationsUpdateTaskArgs {
   taskId: Scalars['ID']['input'];
@@ -9609,13 +10372,16 @@ export interface IContentQueries {
   searchTags: Array<IContentTag>;
 }
 
+
 export interface IContentQueriesGetBooksByIdsArgs {
   bookIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IContentQueriesGetContentArgs {
   contentId: Scalars['String']['input'];
 }
+
 
 export interface IContentQueriesGetContentTagsArgs {
   entityId: Scalars['ID']['input'];
@@ -9623,10 +10389,12 @@ export interface IContentQueriesGetContentTagsArgs {
   taggedEntityType: ITaggedEntityTypeEnum;
 }
 
+
 export interface IContentQueriesGetRandomVariantsByWidgetIdsArgs {
   count: Scalars['Int']['input'];
   widgetIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IContentQueriesSearchTagsArgs {
   filterTag: Scalars['String']['input'];
@@ -9742,6 +10510,7 @@ export interface IContentSelection {
   selectionId: Scalars['UUID']['output'];
 }
 
+
 export interface IContentSelectionItemsArgs {
   page: IPagingInput;
 }
@@ -9792,7 +10561,7 @@ export interface IContentTagInput {
 
 export enum IContentTagTypeEnum {
   Custom = 'CUSTOM',
-  Mediateka = 'MEDIATEKA',
+  Mediateka = 'MEDIATEKA'
 }
 
 export interface IContentTagsMutations {
@@ -9800,6 +10569,7 @@ export interface IContentTagsMutations {
   /** @deprecated Use setContentTags instead. */
   setTags?: Maybe<Scalars['Boolean']['output']>;
 }
+
 
 export interface IContentTagsMutationsSetTagsArgs {
   objectId: Scalars['ID']['input'];
@@ -9815,10 +10585,12 @@ export interface IContentTagsQueries {
   searchTags: Array<Scalars['String']['output']>;
 }
 
+
 export interface IContentTagsQueriesGetTagsArgs {
   objectId: Scalars['ID']['input'];
   objectType: ITaggedObjectsEnum;
 }
+
 
 export interface IContentTagsQueriesSearchTagsArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -9837,14 +10609,14 @@ export enum IContentTypeEnum {
   /** @deprecated Field no longer supported */
   Json = 'JSON',
   Markdown = 'MARKDOWN',
-  TrainingIntegration = 'TRAINING_INTEGRATION',
+  TrainingIntegration = 'TRAINING_INTEGRATION'
 }
 
 export enum IContentViewTypeEnum {
   Motivation = 'MOTIVATION',
   Pro = 'PRO',
   S21 = 'S21',
-  Simple = 'SIMPLE',
+  Simple = 'SIMPLE'
 }
 
 export interface IContentWidget {
@@ -9881,14 +10653,14 @@ export enum IContentWidgetTypeEnum {
   Business = 'BUSINESS',
   Info = 'INFO',
   Interactive = 'INTERACTIVE',
-  Mixed = 'MIXED',
+  Mixed = 'MIXED'
 }
 
 export enum IControlWorkStatus {
   Closed = 'CLOSED',
   Draft = 'DRAFT',
   Planned = 'PLANNED',
-  Started = 'STARTED',
+  Started = 'STARTED'
 }
 
 export interface IControlWorkVariantRemoveResult {
@@ -9941,7 +10713,7 @@ export enum ICountingFormulaType {
   Average = 'AVERAGE',
   Maximum = 'MAXIMUM',
   Minimum = 'MINIMUM',
-  Weighted = 'WEIGHTED',
+  Weighted = 'WEIGHTED'
 }
 
 export interface ICountry {
@@ -10099,47 +10871,58 @@ export interface ICourseMutations {
   skipS21LocalCoursesSaveProcessItem: Scalars['Boolean']['output'];
 }
 
+
 export interface ICourseMutationsChangePublicationStatusForLocalCoursesArgs {
   criteria?: InputMaybe<ILocalCourseSearchCriteriaInput>;
   isPublished: Scalars['Boolean']['input'];
   localCourseIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface ICourseMutationsFinishCourseArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseMutationsPublishGlobalCourseByIdArgs {
   courseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseMutationsPublishLocalCourseByIdArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseMutationsRegistrationForTheCourseArgs {
   localCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseMutationsRetryCourseArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseMutationsRetryLocalCourseSavingWithCurrentVersionArgs {
   localCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseMutationsRetryPublishingS21LocalCourseByPackageItemIdArgs {
   s21LocalCoursesSavingPackageItemId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseMutationsRollbackLocalCourseToLastSuccessVersionArgs {
   localCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseMutationsRollbackS21LocalCoursesSaveProcessItemArgs {
   s21LocalCoursesSavingPackageItemId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseMutationsSaveCourseEvaluationRulesWithoutPlanArgs {
   conditionType: IConditionType;
@@ -10147,10 +10930,12 @@ export interface ICourseMutationsSaveCourseEvaluationRulesWithoutPlanArgs {
   globalCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseMutationsSaveDatesLocalCoursesAndGoalsArgs {
   localCoursesDates: Array<ILocalCourseDatesInput>;
   updateCourseGoals: Scalars['Boolean']['input'];
 }
+
 
 export interface ICourseMutationsSaveEvaluationRulesForLocalCourseGoalArgs {
   conditionType: IConditionType;
@@ -10158,9 +10943,11 @@ export interface ICourseMutationsSaveEvaluationRulesForLocalCourseGoalArgs {
   localCourseGoalId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseMutationsSaveLocalCourseArgs {
   localCourse: ILocalCourseInput;
 }
+
 
 export interface ICourseMutationsSaveLocalCourseEvaluationRulesWithoutPlanArgs {
   conditionType: IConditionType;
@@ -10168,11 +10955,13 @@ export interface ICourseMutationsSaveLocalCourseEvaluationRulesWithoutPlanArgs {
   localCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseMutationsSaveTeamSettingsInLocalCourseGoalArgs {
   isMulticampusEnabled?: InputMaybe<Scalars['Boolean']['input']>;
   localCourseGoalId: Scalars['ID']['input'];
   teamSettings: ITeamSettingsInput;
 }
+
 
 export interface ICourseMutationsSkipS21LocalCoursesSaveProcessItemArgs {
   s21LocalCoursesSavingPackageItemId: Scalars['ID']['input'];
@@ -10181,7 +10970,7 @@ export interface ICourseMutationsSkipS21LocalCoursesSaveProcessItemArgs {
 export enum ICoursePublishedStatus {
   All = 'ALL',
   Published = 'PUBLISHED',
-  Unpublished = 'UNPUBLISHED',
+  Unpublished = 'UNPUBLISHED'
 }
 
 export interface ICourseQueries {
@@ -10218,9 +11007,11 @@ export interface ICourseQueries {
   validationLocalCourseBeforeSaving: Scalars['Boolean']['output'];
 }
 
+
 export interface ICourseQueriesCheckGroupProjectsInLocalCourseArgs {
   localCourse: ILocalCourseInput;
 }
+
 
 export interface ICourseQueriesCheckPublicationStatusForLocalCoursesArgs {
   criteria?: InputMaybe<ILocalCourseSearchCriteriaInput>;
@@ -10228,13 +11019,16 @@ export interface ICourseQueriesCheckPublicationStatusForLocalCoursesArgs {
   localCourseIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface ICourseQueriesFindLocalCoursesByCriteriaArgs {
   criteria: ILocalCourseSearchCriteriaInput;
 }
 
+
 export interface ICourseQueriesGetAttemptInfoArgs {
   studentCourseAttemptId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesGetAvailableClassesForAssignmentToTheCourseArgs {
   className?: InputMaybe<Scalars['String']['input']>;
@@ -10242,41 +11036,50 @@ export interface ICourseQueriesGetAvailableClassesForAssignmentToTheCourseArgs {
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ICourseQueriesGetAvailablePublicationActionsForLocalCoursesByCriteriaArgs {
   criteria: ILocalCourseSearchCriteriaInput;
 }
 
+
 export interface ICourseQueriesGetCourseAttemptStatisticArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesGetCourseAttemptStatisticByStudentArgs {
   localCourseId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ICourseQueriesGetCourseCoverInformationArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesGetCourseCoverInformationByStudentArgs {
   localCourseId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ICourseQueriesGetCourseHeaderInfoForDashboardArgs {
   globalCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesGetCourseModulesChecksForDashboardArgs {
   globalCourseId: Scalars['ID']['input'];
   paging?: InputMaybe<IPagingInput>;
 }
 
+
 export interface ICourseQueriesGetCourseModulesConstructorsForDashboardArgs {
   globalCourseId: Scalars['ID']['input'];
   paging?: InputMaybe<IPagingInput>;
 }
+
 
 export interface ICourseQueriesGetCourseModulesForDashboardArgs {
   globalCourseId: Scalars['ID']['input'];
@@ -10284,14 +11087,17 @@ export interface ICourseQueriesGetCourseModulesForDashboardArgs {
   sorting?: InputMaybe<ISortingField>;
 }
 
+
 export interface ICourseQueriesGetCourseRetryInfoArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesGetCourseRetryInfoByStudentArgs {
   localCourseId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ICourseQueriesGetCoursesArgs {
   coursePublishedStatus?: InputMaybe<ICoursePublishedStatus>;
@@ -10303,9 +11109,11 @@ export interface ICourseQueriesGetCoursesArgs {
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
 }
 
+
 export interface ICourseQueriesGetLocalCourseArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesGetLocalCourseByGlobalCourseIdArgs {
   courseEndRegisterDate?: InputMaybe<Scalars['DateTime']['input']>;
@@ -10314,9 +11122,11 @@ export interface ICourseQueriesGetLocalCourseByGlobalCourseIdArgs {
   globalCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseQueriesGetLocalCourseGoalsArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesGetLocalCourseGoalsByStudentArgs {
   localCourseId: Scalars['ID']['input'];
@@ -10324,37 +11134,45 @@ export interface ICourseQueriesGetLocalCourseGoalsByStudentArgs {
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ICourseQueriesGetLocalCourseS21SavingProgressArgs {
   localCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseQueriesLoadCourseEvaluationRulesArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesLoadCourseEvaluationRulesByStudentArgs {
   localCourseId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ICourseQueriesLoadCourseEvaluationRulesWithoutPlanArgs {
   conditionType: IConditionType;
   globalCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseQueriesLoadLocalCourseAttemptsSoftSkillsArgs {
   studentCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesLoadLocalCourseEvaluationRuleGroupsWithoutPlanArgs {
   conditionType: IConditionType;
   localCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ICourseQueriesLoadUnfinishedGoalsAndStudentCountArgs {
   goalIds: Array<Scalars['ID']['input']>;
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ICourseQueriesValidationLocalCourseBeforeSavingArgs {
   localCourseInput: ILocalCourseInput;
@@ -10385,14 +11203,14 @@ export enum ICourseStatus {
   Assigned = 'ASSIGNED',
   Failed = 'FAILED',
   InProgress = 'IN_PROGRESS',
-  Registered = 'REGISTERED',
+  Registered = 'REGISTERED'
 }
 
 export enum ICourseType {
   Intensive = 'INTENSIVE',
   Marathon = 'MARATHON',
   ModuleProject = 'MODULE_PROJECT',
-  SeparateProjects = 'SEPARATE_PROJECTS',
+  SeparateProjects = 'SEPARATE_PROJECTS'
 }
 
 export interface ICoursesSearchResult {
@@ -10403,7 +11221,7 @@ export interface ICoursesSearchResult {
 
 export enum ICreateLessonRepeat {
   None = 'NONE',
-  Weekly = 'WEEKLY',
+  Weekly = 'WEEKLY'
 }
 
 export interface ICreateTaskSetSlotRequest {
@@ -10441,7 +11259,7 @@ export enum ICriteriaRecommendedValue {
   Passed = 'PASSED',
   Passed_3 = 'PASSED_3',
   Passed_4 = 'PASSED_4',
-  Passed_5 = 'PASSED_5',
+  Passed_5 = 'PASSED_5'
 }
 
 export interface ICriteriaSet {
@@ -10462,7 +11280,7 @@ export enum ICriteriaValue {
   AlmostMatches = 'ALMOST_MATCHES',
   AlmostMismatch = 'ALMOST_MISMATCH',
   Matches = 'MATCHES',
-  Mismatch = 'MISMATCH',
+  Mismatch = 'MISMATCH'
 }
 
 export interface ICriterion {
@@ -10495,7 +11313,7 @@ export enum ICriterionScaleType {
   Boolean = 'BOOLEAN',
   Custom = 'CUSTOM',
   Numerical = 'NUMERICAL',
-  Scale_5 = 'SCALE_5',
+  Scale_5 = 'SCALE_5'
 }
 
 export interface ICurrency {
@@ -10620,7 +11438,7 @@ export enum IDashboardAccessLevel {
   /** @deprecated Использовать AnalyticsAccessLevel */
   Region = 'REGION',
   /** @deprecated Использовать AnalyticsAccessLevel */
-  School = 'SCHOOL',
+  School = 'SCHOOL'
 }
 
 export interface IDashboardCourseGoalChecksItem {
@@ -10885,7 +11703,7 @@ export interface IDeadlineShiftRequestInput {
 export enum IDeadlineShiftRequestStatus {
   Cancelled = 'CANCELLED',
   Shifted = 'SHIFTED',
-  ToShift = 'TO_SHIFT',
+  ToShift = 'TO_SHIFT'
 }
 
 export enum IDeadlineStatus {
@@ -10893,7 +11711,7 @@ export enum IDeadlineStatus {
   Closed = 'CLOSED',
   Open = 'OPEN',
   Overdue = 'OVERDUE',
-  Shifted = 'SHIFTED',
+  Shifted = 'SHIFTED'
 }
 
 export interface IDeadlineStudentInfo {
@@ -10942,7 +11760,7 @@ export interface IDeclineReason {
 
 export enum IDeclineType {
   Recall = 'RECALL',
-  Reject = 'REJECT',
+  Reject = 'REJECT'
 }
 
 export interface IDecodedContent {
@@ -10978,7 +11796,7 @@ export interface IDetailTrajectoryBtcInputModel {
 
 export enum IDifficultyLevelEnum {
   Difficult = 'DIFFICULT',
-  Simple = 'SIMPLE',
+  Simple = 'SIMPLE'
 }
 
 export interface IDirectionValidation {
@@ -10992,7 +11810,7 @@ export enum IDisbandRequestStatus {
   DisbandedAuto = 'DISBANDED_AUTO',
   DisbandedModerator = 'DISBANDED_MODERATOR',
   RejectedModerator = 'REJECTED_MODERATOR',
-  Submit = 'SUBMIT',
+  Submit = 'SUBMIT'
 }
 
 export interface IDisbandmentTeamVotingInfo {
@@ -11010,7 +11828,7 @@ export enum IDisplayedCourseStatus {
   RegistrationIsNotAvailableYet = 'REGISTRATION_IS_NOT_AVAILABLE_YET',
   RegistrationIsOpen = 'REGISTRATION_IS_OPEN',
   Unavailable = 'UNAVAILABLE',
-  WaitingForStart = 'WAITING_FOR_START',
+  WaitingForStart = 'WAITING_FOR_START'
 }
 
 export enum IDisplayedGoalStatus {
@@ -11030,7 +11848,7 @@ export enum IDisplayedGoalStatus {
   /** @deprecated Устарело. Использовать новые статусы. */
   WaitForCodeReview = 'WAIT_FOR_CODE_REVIEW',
   WaitForCodeReviewRound1 = 'WAIT_FOR_CODE_REVIEW_ROUND1',
-  WaitForCodeReviewRound2 = 'WAIT_FOR_CODE_REVIEW_ROUND2',
+  WaitForCodeReviewRound2 = 'WAIT_FOR_CODE_REVIEW_ROUND2'
 }
 
 export interface IDraft {
@@ -11047,11 +11865,13 @@ export interface IDraftQueries {
   getStudentDraft?: Maybe<IDraft>;
 }
 
+
 export interface IDraftQueriesGetChildDraftArgs {
   childUserId: Scalars['UUID']['input'];
   draftType: IDraftTypeEnum;
   entityId: Scalars['String']['input'];
 }
+
 
 export interface IDraftQueriesGetStudentDraftArgs {
   draftType: IDraftTypeEnum;
@@ -11071,7 +11891,7 @@ export enum IDraftTypeEnum {
   TaskComplaint = 'TASK_COMPLAINT',
   TaskContent = 'TASK_CONTENT',
   TaskFeedback = 'TASK_FEEDBACK',
-  UserProfile = 'USER_PROFILE',
+  UserProfile = 'USER_PROFILE'
 }
 
 export interface IEDiaryComment {
@@ -11099,7 +11919,7 @@ export interface IEDiaryError {
 }
 
 export enum IEDiaryErrorCode {
-  NoLessonsFound = 'NO_LESSONS_FOUND',
+  NoLessonsFound = 'NO_LESSONS_FOUND'
 }
 
 export interface IEDiaryLessonData {
@@ -11141,7 +11961,7 @@ export interface IEDiaryMark {
 
 export enum IEDiaryPeriod {
   Day = 'DAY',
-  Week = 'WEEK',
+  Week = 'WEEK'
 }
 
 export interface IEDiaryQueries {
@@ -11149,6 +11969,7 @@ export interface IEDiaryQueries {
   getAcademicYears: Array<IAcademicYear>;
   getEDiaryData: IEDiaryDataResponse;
 }
+
 
 export interface IEDiaryQueriesGetEDiaryDataArgs {
   eDiaryRequestInput: IEDiaryRequestInput;
@@ -11348,7 +12169,7 @@ export enum IEJournalErrorCode {
   UserHasNoAccessToEditStudentMarks = 'USER_HAS_NO_ACCESS_TO_EDIT_STUDENT_MARKS',
   UserHasNoAccessToEditStudentMarksInEndedPeriodsOrLessonsOlderThanSpecified = 'USER_HAS_NO_ACCESS_TO_EDIT_STUDENT_MARKS_IN_ENDED_PERIODS_OR_LESSONS_OLDER_THAN_SPECIFIED',
   UserHasNoAccessToEditStudentVisistsInEndedPeriodsOrLessonsOlderThanSpecified = 'USER_HAS_NO_ACCESS_TO_EDIT_STUDENT_VISISTS_IN_ENDED_PERIODS_OR_LESSONS_OLDER_THAN_SPECIFIED',
-  UserHasNoAccessToJournal = 'USER_HAS_NO_ACCESS_TO_JOURNAL',
+  UserHasNoAccessToJournal = 'USER_HAS_NO_ACCESS_TO_JOURNAL'
 }
 
 export interface IEJournalFinalPeriod {
@@ -11477,84 +12298,103 @@ export interface IEJournalMutations {
   updateEJournalTemporaryMarkDate: IEJournalUpdateStudentMarkResponse;
 }
 
+
 export interface IEJournalMutationsCreateEJournalFinalStudentMarkArgs {
   eJournalCreateFinalStudentMarkInput: IEJournalCreateFinalStudentMarkInput;
 }
+
 
 export interface IEJournalMutationsCreateEJournalLessonCommentArgs {
   eJournalCreateLessonCommentInput: IEJournalCreateLessonCommentInput;
 }
 
+
 export interface IEJournalMutationsCreateEJournalStudentLessonCommentArgs {
   eJournalCreateStudentLessonCommentInput: IEJournalCreateStudentLessonCommentInput;
 }
+
 
 export interface IEJournalMutationsCreateEJournalStudentMarkArgs {
   eJournalCreateStudentMarkInput: IEJournalCreateStudentMarkInput;
 }
 
+
 export interface IEJournalMutationsCreateEJournalStudentVisitArgs {
   eJournalStudentVisitInput: IEJournalCreateStudentVisitInput;
 }
+
 
 export interface IEJournalMutationsDeleteEJournalFinalStudentMarkArgs {
   eJournalFinalStudentMarkId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalMutationsDeleteEJournalStudentMarkArgs {
   journalStudentMarkId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalMutationsDeleteEJournalStudentVisitArgs {
   journalStudentVisitId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalMutationsResetEJournalTemporaryMarkDateArgs {
   journalStudentMarkId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalMutationsSaveStudentVideoLessonVisitArgs {
   lessonId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalMutationsUpdateEJournalFinalStudentMarkArgs {
   journalFinalStudentMarkId: Scalars['ID']['input'];
   markId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalMutationsUpdateEJournalFinalStudentMarkCommentArgs {
   comment: Scalars['String']['input'];
   journalFinalStudentMarkId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalMutationsUpdateEJournalLessonCommentArgs {
   comment: Scalars['String']['input'];
   journalLessonCommentId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalMutationsUpdateEJournalStudentLessonCommentArgs {
   comment: Scalars['String']['input'];
   journalStudentCommentId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalMutationsUpdateEJournalStudentMarkCommentArgs {
   comment: Scalars['String']['input'];
   journalStudentMarkId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalMutationsUpdateEJournalStudentVisitCommentArgs {
   comment: Scalars['String']['input'];
   journalStudentVisitId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalMutationsUpdateEJournalStudentVisitStatusArgs {
   eJournalUpdateStudentVisitStatusInput: IEJournalUpdateStudentVisitStatusInput;
 }
+
 
 export interface IEJournalMutationsUpdateEJournalTemporaryMarkArgs {
   journalStudentMarkId: Scalars['ID']['input'];
   markId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalMutationsUpdateEJournalTemporaryMarkDateArgs {
   date: Scalars['Date']['input'];
@@ -11586,17 +12426,21 @@ export interface IEJournalQueries {
   getUserPermissionsForEJournal: IEJournalUserPermissionsResponse;
 }
 
+
 export interface IEJournalQueriesGetAvailableFinalMarksBySchoolArgs {
   schoolId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalQueriesGetAvailableFinalMarksByStageSubjectGroupArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalQueriesGetClassSubjectsByFiltersArgs {
   filter: IEJournalAvailableEJournalsFilterInput;
 }
+
 
 export interface IEJournalQueriesGetEJournalDataByFiltersArgs {
   aggregationPeriodFilter: IFinalPeriodFilter;
@@ -11604,9 +12448,11 @@ export interface IEJournalQueriesGetEJournalDataByFiltersArgs {
   studentStatusInGroupFilter: IStudentStatusInGroup;
 }
 
+
 export interface IEJournalQueriesGetEJournalLessonDetailsArgs {
   lessonId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalQueriesGetJournalFinalStudentMarksByFiltersArgs {
   aggregationPeriodFilter: IFinalPeriodFilter;
@@ -11614,25 +12460,31 @@ export interface IEJournalQueriesGetJournalFinalStudentMarksByFiltersArgs {
   studentStatusInGroupFilter: IStudentStatusInGroup;
 }
 
+
 export interface IEJournalQueriesGetLearningActivitiesByStageSubjectGroupArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalQueriesGetMarkTypesWithMarksByStageSubjectGroupArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalQueriesGetPeriodsByStageSubjectGroupArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalQueriesGetStageFinalStudentMarkTypesArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IEJournalQueriesGetStageSubjectGroupInfoArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IEJournalQueriesGetUserPermissionsForEJournalArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
@@ -11808,7 +12660,7 @@ export enum IElectronicJournalPermission {
   NoPermissions = 'NO_PERMISSIONS',
   ReadAndWrite = 'READ_AND_WRITE',
   ReadAndWriteToVisitJournal = 'READ_AND_WRITE_TO_VISIT_JOURNAL',
-  ReadOnly = 'READ_ONLY',
+  ReadOnly = 'READ_ONLY'
 }
 
 export interface IElectronicJournalQueries {
@@ -11822,18 +12674,22 @@ export interface IElectronicJournalQueries {
   getStudentJournalMarksInPeriodsForParent: Array<Maybe<IStudentPeriodMarks>>;
 }
 
+
 export interface IElectronicJournalQueriesGetLearningActivitiesBySchoolArgs {
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IElectronicJournalQueriesGetStudentJournalFinalMarksForParentArgs {
   childUserId: Scalars['ID']['input'];
 }
 
+
 export interface IElectronicJournalQueriesGetStudentJournalMarksArgs {
   studyPeriodId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IElectronicJournalQueriesGetStudentJournalMarksForParentArgs {
   childUserId: Scalars['ID']['input'];
@@ -11841,10 +12697,12 @@ export interface IElectronicJournalQueriesGetStudentJournalMarksForParentArgs {
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IElectronicJournalQueriesGetStudentJournalMarksInPeriodsArgs {
   studyPeriodIds: Array<Scalars['ID']['input']>;
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IElectronicJournalQueriesGetStudentJournalMarksInPeriodsForParentArgs {
   childUserId: Scalars['ID']['input'];
@@ -11855,7 +12713,7 @@ export interface IElectronicJournalQueriesGetStudentJournalMarksInPeriodsForPare
 export enum IEmailConfirmationStatus {
   Confirmed = 'CONFIRMED',
   NotConfirmed = 'NOT_CONFIRMED',
-  WaitingForConfirmationCode = 'WAITING_FOR_CONFIRMATION_CODE',
+  WaitingForConfirmationCode = 'WAITING_FOR_CONFIRMATION_CODE'
 }
 
 export interface IEnabledWidget {
@@ -11897,7 +12755,7 @@ export enum IEntityType {
   LessonPlanMaterialBlock = 'LESSON_PLAN_MATERIAL_BLOCK',
   Module = 'MODULE',
   Stage = 'STAGE',
-  Subject = 'SUBJECT',
+  Subject = 'SUBJECT'
 }
 
 export interface IEnumValue {
@@ -11942,7 +12800,7 @@ export enum IEquipmentSlotEnum {
   RightArmGlove = 'RIGHT_ARM_GLOVE',
   RightArmWeapon = 'RIGHT_ARM_WEAPON',
   Trousers = 'TROUSERS',
-  TShirt = 'T_SHIRT',
+  TShirt = 'T_SHIRT'
 }
 
 export interface IEquipmentSlotInfo {
@@ -12018,7 +12876,7 @@ export interface IEvaluationRuleValue {
 
 export enum IEvaluationRuleValueFieldType {
   ProjectLink = 'PROJECT_LINK',
-  Text = 'TEXT',
+  Text = 'TEXT'
 }
 
 export interface IEvaluationRuleValueInput {
@@ -12077,13 +12935,14 @@ export enum IEventFieldTypeEnum {
   Boolean = 'BOOLEAN',
   DateTime = 'DATE_TIME',
   Number = 'NUMBER',
-  String = 'STRING',
+  String = 'STRING'
 }
 
 export interface IEventGeneratorMutations {
   __typename?: 'EventGeneratorMutations';
   sendEvents: Array<IEventDataMap>;
 }
+
 
 export interface IEventGeneratorMutationsSendEventsArgs {
   events: Array<InputMaybe<IEventData>>;
@@ -12096,6 +12955,7 @@ export interface IEventGeneratorQueries {
   getEventsMeta: Array<IEventMeta>;
   getShardSet: Array<Scalars['String']['output']>;
 }
+
 
 export interface IEventGeneratorQueriesGetEventStructureArgs {
   eventClassName: Scalars['String']['input'];
@@ -12137,6 +12997,7 @@ export interface IEventMutations {
   updateParticipantEvent: IActivityEvent;
 }
 
+
 export interface IEventMutationsApproveParticipantEventArgs {
   activityEventId: Scalars['ID']['input'];
   comment?: InputMaybe<Scalars['String']['input']>;
@@ -12144,35 +13005,43 @@ export interface IEventMutationsApproveParticipantEventArgs {
   withChanges?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IEventMutationsCancelParticipantEventArgs {
   activityEvent: Scalars['ID']['input'];
 }
+
 
 export interface IEventMutationsCreateActivityEventArgs {
   activityEvent: IActivityEventInput;
 }
 
+
 export interface IEventMutationsCreateParticipantEventArgs {
   input: IActivityEventByStudentInputModel;
 }
+
 
 export interface IEventMutationsDeleteEventArgs {
   eventId: Scalars['ID']['input'];
 }
 
+
 export interface IEventMutationsRejectCalendarEventFeedbackArgs {
   eventId: Scalars['ID']['input'];
 }
+
 
 export interface IEventMutationsRejectParticipantEventArgs {
   activityEventId: Scalars['ID']['input'];
   comment?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IEventMutationsUpdateActivityEventArgs {
   activityEvent: IActivityEventInput;
   activityEventId: Scalars['ID']['input'];
 }
+
 
 export interface IEventMutationsUpdateParticipantEventArgs {
   activityEventId: Scalars['ID']['input'];
@@ -12195,27 +13064,33 @@ export interface IEventQueries {
   getStagesByEventId: Array<IStage>;
 }
 
+
 export interface IEventQueriesGetActivityEventArgs {
   activityEventId: Scalars['ID']['input'];
 }
+
 
 export interface IEventQueriesGetActivityEventFeedbackArgs {
   activityEventId: Scalars['ID']['input'];
   page: IPagingInput;
 }
 
+
 export interface IEventQueriesGetActivityEventFeedbackCountArgs {
   activityEventId: Scalars['ID']['input'];
 }
+
 
 export interface IEventQueriesGetActivityEventsArgs {
   page: IPagingInput;
   sortingField?: InputMaybe<ISortingField>;
 }
 
+
 export interface IEventQueriesGetCalendarEventParticipantsReportArgs {
   eventId: Scalars['ID']['input'];
 }
+
 
 export interface IEventQueriesGetEventStudentsArgs {
   eventId: Scalars['ID']['input'];
@@ -12223,22 +13098,27 @@ export interface IEventQueriesGetEventStudentsArgs {
   studentType: IStudentEventTypeEnum;
 }
 
+
 export interface IEventQueriesGetLaboriousnessByGoalIdArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IEventQueriesGetMySuggestedActivitiesArgs {
   page: IPagingInput;
   statuses?: InputMaybe<Array<InputMaybe<IParticipantEventStatus>>>;
 }
 
+
 export interface IEventQueriesGetMySuggestedActivitiesCountArgs {
   statuses?: InputMaybe<Array<InputMaybe<IParticipantEventStatus>>>;
 }
 
+
 export interface IEventQueriesGetStageSubjectGroupsByEventIdArgs {
   eventId: Scalars['ID']['input'];
 }
+
 
 export interface IEventQueriesGetStagesByEventIdArgs {
   eventId: Scalars['ID']['input'];
@@ -12253,7 +13133,7 @@ export interface IEventStructureData {
 export enum IEventTypeEnum {
   Elective = 'ELECTIVE',
   Homework = 'HOMEWORK',
-  Lesson = 'LESSON',
+  Lesson = 'LESSON'
 }
 
 export interface IExam {
@@ -12298,13 +13178,13 @@ export enum IExamDenialReason {
   ExamEventNotFound = 'EXAM_EVENT_NOT_FOUND',
   ForgotToRegisterOnBoth = 'FORGOT_TO_REGISTER_ON_BOTH',
   ForgotToRegisterOnEvent = 'FORGOT_TO_REGISTER_ON_EVENT',
-  ForgotToRegisterOnModule = 'FORGOT_TO_REGISTER_ON_MODULE',
+  ForgotToRegisterOnModule = 'FORGOT_TO_REGISTER_ON_MODULE'
 }
 
 export enum IExamEventRegistrationAccessStatus {
   Closed = 'CLOSED',
   Conflict = 'CONFLICT',
-  Open = 'OPEN',
+  Open = 'OPEN'
 }
 
 export interface IExamEventsSearchParametersInput {
@@ -12544,7 +13424,7 @@ export interface IExamTestStatusInfo {
 
 export enum IExamType {
   Exam = 'EXAM',
-  Test = 'TEST',
+  Test = 'TEST'
 }
 
 export interface IExcelWithAffectedStudentsModel {
@@ -12561,7 +13441,7 @@ export interface IExecuteDenyInfo {
 
 export enum IExecuteDenyReason {
   HardDeadlineExpired = 'HARD_DEADLINE_EXPIRED',
-  PreviousLevelNotAchieved = 'PREVIOUS_LEVEL_NOT_ACHIEVED',
+  PreviousLevelNotAchieved = 'PREVIOUS_LEVEL_NOT_ACHIEVED'
 }
 
 export interface IExpelResult {
@@ -12625,6 +13505,7 @@ export interface IExportQueries {
   __typename?: 'ExportQueries';
   getTeacherModules: Scalars['String']['output'];
 }
+
 
 export interface IExportQueriesGetTeacherModulesArgs {
   filterAccess?: InputMaybe<Scalars['Boolean']['input']>;
@@ -12723,6 +13604,7 @@ export interface IExternalContentMutations {
   loadScorm: IExternalTask;
 }
 
+
 export interface IExternalContentMutationsLoadScormArgs {
   packageName: Scalars['String']['input'];
   stage?: InputMaybe<Scalars['String']['input']>;
@@ -12737,7 +13619,7 @@ export enum IExternalContentProviderEnum {
   Physicon = 'PHYSICON',
   RosUchebnik = 'ROS_UCHEBNIK',
   Scorm = 'SCORM',
-  TrainingIntegration = 'TRAINING_INTEGRATION',
+  TrainingIntegration = 'TRAINING_INTEGRATION'
 }
 
 export interface IExternalContentQueries {
@@ -12752,13 +13634,16 @@ export interface IExternalContentQueries {
   searchExternalTasksCount: Scalars['Int']['output'];
 }
 
+
 export interface IExternalContentQueriesDecodeShortcutArgs {
   shortcut: Scalars['String']['input'];
 }
 
+
 export interface IExternalContentQueriesGetExternalTasksArgs {
   externalTaskFilter: IFilterExternalTaskInput;
 }
+
 
 export interface IExternalContentQueriesSearchExternalTasksArgs {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
@@ -12770,6 +13655,7 @@ export interface IExternalContentQueriesSearchExternalTasksArgs {
   search: Scalars['String']['input'];
   sortingFields?: InputMaybe<Array<ISortingField>>;
 }
+
 
 export interface IExternalContentQueriesSearchExternalTasksCountArgs {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
@@ -12803,6 +13689,7 @@ export interface IExternalLearningMutations {
   updatedLearningProgramSchoolDate: Scalars['Boolean']['output'];
 }
 
+
 export interface IExternalLearningMutationsAddSchoolVerifierGroupUsersArgs {
   learningProgramId: Scalars['ID']['input'];
   schoolId: Scalars['UUID']['input'];
@@ -12810,38 +13697,46 @@ export interface IExternalLearningMutationsAddSchoolVerifierGroupUsersArgs {
   userIdsAdd: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IExternalLearningMutationsCreateLearningProgramArgs {
   name: Scalars['String']['input'];
   shortName: Scalars['String']['input'];
   type: ILearningTypeEnum;
 }
 
+
 export interface IExternalLearningMutationsCreateLearningProgramDirectionArgs {
   directionInput: ILearningProgramDirectionInput;
 }
+
 
 export interface IExternalLearningMutationsCreateLearningProgramSchoolsArgs {
   learningProgramId: Scalars['ID']['input'];
   schoolIdsAdd: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IExternalLearningMutationsCreateLearningProgramSchoolsWithFilterWithoutIdsArgs {
   exceptSchoolIds?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
   learningProgramSchoolInput: ILearningProgramSchoolInput;
 }
 
+
 export interface IExternalLearningMutationsDeleteLearningProgramSchoolArgs {
   learningProgramSchoolId: Scalars['ID']['input'];
 }
+
 
 export interface IExternalLearningMutationsDeleteSchoolVerifierGroupArgs {
   schoolVerifierGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IExternalLearningMutationsEditLearningProgramDirectionRolesArgs {
   learningProgramDirectionId: Scalars['ID']['input'];
   userRoles: Array<IRoles>;
 }
+
 
 export interface IExternalLearningMutationsEditSchoolVerifierGroupUsersArgs {
   schoolVerifierGroupId: Scalars['ID']['input'];
@@ -12849,25 +13744,31 @@ export interface IExternalLearningMutationsEditSchoolVerifierGroupUsersArgs {
   userIdsRemove: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IExternalLearningMutationsEnableLearningProgramSchoolArgs {
   learningProgramSchoolId: Scalars['ID']['input'];
 }
+
 
 export interface IExternalLearningMutationsMigrateArgs {
   schoolTag: Scalars['String']['input'];
 }
 
+
 export interface IExternalLearningMutationsPublishLearningProgramArgs {
   learningProgramId: Scalars['ID']['input'];
 }
+
 
 export interface IExternalLearningMutationsPublishLearningProgramDirectionsArgs {
   learningProgramDirectionIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IExternalLearningMutationsRemoveLearningProgramDirectionArgs {
   learningProgramDirctionId: Scalars['ID']['input'];
 }
+
 
 export interface IExternalLearningMutationsSaveAdministratorsArgs {
   learningProgramId: Scalars['ID']['input'];
@@ -12875,16 +13776,19 @@ export interface IExternalLearningMutationsSaveAdministratorsArgs {
   userIdsRemove: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IExternalLearningMutationsSaveRegionVerifierGroupUsersArgs {
   regionVerifierGroupIds: Array<Scalars['ID']['input']>;
   userIdsAdd: Array<Scalars['UUID']['input']>;
   userIdsRemove: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IExternalLearningMutationsUpdateLearningDirectionGlobalPlanPatternArgs {
   globalPlanId: Scalars['ID']['input'];
   planGoalInputModels: Array<IGlobalPlanGoalInput>;
 }
+
 
 export interface IExternalLearningMutationsUpdateLearningProgramArgs {
   learningProgramId: Scalars['ID']['input'];
@@ -12892,6 +13796,7 @@ export interface IExternalLearningMutationsUpdateLearningProgramArgs {
   shortName: Scalars['String']['input'];
   type: ILearningTypeEnum;
 }
+
 
 export interface IExternalLearningMutationsUpdatedLearningProgramSchoolDateArgs {
   dateEnable: Scalars['Date']['input'];
@@ -12915,13 +13820,16 @@ export interface IExternalLearningQueries {
   validateProgram: IProgramValidation;
 }
 
+
 export interface IExternalLearningQueriesGetAdministratorsArgs {
   learningProgramId: Scalars['ID']['input'];
 }
 
+
 export interface IExternalLearningQueriesGetLearningProgramByIdArgs {
   learningProgramId: Scalars['ID']['input'];
 }
+
 
 export interface IExternalLearningQueriesGetLearningProgramSchoolsByParamArgs {
   learningProgramId: Scalars['ID']['input'];
@@ -12932,32 +13840,39 @@ export interface IExternalLearningQueriesGetLearningProgramSchoolsByParamArgs {
   showEditedOnly?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IExternalLearningQueriesGetLearningProgramsActiveAndPublishedByTypeArgs {
   type: ILearningTypeEnum;
 }
+
 
 export interface IExternalLearningQueriesGetProgramVerifiersArgs {
   learningProgramId: Scalars['ID']['input'];
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IExternalLearningQueriesGetSchoolVerifiersArgs {
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IExternalLearningQueriesGetSchoolsForLearningProgramArgs {
   learningProgramId: Scalars['ID']['input'];
   tag?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IExternalLearningQueriesGetSchoolsForLearningProgramWithFilterArgs {
   learningProgramSchoolInput: ILearningProgramSchoolInput;
   paging?: InputMaybe<IPagingInput>;
 }
 
+
 export interface IExternalLearningQueriesValidateDirectionArgs {
   learningProgramDirectionId: Scalars['ID']['input'];
 }
+
 
 export interface IExternalLearningQueriesValidateProgramArgs {
   learningProgramId: Scalars['ID']['input'];
@@ -13088,7 +14003,7 @@ export enum IFeedbackCategoryEnum {
   ReviewerShowedInterestInYourWork = 'REVIEWER_SHOWED_INTEREST_IN_YOUR_WORK',
   ReviewerShowedUpOnTime = 'REVIEWER_SHOWED_UP_ON_TIME',
   ReviewerWasCourteous = 'REVIEWER_WAS_COURTEOUS',
-  ReviewerWasRigorous = 'REVIEWER_WAS_RIGOROUS',
+  ReviewerWasRigorous = 'REVIEWER_WAS_RIGOROUS'
 }
 
 export enum IFeedbackCategoryValueEnum {
@@ -13096,7 +14011,7 @@ export enum IFeedbackCategoryValueEnum {
   Fail = 'FAIL',
   Good = 'GOOD',
   ProbablyFail = 'PROBABLY_FAIL',
-  ProbablyGood = 'PROBABLY_GOOD',
+  ProbablyGood = 'PROBABLY_GOOD'
 }
 
 export interface IFeedbackFilterInputModel {
@@ -13120,7 +14035,7 @@ export interface IFeedbackForm {
 
 export enum IFeedbackFormEnum {
   FailedAttempt = 'FAILED_ATTEMPT',
-  SuccessfulAttempt = 'SUCCESSFUL_ATTEMPT',
+  SuccessfulAttempt = 'SUCCESSFUL_ATTEMPT'
 }
 
 export interface IFeedbackFormQuestion {
@@ -13171,7 +14086,7 @@ export interface IFeedbackReportBtc {
 
 export enum IFeedbackSectionEnum {
   Scale_10 = 'SCALE_10',
-  Text = 'TEXT',
+  Text = 'TEXT'
 }
 
 export interface IFeedbackStatistics {
@@ -13272,7 +14187,7 @@ export enum IFileExtensionEnum {
   Xml = 'XML',
   Yaml = 'YAML',
   Yml = 'YML',
-  Zip = 'ZIP',
+  Zip = 'ZIP'
 }
 
 export interface IFileInput {
@@ -13314,7 +14229,7 @@ export interface IFilledChecklist {
 export enum IFilledChecklistCheckType {
   Common = 'COMMON',
   Extra = 'EXTRA',
-  Priority = 'PRIORITY',
+  Priority = 'PRIORITY'
 }
 
 export interface IFilledChecklistInput {
@@ -13327,12 +14242,12 @@ export interface IFilledChecklistInput {
 export enum IFilledChecklistStageEnum {
   EmptyChecklist = 'EMPTY_CHECKLIST',
   EmptyFeedback = 'EMPTY_FEEDBACK',
-  FilledFeedback = 'FILLED_FEEDBACK',
+  FilledFeedback = 'FILLED_FEEDBACK'
 }
 
 export enum IFilledChecklistStatusRecordingEnum {
   FileNotRequired = 'FILE_NOT_REQUIRED',
-  FileRequired = 'FILE_REQUIRED',
+  FileRequired = 'FILE_REQUIRED'
 }
 
 export interface IFillingGapAnswerBody {
@@ -13408,7 +14323,7 @@ export interface IFilterTags {
 
 export enum IFinalMarkErrorCode {
   NoAttestationPeriodsFound = 'NO_ATTESTATION_PERIODS_FOUND',
-  NoStageGroupsFound = 'NO_STAGE_GROUPS_FOUND',
+  NoStageGroupsFound = 'NO_STAGE_GROUPS_FOUND'
 }
 
 export interface IFinalMarkLesson {
@@ -13452,13 +14367,16 @@ export interface IFinalMarksQueries {
   getLesson: IFinalMarkLesson;
 }
 
+
 export interface IFinalMarksQueriesGetCurrentMarksArgs {
   currentMarksRequest: ICurrentMarksRequest;
 }
 
+
 export interface IFinalMarksQueriesGetFinalMarksArgs {
   finalMarksRequest: IFinalMarksRequest;
 }
+
 
 export interface IFinalMarksQueriesGetLessonArgs {
   lessonId: Scalars['ID']['input'];
@@ -13478,14 +14396,14 @@ export interface IFinalPeriodFilter {
 export enum IFinalPeriodType {
   AcademicYear = 'ACADEMIC_YEAR',
   AttestationPeriod = 'ATTESTATION_PERIOD',
-  StudyPeriod = 'STUDY_PERIOD',
+  StudyPeriod = 'STUDY_PERIOD'
 }
 
 export enum IFinalStudentMarkType {
   AcademicYearFinalMark = 'ACADEMIC_YEAR_FINAL_MARK',
   AttestationFinalMark = 'ATTESTATION_FINAL_MARK',
   AttestationPeriodFinalMark = 'ATTESTATION_PERIOD_FINAL_MARK',
-  ExaminationFinalMark = 'EXAMINATION_FINAL_MARK',
+  ExaminationFinalMark = 'EXAMINATION_FINAL_MARK'
 }
 
 export interface IFindGitlabProjectsResponse {
@@ -13525,7 +14443,7 @@ export interface IFixStatus {
 
 export enum IFormControlTypeEnum {
   Control = 'CONTROL',
-  Current = 'CURRENT',
+  Current = 'CURRENT'
 }
 
 export interface IFormMasterPublicData {
@@ -13735,30 +14653,37 @@ export interface IGamificationMutations {
   updateDeadlineGameAttributes: Scalars['Boolean']['output'];
 }
 
+
 export interface IGamificationMutationsBuyAvatarArgs {
   avatarId: Scalars['ID']['input'];
 }
+
 
 export interface IGamificationMutationsCreateNextDeadlineGameLevelArgs {
   level: IDeadlineGameLevelInput;
 }
 
+
 export interface IGamificationMutationsDressEquipmentArgs {
   equipmentId: Scalars['ID']['input'];
 }
 
+
 export interface IGamificationMutationsSaveDeadlineGameResultArgs {
   result: IDeadlineGameResultInput;
 }
+
 
 export interface IGamificationMutationsSaveUserTestAnswerArgs {
   answerContent: Scalars['String']['input'];
   testId: Scalars['ID']['input'];
 }
 
+
 export interface IGamificationMutationsSetHistoryShowedArgs {
   historyId: Scalars['ID']['input'];
 }
+
 
 export interface IGamificationMutationsSetModuleAwardsArgs {
   isBootcamp?: InputMaybe<Scalars['Boolean']['input']>;
@@ -13766,9 +14691,11 @@ export interface IGamificationMutationsSetModuleAwardsArgs {
   moduleId: Scalars['ID']['input'];
 }
 
+
 export interface IGamificationMutationsUndressEquipmentArgs {
   equipmentId: Scalars['ID']['input'];
 }
+
 
 export interface IGamificationMutationsUpdateDeadlineGameAttributesArgs {
   attributes: Scalars['String']['input'];
@@ -13799,21 +14726,26 @@ export interface IGamificationQueries {
   getUserTestTypeIdByName?: Maybe<IUserTestType>;
 }
 
+
 export interface IGamificationQueriesGetLastUserHistoryForTaskArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IGamificationQueriesGetLastUserTestAnswerContentByTestTypeNameArgs {
   testTypeName: Scalars['String']['input'];
 }
 
+
 export interface IGamificationQueriesGetUserHistoriesForTaskArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IGamificationQueriesGetUserTestContentByTypeNameArgs {
   testTypeName: Scalars['String']['input'];
 }
+
 
 export interface IGamificationQueriesGetUserTestTypeIdByNameArgs {
   testTypeName: Scalars['String']['input'];
@@ -13822,13 +14754,13 @@ export interface IGamificationQueriesGetUserTestTypeIdByNameArgs {
 export enum IGapMode {
   DragAndDrop = 'DRAG_AND_DROP',
   Dropdown = 'DROPDOWN',
-  Input = 'INPUT',
+  Input = 'INPUT'
 }
 
 export enum IGender {
   Female = 'FEMALE',
   Male = 'MALE',
-  Other = 'OTHER',
+  Other = 'OTHER'
 }
 
 export interface IGetClassSubjectPerformanceResponse {
@@ -13938,13 +14870,13 @@ export interface IGigaChatResponse {
 
 export enum IGigaChatRoleEnum {
   Assistant = 'ASSISTANT',
-  User = 'USER',
+  User = 'USER'
 }
 
 export enum IGitlabCiCdType {
   Disabled = 'DISABLED',
   Enabled = 'ENABLED',
-  Private = 'PRIVATE',
+  Private = 'PRIVATE'
 }
 
 export interface IGitlabCommit {
@@ -14086,7 +15018,7 @@ export enum IGitlabProjectLinksReadyToUseStatus {
   Failed = 'FAILED',
   NotReady = 'NOT_READY',
   Ready = 'READY',
-  Restarted = 'RESTARTED',
+  Restarted = 'RESTARTED'
 }
 
 export interface IGitlabProjectShort {
@@ -14141,7 +15073,7 @@ export enum IGitlabUserAccessLevel {
   Maintainer = 'MAINTAINER',
   NoAccess = 'NO_ACCESS',
   Owner = 'OWNER',
-  Reporter = 'REPORTER',
+  Reporter = 'REPORTER'
 }
 
 export interface IGiving {
@@ -14169,7 +15101,7 @@ export interface IGivingBadge {
 export enum IGivingType {
   Awards = 'AWARDS',
   CoalitionPoints = 'COALITION_POINTS',
-  Coins = 'COINS',
+  Coins = 'COINS'
 }
 
 export interface IGlobalCourse {
@@ -14288,6 +15220,7 @@ export interface IGlobalSearchQueries {
   getSearchHistoryTooltips: Array<Maybe<ISearchTooltip>>;
   searchByText: IGlobalSearchResult;
 }
+
 
 export interface IGlobalSearchQueriesSearchByTextArgs {
   items: Array<InputMaybe<ISearchItem>>;
@@ -14413,7 +15346,7 @@ export interface IGoalElementInfoResponse {
 export enum IGoalElementStatusEnum {
   Achieved = 'ACHIEVED',
   InTrajectory = 'IN_TRAJECTORY',
-  NotInTrajectory = 'NOT_IN_TRAJECTORY',
+  NotInTrajectory = 'NOT_IN_TRAJECTORY'
 }
 
 export interface IGoalElementTask {
@@ -14574,7 +15507,7 @@ export enum IGoalLevelTestTaskSelectionType {
   WithoutEndedTasks = 'WITHOUT_ENDED_TASKS',
   /** @deprecated Использовать WITH_RETAKE */
   WithEndedTasks = 'WITH_ENDED_TASKS',
-  WithRetake = 'WITH_RETAKE',
+  WithRetake = 'WITH_RETAKE'
 }
 
 export interface IGoalLevelToTasksConsistencies {
@@ -14621,7 +15554,7 @@ export interface IGoalSourceShortInfo {
 export enum IGoalSourceTypeEnum {
   Course = 'COURSE',
   StagePlan = 'STAGE_PLAN',
-  StudyProgram = 'STUDY_PROGRAM',
+  StudyProgram = 'STUDY_PROGRAM'
 }
 
 export enum IGoalStatus {
@@ -14629,7 +15562,7 @@ export enum IGoalStatus {
   Assigned = 'ASSIGNED',
   Failed = 'FAILED',
   InProgress = 'IN_PROGRESS',
-  Registered = 'REGISTERED',
+  Registered = 'REGISTERED'
 }
 
 export interface IGoalStudentsCount {
@@ -14661,7 +15594,7 @@ export interface IGoalsFilter {
 export enum IGovernmentMarkDisplayMethod {
   Abbreviation = 'ABBREVIATION',
   Icon = 'ICON',
-  Value = 'VALUE',
+  Value = 'VALUE'
 }
 
 export interface IGovernmentMarkType {
@@ -14697,7 +15630,7 @@ export interface IGradingScaleInput {
 
 export enum IGraphNodeEntityType {
   Course = 'COURSE',
-  Goal = 'GOAL',
+  Goal = 'GOAL'
 }
 
 export enum IGraphNodeProgressStateEnum {
@@ -14706,13 +15639,13 @@ export enum IGraphNodeProgressStateEnum {
   InProgress = 'IN_PROGRESS',
   Locked = 'LOCKED',
   Unavailable = 'UNAVAILABLE',
-  Unlocked = 'UNLOCKED',
+  Unlocked = 'UNLOCKED'
 }
 
 export enum IGraphType {
   Basis = 'BASIS',
   Line = 'LINE',
-  WithoutType = 'WITHOUT_TYPE',
+  WithoutType = 'WITHOUT_TYPE'
 }
 
 export interface IGroup {
@@ -14798,7 +15731,7 @@ export enum IHolidayAdaptiveImagesEnum {
   Xl = 'XL',
   Xl2 = 'XL2',
   Xl3 = 'XL3',
-  Xs = 'XS',
+  Xs = 'XS'
 }
 
 export interface IHolidayBanner {
@@ -14887,7 +15820,7 @@ export enum IHolyGraphContentBunchTypeEnum {
   AssignedCourse = 'ASSIGNED_COURSE',
   Course = 'COURSE',
   GlobalPlan = 'GLOBAL_PLAN',
-  StudyProgram = 'STUDY_PROGRAM',
+  StudyProgram = 'STUDY_PROGRAM'
 }
 
 export interface IHolyGraphEdge {
@@ -14925,7 +15858,7 @@ export interface IHolyGraphItemCourseInfo {
 export enum IHolyGraphItemEntityType {
   Course = 'COURSE',
   Goal = 'GOAL',
-  Undefined = 'UNDEFINED',
+  Undefined = 'UNDEFINED'
 }
 
 export interface IHolyGraphItemGoalInfo {
@@ -14973,7 +15906,7 @@ export interface IHolyGraphLinkEntity {
 
 export enum IHolyGraphLinkEntityTypeEnum {
   Stage = 'STAGE',
-  StageGroup = 'STAGE_GROUP',
+  StageGroup = 'STAGE_GROUP'
 }
 
 export interface IHolyGraphMutations {
@@ -14985,16 +15918,19 @@ export interface IHolyGraphMutations {
   saveDraft?: Maybe<Scalars['Int']['output']>;
 }
 
+
 export interface IHolyGraphMutationsArchiveGraphArgs {
   comment?: InputMaybe<Scalars['String']['input']>;
   linkEntityId: Scalars['Int']['input'];
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
 }
 
+
 export interface IHolyGraphMutationsDeleteDraftArgs {
   linkEntityId: Scalars['Int']['input'];
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
 }
+
 
 export interface IHolyGraphMutationsPublishGraphArgs {
   comment?: InputMaybe<Scalars['String']['input']>;
@@ -15005,11 +15941,13 @@ export interface IHolyGraphMutationsPublishGraphArgs {
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
 }
 
+
 export interface IHolyGraphMutationsRestoreArchivedGraphArgs {
   linkEntityId: Scalars['Int']['input'];
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
   version: Scalars['Int']['input'];
 }
+
 
 export interface IHolyGraphMutationsSaveDraftArgs {
   contentBunchIds?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
@@ -15070,16 +16008,19 @@ export interface IHolyGraphQueries {
   isDraftGraphExists?: Maybe<Scalars['Boolean']['output']>;
 }
 
+
 export interface IHolyGraphQueriesGetArchivedGraphArgs {
   linkEntityId: Scalars['Int']['input'];
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
   version: Scalars['Int']['input'];
 }
 
+
 export interface IHolyGraphQueriesGetArchivedGraphVersionsArgs {
   linkEntityId: Scalars['Int']['input'];
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
 }
+
 
 export interface IHolyGraphQueriesGetContentBunchGraphArgs {
   contentBunchIds: Array<Scalars['Int']['input']>;
@@ -15088,20 +16029,24 @@ export interface IHolyGraphQueriesGetContentBunchGraphArgs {
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
 }
 
+
 export interface IHolyGraphQueriesGetContentBunchesByTypeArgs {
   contentBunchType: IHolyGraphContentBunchTypeEnum;
   linkEntityId: Scalars['Int']['input'];
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
 }
 
+
 export interface IHolyGraphQueriesGetDraftGraphArgs {
   linkEntityId: Scalars['Int']['input'];
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
 }
 
+
 export interface IHolyGraphQueriesGetGraphArgs {
   graphId: Scalars['Int']['input'];
 }
+
 
 export interface IHolyGraphQueriesGetPublishedGraphArgs {
   emptyIfNotExist?: InputMaybe<Scalars['Boolean']['input']>;
@@ -15109,21 +16054,25 @@ export interface IHolyGraphQueriesGetPublishedGraphArgs {
   linkEntityType: IHolyGraphLinkEntityTypeEnum;
 }
 
+
 export interface IHolyGraphQueriesGetStudentGraphTemplateArgs {
   stageGroupId?: InputMaybe<Scalars['Int']['input']>;
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface IHolyGraphQueriesGetStudentStateGraphArgs {
   stageGroupId?: InputMaybe<Scalars['Int']['input']>;
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IHolyGraphQueriesGetStudentStateGraphNodeArgs {
   graphNode: Scalars['JsonNode']['input'];
   stageGroupId?: InputMaybe<Scalars['Int']['input']>;
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface IHolyGraphQueriesIsDraftGraphExistsArgs {
   linkEntityId: Scalars['Int']['input'];
@@ -15154,7 +16103,7 @@ export interface IHomework {
 export enum IHomeworkCalculatedStatus {
   Expired = 'EXPIRED',
   Finished = 'FINISHED',
-  NotFinished = 'NOT_FINISHED',
+  NotFinished = 'NOT_FINISHED'
 }
 
 export interface IHomeworkInfo {
@@ -15218,6 +16167,7 @@ export interface IHonorRatingMutations {
   saveStudentHonorRatings: Array<IStudentHonorRatingModel>;
 }
 
+
 export interface IHonorRatingMutationsSaveStudentHonorRatingsArgs {
   studentHonorRatings: Array<IStudentHonorRatingInput>;
 }
@@ -15228,6 +16178,7 @@ export interface IHonorRatingQueries {
   isHonorRatingNeeded: Scalars['Boolean']['output'];
 }
 
+
 export interface IHonorRatingQueriesGetClassmatesArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
@@ -15235,7 +16186,7 @@ export interface IHonorRatingQueriesGetClassmatesArgs {
 export enum IHttpStatus {
   Forbidden = 'FORBIDDEN',
   NotFound = 'NOT_FOUND',
-  Ok = 'OK',
+  Ok = 'OK'
 }
 
 export interface IIProject {
@@ -15356,7 +16307,7 @@ export interface IInternshipStudentReviewList {
 export enum IInvitationStatusEnum {
   Candidate = 'CANDIDATE',
   Invited = 'INVITED',
-  Refused = 'REFUSED',
+  Refused = 'REFUSED'
 }
 
 export interface IInviteCodeFilterInputModel {
@@ -15402,7 +16353,7 @@ export enum IInviteCodeStatus {
   Assigned = 'ASSIGNED',
   Blocked = 'BLOCKED',
   New = 'NEW',
-  Reserved = 'RESERVED',
+  Reserved = 'RESERVED'
 }
 
 export interface IInviteCodeStatusModel {
@@ -15486,6 +16437,7 @@ export interface IItemCategory {
   itemCategoryId: Scalars['ID']['output'];
 }
 
+
 export interface IItemCategoryCategoryItemsArgs {
   contentFormat?: InputMaybe<IAdditionalContentFormat>;
   contentTypes: Array<IMediatekaContentType>;
@@ -15498,10 +16450,12 @@ export interface IItemCategoryCategoryItemsArgs {
   subjectIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IItemCategoryCategoryItemsV2Args {
   filter?: InputMaybe<IMediatekaItemsFilter>;
   page: IPagingInput;
 }
+
 
 export interface IItemCategoryChildCategoriesArgs {
   childCategoryId?: InputMaybe<Scalars['ID']['input']>;
@@ -15609,7 +16563,7 @@ export interface IJournalFinalStudentMarkByStageSubject {
 
 export enum IJournalReportTypeEnum {
   Attendance = 'ATTENDANCE',
-  Performance = 'PERFORMANCE',
+  Performance = 'PERFORMANCE'
 }
 
 export interface IJournalStudentComment {
@@ -15642,9 +16596,11 @@ export interface IKandinskyQueries {
   generateImage: Scalars['String']['output'];
 }
 
+
 export interface IKandinskyQueriesCheckGenerationStatusArgs {
   requestId: Scalars['String']['input'];
 }
+
 
 export interface IKandinskyQueriesGenerateImageArgs {
   height: Scalars['Int']['input'];
@@ -15860,7 +16816,7 @@ export enum ILanguageCodeType {
   Yo = 'YO',
   Za = 'ZA',
   Zh = 'ZH',
-  Zu = 'ZU',
+  Zu = 'ZU'
 }
 
 export interface ILeaderBoardInfo {
@@ -15889,14 +16845,17 @@ export interface ILeaderBoardMutations {
   setUsersForLeaderBoard: Scalars['Boolean']['output'];
 }
 
+
 export interface ILeaderBoardMutationsAddUsersToLeaderBoardArgs {
   leaderBoardId: Scalars['ID']['input'];
   userIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface ILeaderBoardMutationsClearLeaderBoardArgs {
   leaderBoardId: Scalars['ID']['input'];
 }
+
 
 export interface ILeaderBoardMutationsCreateLeaderBoardArgs {
   boardName: Scalars['String']['input'];
@@ -15906,20 +16865,24 @@ export interface ILeaderBoardMutationsCreateLeaderBoardArgs {
   userIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface ILeaderBoardMutationsRemoveUsersFromLeaderBoardArgs {
   leaderBoardId: Scalars['ID']['input'];
   userIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface ILeaderBoardMutationsSetActiveFlagForLeaderBoardArgs {
   flag: Scalars['Boolean']['input'];
   leaderBoardId: Scalars['ID']['input'];
 }
 
+
 export interface ILeaderBoardMutationsSetMetricsForLeaderBoardArgs {
   leaderBoardId: Scalars['ID']['input'];
   metrics: Array<IMetric>;
 }
+
 
 export interface ILeaderBoardMutationsSetUsersForLeaderBoardArgs {
   leaderBoardId: Scalars['ID']['input'];
@@ -15937,9 +16900,11 @@ export interface ILeaderBoardQueries {
   getUserRankAndRow: IUserRankAndRow;
 }
 
+
 export interface ILeaderBoardQueriesGetCurrentUserRankAndRowArgs {
   leaderBoardId: Scalars['ID']['input'];
 }
+
 
 export interface ILeaderBoardQueriesGetFilledLeaderBoardArgs {
   leaderBoardId: Scalars['ID']['input'];
@@ -15947,22 +16912,27 @@ export interface ILeaderBoardQueriesGetFilledLeaderBoardArgs {
   offset: Scalars['Int']['input'];
 }
 
+
 export interface ILeaderBoardQueriesGetLeaderBoardInfoArgs {
   leaderBoardId: Scalars['ID']['input'];
 }
 
+
 export interface ILeaderBoardQueriesGetLeaderBoardsByFlagArgs {
   isActive: Scalars['Boolean']['input'];
 }
+
 
 export interface ILeaderBoardQueriesGetLeaderBoardsByUserIdArgs {
   isActive: Scalars['Boolean']['input'];
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ILeaderBoardQueriesGetMetricsInfoArgs {
   metrics: Array<IMetric>;
 }
+
 
 export interface ILeaderBoardQueriesGetUserRankAndRowArgs {
   leaderBoardId: Scalars['ID']['input'];
@@ -16048,7 +17018,7 @@ export enum ILearningEntityGroupType {
   GlobalPlan = 'GLOBAL_PLAN',
   LocalCourse = 'LOCAL_COURSE',
   StageSubjectGroupPlan = 'STAGE_SUBJECT_GROUP_PLAN',
-  StageSubjectPlan = 'STAGE_SUBJECT_PLAN',
+  StageSubjectPlan = 'STAGE_SUBJECT_PLAN'
 }
 
 export interface ILearningProgram {
@@ -16100,7 +17070,7 @@ export enum ILearningProgramDirectionStatus {
   NotPublished = 'NOT_PUBLISHED',
   NoPlan = 'NO_PLAN',
   PartiallyPublished = 'PARTIALLY_PUBLISHED',
-  Published = 'PUBLISHED',
+  Published = 'PUBLISHED'
 }
 
 export interface ILearningProgramDirectionViewForReport {
@@ -16156,7 +17126,7 @@ export interface ILearningProgramSchoolList {
 export enum ILearningProgramSchoolStatus {
   Added = 'ADDED',
   Disabled = 'DISABLED',
-  Enabled = 'ENABLED',
+  Enabled = 'ENABLED'
 }
 
 export interface ILearningProgramSchoolsPage {
@@ -16180,14 +17150,14 @@ export enum ILearningProgramStatus {
   Active = 'ACTIVE',
   Closed = 'CLOSED',
   Preparation = 'PREPARATION',
-  PublicationInProgress = 'PUBLICATION_IN_PROGRESS',
+  PublicationInProgress = 'PUBLICATION_IN_PROGRESS'
 }
 
 export enum ILearningStatusEnum {
   Completed = 'COMPLETED',
   CompletionFailed = 'COMPLETION_FAILED',
   CompletionInProgress = 'COMPLETION_IN_PROGRESS',
-  Started = 'STARTED',
+  Started = 'STARTED'
 }
 
 export enum ILearningTypeEnum {
@@ -16196,7 +17166,7 @@ export enum ILearningTypeEnum {
   ExternalCompetition = 'EXTERNAL_COMPETITION',
   ExternalLearning = 'EXTERNAL_LEARNING',
   InternalLearning = 'INTERNAL_LEARNING',
-  LearningModel = 'LEARNING_MODEL',
+  LearningModel = 'LEARNING_MODEL'
 }
 
 export interface ILesson {
@@ -16261,7 +17231,7 @@ export interface ILessonDraftV2 {
 export enum ILessonDraftVersion {
   Draft = 'DRAFT',
   Original = 'ORIGINAL',
-  Saved = 'SAVED',
+  Saved = 'SAVED'
 }
 
 export interface ILessonDraftsByStageGroup {
@@ -16381,7 +17351,7 @@ export enum ILessonPlanErrorCode {
   MaterialDeleted = 'MATERIAL_DELETED',
   Other = 'OTHER',
   SsgDeleted = 'SSG_DELETED',
-  TaskDeleted = 'TASK_DELETED',
+  TaskDeleted = 'TASK_DELETED'
 }
 
 export interface ILessonPlanInput {
@@ -16450,7 +17420,7 @@ export interface ILessonPlanNoteInput {
 
 export enum ILessonPlanNoteType {
   PersonalNote = 'PERSONAL_NOTE',
-  StudentNote = 'STUDENT_NOTE',
+  StudentNote = 'STUDENT_NOTE'
 }
 
 export interface ILessonPlanPublishingResult {
@@ -16575,7 +17545,7 @@ export interface ILessonPlanV4Response {
 
 export enum ILessonProgressStatus {
   Assigned = 'ASSIGNED',
-  Done = 'DONE',
+  Done = 'DONE'
 }
 
 export interface ILessonRecommendation {
@@ -16648,7 +17618,7 @@ export enum ILessonTransferOperationCode {
   DeleteLessonsBeforeCurrentDate = 'DELETE_LESSONS_BEFORE_CURRENT_DATE',
   DeleteLessonsInAnotherAcademicYear = 'DELETE_LESSONS_IN_ANOTHER_ACADEMIC_YEAR',
   DeleteLessonsReducedRowDateRange = 'DELETE_LESSONS_REDUCED_ROW_DATE_RANGE',
-  Update = 'UPDATE',
+  Update = 'UPDATE'
 }
 
 export interface ILessonTransferValidationResult {
@@ -16752,7 +17722,7 @@ export enum ILinkType {
   Article = 'ARTICLE',
   File = 'FILE',
   Unknown = 'UNKNOWN',
-  Video = 'VIDEO',
+  Video = 'VIDEO'
 }
 
 export interface ILinkedGoalElementInfo {
@@ -16787,7 +17757,7 @@ export interface ILocalCourse {
 
 export enum ILocalCourseAssignedEntityType {
   StageSubjectGroup = 'STAGE_SUBJECT_GROUP',
-  StageSubjectGroupInPlan = 'STAGE_SUBJECT_GROUP_IN_PLAN',
+  StageSubjectGroupInPlan = 'STAGE_SUBJECT_GROUP_IN_PLAN'
 }
 
 export interface ILocalCourseAttemptsSoftSkills {
@@ -16940,7 +17910,7 @@ export interface ILocalizedTagType {
 export enum ILocationEnum {
   Campus = 'CAMPUS',
   Global = 'GLOBAL',
-  Stage = 'STAGE',
+  Stage = 'STAGE'
 }
 
 export interface ILoggingMetrics {
@@ -16953,7 +17923,7 @@ export interface ILoggingMetrics {
 
 export enum ILogicalLinkTypeEnum {
   And = 'AND',
-  Or = 'OR',
+  Or = 'OR'
 }
 
 export interface ILoginValidationResponse {
@@ -17070,7 +18040,7 @@ export interface IMediatekaBookContent {
 export enum IMediatekaContentType {
   InformationalMaterial = 'INFORMATIONAL_MATERIAL',
   InterdisciplinaryMaterial = 'INTERDISCIPLINARY_MATERIAL',
-  PreparativeMaterial = 'PREPARATIVE_MATERIAL',
+  PreparativeMaterial = 'PREPARATIVE_MATERIAL'
 }
 
 export interface IMediatekaContentTypeFilter {
@@ -17093,23 +18063,23 @@ export enum IMediatekaItemSortingName {
   CreateDate = 'CREATE_DATE',
   ModifyDate = 'MODIFY_DATE',
   Name = 'NAME',
-  Relevance = 'RELEVANCE',
+  Relevance = 'RELEVANCE'
 }
 
 export enum IMediatekaItemSortingOrder {
   Asc = 'ASC',
-  Desc = 'DESC',
+  Desc = 'DESC'
 }
 
 export enum IMediatekaItemStatus {
   Draft = 'DRAFT',
-  Publish = 'PUBLISH',
+  Publish = 'PUBLISH'
 }
 
 export enum IMediatekaItemVisibilitiyScope {
   Custom = 'CUSTOM',
   Global = 'GLOBAL',
-  Private = 'PRIVATE',
+  Private = 'PRIVATE'
 }
 
 export interface IMediatekaItemsFilter {
@@ -17185,47 +18155,58 @@ export interface IMediatekaMutations {
   updateItemV2: IContentItem;
 }
 
+
 export interface IMediatekaMutationsAddBookmarkArgs {
   itemId: Scalars['UUID']['input'];
 }
+
 
 export interface IMediatekaMutationsArchiveItemArgs {
   catalogItemId: Scalars['UUID']['input'];
 }
 
+
 export interface IMediatekaMutationsBatchArchiveArgs {
   itemIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IMediatekaMutationsBatchUnarchiveArgs {
   itemIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IMediatekaMutationsCreateItemArgs {
   itemSpec: ISubjectContentInput;
   publishAfterCreate: Scalars['Boolean']['input'];
 }
 
+
 export interface IMediatekaMutationsFixMetaArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IMediatekaMutationsPublishItemArgs {
   itemId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IMediatekaMutationsRemoveBookmarkArgs {
   itemId: Scalars['UUID']['input'];
 }
+
 
 export interface IMediatekaMutationsUnarchiveItemArgs {
   catalogItemId: Scalars['UUID']['input'];
 }
 
+
 export interface IMediatekaMutationsUpdateItemArgs {
   itemId: Scalars['UUID']['input'];
   itemSpec: IContentItemUpdateInput;
 }
+
 
 export interface IMediatekaMutationsUpdateItemV2Args {
   itemId: Scalars['UUID']['input'];
@@ -17286,75 +18267,92 @@ export interface IMediatekaQueries {
   searchItemsInnopolis: IItemPageModel;
 }
 
+
 export interface IMediatekaQueriesCountItemsArgs {
   filter?: InputMaybe<IMediatekaItemsFilter>;
 }
 
+
 export interface IMediatekaQueriesCountItemsInnopolisArgs {
   filter?: InputMaybe<IMediatekaItemsInnopolisFilter>;
 }
+
 
 export interface IMediatekaQueriesGetBookContentsArgs {
   itemId: Scalars['ID']['input'];
   page?: InputMaybe<IPagingInput>;
 }
 
+
 export interface IMediatekaQueriesGetCategoryForContentTypeArgs {
   contentType: IAdditionalContentType;
 }
+
 
 export interface IMediatekaQueriesGetContentItemsByIdsArgs {
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
   itemIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IMediatekaQueriesGetContentSelectionArgs {
   selectionId: Scalars['UUID']['input'];
 }
+
 
 export interface IMediatekaQueriesGetContentSelectionSetArgs {
   page: IPagingInput;
   selectionType?: InputMaybe<ISelectionType>;
 }
 
+
 export interface IMediatekaQueriesGetInnopolisDigitalContentArgs {
   filter: IInnopolisDigitalContentFilter;
 }
+
 
 export interface IMediatekaQueriesGetItemCategoriesArgs {
   childCategoryId?: InputMaybe<Scalars['ID']['input']>;
   parentCategory?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IMediatekaQueriesGetMediatekaTagsArgs {
   filter?: InputMaybe<IFilterTags>;
 }
+
 
 export interface IMediatekaQueriesGetMediatekaTagsWithLinksArgs {
   tenant: Scalars['UUID']['input'];
 }
 
+
 export interface IMediatekaQueriesGetRecommendedMaterialsArgs {
   page: IPagingInput;
 }
 
+
 export interface IMediatekaQueriesGetTagRelativesWithFilteringArgs {
   filter: IMediatekaTagsWithLinksFilter;
 }
+
 
 export interface IMediatekaQueriesGetTagsByFilterArgs {
   filter: IMediatekaTagsFilter;
   page: IPagingInput;
 }
 
+
 export interface IMediatekaQueriesGetTagsRelativesWithFilteringArgs {
   filter: IMediatekaTagsWithLinksFilter;
 }
+
 
 export interface IMediatekaQueriesSearchItemsArgs {
   filter?: InputMaybe<IMediatekaItemsFilter>;
   page: IPagingInput;
 }
+
 
 export interface IMediatekaQueriesSearchItemsInnopolisArgs {
   filter?: InputMaybe<IMediatekaItemsInnopolisFilter>;
@@ -17373,7 +18371,7 @@ export interface IMediatekaTag {
 export enum IMediatekaTagLinkDirection {
   Bidirectional = 'BIDIRECTIONAL',
   Child = 'CHILD',
-  Parent = 'PARENT',
+  Parent = 'PARENT'
 }
 
 export interface IMediatekaTagToTagLink {
@@ -17386,7 +18384,7 @@ export interface IMediatekaTagToTagLink {
 
 export enum IMediatekaTagToTagLinkType {
   Hierarchic = 'HIERARCHIC',
-  SameLevel = 'SAME_LEVEL',
+  SameLevel = 'SAME_LEVEL'
 }
 
 export enum IMediatekaTagType {
@@ -17395,7 +18393,7 @@ export enum IMediatekaTagType {
   SelectionGroup = 'SELECTION_GROUP',
   Subject = 'SUBJECT',
   TagsOld = 'TAGS_OLD',
-  Topic = 'TOPIC',
+  Topic = 'TOPIC'
 }
 
 export interface IMediatekaTagsFilter {
@@ -17446,7 +18444,7 @@ export interface IMessage {
 export enum IMessageSource {
   ExternalSystem = 'EXTERNAL_SYSTEM',
   Student = 'STUDENT',
-  Teacher = 'TEACHER',
+  Teacher = 'TEACHER'
 }
 
 export enum IMetric {
@@ -17455,12 +18453,12 @@ export enum IMetric {
   CompletedTaskQuantity = 'COMPLETED_TASK_QUANTITY',
   PostGraduateCompletedModuleAbovePlanLevelQuantity = 'POST_GRADUATE_COMPLETED_MODULE_ABOVE_PLAN_LEVEL_QUANTITY',
   PostGraduateCompletedModuleQuantity = 'POST_GRADUATE_COMPLETED_MODULE_QUANTITY',
-  ReviewedTaskQuantity = 'REVIEWED_TASK_QUANTITY',
+  ReviewedTaskQuantity = 'REVIEWED_TASK_QUANTITY'
 }
 
 export enum IMetricComparatorType {
   GreaterIsBetter = 'GREATER_IS_BETTER',
-  LowerIsBetter = 'LOWER_IS_BETTER',
+  LowerIsBetter = 'LOWER_IS_BETTER'
 }
 
 export interface IMetricInfo {
@@ -17474,7 +18472,7 @@ export interface IMetricInfo {
 export enum IMetricType {
   QuantitativeIndex = 'QUANTITATIVE_INDEX',
   SpeedIndex = 'SPEED_INDEX',
-  TimeIntervalIndex = 'TIME_INTERVAL_INDEX',
+  TimeIntervalIndex = 'TIME_INTERVAL_INDEX'
 }
 
 export interface IMetricValue {
@@ -17634,7 +18632,7 @@ export enum IModelTaskFields {
   TaskName = 'TASK_NAME',
   TaskType = 'TASK_TYPE',
   Url = 'URL',
-  Version = 'VERSION',
+  Version = 'VERSION'
 }
 
 export interface IModifiedUserData {
@@ -17681,20 +18679,24 @@ export interface IModularPlanningQueries {
   getStagePlanModuleDetails: IModuleDetailsResponse;
 }
 
+
 export interface IModularPlanningQueriesGetClassSubjectsTaughtByTeacherBySubjectIdAndStageIdArgs {
   stageId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IModularPlanningQueriesGetModuleDetailsArgs {
   moduleIds: Array<Scalars['ID']['input']>;
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IModularPlanningQueriesGetPlanModuleDetailsArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
   studentInSubgroupId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IModularPlanningQueriesGetStagePlanModuleDetailsArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
@@ -17737,7 +18739,7 @@ export interface IModuleAwardInput {
 
 export enum IModuleAwardTypeEnum {
   GreaterThanPlannedModuleLvl = 'GREATER_THAN_PLANNED_MODULE_LVL',
-  PlannedModuleLvl = 'PLANNED_MODULE_LVL',
+  PlannedModuleLvl = 'PLANNED_MODULE_LVL'
 }
 
 export interface IModuleCoverInformation {
@@ -17807,7 +18809,7 @@ export enum IModuleExecutionType {
   Individual = 'INDIVIDUAL',
   Internship = 'INTERNSHIP',
   Lite = 'LITE',
-  Simple = 'SIMPLE',
+  Simple = 'SIMPLE'
 }
 
 export interface IModuleExecutionTypeModel {
@@ -17924,7 +18926,7 @@ export interface IModuleStatistics {
 export enum IModuleTaskAvailabilityEnum {
   All = 'ALL',
   WithoutTasks = 'WITHOUT_TASKS',
-  WithTasks = 'WITH_TASKS',
+  WithTasks = 'WITH_TASKS'
 }
 
 export interface IModuleTaskStatusWithQuantity {
@@ -17935,7 +18937,7 @@ export interface IModuleTaskStatusWithQuantity {
 
 export enum IModuleType {
   PmoCustom = 'PMO_CUSTOM',
-  PmoSimple = 'PMO_SIMPLE',
+  PmoSimple = 'PMO_SIMPLE'
 }
 
 export interface IModulesProgressBySubjectAndStage {
@@ -18002,7 +19004,7 @@ export enum IMotivationBlockElementType {
   ProblematicIssue = 'PROBLEMATIC_ISSUE',
   Text = 'TEXT',
   Top_5 = 'TOP_5',
-  Video = 'VIDEO',
+  Video = 'VIDEO'
 }
 
 export interface IMotivationBlockInput {
@@ -18175,21 +19177,26 @@ export interface INotificationConfigurationMutations {
   saveNotificationUserSettings: Scalars['Boolean']['output'];
 }
 
+
 export interface INotificationConfigurationMutationsActivateNotificationChannelArgs {
   channelId: Scalars['ID']['input'];
 }
+
 
 export interface INotificationConfigurationMutationsDeactivateNotificationChannelArgs {
   channelId: Scalars['ID']['input'];
 }
 
+
 export interface INotificationConfigurationMutationsEditNotificationChannelsForSchoolsArgs {
   schoolChannelsList: Array<InputMaybe<ISchoolChannelsInput>>;
 }
 
+
 export interface INotificationConfigurationMutationsSaveNotificationGlobalSettingsArgs {
   globalSettingModels: Array<IGlobalSettingInput>;
 }
+
 
 export interface INotificationConfigurationMutationsSaveNotificationUserSettingsArgs {
   settings: Array<INotificationUserSettingInput>;
@@ -18205,13 +19212,16 @@ export interface INotificationConfigurationQueries {
   getNotificationUserSettings: Array<INotificationUserSetting>;
 }
 
+
 export interface INotificationConfigurationQueriesGetChannelsByOrgUnitIdArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface INotificationConfigurationQueriesGetChannelsBySchoolIdsArgs {
   schoolIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface INotificationConfigurationQueriesGetEmailNotificationStatusCountArgs {
   relatedObjectId: Scalars['String']['input'];
@@ -18272,7 +19282,7 @@ export enum INotificationEnum {
   Project = 'PROJECT',
   TaskDownloadDocument = 'TASK_DOWNLOAD_DOCUMENT',
   TimeToStartAnxietyTest = 'TIME_TO_START_ANXIETY_TEST',
-  Tribes = 'TRIBES',
+  Tribes = 'TRIBES'
 }
 
 export interface INotificationType {
@@ -18383,7 +19393,7 @@ export enum IOnboardingType {
   EjInfo = 'EJ_INFO',
   InnoOnboarding = 'INNO_ONBOARDING',
   SberidLinked = 'SBERID_LINKED',
-  Training = 'TRAINING',
+  Training = 'TRAINING'
 }
 
 export interface IOnlineCalendarEvent {
@@ -18472,7 +19482,7 @@ export interface IOrgUnit {
 export enum IOrganizationHierarchyType {
   EducationalInstitution = 'EDUCATIONAL_INSTITUTION',
   Global = 'GLOBAL',
-  Product = 'PRODUCT',
+  Product = 'PRODUCT'
 }
 
 export enum IOrganizationType {
@@ -18482,7 +19492,7 @@ export enum IOrganizationType {
   School = 'SCHOOL',
   School21 = 'SCHOOL21',
   University = 'UNIVERSITY',
-  Unknown = 'UNKNOWN',
+  Unknown = 'UNKNOWN'
 }
 
 export interface IOrganizationUnit {
@@ -18497,7 +19507,7 @@ export interface IOrganizationUnit {
 export enum IOrganizationUnitType {
   EducationalInstitution = 'EDUCATIONAL_INSTITUTION',
   Global = 'GLOBAL',
-  Product = 'PRODUCT',
+  Product = 'PRODUCT'
 }
 
 export interface IOverallProgress {
@@ -18579,7 +19589,7 @@ export interface IP2pCommonStatistic {
 export enum IP2pFormulasType {
   Avg = 'AVG',
   Max = 'MAX',
-  Min = 'MIN',
+  Min = 'MIN'
 }
 
 export interface IP2pHeatCoeffByDayOfWeekByHour {
@@ -18625,13 +19635,13 @@ export interface IP2pRequest {
 export enum IP2pRequirementStatus {
   NeedStaffCheck = 'NEED_STAFF_CHECK',
   NeedStudentCheck = 'NEED_STUDENT_CHECK',
-  NoNeedCheck = 'NO_NEED_CHECK',
+  NoNeedCheck = 'NO_NEED_CHECK'
 }
 
 export enum IP2pReviewMode {
   Offline = 'OFFLINE',
   Online = 'ONLINE',
-  OnlineAndOffline = 'ONLINE_AND_OFFLINE',
+  OnlineAndOffline = 'ONLINE_AND_OFFLINE'
 }
 
 export interface IP2pReviewModeSettings {
@@ -18664,7 +19674,7 @@ export interface IPrpSaleSettingsInput {
 export enum IPrpSaleStatus {
   SaleIsOn = 'SALE_IS_ON',
   SaleIsPlanned = 'SALE_IS_PLANNED',
-  SaleNotPasses = 'SALE_NOT_PASSES',
+  SaleNotPasses = 'SALE_NOT_PASSES'
 }
 
 export interface IPaginationParamsUuid {
@@ -18689,6 +19699,7 @@ export interface IParentMutation {
   __typename?: 'ParentMutation';
   createTaskMessageReadFacts: Array<ITaskMessageReadFact>;
 }
+
 
 export interface IParentMutationCreateTaskMessageReadFactsArgs {
   messageIds: Array<Scalars['ID']['input']>;
@@ -18828,6 +19839,7 @@ export interface IParentQueries {
   getUserAwards: Array<IUserAward>;
 }
 
+
 export interface IParentQueriesDownloadChildAcademicPerformanceByAttestationPeriodExpandedExcelArgs {
   childUserId: Scalars['UUID']['input'];
   closeModuleDate: Scalars['Date']['input'];
@@ -18838,6 +19850,7 @@ export interface IParentQueriesDownloadChildAcademicPerformanceByAttestationPeri
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IParentQueriesDownloadChildAcademicPerformanceExcelArgs {
   childUserId: Scalars['UUID']['input'];
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -18845,6 +19858,7 @@ export interface IParentQueriesDownloadChildAcademicPerformanceExcelArgs {
   reportDateTime: Scalars['String']['input'];
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface IParentQueriesDownloadChildAcademicPerformanceExpandedExcelArgs {
   childUserId: Scalars['UUID']['input'];
@@ -18855,6 +19869,7 @@ export interface IParentQueriesDownloadChildAcademicPerformanceExpandedExcelArgs
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IParentQueriesDownloadChildModulePerformanceByAttestationPeriodExcelArgs {
   childUserId: Scalars['UUID']['input'];
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -18862,6 +19877,7 @@ export interface IParentQueriesDownloadChildModulePerformanceByAttestationPeriod
   reportDateTime: Scalars['String']['input'];
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface IParentQueriesDownloadChildModulePerformanceExcelArgs {
   childUserId: Scalars['UUID']['input'];
@@ -18871,9 +19887,11 @@ export interface IParentQueriesDownloadChildModulePerformanceExcelArgs {
   startDate: Scalars['DateTime']['input'];
 }
 
+
 export interface IParentQueriesDownloadStudentJournalPerformanceExcelArgs {
   studentJournalPerformanceExcelInput: IStudentJournalPerformanceExcelInput;
 }
+
 
 export interface IParentQueriesDownloadStudentsMarksResultDetailedExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -18884,9 +19902,11 @@ export interface IParentQueriesDownloadStudentsMarksResultDetailedExcelArgs {
   reportDateTime: Scalars['String']['input'];
 }
 
+
 export interface IParentQueriesGetAcademicYearsArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IParentQueriesGetAggregatedStudentRadarChartDataArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -18894,46 +19914,56 @@ export interface IParentQueriesGetAggregatedStudentRadarChartDataArgs {
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IParentQueriesGetAllPlannedModulesArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetAvatarHistoryByIdArgs {
   avatarId: Scalars['ID']['input'];
   childUserId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetAwardHistoriesArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetAwardHistoryByIdArgs {
   awardId: Scalars['ID']['input'];
   childUserId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetBadgeHistoriesArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetBadgeHistoryByIdArgs {
   badgeId: Scalars['ID']['input'];
   childUserId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetBadgesArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetBirthdayClassmatesArgs {
   filterBirthday: Scalars['Date']['input'];
 }
+
 
 export interface IParentQueriesGetCalendarArgs {
   childUserId: Scalars['ID']['input'];
   weekEnd: Scalars['String']['input'];
   weekStart: Scalars['String']['input'];
 }
+
 
 export interface IParentQueriesGetChildAcademicPerformanceArgs {
   childUserId: Scalars['UUID']['input'];
@@ -18942,6 +19972,7 @@ export interface IParentQueriesGetChildAcademicPerformanceArgs {
   startDate: Scalars['DateTime']['input'];
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IParentQueriesGetChildAcademicPerformanceByAttestationPeriodArgs {
   childUserId: Scalars['UUID']['input'];
@@ -18952,6 +19983,7 @@ export interface IParentQueriesGetChildAcademicPerformanceByAttestationPeriodArg
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IParentQueriesGetChildAcademicPerformanceByAttestationPeriodExpandedArgs {
   childUserId: Scalars['UUID']['input'];
   closeModuleDate: Scalars['Date']['input'];
@@ -18961,12 +19993,14 @@ export interface IParentQueriesGetChildAcademicPerformanceByAttestationPeriodExp
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IParentQueriesGetChildAcademicPerformanceExpandedArgs {
   childUserId: Scalars['UUID']['input'];
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface IParentQueriesGetChildAcademicPerformanceExpandedV2Args {
   childUserId: Scalars['UUID']['input'];
@@ -18976,64 +20010,78 @@ export interface IParentQueriesGetChildAcademicPerformanceExpandedV2Args {
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IParentQueriesGetChildJournalPerformanceArgs {
   childUserId: Scalars['UUID']['input'];
   stageId: Scalars['Int']['input'];
   studyPeriodId: Scalars['Int']['input'];
 }
 
+
 export interface IParentQueriesGetChildPerformanceDetailsArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetChildProfileArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetChildSoftSkillsAboutArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetChildSubjectProgressStateArgs {
   childUserId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetChildSubjectProgressStateWithDetailsArgs {
   childUserId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetClassParentArgs {
   childUserId: Scalars['UUID']['input'];
 }
+
 
 export interface IParentQueriesGetCountUnreadMessagesArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetCurrentAcademicYearStudyPeriodsArgs {
   childUserId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetCurrentAcademicYearSubjectsArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetCurrentStudentLessonArgs {
   childUserId: Scalars['UUID']['input'];
   lessonId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetCurrentTasksForCalendarArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetDayScheduleArgs {
   childUserId: Scalars['ID']['input'];
   date: Scalars['String']['input'];
 }
+
 
 export interface IParentQueriesGetDeckWidgetNotificationsByTypesArgs {
   childUserId: Scalars['ID']['input'];
@@ -19042,6 +20090,7 @@ export interface IParentQueriesGetDeckWidgetNotificationsByTypesArgs {
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IParentQueriesGetDeckWidgetNotificationsForCurrentAcademicYearArgs {
   childUserId: Scalars['ID']['input'];
   paging?: InputMaybe<IPagingInput>;
@@ -19049,13 +20098,16 @@ export interface IParentQueriesGetDeckWidgetNotificationsForCurrentAcademicYearA
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IParentQueriesGetExperienceArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetExperienceHistoryArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetExpiredStudentHomeworksArgs {
   childUserId: Scalars['ID']['input'];
@@ -19064,10 +20116,12 @@ export interface IParentQueriesGetExpiredStudentHomeworksArgs {
   subjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IParentQueriesGetGridOfModulesBySubjectIdArgs {
   childUserId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetGridOfModulesBySubjectIdAndStudyPeriodIdsArgs {
   childUserId: Scalars['ID']['input'];
@@ -19075,15 +20129,18 @@ export interface IParentQueriesGetGridOfModulesBySubjectIdAndStudyPeriodIdsArgs 
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetHomeworkInfoByIdArgs {
   childUserId: Scalars['ID']['input'];
   homeworkId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IParentQueriesGetLastBadgesArgs {
   limit: Scalars['Int']['input'];
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetLastUserAwardsArgs {
   awardType?: InputMaybe<IAwardTypeEnum>;
@@ -19091,10 +20148,12 @@ export interface IParentQueriesGetLastUserAwardsArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetLessonNotesForNextSchoolDayArgs {
   childUserId: Scalars['ID']['input'];
   lessonsDate: Scalars['Date']['input'];
 }
+
 
 export interface IParentQueriesGetLightTaskStatisticsArgs {
   atDate?: InputMaybe<Scalars['Date']['input']>;
@@ -19102,14 +20161,17 @@ export interface IParentQueriesGetLightTaskStatisticsArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IParentQueriesGetModuleByIdArgs {
   childUserId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetModulesArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetNonExpiredStudentHomeworksArgs {
   childUserId: Scalars['ID']['input'];
@@ -19118,25 +20180,30 @@ export interface IParentQueriesGetNonExpiredStudentHomeworksArgs {
   subjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IParentQueriesGetNotificationsArgs {
   childUserId: Scalars['ID']['input'];
   paging?: InputMaybe<IPagingInput>;
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IParentQueriesGetNotificationsCountArgs {
   childUserId: Scalars['ID']['input'];
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IParentQueriesGetParentsByChildIdArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface IParentQueriesGetPersonalControlWorkByIdArgs {
   childUserId: Scalars['ID']['input'];
   personalControlWorkId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetPersonalTrajectoryArgs {
   childUserId: Scalars['ID']['input'];
@@ -19144,16 +20211,19 @@ export interface IParentQueriesGetPersonalTrajectoryArgs {
   taskId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IParentQueriesGetPlaylistArgs {
   childUserId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetRecentStudentTaskNotificationsArgs {
   childUserId: Scalars['ID']['input'];
   notificationTypes: Array<INotificationEnum>;
   paging: IPagingInput;
 }
+
 
 export interface IParentQueriesGetScheduleArgs {
   childUserId: Scalars['ID']['input'];
@@ -19163,14 +20233,17 @@ export interface IParentQueriesGetScheduleArgs {
   personalControlWorksToTime: Scalars['DateTime']['input'];
 }
 
+
 export interface IParentQueriesGetSoftSkillTypeProgressArgs {
   softSkillTypeId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetStudentAssessmentsTestsResultsArgs {
   studentId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetStudentAttendanceArgs {
   currentPeriodId: Scalars['ID']['input'];
@@ -19179,21 +20252,25 @@ export interface IParentQueriesGetStudentAttendanceArgs {
   subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface IParentQueriesGetStudentCurrentLessonCWorkHWorkByLessonIdArgs {
   childUserId: Scalars['UUID']['input'];
   lessonId: Scalars['ID']['input'];
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IParentQueriesGetStudentDashboardArgs {
   childUserId: Scalars['ID']['input'];
   date: Scalars['DateTime']['input'];
 }
 
+
 export interface IParentQueriesGetStudentDashboardPartsArgs {
   childUserId: Scalars['ID']['input'];
   date: Scalars['DateTime']['input'];
 }
+
 
 export interface IParentQueriesGetStudentDiaryArgs {
   childUserId: Scalars['UUID']['input'];
@@ -19201,11 +20278,13 @@ export interface IParentQueriesGetStudentDiaryArgs {
   toDate: Scalars['Date']['input'];
 }
 
+
 export interface IParentQueriesGetStudentDiaryByPeriodArgs {
   childUserId: Scalars['UUID']['input'];
   fromDateTime: Scalars['DateTime']['input'];
   toDateTime: Scalars['DateTime']['input'];
 }
+
 
 export interface IParentQueriesGetStudentDiaryLengthyHomeworkArgs {
   childUserId?: InputMaybe<Scalars['ID']['input']>;
@@ -19213,50 +20292,60 @@ export interface IParentQueriesGetStudentDiaryLengthyHomeworkArgs {
   toDate: Scalars['Date']['input'];
 }
 
+
 export interface IParentQueriesGetStudentEffortEstimationArgs {
   childUserId: Scalars['UUID']['input'];
   studentTaskId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetStudentFeedbackArgs {
   childUserId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetStudentGoalReflectionArgs {
   childUserId: Scalars['UUID']['input'];
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetStudentGoalSummaryArgs {
   childUserId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetStudentLessonByIdArgs {
   childUserId: Scalars['UUID']['input'];
   lessonId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetStudentLightMarksArgs {
   studentId: Scalars['ID']['input'];
   studyPeriodId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetStudentPersonalObjectivesByStatusesArgs {
   childUserId: Scalars['ID']['input'];
   statuses: Array<IPersonalObjectiveStatusEnum>;
 }
+
 
 export interface IParentQueriesGetStudentPersonalObjectivesDetailedByIdArgs {
   childUserId: Scalars['ID']['input'];
   id: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetStudentPersonalObjectivesDetailedByStatusesArgs {
   childUserId: Scalars['ID']['input'];
   statuses: Array<IPersonalObjectiveStatusEnum>;
 }
+
 
 export interface IParentQueriesGetStudentPmoStudyPeriodFinalMarkArgs {
   childUserId: Scalars['UUID']['input'];
@@ -19264,10 +20353,12 @@ export interface IParentQueriesGetStudentPmoStudyPeriodFinalMarkArgs {
   subjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IParentQueriesGetStudentRadarChartDataArgs {
   atDate?: InputMaybe<Scalars['Date']['input']>;
   childUserId: Scalars['UUID']['input'];
 }
+
 
 export interface IParentQueriesGetStudentRatingArgs {
   childUserId?: InputMaybe<Scalars['UUID']['input']>;
@@ -19276,14 +20367,17 @@ export interface IParentQueriesGetStudentRatingArgs {
   subjectIds: Array<InputMaybe<Scalars['ID']['input']>>;
 }
 
+
 export interface IParentQueriesGetStudentSkillRadarChartDataArgs {
   childUserId: Scalars['ID']['input'];
   softSkillId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IParentQueriesGetStudentStageGroupArgs {
   childUserId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetStudentStageSubjectBySubjectIdArgs {
   childUserId: Scalars['UUID']['input'];
@@ -19291,10 +20385,12 @@ export interface IParentQueriesGetStudentStageSubjectBySubjectIdArgs {
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetStudentStageSubjectsArgs {
   childUserId: Scalars['UUID']['input'];
   currentDate: Scalars['Date']['input'];
 }
+
 
 export interface IParentQueriesGetStudentStudyPeriodFinalMarkArgs {
   childUserId: Scalars['UUID']['input'];
@@ -19302,16 +20398,19 @@ export interface IParentQueriesGetStudentStudyPeriodFinalMarkArgs {
   subjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IParentQueriesGetStudentStudyPeriodsPerformanceArgs {
   attestationPeriodIds?: InputMaybe<Array<Scalars['ID']['input']>>;
   childUserId: Scalars['UUID']['input'];
   studyPeriodIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface IParentQueriesGetStudentSubjectInfoArgs {
   childUserId: Scalars['UUID']['input'];
   currentDate: Scalars['Date']['input'];
 }
+
 
 export interface IParentQueriesGetStudentTasksArgs {
   childUserId: Scalars['UUID']['input'];
@@ -19325,6 +20424,7 @@ export interface IParentQueriesGetStudentTasksArgs {
   taskTypes: Array<ITaskTypeEnum>;
 }
 
+
 export interface IParentQueriesGetStudentTasksByFiltersArgs {
   checkTypes?: InputMaybe<Array<ITaskCheckEnum>>;
   childUserId: Scalars['UUID']['input'];
@@ -19337,10 +20437,12 @@ export interface IParentQueriesGetStudentTasksByFiltersArgs {
   title?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IParentQueriesGetStudentTasksByIdsArgs {
   childUserId?: InputMaybe<Scalars['ID']['input']>;
   tasksIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
+
 
 export interface IParentQueriesGetStudentTasksByTaskStatusArgs {
   childUserId?: InputMaybe<Scalars['ID']['input']>;
@@ -19348,24 +20450,29 @@ export interface IParentQueriesGetStudentTasksByTaskStatusArgs {
   statuses: Array<ITaskStatusEnum>;
 }
 
+
 export interface IParentQueriesGetStudentTasksForCurrentModulePopupArgs {
   childUserId: Scalars['UUID']['input'];
   currentDate: Scalars['Date']['input'];
 }
+
 
 export interface IParentQueriesGetStudentThermometerPmoArgs {
   childUserId: Scalars['UUID']['input'];
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IParentQueriesGetStudentsInfoArgs {
   userId: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface IParentQueriesGetStudentsMarksSubjectsDetailedArgs {
   childUserId: Scalars['UUID']['input'];
   studyPeriodId: Scalars['Int']['input'];
 }
+
 
 export interface IParentQueriesGetStudentsMarksSubjectsDetailedByDatesArgs {
   childUserId: Scalars['UUID']['input'];
@@ -19374,6 +20481,7 @@ export interface IParentQueriesGetStudentsMarksSubjectsDetailedByDatesArgs {
   periodStartDate: Scalars['Date']['input'];
 }
 
+
 export interface IParentQueriesGetSubjectsFinalMarksArgs {
   atDate?: InputMaybe<Scalars['Date']['input']>;
   childUserId?: InputMaybe<Scalars['UUID']['input']>;
@@ -19381,24 +20489,29 @@ export interface IParentQueriesGetSubjectsFinalMarksArgs {
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IParentQueriesGetSubjectsForLessonArgs {
   childUserId: Scalars['UUID']['input'];
   currentDate: Scalars['Date']['input'];
 }
+
 
 export interface IParentQueriesGetTargetGoalLevelArgs {
   childUserId: Scalars['UUID']['input'];
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetTaskAnswersArgs {
   childUserId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetTaskCriteriaArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetTaskCriteriaValuesArgs {
   isConfirmed?: InputMaybe<Scalars['Boolean']['input']>;
@@ -19406,10 +20519,12 @@ export interface IParentQueriesGetTaskCriteriaValuesArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IParentQueriesGetTaskMessagesArgs {
   childUserId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IParentQueriesGetTaskStatisticsIdsArgs {
   childUserId?: InputMaybe<Scalars['UUID']['input']>;
@@ -19417,10 +20532,12 @@ export interface IParentQueriesGetTaskStatisticsIdsArgs {
   subjectIds?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
 }
 
+
 export interface IParentQueriesGetTasksByIdsArgs {
   childUserId: Scalars['ID']['input'];
   ids: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IParentQueriesGetUserAwardsArgs {
   awardType?: InputMaybe<IAwardTypeEnum>;
@@ -19459,15 +20576,18 @@ export interface IParentThemesQueries {
   getStudentStudyPeriodWithSubjectThemesByTextSearch: Array<IStudentStudyPeriodWithSubjectThemes>;
 }
 
+
 export interface IParentThemesQueriesGetModuleLightByIdArgs {
   childUserId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IParentThemesQueriesGetStudentStudyPeriodWithSubjectThemesBySubjectIdArgs {
   childUserId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IParentThemesQueriesGetStudentStudyPeriodWithSubjectThemesByTextSearchArgs {
   childUserId: Scalars['ID']['input'];
@@ -19494,19 +20614,19 @@ export interface IParticipantEventComment {
 
 export enum IParticipantEventCommentType {
   Admin = 'ADMIN',
-  Participant = 'PARTICIPANT',
+  Participant = 'PARTICIPANT'
 }
 
 export enum IParticipantEventStatus {
   Approved = 'APPROVED',
   CanceledByStudent = 'CANCELED_BY_STUDENT',
   PendingApproval = 'PENDING_APPROVAL',
-  Rejected = 'REJECTED',
+  Rejected = 'REJECTED'
 }
 
 export enum IParticipantStatus {
   Organizer = 'ORGANIZER',
-  Participant = 'PARTICIPANT',
+  Participant = 'PARTICIPANT'
 }
 
 export interface IPedagogicalTechnique {
@@ -19555,38 +20675,47 @@ export interface IPenaltyMutations {
   updatePenaltySlot: IPenaltySlot;
 }
 
+
 export interface IPenaltyMutationsCreatePenaltyArgs {
   input: IPenaltyInput;
 }
+
 
 export interface IPenaltyMutationsCreatePenaltySlotsArgs {
   slots: Array<IPenaltySlotInput>;
 }
 
+
 export interface IPenaltyMutationsDeletePenaltyArgs {
   penaltyId: Scalars['ID']['input'];
 }
+
 
 export interface IPenaltyMutationsDeletePenaltySlotArgs {
   penaltySlotId: Scalars['ID']['input'];
 }
 
+
 export interface IPenaltyMutationsDonePenaltyArgs {
   penaltyId: Scalars['ID']['input'];
 }
 
+
 export interface IPenaltyMutationsDoublePenaltyArgs {
   penaltyId: Scalars['ID']['input'];
 }
+
 
 export interface IPenaltyMutationsSetPenaltyBookingArgs {
   penaltyId: Scalars['ID']['input'];
   slotId: Scalars['ID']['input'];
 }
 
+
 export interface IPenaltyMutationsUpdatePenaltyArgs {
   input: IUpdatePenaltyInput;
 }
+
 
 export interface IPenaltyMutationsUpdatePenaltySlotArgs {
   slot: IPenaltySlotInput;
@@ -19608,11 +20737,13 @@ export interface IPenaltyQueries {
   getPenaltySlots: Array<IPenaltySlot>;
 }
 
+
 export interface IPenaltyQueriesCountMyPenaltiesArgs {
   from?: InputMaybe<Scalars['DateTime']['input']>;
   statuses: Array<InputMaybe<Scalars['String']['input']>>;
   to?: InputMaybe<Scalars['DateTime']['input']>;
 }
+
 
 export interface IPenaltyQueriesCountPenaltiesArgs {
   from?: InputMaybe<Scalars['DateTime']['input']>;
@@ -19621,9 +20752,11 @@ export interface IPenaltyQueriesCountPenaltiesArgs {
   to?: InputMaybe<Scalars['DateTime']['input']>;
 }
 
+
 export interface IPenaltyQueriesCountPenaltyFreeSlotsArgs {
   duration: Scalars['Int']['input'];
 }
+
 
 export interface IPenaltyQueriesCountPenaltySlotsArgs {
   duration?: InputMaybe<Scalars['Int']['input']>;
@@ -19633,6 +20766,7 @@ export interface IPenaltyQueriesCountPenaltySlotsArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IPenaltyQueriesGetMyPenaltiesArgs {
   from?: InputMaybe<Scalars['DateTime']['input']>;
   page: IPagingInput;
@@ -19640,6 +20774,7 @@ export interface IPenaltyQueriesGetMyPenaltiesArgs {
   statuses: Array<InputMaybe<Scalars['String']['input']>>;
   to?: InputMaybe<Scalars['DateTime']['input']>;
 }
+
 
 export interface IPenaltyQueriesGetPenaltiesArgs {
   from?: InputMaybe<Scalars['DateTime']['input']>;
@@ -19650,9 +20785,11 @@ export interface IPenaltyQueriesGetPenaltiesArgs {
   to?: InputMaybe<Scalars['DateTime']['input']>;
 }
 
+
 export interface IPenaltyQueriesGetPenaltyByIdArgs {
   penaltyId: Scalars['ID']['input'];
 }
+
 
 export interface IPenaltyQueriesGetPenaltyFreeSlotsArgs {
   duration: Scalars['Int']['input'];
@@ -19660,9 +20797,11 @@ export interface IPenaltyQueriesGetPenaltyFreeSlotsArgs {
   sorting?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
 
+
 export interface IPenaltyQueriesGetPenaltySlotByIdArgs {
   penaltySlotId: Scalars['ID']['input'];
 }
+
 
 export interface IPenaltyQueriesGetPenaltySlotsArgs {
   duration?: InputMaybe<Scalars['Int']['input']>;
@@ -19765,7 +20904,7 @@ export enum IPeriodSettings {
   ExecutionAndDuration = 'EXECUTION_AND_DURATION',
   Off = 'OFF',
   On = 'ON',
-  OnlyRegistration = 'ONLY_REGISTRATION',
+  OnlyRegistration = 'ONLY_REGISTRATION'
 }
 
 export interface IPermission {
@@ -19871,11 +21010,11 @@ export interface IPersonalObjectiveChunkElement {
 }
 
 export enum IPersonalObjectiveChunkElementTypeEnum {
-  StudentTask = 'STUDENT_TASK',
+  StudentTask = 'STUDENT_TASK'
 }
 
 export enum IPersonalObjectiveChunkTypeEnum {
-  Day = 'DAY',
+  Day = 'DAY'
 }
 
 export enum IPersonalObjectiveCurrentProgressStateEnum {
@@ -19883,7 +21022,7 @@ export enum IPersonalObjectiveCurrentProgressStateEnum {
   AllTasksSentForPersonalObjective = 'ALL_TASKS_SENT_FOR_PERSONAL_OBJECTIVE',
   AllTasksSentForToday = 'ALL_TASKS_SENT_FOR_TODAY',
   AllTasksSentForTodayThatIsALastDay = 'ALL_TASKS_SENT_FOR_TODAY_THAT_IS_A_LAST_DAY',
-  NotAllTasksSent = 'NOT_ALL_TASKS_SENT',
+  NotAllTasksSent = 'NOT_ALL_TASKS_SENT'
 }
 
 export interface IPersonalObjectiveProgressInfo {
@@ -19898,11 +21037,11 @@ export enum IPersonalObjectiveStatusEnum {
   Completed = 'COMPLETED',
   Failed = 'FAILED',
   InProgress = 'IN_PROGRESS',
-  Prepared = 'PREPARED',
+  Prepared = 'PREPARED'
 }
 
 export enum IPersonalObjectiveTypeEnum {
-  CatchUpOnSubjectTasks = 'CATCH_UP_ON_SUBJECT_TASKS',
+  CatchUpOnSubjectTasks = 'CATCH_UP_ON_SUBJECT_TASKS'
 }
 
 export interface IPersonalObjectiveWithBuildInfo {
@@ -19921,7 +21060,7 @@ export interface IPersonalPerformance {
 export enum IPersonalPerformanceEnum {
   AccordingToPlan = 'ACCORDING_TO_PLAN',
   AheadOfPlan = 'AHEAD_OF_PLAN',
-  BehindThePlan = 'BEHIND_THE_PLAN',
+  BehindThePlan = 'BEHIND_THE_PLAN'
 }
 
 export interface IPersonalPlan {
@@ -20034,14 +21173,17 @@ export interface IPersonalTrajectoryMutations {
   saveTargetLevelAndGenerateTrajectory: IPersonalTrajectoryResponse;
 }
 
+
 export interface IPersonalTrajectoryMutationsChangeTrajectoryPointsArgs {
   goalId: Scalars['ID']['input'];
   pointsToSave: Array<IPersonalTrajectoryPointInput>;
 }
 
+
 export interface IPersonalTrajectoryMutationsGenerateTrajectoryArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IPersonalTrajectoryMutationsSaveTargetLevelAndGenerateTrajectoryArgs {
   goalId: Scalars['ID']['input'];
@@ -20074,16 +21216,19 @@ export interface IPersonalTrajectoryQueries {
   getStudentGoalLevelInfoAndProgress: IGoalLevelProgressResponse;
 }
 
+
 export interface IPersonalTrajectoryQueriesGetGoalElementInfoArgs {
   childUserId?: InputMaybe<Scalars['UUID']['input']>;
   goalElementId?: InputMaybe<Scalars['ID']['input']>;
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IPersonalTrajectoryQueriesGetGoalElementTasksInPlaylistArgs {
   goalElementId?: InputMaybe<Scalars['ID']['input']>;
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IPersonalTrajectoryQueriesGetGoalElementTasksInTrajectoryArgs {
   childUserId?: InputMaybe<Scalars['UUID']['input']>;
@@ -20091,14 +21236,17 @@ export interface IPersonalTrajectoryQueriesGetGoalElementTasksInTrajectoryArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IPersonalTrajectoryQueriesGetGoalLevelInfoArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IPersonalTrajectoryQueriesGetModuleInfoByIdArgs {
   childUserId?: InputMaybe<Scalars['UUID']['input']>;
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IPersonalTrajectoryQueriesGetStudentGoalLevelInfoAndProgressArgs {
   childUserId?: InputMaybe<Scalars['UUID']['input']>;
@@ -20129,7 +21277,7 @@ export enum IPersonalTrajectoryResponseCode {
   TargetLevelNotSet = 'TARGET_LEVEL_NOT_SET',
   TrajectoryNotFound = 'TRAJECTORY_NOT_FOUND',
   UnmatchedGoalAndGoalElement = 'UNMATCHED_GOAL_AND_GOAL_ELEMENT',
-  UnmatchedGoalLevelAndGoalElement = 'UNMATCHED_GOAL_LEVEL_AND_GOAL_ELEMENT',
+  UnmatchedGoalLevelAndGoalElement = 'UNMATCHED_GOAL_LEVEL_AND_GOAL_ELEMENT'
 }
 
 export interface IPersonalizeStudentModuleAndChangeTeacherTaskSetsRequest {
@@ -20185,19 +21333,19 @@ export interface IPlanFrameConditionInput {
 export enum IPlanItemType {
   Course = 'COURSE',
   CourseProject = 'COURSE_PROJECT',
-  Project = 'PROJECT',
+  Project = 'PROJECT'
 }
 
 export enum IPlanStatusEnum {
   Draft = 'DRAFT',
-  Published = 'PUBLISHED',
+  Published = 'PUBLISHED'
 }
 
 export enum IPlanTypeEnum {
   Class = 'CLASS',
   OutOfPlan = 'OUT_OF_PLAN',
   Personal = 'PERSONAL',
-  Stage = 'STAGE',
+  Stage = 'STAGE'
 }
 
 export enum IPlanTypeForCondition {
@@ -20205,7 +21353,7 @@ export enum IPlanTypeForCondition {
   Global = 'GLOBAL',
   GlobalCourseOutOfPlan = 'GLOBAL_COURSE_OUT_OF_PLAN',
   LocalCourse = 'LOCAL_COURSE',
-  Stage = 'STAGE',
+  Stage = 'STAGE'
 }
 
 export interface IPlanningMutations {
@@ -20222,43 +21370,53 @@ export interface IPlanningMutations {
   updateThematicPlanTopicLesson: Scalars['Boolean']['output'];
 }
 
+
 export interface IPlanningMutationsCopyThematicPlanArgs {
   thematicPlanID: Scalars['ID']['input'];
 }
+
 
 export interface IPlanningMutationsCreateCalendarThematicPlanArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
   thematicPlanId: Scalars['ID']['input'];
 }
 
+
 export interface IPlanningMutationsCreateThematicPlanArgs {
   thematicPlanCreationInput: IThematicPlanCreationInput;
 }
+
 
 export interface IPlanningMutationsDeleteCalendarThematicPlanArgs {
   calendarThematicPlanId: Scalars['ID']['input'];
 }
 
+
 export interface IPlanningMutationsDeleteThematicPlanArgs {
   thematicPlanID: Scalars['ID']['input'];
 }
+
 
 export interface IPlanningMutationsSyncCalendarThematicPlanArgs {
   calendarThematicPlanId: Scalars['ID']['input'];
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IPlanningMutationsUpdateCalendarThematicPlanArgs {
   calendarThematicPlanInput: ICalendarThematicPlanInput;
 }
+
 
 export interface IPlanningMutationsUpdateCalendarThematicPlanTopicLessonArgs {
   calendarThematicPlanTopicLessonInput: ICalendarThematicPlanTopicLessonInput;
 }
 
+
 export interface IPlanningMutationsUpdateThematicPlanArgs {
   thematicPlanInput: IThematicPlanInput;
 }
+
 
 export interface IPlanningMutationsUpdateThematicPlanTopicLessonArgs {
   thematicPlanTopicLessonInput: IThematicPlanTopicLessonInput;
@@ -20282,46 +21440,57 @@ export interface IPlanningQueries {
   getThematicPlansByFilter: Array<IThematicPlan>;
 }
 
+
 export interface IPlanningQueriesGetAcademicYearsArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IPlanningQueriesGetCalendarThematicPlanArgs {
   calendarThematicPlanId: Scalars['ID']['input'];
 }
+
 
 export interface IPlanningQueriesGetCalendarThematicPlanLessonStatusArgs {
   lessonStartDateTime: Scalars['DateTime']['input'];
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface IPlanningQueriesGetCalendarThematicPlansByFilterArgs {
   filter: ICalendarThematicPlanFilter;
 }
+
 
 export interface IPlanningQueriesGetCalendarThematicPlansByStageSubjectGroupIdsArgs {
   stageSubjectGroupIds: Array<InputMaybe<Scalars['ID']['input']>>;
 }
 
+
 export interface IPlanningQueriesGetStageSubjectGroupArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IPlanningQueriesGetStageSubjectGroupsGroupedByStageByFilterArgs {
   filter: IStageSubjectGroupFilter;
 }
 
+
 export interface IPlanningQueriesGetStagesForCalendarThematicPlanningArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IPlanningQueriesGetSubjectsForCalendarThematicPlanningArgs {
   academicYearId: Scalars['ID']['input'];
 }
 
+
 export interface IPlanningQueriesGetThematicPlanArgs {
   thematicPlanId: Scalars['ID']['input'];
 }
+
 
 export interface IPlanningQueriesGetThematicPlansByFilterArgs {
   filter?: InputMaybe<IThematicPlanFilter>;
@@ -20437,12 +21606,12 @@ export enum IPlaylistSlotTypeEnum {
   Incorrect = 'INCORRECT',
   Motivation = 'MOTIVATION',
   Theory = 'THEORY',
-  Training = 'TRAINING',
+  Training = 'TRAINING'
 }
 
 export enum IPlaylistType {
   Base = 'BASE',
-  Teacher = 'TEACHER',
+  Teacher = 'TEACHER'
 }
 
 export interface IPortfolioAvatarPromptDetailModel {
@@ -20630,13 +21799,13 @@ export interface IProfileCoverUser {
 }
 
 export enum IProfileType {
-  BusinessAdm = 'BUSINESS_ADM',
+  BusinessAdm = 'BUSINESS_ADM'
 }
 
 export enum IProfileVisibilityLevel {
   Closed = 'CLOSED',
   Opened = 'OPENED',
-  PartiallyClosed = 'PARTIALLY_CLOSED',
+  PartiallyClosed = 'PARTIALLY_CLOSED'
 }
 
 export interface IProfilesSearchResult {
@@ -20652,6 +21821,7 @@ export interface IProforientationConfigurationQueryV2 {
   nextPeriodInfo: IPeriodInfo;
   proforientationPeriodsInfo?: Maybe<Array<Maybe<IPeriodInfo>>>;
 }
+
 
 export interface IProforientationConfigurationQueryV2ProforientationPeriodsInfoArgs {
   bigChallengePeriods?: InputMaybe<Array<InputMaybe<IBigChallengePeriod>>>;
@@ -20670,6 +21840,7 @@ export interface IProforntUiElementMutations {
   changeProforntUIElementState?: Maybe<Scalars['Boolean']['output']>;
 }
 
+
 export interface IProforntUiElementMutationsChangeProforntUiElementStateArgs {
   name: IProforntUiElementName;
   state: IProforntUiElementState;
@@ -20679,7 +21850,7 @@ export interface IProforntUiElementMutationsChangeProforntUiElementStateArgs {
 export enum IProforntUiElementName {
   BigChallengePassedNotification = 'BIG_CHALLENGE_PASSED_NOTIFICATION',
   TrialPeriodStartModal = 'TRIAL_PERIOD_START_MODAL',
-  WinterChangeNotification = 'WINTER_CHANGE_NOTIFICATION',
+  WinterChangeNotification = 'WINTER_CHANGE_NOTIFICATION'
 }
 
 export interface IProforntUiElementQuery {
@@ -20687,13 +21858,14 @@ export interface IProforntUiElementQuery {
   proforntUiElement?: Maybe<IProforntUiElement>;
 }
 
+
 export interface IProforntUiElementQueryProforntUiElementArgs {
   name: IProforntUiElementName;
   userId: Scalars['UUID']['input'];
 }
 
 export enum IProforntUiElementState {
-  Shown = 'SHOWN',
+  Shown = 'SHOWN'
 }
 
 export interface IProgramValidation {
@@ -20836,7 +22008,7 @@ export enum IProjectEvaluationStatus {
   Failed = 'FAILED',
   NotScheduled = 'NOT_SCHEDULED',
   Scheduled = 'SCHEDULED',
-  Success = 'SUCCESS',
+  Success = 'SUCCESS'
 }
 
 export interface IProjectFile {
@@ -20897,7 +22069,7 @@ export interface IProjectFlowStageGroup {
 export enum IProjectFlowStatus {
   Active = 'ACTIVE',
   Finish = 'FINISH',
-  Wait = 'WAIT',
+  Wait = 'WAIT'
 }
 
 export interface IProjectFlowWithStageGroups {
@@ -20989,7 +22161,7 @@ export interface IProjectStageInput {
 
 export enum IProjectState {
   Closed = 'CLOSED',
-  Opened = 'OPENED',
+  Opened = 'OPENED'
 }
 
 export interface IProjectStatistics {
@@ -21053,7 +22225,7 @@ export enum IPublicationStatus {
   Published = 'PUBLISHED',
   Validate = 'VALIDATE',
   Validated = 'VALIDATED',
-  Waiting = 'WAITING',
+  Waiting = 'WAITING'
 }
 
 export interface IPublishContentResponse {
@@ -21068,7 +22240,7 @@ export enum IPublishContentResult {
   NotAvailable = 'NOT_AVAILABLE',
   ParseError = 'PARSE_ERROR',
   Success = 'SUCCESS',
-  SuccessWithMessage = 'SUCCESS_WITH_MESSAGE',
+  SuccessWithMessage = 'SUCCESS_WITH_MESSAGE'
 }
 
 export interface IPulseEventFilterInputModel {
@@ -21111,12 +22283,12 @@ export enum IPulseEventStatus {
   Prepared = 'PREPARED',
   Progress = 'PROGRESS',
   Retry = 'RETRY',
-  Skip = 'SKIP',
+  Skip = 'SKIP'
 }
 
 export enum IPulseEventType {
   Changed = 'CHANGED',
-  Completed = 'COMPLETED',
+  Completed = 'COMPLETED'
 }
 
 export interface IPulseJobCode {
@@ -21154,7 +22326,7 @@ export interface IPulseJobCodeMapperInputModel {
 export enum IPulseJobCodeType {
   Profession = 'PROFESSION',
   SbergileRole = 'SBERGILE_ROLE',
-  Unit = 'UNIT',
+  Unit = 'UNIT'
 }
 
 export interface IPulsePersonSmallModel {
@@ -21271,11 +22443,11 @@ export enum IQuickAction {
   InvalidCompilation = 'INVALID_COMPILATION',
   Leaks = 'LEAKS',
   /** @deprecated Неактуально, использовать CODE_STYLE */
-  Norme = 'NORME',
+  Norme = 'NORME'
 }
 
 export enum IQuickActionFeedbackEnum {
-  QuickAction = 'QUICK_ACTION',
+  QuickAction = 'QUICK_ACTION'
 }
 
 export interface IQuote {
@@ -21307,7 +22479,7 @@ export enum IRoles {
   /** @deprecated Field no longer supported */
   TeacherSbercode = 'TEACHER_SBERCODE',
   /** @deprecated Field no longer supported */
-  Tutor = 'TUTOR',
+  Tutor = 'TUTOR'
 }
 
 export interface IRatingConfiguration {
@@ -21344,7 +22516,7 @@ export enum IRecommendationToExecutionEnum {
   Homework = 'HOMEWORK',
   Labwork = 'LABWORK',
   Lesson = 'LESSON',
-  Test = 'TEST',
+  Test = 'TEST'
 }
 
 export interface IReferralConfigurator {
@@ -21377,7 +22549,7 @@ export enum IReflectionEstimationEnum {
   No = 'NO',
   RatherNo = 'RATHER_NO',
   RatherYes = 'RATHER_YES',
-  Yes = 'YES',
+  Yes = 'YES'
 }
 
 export interface IRegion {
@@ -21427,7 +22599,7 @@ export interface IRegionVerifierGroup {
 export enum IRegionVerifierGroupStatus {
   Active = 'ACTIVE',
   Edited = 'EDITED',
-  Preparation = 'PREPARATION',
+  Preparation = 'PREPARATION'
 }
 
 export interface IRegionVerifierGroupUser {
@@ -21443,9 +22615,11 @@ export interface IRegionalDashboardMutations {
   saveUserWidgetsView: Scalars['Boolean']['output'];
 }
 
+
 export interface IRegionalDashboardMutationsResetWidgetsViewToDefaultArgs {
   categories: Array<Scalars['String']['input']>;
 }
+
 
 export interface IRegionalDashboardMutationsSaveUserWidgetsViewArgs {
   widgetsView: Array<IUserWidgetInput>;
@@ -21483,21 +22657,26 @@ export interface IRegionalDashboardQueries {
   loadVillageAndCitySchools?: Maybe<IVillageAndCitySchools>;
 }
 
+
 export interface IRegionalDashboardQueriesGetRegionAreasMapArgs {
   period: Scalars['String']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesGetRegionAreasWithMetricsMapArgs {
   period: Scalars['String']['input'];
 }
 
+
 export interface IRegionalDashboardQueriesGetRegionalDashboardSchoolInfoArgs {
   schoolId: Scalars['ID']['input'];
 }
 
+
 export interface IRegionalDashboardQueriesGetSchoolsOnPlatformArgs {
   period: Scalars['String']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesGetStudentsActivityBySchoolAndStagesArgs {
   groupBy: Scalars['String']['input'];
@@ -21506,15 +22685,18 @@ export interface IRegionalDashboardQueriesGetStudentsActivityBySchoolAndStagesAr
   stageIds?: InputMaybe<Array<Scalars['Int']['input']>>;
 }
 
+
 export interface IRegionalDashboardQueriesGetStudentsOnPlatformArgs {
   period: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IRegionalDashboardQueriesGetStudentsWhoSentTasksForReviewMetricArgs {
   period: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesGetTeachersActivityBySchoolArgs {
   groupBy: Scalars['String']['input'];
@@ -21522,20 +22704,24 @@ export interface IRegionalDashboardQueriesGetTeachersActivityBySchoolArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IRegionalDashboardQueriesGetTeachersOnPlatformArgs {
   period: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesGetTeachersVerifiedTasksMetricArgs {
   period: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IRegionalDashboardQueriesGetTeachersWorkloadArgs {
   period: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesGetTeachersWorkloadBySubjectArgs {
   period: Scalars['String']['input'];
@@ -21543,11 +22729,13 @@ export interface IRegionalDashboardQueriesGetTeachersWorkloadBySubjectArgs {
   subjectId: Scalars['Int']['input'];
 }
 
+
 export interface IRegionalDashboardQueriesGetTeachersWorkloadBySubjectForPrincipalArgs {
   period: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
   subjectId: Scalars['Int']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesGetWorkWithTasksArgs {
   count: Scalars['Int']['input'];
@@ -21560,41 +22748,50 @@ export interface IRegionalDashboardQueriesGetWorkWithTasksArgs {
   subjectIds: Array<Scalars['Int']['input']>;
 }
 
+
 export interface IRegionalDashboardQueriesLoadCheckedTasksByGoalLevelsArgs {
   period: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IRegionalDashboardQueriesLoadLoggingMetricsForCurrentRegionArgs {
   period: Scalars['String']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesLoadMapMetricsForCurrentRegionArgs {
   period: Scalars['String']['input'];
 }
 
+
 export interface IRegionalDashboardQueriesLoadMapMetricsForCurrentRegionByAdministrativeUnitsArgs {
   period: Scalars['String']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesLoadPercOfActiveStudentsMetricsArgs {
   period: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IRegionalDashboardQueriesLoadRegionSchoolMetricsArgs {
   period: Scalars['String']['input'];
   tagIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IRegionalDashboardQueriesLoadSberClassUsageArgs {
   period: Scalars['String']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesLoadTasksSubmittedForReviewArgs {
   period: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface IRegionalDashboardQueriesLoadVillageAndCitySchoolsArgs {
   period: Scalars['String']['input'];
@@ -21607,7 +22804,7 @@ export enum IRegistartionStatusEnum {
   IsParticipating = 'IS_PARTICIPATING',
   IsRegistered = 'IS_REGISTERED',
   ParticipationAvailable = 'PARTICIPATION_AVAILABLE',
-  WaitlistAvailable = 'WAITLIST_AVAILABLE',
+  WaitlistAvailable = 'WAITLIST_AVAILABLE'
 }
 
 export interface IReinstateStudentInput {
@@ -21624,7 +22821,7 @@ export interface IRejectAnswerResponse {
 export enum IRememberMeState {
   Off = 'OFF',
   On = 'ON',
-  Undefined = 'UNDEFINED',
+  Undefined = 'UNDEFINED'
 }
 
 export interface IRemoveLessonLearningActivityRespose {
@@ -21689,7 +22886,7 @@ export interface IReportUserSettingInput {
 export enum IReportsDataAccessLevel {
   Region = 'REGION',
   School = 'SCHOOL',
-  System = 'SYSTEM',
+  System = 'SYSTEM'
 }
 
 export interface IRequestDataModel {
@@ -21714,7 +22911,7 @@ export enum IRequestState {
   Closed = 'CLOSED',
   Created = 'CREATED',
   Reclaimed = 'RECLAIMED',
-  Rejected = 'REJECTED',
+  Rejected = 'REJECTED'
 }
 
 export interface IRequestToProjectCount {
@@ -21746,7 +22943,7 @@ export enum IResultModuleCompletion {
   FailBySurrender = 'FAIL_BY_SURRENDER',
   FailBySurrenderFromCourse = 'FAIL_BY_SURRENDER_FROM_COURSE',
   FailByTeamNotFormed = 'FAIL_BY_TEAM_NOT_FORMED',
-  Success = 'SUCCESS',
+  Success = 'SUCCESS'
 }
 
 export interface IResumeFilterInput {
@@ -21924,7 +23121,7 @@ export interface IReviewPointTransactionsSummary {
 
 export enum IRoleStatus {
   Active = 'ACTIVE',
-  Inactive = 'INACTIVE',
+  Inactive = 'INACTIVE'
 }
 
 export interface IRouteInfoQueries {
@@ -21935,7 +23132,7 @@ export interface IRouteInfoQueries {
 export enum IRpReportTypeEnum {
   AllPointsReport = 'ALL_POINTS_REPORT',
   CrpReport = 'CRP_REPORT',
-  PrpReport = 'PRP_REPORT',
+  PrpReport = 'PRP_REPORT'
 }
 
 export interface IRpSaleProgress {
@@ -21965,13 +23162,14 @@ export interface IRpSaleSettingInput {
 
 export enum IRpType {
   Crp = 'CRP',
-  Prp = 'PRP',
+  Prp = 'PRP'
 }
 
 export interface IS21BaTaskFilesQueries {
   __typename?: 'S21BaTaskFilesQueries';
   getTaskContentFiles: Array<ITaskFile>;
 }
+
 
 export interface IS21BaTaskFilesQueriesGetTaskContentFilesArgs {
   taskId: Scalars['ID']['input'];
@@ -22069,9 +23267,11 @@ export interface IS21ExamMutations {
   switchStudentToFakeAccount: Scalars['Boolean']['output'];
 }
 
+
 export interface IS21ExamMutationsFinishExamArgs {
   examId: Scalars['ID']['input'];
 }
+
 
 export interface IS21ExamMutationsFinishExamTestArgs {
   answersToWidgets?: InputMaybe<Array<IAnswerToWidgetInput>>;
@@ -22081,16 +23281,19 @@ export interface IS21ExamMutationsFinishExamTestArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IS21ExamMutationsPullNextExamTaskArgs {
   examId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
   language?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IS21ExamMutationsSaveExamSshKeyArgs {
   fakeExternalSystemUserId: Scalars['String']['input'];
   key: Scalars['String']['input'];
 }
+
 
 export interface IS21ExamMutationsSaveExamTestAnswersArgs {
   answers: Array<IAnswerToWidgetInput>;
@@ -22101,17 +23304,20 @@ export interface IS21ExamMutationsSaveExamTestAnswersArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IS21ExamMutationsSkipCurrentExamTaskArgs {
   examId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
   language?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IS21ExamMutationsStartExamArgs {
   examId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
   language?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IS21ExamMutationsSwitchStudentToFakeAccountArgs {
   examId: Scalars['ID']['input'];
@@ -22130,15 +23336,18 @@ export interface IS21ExamQueries {
   isExistSkippedExam: Scalars['Boolean']['output'];
 }
 
+
 export interface IS21ExamQueriesCheckExamAccessArgs {
   token: Scalars['String']['input'];
 }
+
 
 export interface IS21ExamQueriesGetCurrentExamTaskArgs {
   examId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
   language?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IS21ExamQueriesGetExamAnswerStatusArgs {
   currentLevelId: Scalars['ID']['input'];
@@ -22147,18 +23356,22 @@ export interface IS21ExamQueriesGetExamAnswerStatusArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IS21ExamQueriesGetExamCourseInfoArgs {
   examId: Scalars['ID']['input'];
 }
+
 
 export interface IS21ExamQueriesGetExamPassingUserArgs {
   examId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IS21ExamQueriesGetExamStatusInfoArgs {
   examId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IS21ExamQueriesGetExamTestStatusInfoArgs {
   examId?: InputMaybe<Scalars['Int']['input']>;
@@ -22209,7 +23422,7 @@ export enum IS21LocalCoursesSavingPackageItemStatus {
   RollbackProgress = 'ROLLBACK_PROGRESS',
   Success = 'SUCCESS',
   Validation = 'VALIDATION',
-  ValidationError = 'VALIDATION_ERROR',
+  ValidationError = 'VALIDATION_ERROR'
 }
 
 export interface IS21MassAddAwardToUsersResponse {
@@ -22221,7 +23434,7 @@ export interface IS21MassAddAwardToUsersResponse {
 export enum IS21MigrationFromPlanToCourseEntityType {
   All = 'ALL',
   Campus = 'CAMPUS',
-  Class = 'CLASS',
+  Class = 'CLASS'
 }
 
 export interface IS21MigrationFromPlanToCourseResult {
@@ -22292,7 +23505,7 @@ export enum IS21NotificationEnum {
   S21TeamDisbanded = 'S21_TEAM_DISBANDED',
   S21TournamentEnd = 'S21_TOURNAMENT_END',
   S21UpcomingP2PForVerifiable = 'S21_UPCOMING_P2P_FOR_VERIFIABLE',
-  S21UpcomingP2PForVerifier = 'S21_UPCOMING_P2P_FOR_VERIFIER',
+  S21UpcomingP2PForVerifier = 'S21_UPCOMING_P2P_FOR_VERIFIER'
 }
 
 export interface IS21NotificationQueries {
@@ -22301,9 +23514,11 @@ export interface IS21NotificationQueries {
   getS21NotificationsCount: Scalars['Int']['output'];
 }
 
+
 export interface IS21NotificationQueriesGetS21NotificationsArgs {
   paging: IPagingInput;
 }
+
 
 export interface IS21NotificationQueriesGetS21NotificationsCountArgs {
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
@@ -22330,19 +23545,23 @@ export interface IS21PlanMutations {
   saveTeamSettingsInStageSubjectPlanGoal: Scalars['Boolean']['output'];
 }
 
+
 export interface IS21PlanMutationsMigrateFromClassPlanToCourseArgs {
   isAsync?: InputMaybe<Scalars['Boolean']['input']>;
   migrationEntityId?: InputMaybe<Scalars['String']['input']>;
   migrationEntityType: IS21MigrationFromPlanToCourseEntityType;
 }
 
+
 export interface IS21PlanMutationsPublishS21StagePlanByGlobalPlanIdsArgs {
   globaPlanIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IS21PlanMutationsResetS21StagePlanArgs {
   stagePlanId: Scalars['ID']['input'];
 }
+
 
 export interface IS21PlanMutationsSaveCourseEvaluationRulesForStageSubjectGroupPlanArgs {
   conditionType: IConditionType;
@@ -22350,15 +23569,18 @@ export interface IS21PlanMutationsSaveCourseEvaluationRulesForStageSubjectGroupP
   stageSubjectGroupPlanCourseId: Scalars['ID']['input'];
 }
 
+
 export interface IS21PlanMutationsSaveEvaluationRulesForStageSubjectGroupPlanArgs {
   conditionType: IConditionType;
   evaluationRules: Array<IEvaluationRuleGroupInput>;
   stageSubjectGroupPlanGoalId: Scalars['ID']['input'];
 }
 
+
 export interface IS21PlanMutationsSaveS21ClassPlanArgs {
   classPlan: IS21ClassPlanInput;
 }
+
 
 export interface IS21PlanMutationsSaveS21StagePlanArgs {
   globalPlanId?: InputMaybe<Scalars['ID']['input']>;
@@ -22366,11 +23588,13 @@ export interface IS21PlanMutationsSaveS21StagePlanArgs {
   stagePlanId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IS21PlanMutationsSaveTeamSettingsInStageSubjectGroupPlanGoalArgs {
   isMulticampusEnabled?: InputMaybe<Scalars['Boolean']['input']>;
   stageSubjectGroupPlanGoalId: Scalars['ID']['input'];
   teamSettings: ITeamSettingsInput;
 }
+
 
 export interface IS21PlanMutationsSaveTeamSettingsInStageSubjectPlanGoalArgs {
   isMulticampusEnabled?: InputMaybe<Scalars['Boolean']['input']>;
@@ -22395,51 +23619,63 @@ export interface IS21PlanQueries {
   loadTaskEvaluationRuleGroupsFromStageSubjectGroupPlan: IEvaluationRuleGroupsWithEquivalentFlag;
 }
 
+
 export interface IS21PlanQueriesGetS21ClassPlanArgs {
   classPlanId: Scalars['ID']['input'];
 }
+
 
 export interface IS21PlanQueriesGetS21ClassPlanByStagePlanIdArgs {
   classSubjectId: Scalars['ID']['input'];
   stagePlanId: Scalars['ID']['input'];
 }
 
+
 export interface IS21PlanQueriesGetS21ClassPlanSavingProgressArgs {
   stageSubjectGroupPlanId: Scalars['Int']['input'];
 }
+
 
 export interface IS21PlanQueriesGetS21StagePlanArgs {
   stagePlanId: Scalars['ID']['input'];
 }
 
+
 export interface IS21PlanQueriesGetS21StagePlanByGlobalPlanIdArgs {
   globalPlanId: Scalars['ID']['input'];
 }
+
 
 export interface IS21PlanQueriesGetS21StagePlansArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IS21PlanQueriesGetTeamSettingsFromStageSubjectGroupPlanGoalArgs {
   stageSubjectGroupPlanGoalId: Scalars['ID']['input'];
 }
+
 
 export interface IS21PlanQueriesGetTeamSettingsFromStageSubjectPlanGoalArgs {
   stageSubjectPlanGoalId: Scalars['ID']['input'];
 }
 
+
 export interface IS21PlanQueriesGetTeamSettingsGroupFromStageSubjectGroupPlanGoalArgs {
   stageSubjectGroupPlanGoalId: Scalars['ID']['input'];
 }
+
 
 export interface IS21PlanQueriesGetTeamSettingsGroupFromStageSubjectPlanGoalArgs {
   stageSubjectPlanGoalId: Scalars['ID']['input'];
 }
 
+
 export interface IS21PlanQueriesLoadCourseEvaluationRuleGroupsFromStageSubjectGroupPlanArgs {
   conditionType: IConditionType;
   stageSubjectGroupPlanCourseId: Scalars['ID']['input'];
 }
+
 
 export interface IS21PlanQueriesLoadTaskEvaluationRuleGroupsFromStageSubjectGroupPlanArgs {
   conditionType: IConditionType;
@@ -22452,7 +23688,7 @@ export enum IS21ProjectExecutionType {
   ExamTest = 'EXAM_TEST',
   Group = 'GROUP',
   Individual = 'INDIVIDUAL',
-  Internship = 'INTERNSHIP',
+  Internship = 'INTERNSHIP'
 }
 
 export enum IS21RelatedObjectEnum {
@@ -22469,7 +23705,7 @@ export enum IS21RelatedObjectEnum {
   Penalty = 'PENALTY',
   Profile = 'PROFILE',
   Project = 'PROJECT',
-  Sale = 'SALE',
+  Sale = 'SALE'
 }
 
 export interface IS21SchoolInput {
@@ -22485,7 +23721,7 @@ export enum IS21SchoolViewSettingType {
   Default = 'DEFAULT',
   Halloween = 'HALLOWEEN',
   NewYear = 'NEW_YEAR',
-  S21Birthday = 'S21_BIRTHDAY',
+  S21Birthday = 'S21_BIRTHDAY'
 }
 
 export interface IS21SchoolViewSettings {
@@ -22576,6 +23812,7 @@ export interface IS21StudentTaskFiles {
   getTaskContentFiles: Array<ITaskFile>;
 }
 
+
 export interface IS21StudentTaskFilesGetTaskContentFilesArgs {
   studentAnswerId: Scalars['ID']['input'];
 }
@@ -22633,18 +23870,22 @@ export interface IS21StudyProgramMutations {
   saveStudyProgram: IS21StudyProgram;
 }
 
+
 export interface IS21StudyProgramMutationsCreateStudyProgramArgs {
   studyProgramName: Scalars['String']['input'];
 }
+
 
 export interface IS21StudyProgramMutationsPublishStudyProgramArgs {
   studyProgramId: Scalars['ID']['input'];
 }
 
+
 export interface IS21StudyProgramMutationsRenameStudyProgramArgs {
   studyProgramId: Scalars['ID']['input'];
   studyProgramName: Scalars['String']['input'];
 }
+
 
 export interface IS21StudyProgramMutationsSaveLocalCoursesArgs {
   assignedEntityId: Scalars['String']['input'];
@@ -22653,6 +23894,7 @@ export interface IS21StudyProgramMutationsSaveLocalCoursesArgs {
   studyProgramId: Scalars['ID']['input'];
 }
 
+
 export interface IS21StudyProgramMutationsSaveStudyProgramArgs {
   studyProgram: IS21StudyProgramInput;
 }
@@ -22660,7 +23902,7 @@ export interface IS21StudyProgramMutationsSaveStudyProgramArgs {
 export enum IS21StudyProgramPublishedStatus {
   All = 'ALL',
   Published = 'PUBLISHED',
-  Unpublished = 'UNPUBLISHED',
+  Unpublished = 'UNPUBLISHED'
 }
 
 export interface IS21StudyProgramQueries {
@@ -22671,18 +23913,22 @@ export interface IS21StudyProgramQueries {
   getStudyPrograms: IS21StudyProgramsSearchResult;
 }
 
+
 export interface IS21StudyProgramQueriesGetAssignedCoursesArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
   studyProgramId: Scalars['ID']['input'];
 }
 
+
 export interface IS21StudyProgramQueriesGetStudyProgramArgs {
   studyProgramId: Scalars['ID']['input'];
 }
 
+
 export interface IS21StudyProgramQueriesGetStudyProgramCourseGoalsArgs {
   studyProgramId: Scalars['ID']['input'];
 }
+
 
 export interface IS21StudyProgramQueriesGetStudyProgramsArgs {
   filterExceptStudyPrograms?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -22716,12 +23962,14 @@ export interface ISc21BaCalendarMutations {
   removeBookingFromEventSlot: Scalars['Boolean']['output'];
 }
 
+
 export interface ISc21BaCalendarMutationsAddEventToTimetableArgs {
   end: Scalars['DateTime']['input'];
   goalId: Scalars['ID']['input'];
   isMultiVisible: Scalars['Boolean']['input'];
   start: Scalars['DateTime']['input'];
 }
+
 
 export interface ISc21BaCalendarMutationsChangeEventSlotArgs {
   end: Scalars['DateTime']['input'];
@@ -22730,13 +23978,16 @@ export interface ISc21BaCalendarMutationsChangeEventSlotArgs {
   start: Scalars['DateTime']['input'];
 }
 
+
 export interface ISc21BaCalendarMutationsDeleteEventArgs {
   eventId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21BaCalendarMutationsDeleteEventSlotArgs {
   eventSlotId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21BaCalendarMutationsRemoveBookingFromEventSlotArgs {
   bookingId: Scalars['ID']['input'];
@@ -22750,6 +24001,7 @@ export interface ISc21BaCalendarQueries {
   getMyUpcomingBookingsByDate: Array<ICalendarBooking>;
 }
 
+
 export interface ISc21BaCalendarQueriesGetCalendarEventsArgs {
   after?: InputMaybe<Scalars['DateTime']['input']>;
   before?: InputMaybe<Scalars['DateTime']['input']>;
@@ -22762,10 +24014,12 @@ export interface ISc21BaCalendarQueriesGetCalendarEventsArgs {
   statuses?: InputMaybe<Array<InputMaybe<IParticipantEventStatus>>>;
 }
 
+
 export interface ISc21BaCalendarQueriesGetMyCalendarEventsArgs {
   from: Scalars['DateTime']['input'];
   to: Scalars['DateTime']['input'];
 }
+
 
 export interface ISc21BaCalendarQueriesGetMyUpcomingBookingsByDateArgs {
   endDateTime: Scalars['DateTime']['input'];
@@ -22783,30 +24037,37 @@ export interface ISc21BaTaskCheckMutations {
   startP2pCheck: IFilledChecklist;
 }
 
+
 export interface ISc21BaTaskCheckMutationsBatchUpdateRpSaleSettingArgs {
   rpSaleSettings: Array<IRpSaleSettingInput>;
 }
+
 
 export interface ISc21BaTaskCheckMutationsCompleteP2pCheckArgs {
   checklistFilledInput: IChecklistFilledInput;
 }
 
+
 export interface ISc21BaTaskCheckMutationsHandleProjectDeadlinesArgs {
   stageSubjectGroupPlanGoalId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21BaTaskCheckMutationsInitiateAdditionalCheckArgs {
   additionalCheckInitiationInputModel: IAdditionalCheckInitiationInputModel;
 }
 
+
 export interface ISc21BaTaskCheckMutationsMarkAbsenceInProtocolArgs {
   bookingId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21BaTaskCheckMutationsSavePrivateFeedbackArgs {
   feedbacks: Array<IPrivateFeedbackInput>;
   filledChecklistId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21BaTaskCheckMutationsStartP2pCheckArgs {
   actualStartTime: Scalars['DateTime']['input'];
@@ -22831,21 +24092,26 @@ export interface ISc21BaTaskCheckQueries {
   getStudentModuleByStudentIdAndGoalId: IStudentModule;
 }
 
+
 export interface ISc21BaTaskCheckQueriesGetAdditionalCheckInitialDataArgs {
   studentAnswerId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21BaTaskCheckQueriesGetAttemptCheckDetailInfoArgs {
   studentGoalAttemptId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21BaTaskCheckQueriesGetAttemptWithChecksInfoByIdArgs {
   studentGoalAttemptId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21BaTaskCheckQueriesGetAutoCheckReportDetailInfoArgs {
   autoCheckReportId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21BaTaskCheckQueriesGetBusyTimeIntervalsArgs {
   currentDateTime: Scalars['DateTime']['input'];
@@ -22854,36 +24120,44 @@ export interface ISc21BaTaskCheckQueriesGetBusyTimeIntervalsArgs {
   verifierSchoolId: Scalars['UUID']['input'];
 }
 
+
 export interface ISc21BaTaskCheckQueriesGetCountPointsInfoArgs {
   sectionId: Scalars['Int']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21BaTaskCheckQueriesGetFeedbackFromStaffArgs {
   filledChecklistId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21BaTaskCheckQueriesGetLatestChecklistForTaskArgs {
   languageCodeType?: InputMaybe<ILanguageCodeType>;
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21BaTaskCheckQueriesGetLinkToPrivateStudentGitlabProjectByStudentTaskIdArgs {
   studentTaskId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21BaTaskCheckQueriesGetP2pCheckDetailInfoArgs {
   filledChecklistId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21BaTaskCheckQueriesGetP2pInfoArgs {
   filledChecklistId: Scalars['ID']['input'];
   languageCodeType?: InputMaybe<ILanguageCodeType>;
 }
 
+
 export interface ISc21BaTaskCheckQueriesGetStudentGoalFinalScoreByIdArgs {
   studentGoalId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21BaTaskCheckQueriesGetStudentModuleByStudentIdAndGoalIdArgs {
   goalId: Scalars['ID']['input'];
@@ -22903,35 +24177,43 @@ export interface ISc21ProjectFlowMutations {
   surrenderFromProject: Scalars['Boolean']['output'];
 }
 
+
 export interface ISc21ProjectFlowMutationsFinishExamTaskArgs {
   currentLevelId: Scalars['ID']['input'];
   examEventId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21ProjectFlowMutationsFinishProjectArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21ProjectFlowMutationsRegisterForExamArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21ProjectFlowMutationsRegisterForProjectArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21ProjectFlowMutationsRetryExamArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21ProjectFlowMutationsRetryProjectArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21ProjectFlowMutationsStartProjectArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21ProjectFlowMutationsSurrenderFromExamArgs {
   examEventId?: InputMaybe<Scalars['ID']['input']>;
@@ -22939,6 +24221,7 @@ export interface ISc21ProjectFlowMutationsSurrenderFromExamArgs {
   skillId?: InputMaybe<Scalars['ID']['input']>;
   taskId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ISc21ProjectFlowMutationsSurrenderFromProjectArgs {
   taskId: Scalars['ID']['input'];
@@ -22957,9 +24240,11 @@ export interface ISc21StudentTaskCheckMutations {
   saveStudentFeedbackResults: Scalars['Boolean']['output'];
 }
 
+
 export interface ISc21StudentTaskCheckMutationsEnableOnlineP2pCheckArgs {
   bookingId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21StudentTaskCheckMutationsMarkFileSolutionFailedToUploadArgs {
   errorMessage: Scalars['String']['input'];
@@ -22967,30 +24252,36 @@ export interface ISc21StudentTaskCheckMutationsMarkFileSolutionFailedToUploadArg
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21StudentTaskCheckMutationsMarkFileSolutionPendingArgs {
   initialFileEvents: Array<IStudyProcessFileInitialInput>;
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21StudentTaskCheckMutationsMarkFileSolutionUploadCancelledArgs {
   studyProcessFileId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21StudentTaskCheckMutationsMarkFileSolutionUploadedArgs {
   fileUploadEvents: Array<IStudyProcessFileUploadInput>;
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21StudentTaskCheckMutationsMarkFileSolutionUploadedStatusArgs {
   studyProcessFileIds: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21StudentTaskCheckMutationsSaveSolutionCommentArgs {
   comment: Scalars['String']['input'];
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21StudentTaskCheckMutationsSaveStudentFeedbackResultsArgs {
   studentFeedbackId: Scalars['ID']['input'];
@@ -23008,21 +24299,26 @@ export interface ISc21StudentTaskCheckQueries {
   isOpenApiAllowed: Scalars['Boolean']['output'];
 }
 
+
 export interface ISc21StudentTaskCheckQueriesGetPlatfSolutionInfoArgs {
   studentGoalAttemptId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21StudentTaskCheckQueriesGetProjectAccessGroupIdByStudentAnswerIdArgs {
   answerId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21StudentTaskCheckQueriesGetStudentFeedbackByIdArgs {
   studentFeedbackId: Scalars['ID']['input'];
 }
 
+
 export interface ISc21StudentTaskCheckQueriesGetTaskSolutionTypeArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISc21StudentTaskCheckQueriesGetUploadedAndNotConfirmedVideosArgs {
   filledChecklistId: Scalars['ID']['input'];
@@ -23167,7 +24463,7 @@ export enum IScheduleCron {
   EveryMonth = 'EVERY_MONTH',
   EveryQuarter = 'EVERY_QUARTER',
   EveryWeek = 'EVERY_WEEK',
-  EveryYear = 'EVERY_YEAR',
+  EveryYear = 'EVERY_YEAR'
 }
 
 export interface IScheduleEventsVisitJournalInfo {
@@ -23265,37 +24561,46 @@ export interface ISchool21Mutations {
   updateP2pReviewModeSettings: Scalars['Boolean']['output'];
 }
 
+
 export interface ISchool21MutationsAcceptTeamDisbandRequestArgs {
   teamDisbandRequestId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21MutationsBlockUserArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21MutationsBlockUsersOfStageSubjectGroupArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21MutationsClearMulticampusSchoolStageDependenciesArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21MutationsClearMulticampusSchoolStageDependenciesAndActivateArgs {
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21MutationsDeleteEventArgs {
   eventId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21MutationsExpelStudentArgs {
   student: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21MutationsExpelStudentsArgs {
   students: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface ISchool21MutationsForcedCreateExamPrivateGitlabProjectArgs {
   examEventId: Scalars['ID']['input'];
@@ -23304,21 +24609,26 @@ export interface ISchool21MutationsForcedCreateExamPrivateGitlabProjectArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21MutationsForcedTeamSettingsSynchronizationArgs {
   learningEntityGroupType?: InputMaybe<ILearningEntityGroupType>;
 }
+
 
 export interface ISchool21MutationsFreezeStudentArgs {
   student: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21MutationsFreezeStudentsArgs {
   students: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface ISchool21MutationsLogCentrifugoErrorArgs {
   jsonMessage: Scalars['String']['input'];
 }
+
 
 export interface ISchool21MutationsManualChangeExamResultArgs {
   finalPercentage: Scalars['Int']['input'];
@@ -23326,10 +24636,12 @@ export interface ISchool21MutationsManualChangeExamResultArgs {
   studentGoalId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21MutationsMarkFilesPendingArgs {
   filledChecklistId: Scalars['ID']['input'];
   pendingFiles: Array<IStudyProcessFileInitialInput>;
 }
+
 
 export interface ISchool21MutationsMarkP2pCheckVideoFailedToUploadArgs {
   errorMessage: Scalars['String']['input'];
@@ -23337,35 +24649,43 @@ export interface ISchool21MutationsMarkP2pCheckVideoFailedToUploadArgs {
   onlineReviewId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21MutationsMarkP2pCheckVideoUploadCancelledArgs {
   filledChecklistId: Scalars['ID']['input'];
   onlineReviewId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21MutationsMarkP2pCheckVideoUploadedArgs {
   filledChecklistId: Scalars['ID']['input'];
   onlineReviewId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21MutationsMarkingReadTeamDisbandRequestsArgs {
   teamDisbandRequestIds: Array<Scalars['Int']['input']>;
 }
+
 
 export interface ISchool21MutationsReinstateStudentArgs {
   reinstateStudent: IReinstateStudentInput;
 }
 
+
 export interface ISchool21MutationsReinstateStudentsArgs {
   reinstateStudents: Array<IReinstateStudentInput>;
 }
+
 
 export interface ISchool21MutationsRejectTeamDisbandRequestArgs {
   teamDisbandRequestId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21MutationsRollbackExamAttemptArgs {
   studentGoalId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21MutationsSaveMulticampusSchoolStageDependenciesArgs {
   schoolId: Scalars['UUID']['input'];
@@ -23373,32 +24693,39 @@ export interface ISchool21MutationsSaveMulticampusSchoolStageDependenciesArgs {
   stageId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21MutationsSaveMulticampusSchoolStatusArgs {
   isActive: Scalars['Boolean']['input'];
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21MutationsSaveS21UserArgs {
   user: IUserInput;
 }
+
 
 export interface ISchool21MutationsSaveSchoolArgs {
   school: IS21SchoolInput;
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISchool21MutationsSaveSettingsExamTestPagesArgs {
   settingsExamTestPages: ISettingsExamTestPagesInput;
 }
+
 
 export interface ISchool21MutationsSaveStageGroupFinishDateArgs {
   finishDate?: InputMaybe<Scalars['DateTime']['input']>;
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21MutationsSaveTaskAdditionalAttributesDefaultValuesArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21MutationsStudentBootManuallyArgs {
   examEventId: Scalars['ID']['input'];
@@ -23407,9 +24734,11 @@ export interface ISchool21MutationsStudentBootManuallyArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21MutationsSubmitFilledChecklistRecordingArgs {
   filledChecklistId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21MutationsTransferStudentsToNewStageGroupArgs {
   newStageGroupId: Scalars['ID']['input'];
@@ -23418,13 +24747,16 @@ export interface ISchool21MutationsTransferStudentsToNewStageGroupArgs {
   studentIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface ISchool21MutationsUnblockUserArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21MutationsUnfreezeStudentsArgs {
   students: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface ISchool21MutationsUpdateP2pReviewModeSettingsArgs {
   settings: Array<IP2pReviewModeSettingsInput>;
@@ -23551,49 +24883,61 @@ export interface ISchool21Queries {
   loadStudentsTeamS21ReportV2: IReportExcelFile;
 }
 
+
 export interface ISchool21QueriesCalcIndicatorsSettingExamTestPageArgs {
   settingsExamTestPages: ISettingsExamTestPagesInput;
 }
+
 
 export interface ISchool21QueriesCheckIfLegalTaskNameToCreateGitlabProjectArgs {
   taskName: Scalars['String']['input'];
 }
 
+
 export interface ISchool21QueriesCompareClassPlanAndStagePlanArgs {
   classPlanId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesCompareLocalCourseAndGlobalCourseArgs {
   localCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesCompareLocalCourseAndGlobalCourseAndConstructorsArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesCompareStagePlanAndGlobalPlanArgs {
   stagePlanId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetAvailableFroleSetsWithRoleArgs {
   appicableRole: IRoles;
 }
+
 
 export interface ISchool21QueriesGetAvatarByUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetBadgesPublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetBadgesWithFakePublicProfileArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface ISchool21QueriesGetBasePublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetBookingAttemptVerifiableByStageArgs {
   end: Scalars['DateTime']['input'];
@@ -23603,9 +24947,11 @@ export interface ISchool21QueriesGetBookingAttemptVerifiableByStageArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetBookingAttemptsVerifierArgs {
   bookingId: Scalars['Int']['input'];
 }
+
 
 export interface ISchool21QueriesGetBreadCrumbsArgs {
   itemId: Scalars['ID']['input'];
@@ -23613,13 +24959,16 @@ export interface ISchool21QueriesGetBreadCrumbsArgs {
   planType: IPlanTypeForCondition;
 }
 
+
 export interface ISchool21QueriesGetBuildingsBySchoolIdArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface ISchool21QueriesGetClassRoomByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface ISchool21QueriesGetClassSubjectsBySubjectIdAndStageIdArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
@@ -23627,14 +24976,17 @@ export interface ISchool21QueriesGetClassSubjectsBySubjectIdAndStageIdArgs {
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetCoalitionPublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetCodeReviewPointChargedOffArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetCommonP2pStatisticArgs {
   endDate: Scalars['Date']['input'];
@@ -23642,10 +24994,12 @@ export interface ISchool21QueriesGetCommonP2pStatisticArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetCourseGoalsExperienceArgs {
   courseGoalWeights: Array<ICourseGoalWeightInput>;
   courseId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesGetDeadlinesForStudentsArgs {
   createdFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -23660,6 +25014,7 @@ export interface ISchool21QueriesGetDeadlinesForStudentsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesGetDeadlinesForStudentsCountArgs {
   createdFrom?: InputMaybe<Scalars['DateTime']['input']>;
   createdTo?: InputMaybe<Scalars['DateTime']['input']>;
@@ -23671,9 +25026,11 @@ export interface ISchool21QueriesGetDeadlinesForStudentsCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesGetDismissInfoByStudentIdArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetDismissedStudentsFromStageArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -23682,14 +25039,17 @@ export interface ISchool21QueriesGetDismissedStudentsFromStageArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesGetDismissedStudentsFromStageCountArgs {
   stageId: Scalars['ID']['input'];
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesGetEmailbyUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetEventsReportArgs {
   eventCodes: Array<Scalars['String']['input']>;
@@ -23699,23 +25059,28 @@ export interface ISchool21QueriesGetEventsReportArgs {
   to: Scalars['DateTime']['input'];
 }
 
+
 export interface ISchool21QueriesGetExperiencePublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetFinishedGoalsPublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetGoalAttemptStatisticByStudentArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetGoalRetryInfoArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetGoalSourcesArgs {
   goalSourceType: IGoalSourceTypeEnum;
@@ -23723,9 +25088,11 @@ export interface ISchool21QueriesGetGoalSourcesArgs {
   stageSubjectGroupId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISchool21QueriesGetGoalTitleByIdArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesGetGoalsByGoalSourceIdArgs {
   goalSourceId: Scalars['ID']['input'];
@@ -23734,11 +25101,13 @@ export interface ISchool21QueriesGetGoalsByGoalSourceIdArgs {
   stageSubjectGroupId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISchool21QueriesGetHeatMapCampusCalendarTimeSlotArgs {
   endDate: Scalars['Date']['input'];
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   startDate: Scalars['Date']['input'];
 }
+
 
 export interface ISchool21QueriesGetHeatMapEventsStudentStatisticArgs {
   endDate: Scalars['Date']['input'];
@@ -23747,70 +25116,85 @@ export interface ISchool21QueriesGetHeatMapEventsStudentStatisticArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetImportedLanguagesForCurrentVersionArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetImportedLanguagesForCurrentVersionByStudentGoalIdArgs {
   studentGoalId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesGetLinkToPrivateStudentGitlabProjectByStudentLoginAndTaskIdArgs {
   login: Scalars['String']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetModuleByIdArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetModuleCoverInformationArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetMulticampusSettingsArgs {
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISchool21QueriesGetMulticampusSettingsForRecoveryArgs {
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetP2PChecksInfoArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetP2pReviewModeSettingsArgs {
   mode?: InputMaybe<IP2pReviewMode>;
   searchStageName?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesGetP2pReviewModeSettingsByStudentIdArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetParticipantsStatusArgs {
   dismissTypeId: Array<InputMaybe<Scalars['ID']['input']>>;
   filterStageGroups: Array<InputMaybe<Scalars['ID']['input']>>;
 }
 
+
 export interface ISchool21QueriesGetProjectAttemptEvaluationsInfoArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetProjectAttemptEvaluationsInfo_V1Args {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetProjectTeamWithMembersArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetReviewPointTransactionsArgs {
   from: Scalars['DateTime']['input'];
@@ -23819,63 +25203,78 @@ export interface ISchool21QueriesGetReviewPointTransactionsArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetS21ClassHasDeadlineArgs {
   classId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetS21ClassPlanHasDeadlineArgs {
   classPlanId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesGetS21StageGroupPlanArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   stagePlanId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetS21StagePlanArgs {
   stagePlanId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesGetS21StagePlansArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface ISchool21QueriesGetS21TeamMembersByTeamArgs {
   teamId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetSaleSettingsBySchoolIdArgs {
   schoolId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetSchoolIdByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface ISchool21QueriesGetSettingsExamTestPagesArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetSoftSkillLimitByStudentIdArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetSoftSkillTypesArgs {
   isArchive?: InputMaybe<Scalars['Boolean']['input']>;
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
 
+
 export interface ISchool21QueriesGetSoftSkillsByStudentIdArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetStageClassmatesArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesGetStageGroupS21PublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetStageGroupsArgs {
   ignoreStageGroupsWithoutSubject?: InputMaybe<Scalars['Boolean']['input']>;
@@ -23884,6 +25283,7 @@ export interface ISchool21QueriesGetStageGroupsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesGetStageGroupsRestrictedArgs {
   isIntergroup?: InputMaybe<Scalars['Boolean']['input']>;
   schoolIds?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
@@ -23891,9 +25291,11 @@ export interface ISchool21QueriesGetStageGroupsRestrictedArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesGetStageGroupsS21PublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetStatisticBookingAttemptArgs {
   end: Scalars['DateTime']['input'];
@@ -23901,47 +25303,57 @@ export interface ISchool21QueriesGetStatisticBookingAttemptArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetStudentByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface ISchool21QueriesGetStudentCodeReviewByGoalIdArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetStudentCourseFinalScoreByLoginAndGoalIdArgs {
   localCourseId: Scalars['ID']['input'];
   login: Scalars['String']['input'];
 }
+
 
 export interface ISchool21QueriesGetStudentGoalFinalScoreByLoginAndGoalIdArgs {
   goalId: Scalars['ID']['input'];
   login: Scalars['String']['input'];
 }
 
+
 export interface ISchool21QueriesGetStudentIdByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface ISchool21QueriesGetStudentProjectStatusesForPublicProfileV2Args {
   projects: Array<IStudentItemEntityInput>;
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetStudentProjectsArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetStudentProjectsForPublicProfileByStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetStudentProjectsForPublicProfileV2Args {
   stageGroupId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesGetTasksByIdArgs {
   goalId: Scalars['ID']['input'];
@@ -23950,34 +25362,42 @@ export interface ISchool21QueriesGetTasksByIdArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetUserArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesGetUserDisbandRequestCommentsArgs {
   teamDisbandRequestId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesGetUserIdByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface ISchool21QueriesGetUserRestrictionsByUserIdAndSchoolIdArgs {
   schoolId: Scalars['UUID']['input'];
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesGetUsersArgs {
   userIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface ISchool21QueriesGetWorkstationByUserIdArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface ISchool21QueriesLoadAllGlobalCoursesConsistencyInfosArgs {
   courseIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ISchool21QueriesLoadAverageLogtimeArgs {
   date: Scalars['Date']['input'];
@@ -23985,17 +25405,21 @@ export interface ISchool21QueriesLoadAverageLogtimeArgs {
   schoolID: Scalars['UUID']['input'];
 }
 
+
 export interface ISchool21QueriesLoadCourseConsistencyInfoArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesLoadGlobalCourseConsistencyInfoArgs {
   courseId: Scalars['ID']['input'];
 }
 
+
 export interface ISchool21QueriesLoadGoalConsistencyInfoArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface ISchool21QueriesLoadProjectExecutionTimeS21ReportArgs {
   goalId?: InputMaybe<Scalars['ID']['input']>;
@@ -24005,10 +25429,12 @@ export interface ISchool21QueriesLoadProjectExecutionTimeS21ReportArgs {
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesLoadProjectProgressReportArgs {
   goalId: Scalars['ID']['input'];
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ISchool21QueriesLoadProjectProgressReportV2Args {
   endDate: Scalars['Date']['input'];
@@ -24020,6 +25446,7 @@ export interface ISchool21QueriesLoadProjectProgressReportV2Args {
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesLoadRpBalanceReportArgs {
   endDate: Scalars['Date']['input'];
   rpReportType: IRpReportTypeEnum;
@@ -24030,19 +25457,23 @@ export interface ISchool21QueriesLoadRpBalanceReportArgs {
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesLoadStudentProjectExecutionConditionsArgs {
   goalId: Scalars['ID']['input'];
   login: Scalars['String']['input'];
 }
 
+
 export interface ISchool21QueriesLoadStudentStageGroupsArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesLoadStudentStageGroupsS21PublicProfileArgs {
   schoolId: Scalars['UUID']['input'];
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface ISchool21QueriesLoadStudentsAcademicPerformanceS21ReportArgs {
   endDate: Scalars['Date']['input'];
@@ -24052,11 +25483,13 @@ export interface ISchool21QueriesLoadStudentsAcademicPerformanceS21ReportArgs {
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISchool21QueriesLoadStudentsPerformanceS21ReportArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   stageSubjectGroupId: Scalars['Int']['input'];
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ISchool21QueriesLoadStudentsTeamS21ReportArgs {
   goalId?: InputMaybe<Scalars['ID']['input']>;
@@ -24065,6 +25498,7 @@ export interface ISchool21QueriesLoadStudentsTeamS21ReportArgs {
   stageSubjectGroupId?: InputMaybe<Scalars['ID']['input']>;
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ISchool21QueriesLoadStudentsTeamS21ReportV2Args {
   goalId?: InputMaybe<Scalars['ID']['input']>;
@@ -24250,13 +25684,14 @@ export interface ISchoolSelfConfigurationError {
 }
 
 export enum ISchoolSelfConfigurationErrorCode {
-  AccessToSchoolConfigurationSectionIsNotAllowed = 'ACCESS_TO_SCHOOL_CONFIGURATION_SECTION_IS_NOT_ALLOWED',
+  AccessToSchoolConfigurationSectionIsNotAllowed = 'ACCESS_TO_SCHOOL_CONFIGURATION_SECTION_IS_NOT_ALLOWED'
 }
 
 export interface ISchoolSelfConfigurationMutations {
   __typename?: 'SchoolSelfConfigurationMutations';
   saveConfiguration: ISaveSchoolConfigurationResponse;
 }
+
 
 export interface ISchoolSelfConfigurationMutationsSaveConfigurationArgs {
   saveSchoolConfigurationPropertyValueInput: ISaveSchoolSelfConfigurationPropertyValueInput;
@@ -24278,6 +25713,7 @@ export interface ISchoolSelfConfigurationQueries {
   getSchoolConfigurationSection: IGetSchoolSelfConfigurationSectionResponse;
   getSchoolConfigurationSections: Array<ISchoolSelfConfigurationSection>;
 }
+
 
 export interface ISchoolSelfConfigurationQueriesGetSchoolConfigurationSectionArgs {
   configurationSectionId: Scalars['ID']['input'];
@@ -24346,7 +25782,7 @@ export interface IScopeAndStatusChangeResponse {
 export enum IScopeEnum {
   Custom = 'CUSTOM',
   Global = 'GLOBAL',
-  Private = 'PRIVATE',
+  Private = 'PRIVATE'
 }
 
 export interface IScopeForSet {
@@ -24367,7 +25803,7 @@ export enum IScopePresetEnum {
   /** @deprecated Не используется в бизнес-логике */
   School = 'SCHOOL',
   /** @deprecated Не используется в бизнес-логике */
-  Teacher = 'TEACHER',
+  Teacher = 'TEACHER'
 }
 
 export interface IScore {
@@ -24415,7 +25851,7 @@ export enum ISearchItem {
   Profiles = 'PROFILES',
   StudentCourses = 'STUDENT_COURSES',
   StudentCoursesAndProjects = 'STUDENT_COURSES_AND_PROJECTS',
-  StudentProjects = 'STUDENT_PROJECTS',
+  StudentProjects = 'STUDENT_PROJECTS'
 }
 
 export interface ISearchTooltip {
@@ -24446,7 +25882,7 @@ export enum ISectionType {
   ColsNeqL1R2 = 'COLS_NEQ_L1_R2',
   ColsNeqL1R2Mirrored = 'COLS_NEQ_L1_R2_MIRRORED',
   ColNarrow = 'COL_NARROW',
-  ColWide = 'COL_WIDE',
+  ColWide = 'COL_WIDE'
 }
 
 export interface ISelection {
@@ -24478,14 +25914,14 @@ export interface ISelectionCreateInput {
 export enum ISelectionKind {
   Colleagues = 'COLLEAGUES',
   MyOnly = 'MY_ONLY',
-  Sber = 'SBER',
+  Sber = 'SBER'
 }
 
 export enum ISelectionMeta {
   EducationCourse = 'EDUCATION_COURSE',
   EducationStage = 'EDUCATION_STAGE',
   EducationSubject = 'EDUCATION_SUBJECT',
-  S21StudyProgram = 'S21_STUDY_PROGRAM',
+  S21StudyProgram = 'S21_STUDY_PROGRAM'
 }
 
 export interface ISelectionMetaInput {
@@ -24518,10 +25954,12 @@ export interface ISelectionMutations {
   updateSelection: ISelection;
 }
 
+
 export interface ISelectionMutationsAddItemsArgs {
   itemIds: Array<Scalars['ID']['input']>;
   selectionId: Scalars['ID']['input'];
 }
+
 
 export interface ISelectionMutationsBindEntityArgs {
   entityId: Scalars['ID']['input'];
@@ -24530,9 +25968,11 @@ export interface ISelectionMutationsBindEntityArgs {
   selectionId: Scalars['ID']['input'];
 }
 
+
 export interface ISelectionMutationsCreateSelectionArgs {
   selection: ISelectionCreateInput;
 }
+
 
 export interface ISelectionMutationsCreateSelectionAndBindToAndAddItemsArgs {
   entityId: Scalars['ID']['input'];
@@ -24542,10 +25982,12 @@ export interface ISelectionMutationsCreateSelectionAndBindToAndAddItemsArgs {
   selection: ISelectionCreateInput;
 }
 
+
 export interface ISelectionMutationsDeleteItemsArgs {
   itemIds: Array<Scalars['ID']['input']>;
   selectionId: Scalars['ID']['input'];
 }
+
 
 export interface ISelectionMutationsDeleteItemsAndUnbindFromAndDeleteSelectionArgs {
   entityId: Scalars['ID']['input'];
@@ -24554,14 +25996,17 @@ export interface ISelectionMutationsDeleteItemsAndUnbindFromAndDeleteSelectionAr
   selectionId: Scalars['ID']['input'];
 }
 
+
 export interface ISelectionMutationsDeleteSelectionArgs {
   selectionId: Scalars['ID']['input'];
 }
+
 
 export interface ISelectionMutationsSetSelectionsForItemArgs {
   itemId: Scalars['ID']['input'];
   selectionIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ISelectionMutationsSetSelectionsForItemV2Args {
   addedSelectionIds?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -24569,11 +26014,13 @@ export interface ISelectionMutationsSetSelectionsForItemV2Args {
   itemId: Scalars['ID']['input'];
 }
 
+
 export interface ISelectionMutationsUnbindEntityArgs {
   entityId: Scalars['ID']['input'];
   entityType: IEntityType;
   selectionId: Scalars['ID']['input'];
 }
+
 
 export interface ISelectionMutationsUpdateSelectionArgs {
   selection: ISelectionUpdateInput;
@@ -24600,24 +26047,29 @@ export interface ISelectionQueries {
   getSelectionsByCreatorIds: Array<ISelection>;
 }
 
+
 export interface ISelectionQueriesGetAllCreatorsArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface ISelectionQueriesGetAvailableStagesByEntityArgs {
   entityId: Scalars['ID']['input'];
   entityType: IEntityType;
 }
 
+
 export interface ISelectionQueriesGetAvailableStagesByEntityV2Args {
   entityId: Scalars['ID']['input'];
   entityType: IEntityType;
 }
 
+
 export interface ISelectionQueriesGetEntityBySelectionArgs {
   selectionId: Scalars['ID']['input'];
 }
+
 
 export interface ISelectionQueriesGetItemsArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -24625,36 +26077,44 @@ export interface ISelectionQueriesGetItemsArgs {
   selectionId: Scalars['ID']['input'];
 }
 
+
 export interface ISelectionQueriesGetMetaValuesArgs {
   metaId: ISelectionMeta;
 }
 
+
 export interface ISelectionQueriesGetModuleByIdArgs {
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface ISelectionQueriesGetModulesArgs {
   stage: IAdditionalContentStage;
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface ISelectionQueriesGetModulesV2Args {
   stage?: InputMaybe<Scalars['ID']['input']>;
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface ISelectionQueriesGetSelectionArgs {
   selectionId: Scalars['ID']['input'];
 }
+
 
 export interface ISelectionQueriesGetSelectionByEntityArgs {
   entityId: Scalars['ID']['input'];
   entityType: IEntityType;
 }
 
+
 export interface ISelectionQueriesGetSelectionByItemArgs {
   itemId: Scalars['ID']['input'];
 }
+
 
 export interface ISelectionQueriesGetSelectionsArgs {
   bound?: InputMaybe<Scalars['Boolean']['input']>;
@@ -24672,6 +26132,7 @@ export interface ISelectionQueriesGetSelectionsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISelectionQueriesGetSelectionsByCreatorIdsArgs {
   creatorIds: Array<Scalars['ID']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -24685,12 +26146,12 @@ export enum ISelectionStageEnum {
   Multicampus = 'MULTICAMPUS',
   PrpAmount = 'PRP_AMOUNT',
   RandomSelection = 'RANDOM_SELECTION',
-  Winner = 'WINNER',
+  Winner = 'WINNER'
 }
 
 export enum ISelectionType {
   ListBased = 'LIST_BASED',
-  RuleBased = 'RULE_BASED',
+  RuleBased = 'RULE_BASED'
 }
 
 export interface ISelectionUpdateInput {
@@ -24791,7 +26252,7 @@ export enum ISessionStatusFromExamus {
   NotScheduled = 'NOT_SCHEDULED',
   ReadyToStart = 'READY_TO_START',
   Started = 'STARTED',
-  Unknown = 'UNKNOWN',
+  Unknown = 'UNKNOWN'
 }
 
 export interface ISetTaskCriteriaConformityForStudentTasksResponse {
@@ -24904,7 +26365,7 @@ export enum ISoftSkillCategoryEnum {
   DigitalSkill = 'DIGITAL_SKILL',
   HardSkill = 'HARD_SKILL',
   School21 = 'SCHOOL21',
-  SoftSkill = 'SOFT_SKILL',
+  SoftSkill = 'SOFT_SKILL'
 }
 
 export interface ISoftSkillCount {
@@ -24932,7 +26393,7 @@ export enum ISoftSkillGroupEnum {
   HardSkill = 'HARD_SKILL',
   InformationLiteracy = 'INFORMATION_LITERACY',
   ItSkill = 'IT_SKILL',
-  Social = 'SOCIAL',
+  Social = 'SOCIAL'
 }
 
 export interface ISoftSkillInExamTestPageSettings {
@@ -25227,35 +26688,43 @@ export interface IStageGroupMassCreationMutations {
   setStageGroupMassCreationStatusStep: IStageGroupMassCreationStatus;
 }
 
+
 export interface IStageGroupMassCreationMutationsCreateFromDraftsArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IStageGroupMassCreationMutationsCreateStageGroupDraftsOnFirstStageArgs {
   academicYearId: Scalars['ID']['input'];
   stageGroupMassCreationFirstStepInputs: Array<IStageGroupMassCreationFirstStepInput>;
 }
 
+
 export interface IStageGroupMassCreationMutationsCreateStageSubjectGroupDraftArgs {
   stageSubjectGroupDraftInput: IStageSubjectGroupDraftInput;
 }
+
 
 export interface IStageGroupMassCreationMutationsDeleteStageGroupDraftArgs {
   stageGroupDraftId: Scalars['ID']['input'];
 }
 
+
 export interface IStageGroupMassCreationMutationsDeleteStageSubjectGroupDraftArgs {
   stageSubjectGroupDraftId: Scalars['ID']['input'];
 }
+
 
 export interface IStageGroupMassCreationMutationsSaveStageGroupDraftArgs {
   stageGroupDraftInput: IStageGroupDraftInput;
 }
 
+
 export interface IStageGroupMassCreationMutationsSetStageGroupDraftFormMasterArgs {
   formMaster: Scalars['UUID']['input'];
   stageGroupDraftId: Scalars['ID']['input'];
 }
+
 
 export interface IStageGroupMassCreationMutationsSetStageGroupMassCreationStatusStepArgs {
   stageId?: InputMaybe<Scalars['ID']['input']>;
@@ -25271,14 +26740,17 @@ export interface IStageGroupMassCreationQueries {
   ifStageGroupDraftHasRelatedEntities: Scalars['Boolean']['output'];
 }
 
+
 export interface IStageGroupMassCreationQueriesGetStageGroupDraftsByAcademicYearIdArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface IStageGroupMassCreationQueriesGetStageSubjectGroupDraftsByArgs {
   academicYearId: Scalars['ID']['input'];
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface IStageGroupMassCreationQueriesIfStageGroupDraftHasRelatedEntitiesArgs {
   stageGroupDraftId: Scalars['ID']['input'];
@@ -25302,7 +26774,7 @@ export interface IStageGroupMassCreationStatus {
 export enum IStageGroupMassCreationStep {
   FirstStep = 'FIRST_STEP',
   SecondStep = 'SECOND_STEP',
-  ThirdStep = 'THIRD_STEP',
+  ThirdStep = 'THIRD_STEP'
 }
 
 export interface IStageGroupPsychologistEmail {
@@ -25341,7 +26813,7 @@ export interface IStageGroupStudentRequest {
 export enum IStageGroupStudentRequestStatus {
   Confirmed = 'CONFIRMED',
   PendingConfirmation = 'PENDING_CONFIRMATION',
-  Rejected = 'REJECTED',
+  Rejected = 'REJECTED'
 }
 
 export interface IStageGroupTimetable {
@@ -25661,17 +27133,21 @@ export interface IStatisticReportMutations {
   sendStudentDiligenceReportToParent: Scalars['Boolean']['output'];
 }
 
+
 export interface IStatisticReportMutationsDeleteReportPeriodSetByIdArgs {
   reportPeriodSetId: Scalars['UUID']['input'];
 }
+
 
 export interface IStatisticReportMutationsSaveReportPeriodsArgs {
   dateIntervals: Array<IDateIntervalInput>;
 }
 
+
 export interface IStatisticReportMutationsSaveReportPeriodsByStagesFlagArgs {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface IStatisticReportMutationsSaveReportUserSettingsArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -25679,9 +27155,11 @@ export interface IStatisticReportMutationsSaveReportUserSettingsArgs {
   reportUserSettingsInput: Array<IReportUserSettingInput>;
 }
 
+
 export interface IStatisticReportMutationsSaveSchoolReportPeriodsArgs {
   schoolReportPeriodsInput: ISchoolReportPeriodsInput;
 }
+
 
 export interface IStatisticReportMutationsSendStudentDiligenceReportToParentArgs {
   studentId: Scalars['UUID']['input'];
@@ -25798,6 +27276,7 @@ export interface IStatisticReportQueries {
   loadStudentsCompletedGoalsReport: Array<IStudentCompletedGoalsInfo>;
 }
 
+
 export interface IStatisticReportQueriesDownloadModuleStudentsTaskStatusExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   goalId: Scalars['Int']['input'];
@@ -25807,11 +27286,13 @@ export interface IStatisticReportQueriesDownloadModuleStudentsTaskStatusExcelArg
   studyPeriodId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IStatisticReportQueriesDownloadSchoolMonitoringExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportDateTime: Scalars['String']['input'];
   schoolMonitoringInput?: InputMaybe<ISchoolMonitoringInput>;
 }
+
 
 export interface IStatisticReportQueriesDownloadStudentsCompletedGoalsReportArgs {
   modeLevel4?: InputMaybe<Scalars['Boolean']['input']>;
@@ -25822,6 +27303,7 @@ export interface IStatisticReportQueriesDownloadStudentsCompletedGoalsReportArgs
   teacherIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IStatisticReportQueriesDownloadStudentsFinalMarksForFormMasterArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -25831,6 +27313,7 @@ export interface IStatisticReportQueriesDownloadStudentsFinalMarksForFormMasterA
   stageGroupId: Scalars['Int']['input'];
 }
 
+
 export interface IStatisticReportQueriesDownloadStudentsGoalLevelsExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   goalId: Scalars['Int']['input'];
@@ -25839,12 +27322,14 @@ export interface IStatisticReportQueriesDownloadStudentsGoalLevelsExcelArgs {
   studyPeriodId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IStatisticReportQueriesDownloadStudyPeriodMarksByStudentExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportDateTime: Scalars['String']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IStatisticReportQueriesDownloadStudyPeriodsSubjectMarksExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -25853,12 +27338,14 @@ export interface IStatisticReportQueriesDownloadStudyPeriodsSubjectMarksExcelArg
   reportName: Scalars['String']['input'];
 }
 
+
 export interface IStatisticReportQueriesDownloadStudyPeriodsSubjectSchoolMarksExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportDateTime: Scalars['String']['input'];
   reportName: Scalars['String']['input'];
 }
+
 
 export interface IStatisticReportQueriesDownloadStudyPeriodsTeacherMarksExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -25869,16 +27356,19 @@ export interface IStatisticReportQueriesDownloadStudyPeriodsTeacherMarksExcelArg
   transparent: Scalars['Boolean']['input'];
 }
 
+
 export interface IStatisticReportQueriesDownloadTeacherTrainings3rdWaveArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   learningProgramDirectionId: Scalars['Int']['input'];
   reportDateTime: Scalars['String']['input'];
 }
 
+
 export interface IStatisticReportQueriesDownloadTeacherTrainings3rdWaveDetailedArgs {
   learningProgramDirectionId: Scalars['Int']['input'];
   reportDateTime: Scalars['String']['input'];
 }
+
 
 export interface IStatisticReportQueriesDownloadTeacherTrainings3rdWaveDetailedV2Args {
   learningProgramDirectionId: Scalars['Int']['input'];
@@ -25886,6 +27376,7 @@ export interface IStatisticReportQueriesDownloadTeacherTrainings3rdWaveDetailedV
   periodStartDate?: InputMaybe<Scalars['Date']['input']>;
   reportDateTime: Scalars['String']['input'];
 }
+
 
 export interface IStatisticReportQueriesDownloadTeacherTrainings3rdWaveDetailedV3Args {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -25896,25 +27387,30 @@ export interface IStatisticReportQueriesDownloadTeacherTrainings3rdWaveDetailedV
   showDate: Scalars['Boolean']['input'];
 }
 
+
 export interface IStatisticReportQueriesDownloadTeachersPersonalTrainingDetailedExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportDateTime: Scalars['String']['input'];
 }
+
 
 export interface IStatisticReportQueriesDownloadTeachersPersonalTrainingExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportDateTime: Scalars['String']['input'];
 }
 
+
 export interface IStatisticReportQueriesDownloadTeachersTrainingDetailedExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportDateTime: Scalars['String']['input'];
 }
 
+
 export interface IStatisticReportQueriesDownloadTeachersTrainingExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportDateTime: Scalars['String']['input'];
 }
+
 
 export interface IStatisticReportQueriesDownloadUsersLoggingFioReportArgs {
   date: Scalars['Date']['input'];
@@ -25923,30 +27419,36 @@ export interface IStatisticReportQueriesDownloadUsersLoggingFioReportArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetAttestationPeriodsForSelectorByStageArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetDefaultDateIntervalForReportByStageIdArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   stageId: Scalars['ID']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetDefaultDateIntervalForReportByStageIdNullableArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetDefaultDateIntervalForReportByUserIdArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetModuleStatisticsReportArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   goalId: Scalars['Int']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetModuleStudentsTaskStatusArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -25956,23 +27458,28 @@ export interface IStatisticReportQueriesGetModuleStudentsTaskStatusArgs {
   studyPeriodId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IStatisticReportQueriesGetPeriodsForSelectorByStageArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetPeriodsForSelectorByUserIdArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetReportListArgs {
   currentRole: Scalars['String']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetReportPeriodsByStageIdArgs {
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetSchoolMonitoringDetailedArgs {
   date: Scalars['Date']['input'];
@@ -25980,15 +27487,18 @@ export interface IStatisticReportQueriesGetSchoolMonitoringDetailedArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetStageGroupsBySchoolAndFormMasterOrConsultingTeacherArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IStatisticReportQueriesGetStagesWithStudyPeriodsArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   reportName: Scalars['String']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetStudentAchievedGoalsArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -25996,9 +27506,11 @@ export interface IStatisticReportQueriesGetStudentAchievedGoalsArgs {
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetStudentSchoolMetricsArgs {
   studentSchoolMetricsInput?: InputMaybe<ISchoolMonitoringInput>;
 }
+
 
 export interface IStatisticReportQueriesGetStudentsDiligenceArgs {
   stageGroupIds: Array<Scalars['ID']['input']>;
@@ -26008,6 +27520,7 @@ export interface IStatisticReportQueriesGetStudentsDiligenceArgs {
   teacherIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IStatisticReportQueriesGetStudentsFinalMarksForFormMasterArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -26016,12 +27529,14 @@ export interface IStatisticReportQueriesGetStudentsFinalMarksForFormMasterArgs {
   stageGroupId: Scalars['Int']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetStudentsGoalLevelsArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   goalId: Scalars['Int']['input'];
   stageSubjectGroupId: Scalars['Int']['input'];
   studyPeriodId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IStatisticReportQueriesGetStudyPeriodDailyStudentSubjectsArgs {
   endDate: Scalars['DateTime']['input'];
@@ -26031,11 +27546,13 @@ export interface IStatisticReportQueriesGetStudyPeriodDailyStudentSubjectsArgs {
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStatisticReportQueriesGetStudyPeriodMarksByStudentArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetStudyPeriodsSubjectMarksArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -26043,16 +27560,19 @@ export interface IStatisticReportQueriesGetStudyPeriodsSubjectMarksArgs {
   reportName: Scalars['String']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetStudyPeriodsSubjectSchoolMarksArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
   reportName: Scalars['String']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetStudyPeriodsSubjectsArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   reportName: Scalars['String']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetStudyPeriodsTeacherMarksArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -26061,19 +27581,23 @@ export interface IStatisticReportQueriesGetStudyPeriodsTeacherMarksArgs {
   subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface IStatisticReportQueriesGetTaskCompletedMetricsArgs {
   schoolId: Scalars['UUID']['input'];
   taskId: Scalars['Int']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetTaskPublicMetricsArgs {
   schoolId: Scalars['UUID']['input'];
   taskId: Scalars['Int']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetTeacherPersonalTrainingsArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IStatisticReportQueriesGetTeacherSchoolMetricsExcelFilteredArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -26081,34 +27605,41 @@ export interface IStatisticReportQueriesGetTeacherSchoolMetricsExcelFilteredArgs
   teacherSchoolMetricsInput: ITeacherSchoolMetricsExcelInput;
 }
 
+
 export interface IStatisticReportQueriesGetTeacherSchoolMetricsFilterArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['Date']['input'];
   startDate: Scalars['Date']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetTeacherSchoolMetricsFilteredArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   teacherSchoolMetricsInput?: InputMaybe<ITeacherSchoolMetricsInput>;
 }
+
 
 export interface IStatisticReportQueriesGetTeacherTasksReviewedMetricsArgs {
   currentRole: Scalars['String']['input'];
   teacherTasksReviewedMetricsInput?: InputMaybe<ISchoolMonitoringInput>;
 }
 
+
 export interface IStatisticReportQueriesGetTeacherTrainingsArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IStatisticReportQueriesGetTeacherTrainings3rdWaveArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   learningProgramDirectionId: Scalars['Int']['input'];
 }
 
+
 export interface IStatisticReportQueriesGetTeacherTrainings3rdWaveDetailedArgs {
   learningProgramDirectionId: Scalars['Int']['input'];
 }
+
 
 export interface IStatisticReportQueriesGetTeacherTrainings3rdWaveDetailedV2Args {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -26117,13 +27648,16 @@ export interface IStatisticReportQueriesGetTeacherTrainings3rdWaveDetailedV2Args
   periodStartDate?: InputMaybe<Scalars['Date']['input']>;
 }
 
+
 export interface IStatisticReportQueriesGetTeacherTrainingsDetailedArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IStatisticReportQueriesGetTeacherTrainingsPersonalDetailedArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IStatisticReportQueriesLoadStudentsCompletedGoalsReportArgs {
   stageGroupIds: Array<Scalars['ID']['input']>;
@@ -26158,7 +27692,7 @@ export interface IStatisticsCurrentMarksRequest {
 
 export enum IStatisticsMarkErrorCode {
   NoAttestationPeriodsFound = 'NO_ATTESTATION_PERIODS_FOUND',
-  NoStageGroupsFound = 'NO_STAGE_GROUPS_FOUND',
+  NoStageGroupsFound = 'NO_STAGE_GROUPS_FOUND'
 }
 
 export interface IStatisticsMarkLesson {
@@ -26204,17 +27738,21 @@ export interface IStatisticsMarksQueries {
   isStatisticsEnabledForUser: Scalars['Boolean']['output'];
 }
 
+
 export interface IStatisticsMarksQueriesGetLessonArgs {
   lessonId: Scalars['ID']['input'];
 }
+
 
 export interface IStatisticsMarksQueriesGetStageGroupsV2ForStatisticsMarksArgs {
   academicYearId: Scalars['ID']['input'];
 }
 
+
 export interface IStatisticsMarksQueriesGetStatisticsCurrentMarksArgs {
   statisticsCurrentMarksRequest: IStatisticsCurrentMarksRequest;
 }
+
 
 export interface IStatisticsMarksQueriesGetStatisticsMarksArgs {
   statisticsMarksRequest: IStatisticsMarksRequest;
@@ -26431,7 +27969,7 @@ export enum IStudentAnswerType {
   EorResult = 'EOR_RESULT',
   TestJson = 'TEST_JSON',
   Text = 'TEXT',
-  Unknown = 'UNKNOWN',
+  Unknown = 'UNKNOWN'
 }
 
 export interface IStudentAssignedTrajectoryModel {
@@ -26549,7 +28087,7 @@ export enum IStudentCodeReviewStatus {
   Unavailable = 'UNAVAILABLE',
   /** @deprecated Field no longer supported */
   VerifiableCapitulation = 'VERIFIABLE_CAPITULATION',
-  WaitForRound_2 = 'WAIT_FOR_ROUND_2',
+  WaitForRound_2 = 'WAIT_FOR_ROUND_2'
 }
 
 export interface IStudentCodeReviewsWithCountRound {
@@ -26876,7 +28414,7 @@ export interface IStudentEventFeedbackInput {
 
 export enum IStudentEventTypeEnum {
   OnWaitList = 'ON_WAIT_LIST',
-  Registered = 'REGISTERED',
+  Registered = 'REGISTERED'
 }
 
 export interface IStudentExam {
@@ -26934,7 +28472,7 @@ export enum IStudentFeedbackStatusEnum {
   Filled = 'FILLED',
   FinishedBeforeFeedback = 'FINISHED_BEFORE_FEEDBACK',
   NotFilled = 'NOT_FILLED',
-  NotRequired = 'NOT_REQUIRED',
+  NotRequired = 'NOT_REQUIRED'
 }
 
 export interface IStudentFinalMark {
@@ -27069,7 +28607,7 @@ export enum IStudentGoalAttemptStatus {
   InProgress = 'IN_PROGRESS',
   InReview = 'IN_REVIEW',
   Registered = 'REGISTERED',
-  Success = 'SUCCESS',
+  Success = 'SUCCESS'
 }
 
 export interface IStudentGoalDiligence {
@@ -27138,7 +28676,7 @@ export interface IStudentGoalLevelTestAttempt {
 export enum IStudentGoalLevelTestAttemptStatus {
   Accepted = 'ACCEPTED',
   Failed = 'FAILED',
-  InProgress = 'IN_PROGRESS',
+  InProgress = 'IN_PROGRESS'
 }
 
 export interface IStudentGoalLevelTestAttemptTask {
@@ -27152,7 +28690,7 @@ export enum IStudentGoalLevelTestStatus {
   Accepted = 'ACCEPTED',
   Failed = 'FAILED',
   InProgress = 'IN_PROGRESS',
-  TryAgain = 'TRY_AGAIN',
+  TryAgain = 'TRY_AGAIN'
 }
 
 export interface IStudentGoalLevelTestTaskAttemptAnswers {
@@ -27226,7 +28764,7 @@ export interface IStudentHomeworksByDate {
 
 export enum IStudentHonorRatingEnum {
   Antihero = 'ANTIHERO',
-  Hero = 'HERO',
+  Hero = 'HERO'
 }
 
 export interface IStudentHonorRatingInput {
@@ -27553,7 +29091,7 @@ export interface IStudentModuleLight {
 }
 
 export enum IStudentModuleState {
-  Completed = 'COMPLETED',
+  Completed = 'COMPLETED'
 }
 
 export interface IStudentModuleStatus {
@@ -27585,7 +29123,7 @@ export enum IStudentModuleTempoEnum {
   Expired = 'EXPIRED',
   Failed = 'FAILED',
   NotExists = 'NOT_EXISTS',
-  OnTime = 'ON_TIME',
+  OnTime = 'ON_TIME'
 }
 
 export interface IStudentModuleWidget {
@@ -27744,9 +29282,11 @@ export interface IStudentMutations {
   withdrawAnswer: Scalars['Boolean']['output'];
 }
 
+
 export interface IStudentMutationsAcceptInvitationArgs {
   teamId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentMutationsAcceptStudentAnswerArgs {
   answerId: Scalars['ID']['input'];
@@ -27755,14 +29295,17 @@ export interface IStudentMutationsAcceptStudentAnswerArgs {
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsAcceptTheoryArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsAddBookingCodeReviewToEventSlotArgs {
   startTime: Scalars['DateTime']['input'];
   studentGoalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsAddBookingP2PToEventSlotArgs {
   answerId: Scalars['ID']['input'];
@@ -27771,38 +29314,46 @@ export interface IStudentMutationsAddBookingP2PToEventSlotArgs {
   wasStaffSlotChosen: Scalars['Boolean']['input'];
 }
 
+
 export interface IStudentMutationsAddBookingToEventSlotArgs {
   answerId: Scalars['ID']['input'];
   startTime: Scalars['DateTime']['input'];
 }
+
 
 export interface IStudentMutationsAddEventToTimetableArgs {
   end: Scalars['DateTime']['input'];
   start: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentMutationsAddTrajectoryPointArgs {
   point: IPersonalTrajectoryPointInput;
   trajectoryId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsAttachTaskMessageFileArgs {
   file?: InputMaybe<IFileInput>;
   messageId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsCancelInvitationArgs {
   teamId: Scalars['UUID']['input'];
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsCancelP2pRequestArgs {
   p2pRequestId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsCapitulationFromTheCourseArgs {
   localCourseId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsChangeAnswerReviewerArgs {
   answerId: Scalars['ID']['input'];
@@ -27810,16 +29361,19 @@ export interface IStudentMutationsChangeAnswerReviewerArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsChangeEventSlotArgs {
   end: Scalars['DateTime']['input'];
   eventSlotId: Scalars['ID']['input'];
   start: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentMutationsChangeGroupNameArgs {
   newName: Scalars['String']['input'];
   teamId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentMutationsChangeStudentTaskStatusArgs {
   governmentMarkId?: InputMaybe<Scalars['Int']['input']>;
@@ -27827,37 +29381,45 @@ export interface IStudentMutationsChangeStudentTaskStatusArgs {
   studentTaskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsChangeTaskProgressStatusArgs {
   studentId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
   taskStatus: ITaskStatusEnum;
 }
 
+
 export interface IStudentMutationsCompleteFirstCodeReviewRoundArgs {
   studentGoalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsCompleteP2pCheckArgs {
   checklistFilledInput: IChecklistFilledInput;
 }
 
+
 export interface IStudentMutationsCreateCalendarEventFeedbackArgs {
   studentFeedback: IStudentEventFeedbackInput;
 }
+
 
 export interface IStudentMutationsCreateDeadlineShiftRequestArgs {
   deadlineRequest: IDeadlineShiftRequestInput;
 }
 
+
 export interface IStudentMutationsCreateGoalLevelTestAttemptArgs {
   goalLevelTestId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsCreateP2pRequestArgs {
   goalId: Scalars['ID']['input'];
   isOnline: Scalars['Boolean']['input'];
   startTime: Scalars['DateTime']['input'];
 }
+
 
 export interface IStudentMutationsCreatePortfolioDocumentCommentArgs {
   documentDate: Scalars['DateTime']['input'];
@@ -27868,6 +29430,7 @@ export interface IStudentMutationsCreatePortfolioDocumentCommentArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentMutationsCreatePortfolioDocumentReactionArgs {
   documentDate: Scalars['DateTime']['input'];
   portfolioDocumentId: Scalars['UUID']['input'];
@@ -27876,13 +29439,16 @@ export interface IStudentMutationsCreatePortfolioDocumentReactionArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentMutationsCreateReviewFeedbackArgs {
   reviewFeedbackInput: IReviewFeedbackInput;
 }
 
+
 export interface IStudentMutationsCreateStageGroupStudentRequestArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsCreateTaskMessageArgs {
   files: Array<IFileInput>;
@@ -27891,52 +29457,64 @@ export interface IStudentMutationsCreateTaskMessageArgs {
   text: Scalars['String']['input'];
 }
 
+
 export interface IStudentMutationsCreateTaskMessageReadFactsArgs {
   messageIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IStudentMutationsCreateTeamArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsDeattachTaskMessageFileArgs {
   messageFileId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsDeleteEventArgs {
   eventId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsDeleteEventSlotArgs {
   eventSlotId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsDeletePersonalObjectiveByIdArgs {
   id: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsDeletePortfolioDocumentCommentArgs {
   portfolioDocumentCommentId: Scalars['UUID']['input'];
   portfolioDocumentId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentMutationsDeletePortfolioDocumentReactionArgs {
   portfolioDocumentId: Scalars['UUID']['input'];
   portfolioDocumentReactionId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentMutationsDeletePortfolioDocumentsArgs {
   portfolioDocumentIds: Array<InputMaybe<Scalars['UUID']['input']>>;
 }
+
 
 export interface IStudentMutationsDisbandTeamArgs {
   teamId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentMutationsEditAnswerArgs {
   answer: Scalars['String']['input'];
   answerId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsEditTaskMessageArgs {
   files: Array<IFileInput>;
@@ -27944,25 +29522,30 @@ export interface IStudentMutationsEditTaskMessageArgs {
   text: Scalars['String']['input'];
 }
 
+
 export interface IStudentMutationsEvaluateCodeReviewProjectAndReviewersArgs {
   finalMark: Scalars['Boolean']['input'];
   studentGoalId: Scalars['ID']['input'];
   studentMarks: Array<ICodeReviewersMarksInput>;
 }
 
+
 export interface IStudentMutationsEvaluateInfoTaskAnswerArgs {
   answers: Array<IAnswerToWidgetInput>;
   studentTaskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsEvaluateInfoTaskAnswersArgs {
   answers: Array<IAnswerToWidgetInput>;
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsEvaluateTaskPreviewStudentAnswerArgs {
   answers: Array<ITaskPreviewEvaluationWidgetInput>;
 }
+
 
 export interface IStudentMutationsExitStudentFromTeamArgs {
   exitReasonDescription?: InputMaybe<Scalars['String']['input']>;
@@ -27970,46 +29553,57 @@ export interface IStudentMutationsExitStudentFromTeamArgs {
   teamId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentMutationsFailGoalLevelTestAttemptArgs {
   studentGoalLevelTestAttemptId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsGenerateTrajectoryArgs {
   courseId?: InputMaybe<Scalars['ID']['input']>;
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsMarkAbsenceInProtocolArgs {
   bookingId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsMarkNotificationsAsReadArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsMarkTaskMessageAsRemovedArgs {
   messageId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsMarkTournamentResultAsShownArgs {
   userTournamentResultIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentMutationsPostPythonTranslationArgs {
   sourceCode: Scalars['String']['input'];
 }
+
 
 export interface IStudentMutationsReadNotificationArgs {
   notificationId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsReadNotificationsArgs {
   notificationIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IStudentMutationsRejectInvitationArgs {
   teamId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentMutationsRejectStudentAnswerArgs {
   answerId: Scalars['ID']['input'];
@@ -28018,38 +29612,47 @@ export interface IStudentMutationsRejectStudentAnswerArgs {
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsRemoveBookingFromEventSlotArgs {
   bookingId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsRemoveBookingToCodeReviewArgs {
   eventId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsRemoveTrajectoryByIdArgs {
   trajectoryId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsRemoveTrajectoryByIdAndRegenerateTrajectoryArgs {
   trajectoryId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsRemoveTrajectoryByIdAndRestartCreatingTrajectoryArgs {
   trajectoryId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsRemoveTrajectoryPointArgs {
   pointId: Scalars['ID']['input'];
   trajectoryId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsResetRunnersTokenArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsRetryCreatePrivateGitlabProjectArgs {
   studentAnswerId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsSaveAnswerArgs {
   answer?: InputMaybe<Scalars['String']['input']>;
@@ -28065,20 +29668,24 @@ export interface IStudentMutationsSaveAnswerArgs {
   testAnswer?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IStudentMutationsSaveMotivationBlockAnswerArgs {
   answer: Scalars['String']['input'];
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsSaveNewDataAndEndTimeCheckArgs {
   filledChecklistInput: IFilledChecklistInput;
 }
+
 
 export interface IStudentMutationsSaveNewPersonalObjectiveCatchUpOnSubjectArgs {
   dayWorkTimeForObjective: Scalars['Int']['input'];
   replaceExisting: Scalars['Boolean']['input'];
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsSaveOrUpdatePortfolioDocumentArgs {
   categoryCode: Scalars['String']['input'];
@@ -28090,18 +29697,22 @@ export interface IStudentMutationsSaveOrUpdatePortfolioDocumentArgs {
   typeCode: Scalars['String']['input'];
 }
 
+
 export interface IStudentMutationsSaveP2PAnswersArgs {
   taskIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IStudentMutationsSaveSelfAssessmentAverageValueArgs {
   selfAssessmentAverageInputList: Array<ISelfAssessmentAverageInput>;
 }
 
+
 export interface IStudentMutationsSaveSelfCheckInStudInfoBtcArgs {
   studentsInfo: IBtcStudentsInfoInputModel;
   trajectoryTemplateId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsSaveStudentAnswerArgs {
   answerBody?: InputMaybe<Scalars['String']['input']>;
@@ -28116,13 +29727,16 @@ export interface IStudentMutationsSaveStudentAnswerArgs {
   widgetAnswers: Array<IWidgetAnswerInput>;
 }
 
+
 export interface IStudentMutationsSaveStudentBullyingComplaintArgs {
   studentBullyingComplaintInput: IStudentBullyingComplaintInput;
 }
 
+
 export interface IStudentMutationsSaveStudentEffortEstimationArgs {
   studentEffortEstimationInput: IStudentEffortEstimationInput;
 }
+
 
 export interface IStudentMutationsSaveStudentGoalLevelTestAnswerArgs {
   answer?: InputMaybe<Scalars['String']['input']>;
@@ -28130,36 +29744,44 @@ export interface IStudentMutationsSaveStudentGoalLevelTestAnswerArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsSaveStudentGoalReflectionArgs {
   studentGoalReflectionInput: IStudentGoalReflectionInput;
 }
+
 
 export interface IStudentMutationsSaveStudentSoftSkillGoalsArgs {
   studentSoftSkillGoalInputs: Array<IStudentSoftSkillGoalInput>;
 }
 
+
 export interface IStudentMutationsSaveStudentTooltipStatusArgs {
   studentTooltipStatus: IStudentTooltipStatusInput;
 }
 
+
 export interface IStudentMutationsSaveStudentUniversityEmailArgs {
   studentUniversityEmailInputModel: IStudentUniversityEmailInputModel;
 }
+
 
 export interface IStudentMutationsSaveTargetGoalLevelArgs {
   goalId: Scalars['ID']['input'];
   targetedGoalLevel: Scalars['Float']['input'];
 }
 
+
 export interface IStudentMutationsSaveTrajectoryArgs {
   points: Array<IPersonalTrajectoryPointInput>;
   trajectoryId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsSendInvitationArgs {
   teamId: Scalars['UUID']['input'];
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsSendTeamDisbandRequestArgs {
   comment: Scalars['String']['input'];
@@ -28168,32 +29790,39 @@ export interface IStudentMutationsSendTeamDisbandRequestArgs {
   urlFileComment?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IStudentMutationsSetEmailConfirmationStatusArgs {
   status: IEmailConfirmationStatus;
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentMutationsSetExternalStudentTaskStatusArgs {
   taskId: Scalars['ID']['input'];
   taskStatus: ITaskStatusEnum;
 }
 
+
 export interface IStudentMutationsSetIsVisibleEmailVerificationPageFlagArgs {
   isVisible?: InputMaybe<Scalars['Boolean']['input']>;
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentMutationsSetMotivationBlockOpenedArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsSetNewDesignUsageFlagArgs {
   isNewDesignEnabled: Scalars['Boolean']['input'];
 }
 
+
 export interface IStudentMutationsSetStudentTaskFirstViewTimeArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsSetTaskCompletionTimeArgs {
   actualLaboriousness?: InputMaybe<Scalars['Int']['input']>;
@@ -28203,9 +29832,11 @@ export interface IStudentMutationsSetTaskCompletionTimeArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsSetTaskCriteriaConformityArgs {
   studentCriteriaValueWrappers?: InputMaybe<Array<IStudentCriteriaValueInput>>;
 }
+
 
 export interface IStudentMutationsSetTaskCriteriaValueArgs {
   criteriaId: Scalars['ID']['input'];
@@ -28213,53 +29844,65 @@ export interface IStudentMutationsSetTaskCriteriaValueArgs {
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsSetTaskCriteriaValueConfirmArgs {
   studentId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsStartCreatingTrajectoryArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsStartP2pCheckArgs {
   filledChecklistId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsSubscribeToEventArgs {
   eventId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsSubscribeToExamArgs {
   eventId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsTryDecreaseCodeReviewPointsArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsUnsubscribeFromEventArgs {
   eventId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentMutationsUnsubscribeFromExamArgs {
   eventId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsUpdatePortfolioDocumentCommentArgs {
   portfolioDocumentCommentId: Scalars['UUID']['input'];
   text: Scalars['String']['input'];
 }
 
+
 export interface IStudentMutationsUpdatePortfolioDocumentReactionArgs {
   portfolioDocumentReactionId: Scalars['UUID']['input'];
   portfolioReactionId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentMutationsUpdateTaskPlanDateArgs {
   newPlanDate?: InputMaybe<Scalars['DateTime']['input']>;
   studentTaskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentMutationsWithdrawAnswerArgs {
   answerId: Scalars['ID']['input'];
@@ -28284,7 +29927,7 @@ export enum IStudentPerformanceGroupEnum {
   Excellent = 'EXCELLENT',
   FallingBehind = 'FALLING_BEHIND',
   Good = 'GOOD',
-  NotRated = 'NOT_RATED',
+  NotRated = 'NOT_RATED'
 }
 
 export interface IStudentPeriodMarks {
@@ -28402,7 +30045,7 @@ export interface IStudentPlanGoalWithTaskSet {
 
 export enum IStudentPlatformType {
   Edu = 'EDU',
-  Intra = 'INTRA',
+  Intra = 'INTRA'
 }
 
 export interface IStudentProgressFilterBtcInput {
@@ -28558,7 +30201,7 @@ export enum IStudentProjectStatus {
   Assigned = 'ASSIGNED',
   Failed = 'FAILED',
   InProgress = 'IN_PROGRESS',
-  Registered = 'REGISTERED',
+  Registered = 'REGISTERED'
 }
 
 export interface IStudentPublicProfile {
@@ -28901,6 +30544,7 @@ export interface IStudentQueries {
   prepareNewPersonalObjectiveCatchUpOnSubject: IPersonalObjectiveCandidates;
 }
 
+
 export interface IStudentQueriesDownloadStudentAcademicPerformanceByAttestationPeriodExpandedExcelArgs {
   closeModuleDate: Scalars['Date']['input'];
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -28910,12 +30554,14 @@ export interface IStudentQueriesDownloadStudentAcademicPerformanceByAttestationP
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IStudentQueriesDownloadStudentAcademicPerformanceExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
   reportDateTime: Scalars['String']['input'];
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface IStudentQueriesDownloadStudentAcademicPerformanceExpandedExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -28925,9 +30571,11 @@ export interface IStudentQueriesDownloadStudentAcademicPerformanceExpandedExcelA
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IStudentQueriesDownloadStudentJournalPerformanceExcelArgs {
   studentJournalPerformanceExcelInput: IStudentJournalPerformanceExcelInput;
 }
+
 
 export interface IStudentQueriesDownloadStudentModulePerformanceByAttestationPeriodExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -28936,12 +30584,14 @@ export interface IStudentQueriesDownloadStudentModulePerformanceByAttestationPer
   startDate: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentQueriesDownloadStudentModulePerformanceExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
   reportDateTime: Scalars['String']['input'];
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface IStudentQueriesDownloadStudentsMarksResultDetailedExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -28951,13 +30601,16 @@ export interface IStudentQueriesDownloadStudentsMarksResultDetailedExcelArgs {
   reportDateTime: Scalars['String']['input'];
 }
 
+
 export interface IStudentQueriesExportCertificateArgs {
   issuedId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetAcademicYearsArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IStudentQueriesGetAggregatedStudentRadarChartDataArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -28965,14 +30618,17 @@ export interface IStudentQueriesGetAggregatedStudentRadarChartDataArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetAllEntitiesUserHasAccessToArgs {
   entityType: IBtcAccessTagsEntityTypeModel;
 }
+
 
 export interface IStudentQueriesGetAllWidgetNotificationsByTypesArgs {
   paging?: InputMaybe<IPagingInput>;
   typeIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IStudentQueriesGetAnalyticsDataAcademicPerformanceArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -28980,108 +30636,134 @@ export interface IStudentQueriesGetAnalyticsDataAcademicPerformanceArgs {
   startDate: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentQueriesGetAnswerStatusByIdArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetAvailableCodeReviewProjectsArgs {
   paging?: InputMaybe<IPagingInput>;
 }
 
+
 export interface IStudentQueriesGetAvailableCodeReviewProjectsV2Args {
   paging?: InputMaybe<IPagingInput>;
 }
+
 
 export interface IStudentQueriesGetAvailableStudentsForTeamArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetAvatarByUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesGetAvatarHistoryByIdArgs {
   avatarId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetAwardHistoryByIdArgs {
   awardId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetAwardsArgs {
   awardType?: InputMaybe<IAwardTypeEnum>;
 }
 
+
 export interface IStudentQueriesGetBtcStudentsInfoByStudentIdArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesGetBadgeHistoryByIdArgs {
   badgeId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetBadgesPublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesGetBadgesWithFakePublicProfileArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetBirthdayClassmatesArgs {
   filterBirthday: Scalars['Date']['input'];
 }
 
+
 export interface IStudentQueriesGetBuildingsBySchoolIdArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface IStudentQueriesGetCalendarArgs {
   weekEnd: Scalars['String']['input'];
   weekStart: Scalars['String']['input'];
 }
 
+
 export interface IStudentQueriesGetCalendarEventsWithoutFeedbackArgs {
   from: Scalars['DateTime']['input'];
   to: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentQueriesGetClassRoomByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface IStudentQueriesGetClassmatesWithSameTaskArgs {
   goalId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetClusterPlanStudentsByClusterIdArgs {
   clusterId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IStudentQueriesGetCoalitionPublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetCodeReviewPointChargedOffArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetCodeReviewRoundsByStudentGoalIdArgs {
   studentGoalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetCountUnreadMessagesArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetCurrentStudentLessonArgs {
   lessonId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetDayScheduleArgs {
   date: Scalars['String']['input'];
 }
+
 
 export interface IStudentQueriesGetDeadlinesArgs {
   deadlineFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -29091,11 +30773,13 @@ export interface IStudentQueriesGetDeadlinesArgs {
   sorting?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
 
+
 export interface IStudentQueriesGetDeadlinesCountArgs {
   deadlineFrom?: InputMaybe<Scalars['DateTime']['input']>;
   deadlineStatuses: Array<IDeadlineStatus>;
   deadlineTo?: InputMaybe<Scalars['DateTime']['input']>;
 }
+
 
 export interface IStudentQueriesGetDeckWidgetNotificationsByTypesArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -29103,28 +30787,34 @@ export interface IStudentQueriesGetDeckWidgetNotificationsByTypesArgs {
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IStudentQueriesGetDeckWidgetNotificationsForCurrentAcademicYearArgs {
   paging?: InputMaybe<IPagingInput>;
   typeIds: Array<Scalars['ID']['input']>;
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IStudentQueriesGetEmailbyUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesGetEnrichedBookingArgs {
   bookingId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetEnrichedCalendarArgs {
   eventId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetExamTestStudentAnswerArgs {
   examEventId: Scalars['ID']['input'];
   id: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetExamsArgs {
   from?: InputMaybe<Scalars['DateTime']['input']>;
@@ -29132,18 +30822,22 @@ export interface IStudentQueriesGetExamsArgs {
   to?: InputMaybe<Scalars['DateTime']['input']>;
 }
 
+
 export interface IStudentQueriesGetExperienceHistoryDateArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetExperiencePublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetExperienceWithValueSomeDaysAgoArgs {
   daysAgo: Scalars['Int']['input'];
 }
+
 
 export interface IStudentQueriesGetExpiredStudentHomeworksArgs {
   paging: IPagingInput;
@@ -29151,38 +30845,47 @@ export interface IStudentQueriesGetExpiredStudentHomeworksArgs {
   subjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IStudentQueriesGetFeedbackStatisticsAverageScoreArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesGetFilledChecklistByIdArgs {
   filledChecklistId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetFilledChecklistsByStudentAnswerIdArgs {
   studentAnswerId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetFinishedGoalsPublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetFirstRoundCodeReviewProjectsArgs {
   paging?: InputMaybe<IPagingInput>;
 }
+
 
 export interface IStudentQueriesGetGenericTestTaskByIdArgs {
   examEventId?: InputMaybe<Scalars['ID']['input']>;
   id: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetGigaChatResponseArgs {
   messages: Array<IGigaChatMessageInput>;
 }
 
+
 export interface IStudentQueriesGetGitlabLinksWithStatusArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetGivenReviewAnswersHistoryArgs {
   limit: Scalars['Int']['input'];
@@ -29190,9 +30893,11 @@ export interface IStudentQueriesGetGivenReviewAnswersHistoryArgs {
   searchString: Scalars['String']['input'];
 }
 
+
 export interface IStudentQueriesGetGivenReviewTasksHistoryArgs {
   includeOnlyCurrentYear?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface IStudentQueriesGetGivenReviewTasksInV4HistoryArgs {
   limit: Scalars['Int']['input'];
@@ -29200,116 +30905,143 @@ export interface IStudentQueriesGetGivenReviewTasksInV4HistoryArgs {
   searchString: Scalars['String']['input'];
 }
 
+
 export interface IStudentQueriesGetGoalAttemptStatisticArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetGoalRetryInfoArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetGridOfModulesBySubjectIdArgs {
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetGridOfModulesBySubjectIdAndStudyPeriodIdsArgs {
   studyPeriodIds: Array<Scalars['Int']['input']>;
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetHomeworkInfoByIdArgs {
   homeworkId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IStudentQueriesGetIsFilledStudInfoFlagBtcArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesGetLastAwardsArgs {
   awardType?: InputMaybe<IAwardTypeEnum>;
   limit: Scalars['Int']['input'];
 }
 
+
 export interface IStudentQueriesGetLastBadgesArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IStudentQueriesGetLastEquipmentsArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IStudentQueriesGetLessonNotesForNextSchoolDayArgs {
   lessonsDate: Scalars['Date']['input'];
 }
+
 
 export interface IStudentQueriesGetLightTaskStatisticsArgs {
   atDate?: InputMaybe<Scalars['Date']['input']>;
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetLinkToPrivateStudentGitlabProjectByAnswerIdArgs {
   answerId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetLinkToPrivateStudentGitlabProjectByTaskIdArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetLinkToPublicStudentGitlabProjectByTaskIdArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetLinkToRenewedPublicStudentProjectIfAnyArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetMediatekaContentByLessonIdArgs {
   lessonId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetModifyTimeByTaskArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetModuleByIdArgs {
   courseId?: InputMaybe<Scalars['ID']['input']>;
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetModuleCoverInformationArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetMotivationBlockByGoalIdArgs {
   id: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetMotivationBlockSectionsArgs {
   id: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetMyActualP2pRequestsArgs {
   from: Scalars['DateTime']['input'];
   to: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentQueriesGetMyCalendarBookingsArgs {
   from: Scalars['DateTime']['input'];
   to: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentQueriesGetMyCoalitionMembersArgs {
   page?: InputMaybe<IPagingInput>;
 }
+
 
 export interface IStudentQueriesGetMyStudentCodeReviewArgs {
   studentGoalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetMyUpcomingBookingsArgs {
   limit?: InputMaybe<Scalars['Int']['input']>;
   to?: InputMaybe<Scalars['DateTime']['input']>;
 }
+
 
 export interface IStudentQueriesGetNameLessStudentTimeslotsForReviewArgs {
   from: Scalars['DateTime']['input'];
@@ -29317,16 +31049,19 @@ export interface IStudentQueriesGetNameLessStudentTimeslotsForReviewArgs {
   to: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentQueriesGetNonExpiredStudentHomeworksArgs {
   deadlineFromDate: Scalars['Date']['input'];
   deadlineToDate: Scalars['Date']['input'];
   subjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IStudentQueriesGetNotificationsArgs {
   paging?: InputMaybe<IPagingInput>;
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface IStudentQueriesGetNotificationsByTypesArgs {
   includeOnlyCurrentYearNotifications?: InputMaybe<Scalars['Boolean']['input']>;
@@ -29335,38 +31070,47 @@ export interface IStudentQueriesGetNotificationsByTypesArgs {
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface IStudentQueriesGetNotificationsCountArgs {
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface IStudentQueriesGetP2PChecksInfoArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetP2PLeaderBoardArgs {
   filter: IP2PLeaderBoardInput;
 }
+
 
 export interface IStudentQueriesGetP2pInfoArgs {
   filledChecklistId: Scalars['ID']['input'];
   languageCodeType?: InputMaybe<ILanguageCodeType>;
 }
 
+
 export interface IStudentQueriesGetPersonalControlWorkByIdArgs {
   personalControlWorkId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetPersonalObjectivesByStatusesArgs {
   statuses: Array<IPersonalObjectiveStatusEnum>;
 }
 
+
 export interface IStudentQueriesGetPersonalObjectivesDetailedByIdArgs {
   id: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetPersonalObjectivesDetailedByStatusesArgs {
   statuses: Array<IPersonalObjectiveStatusEnum>;
 }
+
 
 export interface IStudentQueriesGetPersonalTrajectoryArgs {
   courseId?: InputMaybe<Scalars['ID']['input']>;
@@ -29374,15 +31118,18 @@ export interface IStudentQueriesGetPersonalTrajectoryArgs {
   taskId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IStudentQueriesGetPlaylistArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetPortfolioDocumentReactionsCommentsArgs {
   documentCategory?: InputMaybe<Scalars['String']['input']>;
   documentType?: InputMaybe<Scalars['String']['input']>;
   portfolioDocumentId?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IStudentQueriesGetPortfolioDocumentReactionsCommentsAnotherUserArgs {
   documentCategory?: InputMaybe<Scalars['String']['input']>;
@@ -29391,11 +31138,13 @@ export interface IStudentQueriesGetPortfolioDocumentReactionsCommentsAnotherUser
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetPortfolioDocumentsArgs {
   documentAmount?: InputMaybe<Scalars['String']['input']>;
   documentCategory?: InputMaybe<Scalars['String']['input']>;
   documentType?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IStudentQueriesGetPortfolioDocumentsAnotherUserArgs {
   documentAmount?: InputMaybe<Scalars['String']['input']>;
@@ -29404,11 +31153,13 @@ export interface IStudentQueriesGetPortfolioDocumentsAnotherUserArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetPortfolioFieldValueListByDocumentCategoryIdArgs {
   documentCategoryId: Scalars['ID']['input'];
   types?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   values?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 }
+
 
 export interface IStudentQueriesGetPortfolioFieldValueListsArgs {
   documentCategoryIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
@@ -29416,47 +31167,58 @@ export interface IStudentQueriesGetPortfolioFieldValueListsArgs {
   values?: InputMaybe<Array<Scalars['String']['input']>>;
 }
 
+
 export interface IStudentQueriesGetPrivateGitlabProjectLinkInfoByAnswerIdArgs {
   answerId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetProctoringParametersArgs {
   examId: Scalars['ID']['input'];
   sessionURL: Scalars['String']['input'];
 }
 
+
 export interface IStudentQueriesGetProjectAttemptEvaluationsInfoArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetProjectStatisticsArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetProjectTeamMembersArgs {
   studentTaskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetProjectTeamWithMembersArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetPythonTranslationArgs {
   sessionId: Scalars['String']['input'];
 }
+
 
 export interface IStudentQueriesGetRecentTaskNotificationsArgs {
   notificationTypes: Array<INotificationEnum>;
   paging: IPagingInput;
 }
 
+
 export interface IStudentQueriesGetRecommendedProjectsArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetReviewedStudentTasksArgs {
   subjectIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IStudentQueriesGetScheduleArgs {
   lessonsFromDate: Scalars['Date']['input'];
@@ -29465,45 +31227,56 @@ export interface IStudentQueriesGetScheduleArgs {
   personalControlWorksToTime: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentQueriesGetSchoolGameCoalitionArgs {
   gameCoalitionId: Scalars['Int']['input'];
 }
+
 
 export interface IStudentQueriesGetSchoolIdByLoginArgs {
   login: Scalars['String']['input'];
 }
 
+
 export interface IStudentQueriesGetSecondRoundCodeReviewProjectsArgs {
   paging?: InputMaybe<IPagingInput>;
 }
+
 
 export interface IStudentQueriesGetSkillsTaskCriteriaValuesArgs {
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetSoftSkillsByStudentIdArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesGetStageClassmatesArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IStudentQueriesGetStageGroupHelpEmailArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStageGroupS21PublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetStageGroupStudentRequestsArgs {
   stageGroupId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IStudentQueriesGetStageGroupsS21PublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentAcademicPerformanceArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -29511,6 +31284,7 @@ export interface IStudentQueriesGetStudentAcademicPerformanceArgs {
   startDate: Scalars['DateTime']['input'];
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface IStudentQueriesGetStudentAcademicPerformanceByAttestationPeriodArgs {
   closeModuleDate: Scalars['Date']['input'];
@@ -29520,6 +31294,7 @@ export interface IStudentQueriesGetStudentAcademicPerformanceByAttestationPeriod
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentAcademicPerformanceByAttestationPeriodExpandedArgs {
   closeModuleDate: Scalars['Date']['input'];
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -29528,11 +31303,13 @@ export interface IStudentQueriesGetStudentAcademicPerformanceByAttestationPeriod
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentAcademicPerformanceExpandedArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentAcademicPerformanceExpandedV2Args {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -29541,14 +31318,17 @@ export interface IStudentQueriesGetStudentAcademicPerformanceExpandedV2Args {
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentAssessmentsTestArgs {
   stageId: Scalars['ID']['input'];
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentAssessmentsTestsResultsArgs {
   studentId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentAttendanceArgs {
   currentPeriodId: Scalars['ID']['input'];
@@ -29557,48 +31337,59 @@ export interface IStudentQueriesGetStudentAttendanceArgs {
   subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface IStudentQueriesGetStudentByProjectAndCampusArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentCodeReviewByGoalIdArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentCodeReviewByStudentGoalIdArgs {
   studentGoalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentCodeReviewsArgs {
   studentGoalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentCurrentLessonCWorkHWorkByLessonIdArgs {
   lessonId: Scalars['ID']['input'];
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentCurrentProjectsArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentCurrentStageArgs {
   schoolId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentDashboardArgs {
   date: Scalars['DateTime']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentDashboardPartsArgs {
   date: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentDiaryArgs {
   fromDate: Scalars['Date']['input'];
   toDate: Scalars['Date']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentDiaryByPeriodArgs {
   calendarEventCategoryIds?: InputMaybe<Array<Scalars['Int']['input']>>;
@@ -29606,138 +31397,169 @@ export interface IStudentQueriesGetStudentDiaryByPeriodArgs {
   toDateTime: Scalars['DateTime']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentDiaryLengthyHomeworkArgs {
   fromDate: Scalars['Date']['input'];
   toDate: Scalars['Date']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentEffortEstimationArgs {
   studentTaskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentFinishedProjectsArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentGoalLevelTestArgs {
   goalLevelTestId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentGoalLevelTestAnswersArgs {
   attemptId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentGoalLevelTestWidgetsArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentGoalLevelTestWidgetsWithAnswersArgs {
   attemptId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentGoalReflectionArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentGoalSummaryArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentIdByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentJournalPerformanceArgs {
   stageId: Scalars['Int']['input'];
   studyPeriodId: Scalars['Int']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentLessonByIdArgs {
   lessonId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentLightMarksArgs {
   studentId: Scalars['ID']['input'];
   studyPeriodId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentModuleByStudentGoalIdArgs {
   language?: InputMaybe<Scalars['String']['input']>;
   studentGoalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentPmoStudyPeriodFinalMarkArgs {
   studyPeriodIds?: InputMaybe<Array<Scalars['ID']['input']>>;
   subjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentProfileByUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentProjectStatisticArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentProjectsByStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentRadarChartDataArgs {
   atDate?: InputMaybe<Scalars['Date']['input']>;
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentRankInTournamentArgs {
   gameTournamentId: Scalars['Int']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentRatingArgs {
   studyPeriodIds?: InputMaybe<Array<Scalars['ID']['input']>>;
   subjectIds: Array<InputMaybe<Scalars['ID']['input']>>;
 }
 
+
 export interface IStudentQueriesGetStudentSkillRadarChartDataArgs {
   softSkillId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IStudentQueriesGetStudentStageSubjectBySubjectIdArgs {
   currentDate: Scalars['Date']['input'];
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentStageSubjectsArgs {
   currentDate: Scalars['Date']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentStudyPeriodFinalMarkArgs {
   studyPeriodIds?: InputMaybe<Array<Scalars['ID']['input']>>;
   subjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentStudyPeriodsPerformanceArgs {
   attestationPeriodIds?: InputMaybe<Array<Scalars['ID']['input']>>;
   studyPeriodIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface IStudentQueriesGetStudentSubjectInfoArgs {
   currentDate: Scalars['Date']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentSubjectProgressStateArgs {
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentSubjectProgressStateWithDetailsArgs {
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentTaskByModulePlaylistArgs {
   moduleIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IStudentQueriesGetStudentTasksArgs {
   moduleIds: Array<Scalars['ID']['input']>;
@@ -29751,6 +31573,7 @@ export interface IStudentQueriesGetStudentTasksArgs {
   taskTypes: Array<ITaskTypeEnum>;
 }
 
+
 export interface IStudentQueriesGetStudentTasksByFiltersArgs {
   checkTypes?: InputMaybe<Array<ITaskCheckEnum>>;
   haveComments?: InputMaybe<Scalars['Boolean']['input']>;
@@ -29762,30 +31585,37 @@ export interface IStudentQueriesGetStudentTasksByFiltersArgs {
   title?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentTasksByIdsArgs {
   tasksIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
+
 
 export interface IStudentQueriesGetStudentTasksByTaskStatusArgs {
   paging: IPagingInput;
   statuses: Array<ITaskStatusEnum>;
 }
 
+
 export interface IStudentQueriesGetStudentTasksForCurrentModulePopupArgs {
   currentDate: Scalars['Date']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentTasksForOfflineTabArgs {
   currentDate: Scalars['Date']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentThermometerPmoArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentTooltipStatusesArgs {
   goalIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IStudentQueriesGetStudentTrafficArgs {
   date: Scalars['Date']['input'];
@@ -29793,30 +31623,37 @@ export interface IStudentQueriesGetStudentTrafficArgs {
   schoolID: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetStudentUniversityEmailInfoArgs {
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentUniversityEmailInfoV2Args {
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface IStudentQueriesGetStudentsByParamsArgs {
   stageGroupId?: InputMaybe<Scalars['ID']['input']>;
   userIds?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
 }
 
+
 export interface IStudentQueriesGetStudentsForReviewArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentsInfoArgs {
   userId: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetStudentsMarksSubjectsDetailedArgs {
   studyPeriodId: Scalars['Int']['input'];
 }
+
 
 export interface IStudentQueriesGetStudentsMarksSubjectsDetailedByDatesArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -29824,23 +31661,28 @@ export interface IStudentQueriesGetStudentsMarksSubjectsDetailedByDatesArgs {
   periodStartDate: Scalars['Date']['input'];
 }
 
+
 export interface IStudentQueriesGetSubjectsFinalMarksArgs {
   atDate?: InputMaybe<Scalars['Date']['input']>;
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetSubjectsForLessonArgs {
   currentDate: Scalars['Date']['input'];
 }
+
 
 export interface IStudentQueriesGetTargetGoalLevelArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetTaskAnswersArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetTaskAnswersForReviewArgs {
   answerStatus?: InputMaybe<IAnswerStatusEnum>;
@@ -29848,20 +31690,24 @@ export interface IStudentQueriesGetTaskAnswersForReviewArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetTaskCriteriaArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetTaskCriteriaGradeArgs {
   studentId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetTaskCriteriaValuesArgs {
   isConfirmed?: InputMaybe<Scalars['Boolean']['input']>;
   studentId?: InputMaybe<Scalars['ID']['input']>;
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetTaskExternalLinkArgs {
   externalSystemCode: Scalars['String']['input'];
@@ -29870,49 +31716,60 @@ export interface IStudentQueriesGetTaskExternalLinkArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetTaskForReviewArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetTaskMessagesArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetTaskMessagesForReviewArgs {
   studentId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetTaskReviewCountInfoArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetTaskStatisticsIdsArgs {
   subjectIds?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetTaskStatusByIdArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetTaskStatusByStudentTaskIdArgs {
   studentTaskId: Scalars['String']['input'];
 }
 
+
 export interface IStudentQueriesGetTaskWidgetAnswersArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetTasksByIdsArgs {
   ids: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IStudentQueriesGetTasksOfMineForReviewHistoryArgs {
   answerStatuses: Array<InputMaybe<IAnswerStatusEnum>>;
   searchString: Scalars['String']['input'];
 }
+
 
 export interface IStudentQueriesGetTeamLeadPeriodSettingsArgs {
   currentStudentLocalCourseId: Scalars['ID']['input'];
@@ -29921,80 +31778,99 @@ export interface IStudentQueriesGetTeamLeadPeriodSettingsArgs {
   teamLeadUserId: Scalars['UUID']['input'];
 }
 
+
 export interface IStudentQueriesGetTeamsForCurrentUserByArgs {
   teamRole: ITeamRole;
 }
+
 
 export interface IStudentQueriesGetTop5AndMeCoalitionTournamentMembersArgs {
   gameCoalitionId: Scalars['Int']['input'];
   gameTournamentId: Scalars['Int']['input'];
 }
 
+
 export interface IStudentQueriesGetTournamentResultsArgs {
   isShown: Scalars['Boolean']['input'];
 }
+
 
 export interface IStudentQueriesGetUniversityDomainsArgs {
   universityId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetUserDressedEquipmentArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetUserExperienceArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesGetUserIdByLoginArgs {
   login: Scalars['String']['input'];
 }
+
 
 export interface IStudentQueriesGetUserIdsByFavoriteSubjectIdsArgs {
   favoriteSubjectIds: Array<Scalars['Int']['input']>;
 }
 
+
 export interface IStudentQueriesGetUserIdsByInterestsArgs {
   interests: Array<Scalars['String']['input']>;
 }
 
+
 export interface IStudentQueriesGetUserPortfolioBadgesByUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesGetUserTournamentWidgetArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesGetWebinarRuLinkArgs {
   lessonPlanId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesGetWorkstationByLoginArgs {
   login: Scalars['String']['input'];
 }
 
+
 export interface IStudentQueriesGetWorkstationByUserIdArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IStudentQueriesIsRequestBeenSentToTeamDisbandArgs {
   teamId: Scalars['UUID']['input'];
 }
+
 
 export interface IStudentQueriesIsStudentModuleOutOfPlanArgs {
   goalId: Scalars['ID']['input'];
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesIsTaskInTrajectoryOrPlannedModuleArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentQueriesLoadTaskEvaluationRulesArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentQueriesPrepareNewPersonalObjectiveCatchUpOnSubjectArgs {
   subjectId: Scalars['ID']['input'];
@@ -30206,19 +32082,19 @@ export enum IStudentStateEnum {
   Expelled = 'EXPELLED',
   Frozen = 'FROZEN',
   NotActive = 'NOT_ACTIVE',
-  StudyCompleted = 'STUDY_COMPLETED',
+  StudyCompleted = 'STUDY_COMPLETED'
 }
 
 export enum IStudentStatus {
   Graduated = 'GRADUATED',
   NotConfigured = 'NOT_CONFIGURED',
-  Study = 'STUDY',
+  Study = 'STUDY'
 }
 
 export enum IStudentStatusInGroup {
   Active = 'ACTIVE',
   All = 'ALL',
-  Nonactive = 'NONACTIVE',
+  Nonactive = 'NONACTIVE'
 }
 
 export interface IStudentStudyDate {
@@ -30279,7 +32155,7 @@ export interface IStudentSubjectAcademicPerformance {
 export enum IStudentSubjectProgress {
   High = 'HIGH',
   Low = 'LOW',
-  Medium = 'MEDIUM',
+  Medium = 'MEDIUM'
 }
 
 export interface IStudentSubjectProgressState {
@@ -30342,6 +32218,7 @@ export interface IStudentTask {
   unreadTaskMessagesCount?: Maybe<Scalars['Int']['output']>;
 }
 
+
 export interface IStudentTaskStudentByStudentCheckInfoArgs {
   studentId?: InputMaybe<Scalars['ID']['input']>;
 }
@@ -30380,7 +32257,7 @@ export interface IStudentTaskByModulePlaylist {
 export enum IStudentTaskCheckAnswerDateAndNameSortingEnum {
   Asc = 'ASC',
   ByFio = 'BY_FIO',
-  Desc = 'DESC',
+  Desc = 'DESC'
 }
 
 export enum IStudentTaskCheckFilterEnum {
@@ -30391,22 +32268,22 @@ export enum IStudentTaskCheckFilterEnum {
   NoCountTasks = 'NO_COUNT_TASKS',
   StudyYear = 'STUDY_YEAR',
   Today = 'TODAY',
-  Week = 'WEEK',
+  Week = 'WEEK'
 }
 
 export enum IStudentTaskCheckNonTimeFilterEnum {
   None = 'NONE',
-  WithCommentsOnly = 'WITH_COMMENTS_ONLY',
+  WithCommentsOnly = 'WITH_COMMENTS_ONLY'
 }
 
 export enum IStudentTaskCheckNonTimeTeacherFilterEnum {
   ConsultOnly = 'CONSULT_ONLY',
-  None = 'NONE',
+  None = 'NONE'
 }
 
 export enum IStudentTaskCheckSortingEnum {
   ByFio = 'BY_FIO',
-  ByTaskCount = 'BY_TASK_COUNT',
+  ByTaskCount = 'BY_TASK_COUNT'
 }
 
 export interface IStudentTaskGroup {
@@ -30431,7 +32308,7 @@ export enum IStudentTaskGroupTypeEnum {
   ByModule = 'BY_MODULE',
   ByStudent = 'BY_STUDENT',
   ByTask = 'BY_TASK',
-  None = 'NONE',
+  None = 'NONE'
 }
 
 export interface IStudentTaskInfo {
@@ -30667,13 +32544,16 @@ export interface IStudentThemesQueries {
   getStudentStudyPeriodWithSubjectThemesByTextSearch: Array<IStudentStudyPeriodWithSubjectThemes>;
 }
 
+
 export interface IStudentThemesQueriesGetModuleLightByIdArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IStudentThemesQueriesGetStudentStudyPeriodWithSubjectThemesBySubjectIdArgs {
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface IStudentThemesQueriesGetStudentStudyPeriodWithSubjectThemesByTextSearchArgs {
   onlyCurrent?: InputMaybe<Scalars['Boolean']['input']>;
@@ -30836,7 +32716,7 @@ export interface IStudentUserInfo {
 export enum IStudentVisitStatus {
   Absent = 'ABSENT',
   WasIll = 'WAS_ILL',
-  WasLate = 'WAS_LATE',
+  WasLate = 'WAS_LATE'
 }
 
 export interface IStudentWhiteListInputModel {
@@ -31016,7 +32896,7 @@ export interface IStudyActivity {
 
 export enum IStudyEntityTypeEnum {
   Course = 'COURSE',
-  TrajectoryTemplate = 'TRAJECTORY_TEMPLATE',
+  TrajectoryTemplate = 'TRAJECTORY_TEMPLATE'
 }
 
 export interface IStudyModule {
@@ -31344,7 +33224,7 @@ export enum IStudyProcessFileStatusEnum {
   Deleted = 'DELETED',
   FailedToUpload = 'FAILED_TO_UPLOAD',
   NotConfirmed = 'NOT_CONFIRMED',
-  Uploaded = 'UPLOADED',
+  Uploaded = 'UPLOADED'
 }
 
 export interface IStudyProcessFileUploadInput {
@@ -31369,7 +33249,7 @@ export interface IStudyProgramInput {
 
 export enum IStudyProgramStatus {
   Approved = 'APPROVED',
-  Draft = 'DRAFT',
+  Draft = 'DRAFT'
 }
 
 export interface IStudyStep {
@@ -31573,6 +33453,7 @@ export interface ISubjectQuery {
   subjectWithProgressByCategory?: Maybe<IChallengeSubjectV2>;
 }
 
+
 export interface ISubjectQuerySubjectWithProgressByCategoryArgs {
   bigChallengeId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
@@ -31582,7 +33463,7 @@ export interface ISubjectQuerySubjectWithProgressByCategoryArgs {
 export enum ISubjectStatusEnum {
   Bad = 'BAD',
   Good = 'GOOD',
-  Perfect = 'PERFECT',
+  Perfect = 'PERFECT'
 }
 
 export interface ISubjectStudyHours {
@@ -31637,7 +33518,7 @@ export interface ISubjectTaskStatisticsModel {
 export enum ISubjectType {
   PhysicalExercise = 'PHYSICAL_EXERCISE',
   Usual = 'USUAL',
-  Writing = 'WRITING',
+  Writing = 'WRITING'
 }
 
 export interface ISubjectWithModule {
@@ -31715,7 +33596,7 @@ export enum ISurveyStatus {
   Finish = 'FINISH',
   Open = 'OPEN',
   Run = 'RUN',
-  Stop = 'STOP',
+  Stop = 'STOP'
 }
 
 export interface ISystemAdminMigrationResult {
@@ -31803,18 +33684,22 @@ export interface ISystemAdminMutations {
   updateUserSecondFactorAuth: Scalars['Boolean']['output'];
 }
 
+
 export interface ISystemAdminMutationsAddUsersToUserGroupsArgs {
   request: IManageUserGroupsInput;
 }
+
 
 export interface ISystemAdminMutationsArchiveAwardArgs {
   awardId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsArchiveCourseArgs {
   courseId: Scalars['ID']['input'];
   unarchive?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface ISystemAdminMutationsChangeGlobalStagePlanArgs {
   active: Scalars['Boolean']['input'];
@@ -31828,31 +33713,38 @@ export interface ISystemAdminMutationsChangeGlobalStagePlanArgs {
   title: Scalars['String']['input'];
 }
 
+
 export interface ISystemAdminMutationsChangeStagePlanArgs {
   frames: Array<IStagePlanFrameInput>;
   planId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsCopyBadgeAwardArgs {
   awardId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsCopyModuleArgs {
   moduleId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsCreateAvatarArgs {
   avatarInput: IAvatarInput;
 }
+
 
 export interface ISystemAdminMutationsCreateBadgeAwardArgs {
   badgeInput: IBadgeAwardInput;
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface ISystemAdminMutationsCreateFunctionalRoleSetArgs {
   functionalRoleSetInput: IFunctionalRoleSetInput;
 }
+
 
 export interface ISystemAdminMutationsCreateGitlabFileAtPathArgs {
   branchName?: InputMaybe<Scalars['String']['input']>;
@@ -31862,15 +33754,18 @@ export interface ISystemAdminMutationsCreateGitlabFileAtPathArgs {
   projectId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsCreateGitlabRepositoryTagArgs {
   branchName?: InputMaybe<Scalars['String']['input']>;
   projectId: Scalars['ID']['input'];
   tagName?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminMutationsCreateGlobalPlanArgs {
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsCreateGlobalStagePlanArgs {
   avatarUrl?: InputMaybe<Scalars['String']['input']>;
@@ -31881,23 +33776,28 @@ export interface ISystemAdminMutationsCreateGlobalStagePlanArgs {
   title: Scalars['String']['input'];
 }
 
+
 export interface ISystemAdminMutationsCreateNewGitlabProjectArgs {
   projectName?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ISystemAdminMutationsCreateNewGitlabProjectForUserArgs {
   projectName?: InputMaybe<Scalars['String']['input']>;
   userId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsCreateStagePlanArgs {
   frames: Array<IStagePlanFrameInput>;
   stageSubjectId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsDeleteBannerSectionArgs {
   bannerSectionId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsDeleteGitlabFileAtPathArgs {
   branchName?: InputMaybe<Scalars['String']['input']>;
@@ -31906,22 +33806,27 @@ export interface ISystemAdminMutationsDeleteGitlabFileAtPathArgs {
   projectId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsDeleteGitlabProjectArgs {
   projectId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsDeleteSchoolArgs {
   schoolId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsDeleteSystemNotificationArgs {
   id: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsEditAvatarArgs {
   avatarId: Scalars['ID']['input'];
   avatarInput: IAvatarInput;
 }
+
 
 export interface ISystemAdminMutationsEditBadgeAwardArgs {
   awardId: Scalars['ID']['input'];
@@ -31929,15 +33834,18 @@ export interface ISystemAdminMutationsEditBadgeAwardArgs {
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface ISystemAdminMutationsEditExperienceLevelRangeArgs {
   expLevelId: Scalars['ID']['input'];
   rangeInputModel?: InputMaybe<IExperienceLevelRangeInput>;
 }
 
+
 export interface ISystemAdminMutationsGrantBusinessAdminRoleArgs {
   schoolId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsGrantParentRoleArgs {
   childrenIds: Array<Scalars['UUID']['input']>;
@@ -31945,17 +33853,20 @@ export interface ISystemAdminMutationsGrantParentRoleArgs {
   userId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsGrantStudentRoleArgs {
   schoolId: Scalars['ID']['input'];
   stageGroupId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsGrantTeacherRoleArgs {
   schoolId: Scalars['ID']['input'];
   subjectIds: Array<Scalars['ID']['input']>;
   userId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsPublishGitlabContentArgs {
   dockerImageName?: InputMaybe<Scalars['String']['input']>;
@@ -31964,28 +33875,34 @@ export interface ISystemAdminMutationsPublishGitlabContentArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsPublishGlobalCourseArgs {
   courseGoalInputModels: Array<IGlobalCourseGoalInput>;
   courseId: Scalars['ID']['input'];
   isAutoWeightsSetting?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface ISystemAdminMutationsPublishGlobalPlanArgs {
   globalPlanId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsPublishStagePlanArgs {
   stagePlanId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsPublishStudyStepSubjectPlanArgs {
   planId: Scalars['ID']['input'];
   schoolIds?: InputMaybe<Array<Scalars['String']['input']>>;
 }
 
+
 export interface ISystemAdminMutationsRemoveUsersFromUserGroupsArgs {
   request: IManageUserGroupsInput;
 }
+
 
 export interface ISystemAdminMutationsRerunAutotestsWithNewTagArgs {
   endPeriod: Scalars['DateTime']['input'];
@@ -31995,26 +33912,32 @@ export interface ISystemAdminMutationsRerunAutotestsWithNewTagArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsRunTrialAutotestsPipelineForTaskArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsSaveBannerSectionArgs {
   bannerSection: IBannerSectionInput;
 }
 
+
 export interface ISystemAdminMutationsSaveCheckSequenceSettingsArgs {
   checkSequenceSettings: ICheckSequenceSettingsInput;
 }
+
 
 export interface ISystemAdminMutationsSaveCommonFileArgs {
   commonFile: ICommonFileInput;
 }
 
+
 export interface ISystemAdminMutationsSaveConfigurationArgs {
   configuration: Array<IConfigurationInput>;
   deletedConfiguration?: InputMaybe<Array<IConfigurationDeleteInput>>;
 }
+
 
 export interface ISystemAdminMutationsSaveCourseEvaluationRulesForGlobalPlanArgs {
   conditionType: IConditionType;
@@ -32022,24 +33945,29 @@ export interface ISystemAdminMutationsSaveCourseEvaluationRulesForGlobalPlanArgs
   globalPlanCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsSaveCourseEvaluationRulesForStageSubjectPlanArgs {
   conditionType: IConditionType;
   evaluationRules: Array<IEvaluationRuleGroupInput>;
   stageSubjectPlanCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsSaveCourseMetaArgs {
   courseMeta: ICourseMetaInput;
 }
+
 
 export interface ISystemAdminMutationsSaveCourseProjectsWeightsArgs {
   courseId: Scalars['ID']['input'];
   courseProjectsWeights: Array<ICourseGoalWeightInput>;
 }
 
+
 export interface ISystemAdminMutationsSaveDefaultUserAvatarUrlArgs {
   avatarUrl: Scalars['String']['input'];
 }
+
 
 export interface ISystemAdminMutationsSaveEvaluationRulesForGlobalCourseGoalArgs {
   conditionType: IConditionType;
@@ -32047,11 +33975,13 @@ export interface ISystemAdminMutationsSaveEvaluationRulesForGlobalCourseGoalArgs
   globalCourseGoalId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsSaveEvaluationRulesForGlobalPlanArgs {
   conditionType: IConditionType;
   evaluationRules: Array<IEvaluationRuleGroupInput>;
   globalPlanGoalId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsSaveEvaluationRulesForStageSubjectPlanArgs {
   conditionType: IConditionType;
@@ -32059,68 +33989,83 @@ export interface ISystemAdminMutationsSaveEvaluationRulesForStageSubjectPlanArgs
   stageSubjectPlanGoalId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsSaveGlobalCourseArgs {
   courseGoalInputModels: Array<IGlobalCourseGoalInput>;
   courseId: Scalars['ID']['input'];
   isAutoWeightsSetting?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface ISystemAdminMutationsSaveSchoolArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
   schoolUpdate: ISchoolUpdateInput;
 }
 
+
 export interface ISystemAdminMutationsSaveStageConfigurationsArgs {
   stageConfigurations: Array<IStageConfigurationInput>;
 }
+
 
 export interface ISystemAdminMutationsSaveSubjectsArgs {
   subjects: Array<ISubjectInput>;
 }
 
+
 export interface ISystemAdminMutationsSaveSystemNotificationArgs {
   systemNotification?: InputMaybe<ISystemNotificationInput>;
 }
+
 
 export interface ISystemAdminMutationsSaveTeamSettingsInGlobalCourseGoalArgs {
   globalCourseGoalId: Scalars['ID']['input'];
   teamSettings: ITeamSettingsInput;
 }
 
+
 export interface ISystemAdminMutationsSaveTeamSettingsInGlobalPlanGoalArgs {
   globalPlanGoalId: Scalars['ID']['input'];
   teamSettings: ITeamSettingsInput;
 }
 
+
 export interface ISystemAdminMutationsSaveUserArgs {
   user: IUserInput;
 }
 
+
 export interface ISystemAdminMutationsSendNotificationAfterSystemUpdateArgs {
   versionEPS: Scalars['String']['input'];
 }
+
 
 export interface ISystemAdminMutationsSetStudyStepPlanStatusArgs {
   planId: Scalars['ID']['input'];
   status: IPlanStatusEnum;
 }
 
+
 export interface ISystemAdminMutationsStarGitlabProjectArgs {
   projectId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsStartGitlabProjectExportArgs {
   projectId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminMutationsUpdateAutotestWeightsArgs {
   autotests: Array<IAutotestWithWeightInput>;
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsUpdateFunctionalRoleSetArgs {
   functionalRoleSet: IFunctionalRoleSetInput;
 }
+
 
 export interface ISystemAdminMutationsUpdateGitlabFileAtPathArgs {
   branchName?: InputMaybe<Scalars['String']['input']>;
@@ -32130,10 +34075,12 @@ export interface ISystemAdminMutationsUpdateGitlabFileAtPathArgs {
   projectId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminMutationsUpdateGlobalPlanArgs {
   globalPlanId: Scalars['ID']['input'];
   planGoalInputModels: Array<IGlobalPlanGoalInput>;
 }
+
 
 export interface ISystemAdminMutationsUpdateUserSecondFactorAuthArgs {
   smsAction?: InputMaybe<IUserSecondFactorAuthSmsAction>;
@@ -32290,63 +34237,76 @@ export interface ISystemAdminQueries {
   searchTags: Array<Scalars['String']['output']>;
 }
 
+
 export interface ISystemAdminQueriesCheckGoalsContainTasksArgs {
   goalIds: Array<InputMaybe<Scalars['ID']['input']>>;
 }
+
 
 export interface ISystemAdminQueriesGetAllBackendConfigurationsArgs {
   entityIdList: Array<Scalars['ID']['input']>;
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetAllBackendConfigurationsByTariffArgs {
   entityIdList: Array<Scalars['ID']['input']>;
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetAllBackendConfigurationsByTariffV2Args {
   entityId: Scalars['String']['input'];
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetAllBackendConfigurationsOnDefaultTabArgs {
   entityIdList: Array<Scalars['ID']['input']>;
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetAllBackendConfigurationsOnDefaultTabV2Args {
   entityId: Scalars['String']['input'];
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetAllBackendConfigurationsTariffCompatibleArgs {
   entityIdList: Array<Scalars['ID']['input']>;
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetAllBackendConfigurationsTariffCompatibleV2Args {
   entityId: Scalars['String']['input'];
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetAllBackendConfigurationsV2Args {
   entityId: Scalars['String']['input'];
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetAllBannerSectionsArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetAllGitlabProjectUsersArgs {
   projectId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetAllSafeSchoolArgs {
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
   organizationType?: InputMaybe<IOrganizationType>;
 }
+
 
 export interface ISystemAdminQueriesGetAutotestTagsByTaskIdInThePeriodArgs {
   endPeriod: Scalars['DateTime']['input'];
@@ -32354,13 +34314,16 @@ export interface ISystemAdminQueriesGetAutotestTagsByTaskIdInThePeriodArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetAutotestWeightsArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetAwardByIdArgs {
   awardId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetAwardsArgs {
   assignmentTypeId?: InputMaybe<Scalars['Int']['input']>;
@@ -32371,6 +34334,7 @@ export interface ISystemAdminQueriesGetAwardsArgs {
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
 
+
 export interface ISystemAdminQueriesGetAwardsCountArgs {
   assignmentTypeId?: InputMaybe<Scalars['Int']['input']>;
   awardName?: InputMaybe<Scalars['String']['input']>;
@@ -32378,29 +34342,36 @@ export interface ISystemAdminQueriesGetAwardsCountArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetBackendConfigurationsByFiltersOnRegionalTabArgs {
   configurationFilterInput?: InputMaybe<IConfigurationFilterInput>;
 }
+
 
 export interface ISystemAdminQueriesGetBackendConfigurationsByFiltersOnRegionalTabV2Args {
   configurationFilterInput?: InputMaybe<IConfigurationFilterInput>;
 }
 
+
 export interface ISystemAdminQueriesGetBannerSectionByIdArgs {
   bannerSectionId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetBannerSectionInfoArgs {
   bannerSectionCode?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetBuildingsBySchoolIdArgs {
   schoolId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetCheckSequenceSettingsArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetConfigurationsArgs {
   entityIdList: Array<Scalars['ID']['input']>;
@@ -32408,11 +34379,13 @@ export interface ISystemAdminQueriesGetConfigurationsArgs {
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetConfigurationsByTariffArgs {
   entityIdList: Array<Scalars['ID']['input']>;
   frontConfigurationInput: Array<IFrontConfigurationInput>;
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetConfigurationsByTariffV2Args {
   entityId: Scalars['String']['input'];
@@ -32420,11 +34393,13 @@ export interface ISystemAdminQueriesGetConfigurationsByTariffV2Args {
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetConfigurationsTariffCompatibleArgs {
   entityIdList: Array<Scalars['ID']['input']>;
   frontConfigurationInput: Array<IFrontConfigurationInput>;
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetConfigurationsTariffCompatibleV2Args {
   entityId: Scalars['String']['input'];
@@ -32432,23 +34407,28 @@ export interface ISystemAdminQueriesGetConfigurationsTariffCompatibleV2Args {
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetConfigurationsV2Args {
   entityId: Scalars['String']['input'];
   frontConfigurationInput: Array<IFrontConfigurationInput>;
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetCourseConsistencyInfoArgs {
   courseId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetCourseMetaArgs {
   courseId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetCourseProjectsWeightsArgs {
   courseId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetCoursesArgs {
   courseType?: InputMaybe<ICourseType>;
@@ -32459,18 +34439,22 @@ export interface ISystemAdminQueriesGetCoursesArgs {
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
 }
 
+
 export interface ISystemAdminQueriesGetExperienceHistoryDateArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetFeedbackStatisticsAverageScoreArgs {
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetFunctionalRoleSetArgs {
   functionalRoleSetId: Scalars['UUID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetFunctionalRoleSetsArgs {
   filterFunctionalRoleNames?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -32480,15 +34464,18 @@ export interface ISystemAdminQueriesGetFunctionalRoleSetsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetFunctionalRoleSetsCountArgs {
   filterFunctionalRoleNames?: InputMaybe<Array<Scalars['String']['input']>>;
   filterFunctionalRoleSetNames?: InputMaybe<Array<Scalars['String']['input']>>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetFunctionalRolesArgs {
   request: Array<ISchoolFunctionalRoleInput>;
 }
+
 
 export interface ISystemAdminQueriesGetFunctionalRolesByFilterArgs {
   applicableRole?: InputMaybe<Scalars['String']['input']>;
@@ -32500,6 +34487,7 @@ export interface ISystemAdminQueriesGetFunctionalRolesByFilterArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetFunctionalRolesByFilterCountArgs {
   applicableRole?: InputMaybe<Scalars['String']['input']>;
   isScopeGlobal?: InputMaybe<Scalars['Boolean']['input']>;
@@ -32509,13 +34497,16 @@ export interface ISystemAdminQueriesGetFunctionalRolesByFilterCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetFunctionalRolesByOrgUnitIdsArgs {
   orgUnitIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetGitlabActiveProjectVersionArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetGitlabFileFromRepositoryArgs {
   branchName?: InputMaybe<Scalars['String']['input']>;
@@ -32523,68 +34514,84 @@ export interface ISystemAdminQueriesGetGitlabFileFromRepositoryArgs {
   projectId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetGitlabFileTemplatesArgs {
   projectId: Scalars['ID']['input'];
   templateType: ITemplateType;
 }
+
 
 export interface ISystemAdminQueriesGetGitlabLanguagesToPublishArgs {
   ref: Scalars['String']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetGitlabMasterProjectLinkArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetGitlabProjectExportArgs {
   projectId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetGitlabProjectForksArgs {
   projectId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetGitlabRepositoryTagsArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetGitlabStudentProjectLinkArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetGlobalCourseArgs {
   globalCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetGlobalPlanArgs {
   globalPlanId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetGlobalPlansArgs {
   includeExternalLearningPlans?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetGlobalStagePlanArgs {
   itemId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetListOfAffectedStudentsByReImportArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetRecommendedDurationForModulesArgs {
   goalIds: Array<Scalars['ID']['input']>;
   stageSubjectId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetSafeSchoolsByIdsArgs {
   ids: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetSchoolArgs {
   schoolId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetSchoolsArgs {
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
@@ -32593,15 +34600,18 @@ export interface ISystemAdminQueriesGetSchoolsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetSchoolsCountArgs {
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetSchoolsCountWithStudyStepSubjectsArgs {
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetSchoolsOfSchool21Args {
   includingProduct?: InputMaybe<Scalars['Boolean']['input']>;
@@ -32611,11 +34621,13 @@ export interface ISystemAdminQueriesGetSchoolsOfSchool21Args {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetSchoolsOfSchool21CountArgs {
   includingProduct?: InputMaybe<Scalars['Boolean']['input']>;
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetSchoolsWithStudyStepSubjectsArgs {
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
@@ -32624,10 +34636,12 @@ export interface ISystemAdminQueriesGetSchoolsWithStudyStepSubjectsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetSoftSkillTypesArgs {
   isArchive?: InputMaybe<Scalars['Boolean']['input']>;
   sortingFields?: InputMaybe<Array<ISortingField>>;
 }
+
 
 export interface ISystemAdminQueriesGetStaffArgs {
   creationDateTimeEnd?: InputMaybe<Scalars['DateTime']['input']>;
@@ -32642,6 +34656,7 @@ export interface ISystemAdminQueriesGetStaffArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetStaffCountArgs {
   creationDateTimeEnd?: InputMaybe<Scalars['DateTime']['input']>;
   creationDateTimeStart?: InputMaybe<Scalars['DateTime']['input']>;
@@ -32653,30 +34668,37 @@ export interface ISystemAdminQueriesGetStaffCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetStageByIdArgs {
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetStageConfigurationsArgs {
   isSchool21?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetStageGroupsS21PublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetStagePlansByIdsArgs {
   ids: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetStagesArgs {
   isSchool21?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetStudentProjectsByStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetStudentsArgs {
   creationDateTimeEnd?: InputMaybe<Scalars['DateTime']['input']>;
@@ -32697,6 +34719,7 @@ export interface ISystemAdminQueriesGetStudentsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetStudentsCountArgs {
   creationDateTimeEnd?: InputMaybe<Scalars['DateTime']['input']>;
   creationDateTimeStart?: InputMaybe<Scalars['DateTime']['input']>;
@@ -32714,25 +34737,31 @@ export interface ISystemAdminQueriesGetStudentsCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetStudyStepPlansBySchoolIdArgs {
   schoolId: Scalars['UUID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetSubjectsArgs {
   organizationHierarchyTypes: Array<InputMaybe<IOrganizationHierarchyType>>;
 }
 
+
 export interface ISystemAdminQueriesGetSubjectsByIdsArgs {
   ids: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetSubjectsByOrgUnitIdArgs {
   orgUnitId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetSystemNotificationArgs {
   id: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetSystemNotificationsCommonArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -32740,23 +34769,28 @@ export interface ISystemAdminQueriesGetSystemNotificationsCommonArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetSystemNotificationsCountWithCommonArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetSystemNotificationsCountWithoutCommonArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetSystemNotificationsForPeriodWithCommonArgs {
   endDate: Scalars['String']['input'];
   startDate: Scalars['String']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetSystemNotificationsForPeriodWithoutCommonArgs {
   endDate: Scalars['String']['input'];
   startDate: Scalars['String']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetSystemNotificationsWithCommonArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -32764,27 +34798,33 @@ export interface ISystemAdminQueriesGetSystemNotificationsWithCommonArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetSystemNotificationsWithoutCommonArgs {
   paging?: InputMaybe<IPagingInput>;
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetTaskContentImportFlagArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetTeamSettingsFromGlobalCourseGoalArgs {
   globalCourseGoalId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetTeamSettingsFromGlobalPlanGoalArgs {
   globalPlanGoalId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesGetTenantOfUserWithSaTenantFunctionalRoleByUserIdArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetTenantsArgs {
   isActive?: InputMaybe<Scalars['Boolean']['input']>;
@@ -32793,9 +34833,11 @@ export interface ISystemAdminQueriesGetTenantsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetUserArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetUserAwardHistoryByAwardIdArgs {
   awardId: Scalars['ID']['input'];
@@ -32803,10 +34845,12 @@ export interface ISystemAdminQueriesGetUserAwardHistoryByAwardIdArgs {
   paging: IPagingInput;
 }
 
+
 export interface ISystemAdminQueriesGetUserAwardHistoryByAwardIdCountArgs {
   awardId: Scalars['ID']['input'];
   login?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ISystemAdminQueriesGetUserAwardHistoryByAwardIdV2Args {
   awardId: Scalars['ID']['input'];
@@ -32815,9 +34859,11 @@ export interface ISystemAdminQueriesGetUserAwardHistoryByAwardIdV2Args {
   sortingFields: Array<ISortingField>;
 }
 
+
 export interface ISystemAdminQueriesGetUserCredentialsInfoArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesGetUsersArgs {
   birthdayEnd?: InputMaybe<Scalars['Date']['input']>;
@@ -32843,6 +34889,7 @@ export interface ISystemAdminQueriesGetUsersArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetUsersCountArgs {
   birthdayEnd?: InputMaybe<Scalars['Date']['input']>;
   birthdayStart?: InputMaybe<Scalars['Date']['input']>;
@@ -32865,6 +34912,7 @@ export interface ISystemAdminQueriesGetUsersCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetUsersV2Args {
   filterFroleSets?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
   filterNonConfiguredUsers?: InputMaybe<Scalars['Boolean']['input']>;
@@ -32874,6 +34922,7 @@ export interface ISystemAdminQueriesGetUsersV2Args {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesGetUsersV2CountArgs {
   filterFroleSets?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
   filterNonConfiguredUsers?: InputMaybe<Scalars['Boolean']['input']>;
@@ -32881,24 +34930,29 @@ export interface ISystemAdminQueriesGetUsersV2CountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ISystemAdminQueriesIsTaskAutotestedInLastSixMonthsArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesLoadCourseEvaluationRuleGroupsFromStageSubjectPlanArgs {
   conditionType: IConditionType;
   stageSubjectPlanCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesLoadCourseEvaluationRulesFromGlobalPlanArgs {
   conditionType: IConditionType;
   globalPlanCourseId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesLoadEvaluationCourseRuleFieldOptionsArgs {
   planGoalId?: InputMaybe<Scalars['ID']['input']>;
   planTypeForCondition?: InputMaybe<IPlanTypeForCondition>;
 }
+
 
 export interface ISystemAdminQueriesLoadEvaluationRuleFieldOptionsArgs {
   conditionType: IConditionType;
@@ -32907,25 +34961,30 @@ export interface ISystemAdminQueriesLoadEvaluationRuleFieldOptionsArgs {
   planTypeForCondition?: InputMaybe<IPlanTypeForCondition>;
 }
 
+
 export interface ISystemAdminQueriesLoadTaskEvaluationRuleGroupsFromStageSubjectPlanArgs {
   conditionType: IConditionType;
   stageSubjectPlanGoalId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesLoadTaskEvaluationRulesFromGlobalCourseArgs {
   conditionType: IConditionType;
   globalCourseGoalId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesLoadTaskEvaluationRulesFromGlobalPlanArgs {
   conditionType: IConditionType;
   globalPlanGoalId: Scalars['ID']['input'];
 }
 
+
 export interface ISystemAdminQueriesLoadTaskEvaluationRulesFromStageSubjectPlanArgs {
   conditionType: IConditionType;
   stageSubjectPlanGoalId: Scalars['ID']['input'];
 }
+
 
 export interface ISystemAdminQueriesSearchTagsArgs {
   limit: Scalars['Int']['input'];
@@ -32996,7 +35055,7 @@ export interface ISystemErrorInput {
 
 export enum ISystemErrorType {
   Back = 'BACK',
-  Front = 'FRONT',
+  Front = 'FRONT'
 }
 
 export interface ISystemNotification {
@@ -33033,7 +35092,7 @@ export interface ITagHierarchyElement {
 export enum ITaggedEntityTypeEnum {
   Course = 'COURSE',
   Module = 'MODULE',
-  Task = 'TASK',
+  Task = 'TASK'
 }
 
 export interface ITaggedObject {
@@ -33045,7 +35104,7 @@ export interface ITaggedObject {
 
 export enum ITaggedObjectsEnum {
   StudyModule = 'STUDY_MODULE',
-  Task = 'TASK',
+  Task = 'TASK'
 }
 
 export interface ITariffs {
@@ -33078,17 +35137,20 @@ export interface ITariffsMutations {
   saveTariff: Scalars['UUID']['output'];
 }
 
+
 export interface ITariffsMutationsChangeConfigurationsToTariffsBindingArgs {
   configurationForAdd: Array<InputMaybe<IConfigurationsOfTariffInput>>;
   configurationForRemove: Array<InputMaybe<IConfigurationsOfTariffInput>>;
   tariffId: Scalars['UUID']['input'];
 }
 
+
 export interface ITariffsMutationsChangeTariffsConfigurationToSchoolBindingArgs {
   schoolId: Scalars['UUID']['input'];
   tariffsConfigurationsOfSchoolForAdd: Array<InputMaybe<ITariffsConfigurationsOfSchoolInput>>;
   tariffsConfigurationsOfSchoolForRemove: Array<InputMaybe<ITariffsConfigurationsOfSchoolInput>>;
 }
+
 
 export interface ITariffsMutationsSaveTariffArgs {
   tariffs: ITariffsInput;
@@ -33102,13 +35164,16 @@ export interface ITariffsQueries {
   loadTariffsConfigurationsBySchoolId: Array<Maybe<ITariffsConfigurationsOfSchool>>;
 }
 
+
 export interface ITariffsQueriesGetTariffBySchoolIdArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface ITariffsQueriesLoadConfigurationsByTariffIdArgs {
   tariffId: Scalars['UUID']['input'];
 }
+
 
 export interface ITariffsQueriesLoadTariffsConfigurationsBySchoolIdArgs {
   schoolId: Scalars['UUID']['input'];
@@ -33210,7 +35275,7 @@ export enum ITaskAssignmentEnum {
   /** @deprecated Field no longer supported */
   InClassroom = 'IN_CLASSROOM',
   /** @deprecated Field no longer supported */
-  InPairs = 'IN_PAIRS',
+  InPairs = 'IN_PAIRS'
 }
 
 export interface ITaskCardsStatusesWithQuantity {
@@ -33228,7 +35293,7 @@ export enum ITaskCheckEnum {
   MentorFeedback = 'MENTOR_FEEDBACK',
   SelfCheck = 'SELF_CHECK',
   StudentByStudent = 'STUDENT_BY_STUDENT',
-  WithoutCheck = 'WITHOUT_CHECK',
+  WithoutCheck = 'WITHOUT_CHECK'
 }
 
 export interface ITaskCheckQueries {
@@ -33244,6 +35309,7 @@ export interface ITaskCheckQueries {
   getVerifiedTasksByStageSubjectGroupsForTeacher: IStageSubjectGroupsBySubjectTeacherResponse;
 }
 
+
 export interface ITaskCheckQueriesGetStageSubjectGroupBySubjectsForTeacherArgs {
   filterStages?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   filterSubjects?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -33251,6 +35317,7 @@ export interface ITaskCheckQueriesGetStageSubjectGroupBySubjectsForTeacherArgs {
   studentTaskNonTimeFilter?: InputMaybe<IStudentTaskCheckNonTimeFilterEnum>;
   studentTaskNonTimeTeacherFilter?: InputMaybe<IStudentTaskCheckNonTimeTeacherFilterEnum>;
 }
+
 
 export interface ITaskCheckQueriesGetStageSubjectGroupCompletedTasksInfoArgs {
   byLastNameFilterDesc: Scalars['Boolean']['input'];
@@ -33263,12 +35330,14 @@ export interface ITaskCheckQueriesGetStageSubjectGroupCompletedTasksInfoArgs {
   startDate: Scalars['Date']['input'];
 }
 
+
 export interface ITaskCheckQueriesGetStageSubjectGroupsForTeacherArgs {
   groupNameFilter?: InputMaybe<Scalars['String']['input']>;
   studentTaskFilter?: InputMaybe<IStudentTaskCheckFilterEnum>;
   studentTaskNonTimeFilter?: InputMaybe<IStudentTaskCheckNonTimeFilterEnum>;
   studentTaskNonTimeTeacherFilter?: InputMaybe<IStudentTaskCheckNonTimeTeacherFilterEnum>;
 }
+
 
 export interface ITaskCheckQueriesGetStudentTaskInfosArgs {
   nameFilter?: InputMaybe<Scalars['String']['input']>;
@@ -33278,6 +35347,7 @@ export interface ITaskCheckQueriesGetStudentTaskInfosArgs {
   studentTaskNonTimeFilter?: InputMaybe<IStudentTaskCheckNonTimeFilterEnum>;
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ITaskCheckQueriesGetStudentTasksByStageSubjectGroupArgs {
   directStudentTask?: InputMaybe<IStudentTaskToCheckInput>;
@@ -33289,11 +35359,13 @@ export interface ITaskCheckQueriesGetStudentTasksByStageSubjectGroupArgs {
   taskNameFilter?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITaskCheckQueriesGetStudentTasksByStageSubjectGroupAndTaskArgs {
   page: IPagingInput;
   stageSubjectGroupId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ITaskCheckQueriesGetStudentTasksByStageSubjectGroupForStudentsArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
@@ -33303,12 +35375,14 @@ export interface ITaskCheckQueriesGetStudentTasksByStageSubjectGroupForStudentsA
   taskNameFilter?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITaskCheckQueriesGetStudentTasksByStageSubjectGroupWithAnswersAndCommentCountArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
   studentTaskFilter?: InputMaybe<IStudentTaskCheckFilterEnum>;
   studentTaskNonTimeFilter?: InputMaybe<IStudentTaskCheckNonTimeFilterEnum>;
   taskNameFilter?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ITaskCheckQueriesGetVerifiedTasksByStageSubjectGroupsForTeacherArgs {
   filterStages?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -33317,7 +35391,7 @@ export interface ITaskCheckQueriesGetVerifiedTasksByStageSubjectGroupsForTeacher
 
 export enum ITaskCompetitionStatusEnum {
   Lock = 'LOCK',
-  Unlock = 'UNLOCK',
+  Unlock = 'UNLOCK'
 }
 
 export interface ITaskCompletedMetrics {
@@ -33391,7 +35465,7 @@ export interface ITaskContentAggregationResponse {
 export enum ITaskContentTypeEnum {
   Game = 'GAME',
   GameGoalPart = 'GAME_GOAL_PART',
-  Inner = 'INNER',
+  Inner = 'INNER'
 }
 
 export interface ITaskCriteriaValue {
@@ -33686,7 +35760,7 @@ export interface ITaskOnCheckDetailed {
 
 export enum ITaskOrderTypeEnum {
   New = 'NEW',
-  Old = 'OLD',
+  Old = 'OLD'
 }
 
 export interface ITaskPreviewEvaluationWidgetInput {
@@ -33728,7 +35802,7 @@ export interface ITaskReviewCountInfo {
 export enum ITaskSearchTypeEnum {
   Classwork = 'CLASSWORK',
   Homework = 'HOMEWORK',
-  Other = 'OTHER',
+  Other = 'OTHER'
 }
 
 export interface ITaskSet {
@@ -33805,7 +35879,7 @@ export interface ITaskSoftSkillType {
 
 export enum ITaskSolutionTypeEnum {
   Gitlab = 'GITLAB',
-  Platform = 'PLATFORM',
+  Platform = 'PLATFORM'
 }
 
 export interface ITaskStatusAndAnswerStatusForChangeInput {
@@ -33821,7 +35895,7 @@ export enum ITaskStatusEnum {
   Failed = 'FAILED',
   InProgress = 'IN_PROGRESS',
   NeedCheck = 'NEED_CHECK',
-  TryAgain = 'TRY_AGAIN',
+  TryAgain = 'TRY_AGAIN'
 }
 
 export interface ITaskStatusQuantityWithQuestion {
@@ -33847,20 +35921,20 @@ export enum ITaskTypeEnum {
   Check = 'CHECK',
   Motivation = 'MOTIVATION',
   Theory = 'THEORY',
-  Training = 'TRAINING',
+  Training = 'TRAINING'
 }
 
 export enum ITaskWidgetAnswerStatusEnum {
   Accepted = 'ACCEPTED',
   Created = 'CREATED',
-  Rejected = 'REJECTED',
+  Rejected = 'REJECTED'
 }
 
 export enum ITaskWidgetStatusEnum {
   Accepted = 'ACCEPTED',
   Assigned = 'ASSIGNED',
   Failed = 'FAILED',
-  NeedCheck = 'NEED_CHECK',
+  NeedCheck = 'NEED_CHECK'
 }
 
 export interface ITaskWithAssignmentType {
@@ -34177,6 +36251,7 @@ export interface ITeacherMutations {
   updateStudentTaskCriteriaAssessments: Array<IEvaluatedTaskCriterion>;
 }
 
+
 export interface ITeacherMutationsAcceptStudentAnswerArgs {
   answerId: Scalars['ID']['input'];
   criteriaEvaluations: Array<IEvaluatedTaskCriterionInput>;
@@ -34184,20 +36259,24 @@ export interface ITeacherMutationsAcceptStudentAnswerArgs {
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsAddAwardArgs {
   awardId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeacherMutationsAddBadgeArgs {
   badgeId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherMutationsAddCookiesArgs {
   cookies: Scalars['Int']['input'];
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeacherMutationsAddJournalFinalStudentMarkArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -34208,6 +36287,7 @@ export interface ITeacherMutationsAddJournalFinalStudentMarkArgs {
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsAddJournalFinalStudentMarkV4Args {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   comment?: InputMaybe<Scalars['String']['input']>;
@@ -34216,6 +36296,7 @@ export interface ITeacherMutationsAddJournalFinalStudentMarkV4Args {
   studentId: Scalars['UUID']['input'];
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherMutationsAddJournalStudentMarkArgs {
   comment?: InputMaybe<Scalars['String']['input']>;
@@ -34226,18 +36307,22 @@ export interface ITeacherMutationsAddJournalStudentMarkArgs {
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsAddLessonLearningActivityArgs {
   learningActivityId: Scalars['ID']['input'];
   lessonId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsAddLessonPlanToArchiveArgs {
   lessonPlanId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsAddNoteToLessonPlanArgs {
   newLessonNote: ILessonNoteToLessonPlanInput;
 }
+
 
 export interface ITeacherMutationsAddOnlineLessonForAllFutureLessonsArgs {
   onlineLessonLink: Scalars['String']['input'];
@@ -34245,41 +36330,50 @@ export interface ITeacherMutationsAddOnlineLessonForAllFutureLessonsArgs {
   videoconferenceType: IVideoconferenceType;
 }
 
+
 export interface ITeacherMutationsAddOnlineLessonToLessonPlanArgs {
   newOnlineLesson: IOnlineLessonToLessonPlanInput;
 }
+
 
 export interface ITeacherMutationsAddOrUpdateNotesArgs {
   noteInputModels: Array<INoteInput>;
 }
 
+
 export interface ITeacherMutationsAddTopicToLessonPlanArgs {
   newLessonTopic: ILessonTopicToLessonPlanInput;
 }
+
 
 export interface ITeacherMutationsAddVariantToControlWorkArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
   taskIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsAssignControlWorkToStudentsInSubgroupArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
   variantsToStudents: Array<IAssignVariantToStudentRequest>;
 }
 
+
 export interface ITeacherMutationsAssignTaskSetToStudentArgs {
   request: IAssignTaskSetToStudentRequest;
 }
+
 
 export interface ITeacherMutationsAttachExternalWorkFileArgs {
   externalWorkId: Scalars['ID']['input'];
   fileInput: IFileInput;
 }
 
+
 export interface ITeacherMutationsAttachTaskMessageFileArgs {
   file?: InputMaybe<IFileInput>;
   messageId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsChangeClassPlanWithCheckingArgs {
   frames: Array<IClassPlanFrameInput>;
@@ -34287,15 +36381,18 @@ export interface ITeacherMutationsChangeClassPlanWithCheckingArgs {
   planId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsChangeControlWorkStatusArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
   newStatus: IControlWorkStatus;
 }
 
+
 export interface ITeacherMutationsChangeExternalWorkNameArgs {
   externalWorkId: Scalars['ID']['input'];
   externalWorkName: Scalars['String']['input'];
 }
+
 
 export interface ITeacherMutationsChangeLessonLearningActivityArgs {
   learningActivityId: Scalars['ID']['input'];
@@ -34303,21 +36400,25 @@ export interface ITeacherMutationsChangeLessonLearningActivityArgs {
   skipCheck?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface ITeacherMutationsChangeLessonNoteToLessonPlanArgs {
   noteId: Scalars['ID']['input'];
   text: Scalars['String']['input'];
 }
+
 
 export interface ITeacherMutationsChangeLessonTopicToLessonPlanArgs {
   topic: Scalars['String']['input'];
   topicId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsChangeOnlineLessonToLessonPlanLinkArgs {
   onlineLessonId: Scalars['ID']['input'];
   onlineLessonLink: Scalars['String']['input'];
   videoconferenceType: IVideoconferenceType;
 }
+
 
 export interface ITeacherMutationsChangePersonalPlanWithCheckingArgs {
   endDate?: InputMaybe<Scalars['String']['input']>;
@@ -34329,6 +36430,7 @@ export interface ITeacherMutationsChangePersonalPlanWithCheckingArgs {
   trajectory?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherMutationsChangePersonalPlanWithCheckingForBtcArgs {
   endDate?: InputMaybe<Scalars['String']['input']>;
   frames: Array<IPersonalPlanFrameInput>;
@@ -34339,6 +36441,7 @@ export interface ITeacherMutationsChangePersonalPlanWithCheckingForBtcArgs {
   trajectory: Scalars['String']['input'];
 }
 
+
 export interface ITeacherMutationsChangeStudentGenericTaskStatusArgs {
   criteriaEvaluations: Array<IEvaluatedTaskCriterionInput>;
   governmentMarkId?: InputMaybe<Scalars['Int']['input']>;
@@ -34346,23 +36449,28 @@ export interface ITeacherMutationsChangeStudentGenericTaskStatusArgs {
   taskStatus: ITaskStatusEnum;
 }
 
+
 export interface ITeacherMutationsChangeStudentGenericTaskStatusesArgs {
   request: IChangeStudentTaskStatusesRequest;
 }
+
 
 export interface ITeacherMutationsChangeStudentModuleGoalLevelForAchieveArgs {
   request: IChangeStudentModuleGoalLevelForAchieveRequest;
 }
 
+
 export interface ITeacherMutationsChangeStudentModuleLaboriousnessAndDatesArgs {
   request?: InputMaybe<IChangeStudentModuleLaboriousnessAndDatesRequest>;
 }
+
 
 export interface ITeacherMutationsChangeSubgroupArgs {
   name: Scalars['String']['input'];
   studentIds: Array<Scalars['UUID']['input']>;
   subgroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsChangeTaskProgressStatusArgs {
   criteriaEvaluations: Array<IEvaluatedTaskCriterionInput>;
@@ -34372,11 +36480,13 @@ export interface ITeacherMutationsChangeTaskProgressStatusArgs {
   taskStatus: ITaskStatusEnum;
 }
 
+
 export interface ITeacherMutationsChangeTaskSetArgs {
   playlistType: IPlaylistType;
   slots: Array<ITaskSetSlotInput>;
   taskSetId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsChangeTaskSetNameArgs {
   newName: Scalars['String']['input'];
@@ -34384,17 +36494,21 @@ export interface ITeacherMutationsChangeTaskSetNameArgs {
   taskSetType: IPlaylistType;
 }
 
+
 export interface ITeacherMutationsChangeTaskSetSlotArgs {
   request: IChangeTaskSetSlotRequest;
 }
+
 
 export interface ITeacherMutationsChangeTaskSetSlotsArgs {
   request: IChangeTaskSetSlotsRequest;
 }
 
+
 export interface ITeacherMutationsChangeTaskSetSlotsV2Args {
   request: IChangeTaskSetSlotsRequest;
 }
+
 
 export interface ITeacherMutationsCopyBasePlaylistArgs {
   basePlaylistId: Scalars['ID']['input'];
@@ -34403,6 +36517,7 @@ export interface ITeacherMutationsCopyBasePlaylistArgs {
   studentInSubgroupIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsCopyClassPlanArgs {
   classPlanId: Scalars['ID']['input'];
   classSubjectIds: Array<Scalars['ID']['input']>;
@@ -34410,19 +36525,23 @@ export interface ITeacherMutationsCopyClassPlanArgs {
   studentInSubgroupIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsCopyControlWorkArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsCopyModuleArgs {
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsCopyPersonalPlanArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
   personalPlanId: Scalars['ID']['input'];
   studentInSubgroupIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherMutationsCopyTeacherTaskSetArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
@@ -34431,6 +36550,7 @@ export interface ITeacherMutationsCopyTeacherTaskSetArgs {
   teacherTaskSetId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsCopyTeacherTaskSetV2Args {
   classSubjectIds: Array<Scalars['ID']['input']>;
   excludePersonalPlansFromChangingClassPlan?: InputMaybe<Scalars['Boolean']['input']>;
@@ -34438,27 +36558,33 @@ export interface ITeacherMutationsCopyTeacherTaskSetV2Args {
   teacherTaskSetId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsCreateClassPlanArgs {
   classSubjectId: Scalars['ID']['input'];
   frames: Array<IClassPlanFrameInput>;
   status?: InputMaybe<IPlanStatusEnum>;
 }
 
+
 export interface ITeacherMutationsCreateControlWorkForModuleArgs {
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsCreateEmptyTaskSetArgs {
   taskSet: ITaskSetInput;
 }
 
+
 export interface ITeacherMutationsCreateEmptyTaskSetV2Args {
   taskSet: ITaskSetInput;
 }
 
+
 export interface ITeacherMutationsCreateExternalWorkArgs {
   externalWorkInput: IExternalWorkInput;
 }
+
 
 export interface ITeacherMutationsCreateExternalWorkForClassSubjectArgs {
   classSubjectId: Scalars['ID']['input'];
@@ -34466,10 +36592,12 @@ export interface ITeacherMutationsCreateExternalWorkForClassSubjectArgs {
   studyPeriodId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsCreateLessonPlanRecommendationArgs {
   lessonPlanRecommendation: ILessonPlanRecommendationInput;
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsCreatePersonalPlanWithCheckingArgs {
   endDate?: InputMaybe<Scalars['String']['input']>;
@@ -34482,6 +36610,7 @@ export interface ITeacherMutationsCreatePersonalPlanWithCheckingArgs {
   trajectory?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherMutationsCreatePersonalPlanWithCheckingWithoutClassPlanArgs {
   endDate?: InputMaybe<Scalars['String']['input']>;
   frames: Array<IPersonalPlanFrameInput>;
@@ -34493,11 +36622,13 @@ export interface ITeacherMutationsCreatePersonalPlanWithCheckingWithoutClassPlan
   trajectory?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherMutationsCreateSubgroupArgs {
   classSubjectId: Scalars['ID']['input'];
   name: Scalars['String']['input'];
   studentIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface ITeacherMutationsCreateTaskMessageArgs {
   files: Array<IFileInput>;
@@ -34507,23 +36638,28 @@ export interface ITeacherMutationsCreateTaskMessageArgs {
   text: Scalars['String']['input'];
 }
 
+
 export interface ITeacherMutationsCreateTaskMessageReadFactsArgs {
   messageIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsCreateTaskSetSlotArgs {
   request: ICreateTaskSetSlotRequest;
 }
+
 
 export interface ITeacherMutationsCreateTeacherTaskSetFromAnotherTaskSetArgs {
   taskSetId: Scalars['ID']['input'];
   taskSetType: IPlaylistType;
 }
 
+
 export interface ITeacherMutationsCreateTeacherTaskSetFromAnotherTaskSetV2Args {
   taskSetId: Scalars['ID']['input'];
   taskSetType: IPlaylistType;
 }
+
 
 export interface ITeacherMutationsCreateWebinarRuWebinarArgs {
   lessonId?: InputMaybe<Scalars['ID']['input']>;
@@ -34532,37 +36668,46 @@ export interface ITeacherMutationsCreateWebinarRuWebinarArgs {
   timeZone?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherMutationsDeattachTaskMessageFileArgs {
   messageFileId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsDeleteLessonNoteArgs {
   lessonNoteId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsDeleteLessonPlanArgs {
   lessonPlanId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsDeleteLessonPlanByIdArgs {
   lessonPlanId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsDeleteMotivationBlockByModuleIdArgs {
   goalID: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsDeleteNotesByIdsArgs {
   noteIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsDeleteOnlineLessonForAllFutureLessonsArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsDeletePortfolioDocumentsArgs {
   portfolioDocumentIds: Array<InputMaybe<Scalars['UUID']['input']>>;
 }
+
 
 export interface ITeacherMutationsEditTaskMessageArgs {
   files: Array<IFileInput>;
@@ -34570,42 +36715,52 @@ export interface ITeacherMutationsEditTaskMessageArgs {
   text: Scalars['String']['input'];
 }
 
+
 export interface ITeacherMutationsGetLessonPlanFromArchiveArgs {
   lessonPlanId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsMarkClassPlanVersionAsViewedArgs {
   classPlanVersionId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsMarkNotificationsAsReadArgs {
   studentId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsMarkPersonalPlanVersionAsViewedArgs {
   personalPlanVersionId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsMarkTaskMessageAsRemovedArgs {
   messageId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsPersonalizeStudentModuleAndChangeTeacherTaskSetsArgs {
   request: IPersonalizeStudentModuleAndChangeTeacherTaskSetsRequest;
 }
+
 
 export interface ITeacherMutationsPersonalizeStudentModuleAndChangeTeacherTaskSetsV2Args {
   request: IPersonalizeStudentModuleAndChangeTeacherTaskSetsRequest;
 }
 
+
 export interface ITeacherMutationsPublishLessonPlanArgs {
   lessonPlanInput: ILessonPlanV4Input;
 }
 
+
 export interface ITeacherMutationsReadNotificationArgs {
   notificationId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsRejectStudentAnswerArgs {
   answerId: Scalars['ID']['input'];
@@ -34615,27 +36770,33 @@ export interface ITeacherMutationsRejectStudentAnswerArgs {
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsRemoveControlWorkArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsRemoveControlWorkVariantArgs {
   classSubjectControlWorkVariantId: Scalars['ID']['input'];
   isNeedToCheckAffecting: Scalars['Boolean']['input'];
 }
 
+
 export interface ITeacherMutationsRemoveExternalWorkArgs {
   externalWorkId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsRemoveExternalWorkFileArgs {
   fileId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsRemoveLessonLearningActivityArgs {
   lessonLearningActivityId: Scalars['ID']['input'];
   skipCheck?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface ITeacherMutationsRemoveModulesFromPlanArgs {
   isNeedToCheckAffecting: Scalars['Boolean']['input'];
@@ -34643,43 +36804,53 @@ export interface ITeacherMutationsRemoveModulesFromPlanArgs {
   planId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsRemovePersonalPlanWithCheckingArgs {
   isNeedToCheckAffecting: Scalars['Boolean']['input'];
   planId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsRemoveSubgroupArgs {
   subgroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsRemoveTaskSetArgs {
   taskSetId: Scalars['ID']['input'];
   taskSetType: IPlaylistType;
 }
 
+
 export interface ITeacherMutationsRemoveTaskSetWithCheckingArgs {
   request: IRemoveTaskSetRequest;
 }
+
 
 export interface ITeacherMutationsRemoveTaskSetWithCheckingV2Args {
   request: IRemoveTaskSetRequest;
 }
 
+
 export interface ITeacherMutationsResetControlWorkAssignmentsArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsSaveExamModuleGeneralInformationArgs {
   generalInformation: IExamModuleGeneralInfoInput;
 }
 
+
 export interface ITeacherMutationsSaveExamModuleSettingsArgs {
   moduleSettings: IExamModuleSettingsInput;
 }
 
+
 export interface ITeacherMutationsSaveExamModuleTasksArgs {
   tasks: IExamModuleTasksInput;
 }
+
 
 export interface ITeacherMutationsSaveJournalFinalStudentMarkArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -34690,11 +36861,13 @@ export interface ITeacherMutationsSaveJournalFinalStudentMarkArgs {
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsSaveJournalStudentCommentArgs {
   comment: Scalars['String']['input'];
   lessonId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeacherMutationsSaveJournalStudentMarkArgs {
   comment?: InputMaybe<Scalars['String']['input']>;
@@ -34705,17 +36878,21 @@ export interface ITeacherMutationsSaveJournalStudentMarkArgs {
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsSaveLessonPlanArgs {
   lessonPlanInput: ILessonPlanInput;
 }
+
 
 export interface ITeacherMutationsSaveLessonPlanListArgs {
   lessonPlanInput: Array<ILessonPlanInput>;
 }
 
+
 export interface ITeacherMutationsSaveLessonPlanV4Args {
   lessonPlanInput: ILessonPlanV4Input;
 }
+
 
 export interface ITeacherMutationsSaveModuleArgs {
   levels?: InputMaybe<Array<IStudyModuleLevelInput>>;
@@ -34723,13 +36900,16 @@ export interface ITeacherMutationsSaveModuleArgs {
   moduleId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsSaveMotivationBlockArgs {
   motivationBlock: IMotivationBlockInput;
 }
 
+
 export interface ITeacherMutationsSaveMotivationSectionArgs {
   motivationSection: IMotivationBlockSectionInput;
 }
+
 
 export interface ITeacherMutationsSaveOrUpdatePortfolioDocumentArgs {
   categoryCode: Scalars['String']['input'];
@@ -34741,25 +36921,30 @@ export interface ITeacherMutationsSaveOrUpdatePortfolioDocumentArgs {
   typeCode: Scalars['String']['input'];
 }
 
+
 export interface ITeacherMutationsSetClassPlanStatusArgs {
   planId: Scalars['ID']['input'];
   status: IPlanStatusEnum;
 }
+
 
 export interface ITeacherMutationsSetControlWorkDurationArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
   duration: Scalars['Int']['input'];
 }
 
+
 export interface ITeacherMutationsSetControlWorkPlanTimeArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
   planTime: Scalars['DateTime']['input'];
 }
 
+
 export interface ITeacherMutationsSetControlWorkVisibleFlagArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
   visible: Scalars['Boolean']['input'];
 }
+
 
 export interface ITeacherMutationsSetExternalWorkMarkArgs {
   externalWorkId: Scalars['ID']['input'];
@@ -34767,31 +36952,37 @@ export interface ITeacherMutationsSetExternalWorkMarkArgs {
   percentageMark?: InputMaybe<Scalars['Float']['input']>;
 }
 
+
 export interface ITeacherMutationsSetGoalLandingTemplateAttributesArgs {
   attributes: IStudyModuleLandingTemplateAttributesInput;
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsSetModuleLevelsArgs {
   levels: Array<IStudyModuleLevelInput>;
   moduleId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsSetPersonalControlWorkMarkArgs {
   markId: Scalars['ID']['input'];
   personalControlWorkId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsSetPersonalPlanStatusArgs {
   planId: Scalars['ID']['input'];
   status: IPlanStatusEnum;
 }
 
+
 export interface ITeacherMutationsSetStudentModuleMarkArgs {
   markId?: InputMaybe<Scalars['ID']['input']>;
   moduleId: Scalars['ID']['input'];
   studentId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsSetStudentStageSubjectStudyPeriodMarkArgs {
   markId?: InputMaybe<Scalars['ID']['input']>;
@@ -34800,11 +36991,13 @@ export interface ITeacherMutationsSetStudentStageSubjectStudyPeriodMarkArgs {
   studyPeriodId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsSetStudentYearMarkArgs {
   classSubjectId: Scalars['ID']['input'];
   markId?: InputMaybe<Scalars['ID']['input']>;
   studentId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsSetStudyModuleArchiveFlagArgs {
   archive: Scalars['Boolean']['input'];
@@ -34812,13 +37005,16 @@ export interface ITeacherMutationsSetStudyModuleArchiveFlagArgs {
   studyModuleIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherMutationsSetTaskCriteriaConformityArgs {
   studentCriteriaValueWrappers?: InputMaybe<Array<IStudentCriteriaValueInput>>;
 }
 
+
 export interface ITeacherMutationsSetTaskCriteriaConformityForStudentTasksArgs {
   studentCriteriaValueWrappers: Array<IStudentCriteriaValueInput>;
 }
+
 
 export interface ITeacherMutationsSetTaskCriteriaValueArgs {
   criteriaId: Scalars['ID']['input'];
@@ -34826,35 +37022,43 @@ export interface ITeacherMutationsSetTaskCriteriaValueArgs {
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsSetTaskCriteriaValueConfirmArgs {
   studentId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsShareLessonPlanArgs {
   lessonPlaId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsStartCheckStudentTaskArgs {
   studentTaskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsStopCheckStudentTaskArgs {
   studentTaskId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsUnpublishLessonPlanArgs {
   lessonPlanId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsUnshareLessonPlanArgs {
   lessonPlanId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsUpdateCompletenessArgs {
   isCompleted: Scalars['Boolean']['input'];
   noteId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherMutationsUpdateModuleGoalElementsArgs {
   changedGoalElements: Array<IStudyModuleGoalElementInput>;
@@ -34862,15 +37066,18 @@ export interface ITeacherMutationsUpdateModuleGoalElementsArgs {
   moduleId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsUpdateModuleMetaArgs {
   module: IStudyModuleMetaInput;
   moduleId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherMutationsUpdateStageGroupStudentRequestArgs {
   requestId: Scalars['ID']['input'];
   status: IStageGroupStudentRequestStatus;
 }
+
 
 export interface ITeacherMutationsUpdateStudentModuleAchievementAndCommentArgs {
   achievedGoalLevelIds: Array<Scalars['ID']['input']>;
@@ -34880,6 +37087,7 @@ export interface ITeacherMutationsUpdateStudentModuleAchievementAndCommentArgs {
   moduleId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeacherMutationsUpdateStudentTaskCriteriaAssessmentsArgs {
   criteriaEvaluations: Array<IEvaluatedTaskCriterionInput>;
@@ -35288,61 +37496,75 @@ export interface ITeacherQueries {
   getVCUrl?: Maybe<IVcLink>;
 }
 
+
 export interface ITeacherQueriesCheckClassSubjectPermissionByControlWorkIdArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesCheckClassSubjectPermissionsArgs {
   classSubjectId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesCheckClassSubjectPermissionsForSubjectIDsArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesCheckClassSubjectViewPermissionByControlWorkIdArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesCheckGoalAllowEditArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesCheckJournalLessonsPermissionsArgs {
   classSubjectId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesCheckTaskAllowEditArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesCheckTeacherLeadRoleByClassSubjectIDsArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesCountGoalAvailableSchoolsArgs {
   goalId: Scalars['ID']['input'];
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesCountGoalAvailableUsersArgs {
   goalId: Scalars['ID']['input'];
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesCountPedagogicalTechniquesArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ITeacherQueriesCountTaskAvailableSchoolsArgs {
   taskId: Scalars['ID']['input'];
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesCountTaskAvailableUsersArgs {
   taskId: Scalars['ID']['input'];
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ITeacherQueriesDownloadJournalToExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -35354,6 +37576,7 @@ export interface ITeacherQueriesDownloadJournalToExcelArgs {
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesDownloadModulesProgressBySubjectAndStageExcelArgs {
   currentRole: Scalars['String']['input'];
   endDate: Scalars['DateTime']['input'];
@@ -35361,9 +37584,11 @@ export interface ITeacherQueriesDownloadModulesProgressBySubjectAndStageExcelArg
   startDate: Scalars['DateTime']['input'];
 }
 
+
 export interface ITeacherQueriesDownloadStudentJournalPerformanceExcelArgs {
   studentJournalPerformanceExcelInput: IStudentJournalPerformanceExcelInput;
 }
+
 
 export interface ITeacherQueriesDownloadStudentsAcademicPerformanceByAttestationPeriodExpandedExcelArgs {
   closeModuleDate: Scalars['Date']['input'];
@@ -35376,6 +37601,7 @@ export interface ITeacherQueriesDownloadStudentsAcademicPerformanceByAttestation
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface ITeacherQueriesDownloadStudentsAcademicPerformanceByAttestationPeriodExpandedExcelV2Args {
   closeModuleDate: Scalars['Date']['input'];
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -35387,6 +37613,7 @@ export interface ITeacherQueriesDownloadStudentsAcademicPerformanceByAttestation
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface ITeacherQueriesDownloadStudentsAcademicPerformanceExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
@@ -35395,6 +37622,7 @@ export interface ITeacherQueriesDownloadStudentsAcademicPerformanceExcelArgs {
   stageSubjectGroupId?: InputMaybe<Scalars['Int']['input']>;
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface ITeacherQueriesDownloadStudentsAcademicPerformanceExpandedExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -35406,6 +37634,7 @@ export interface ITeacherQueriesDownloadStudentsAcademicPerformanceExpandedExcel
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface ITeacherQueriesDownloadStudentsAcademicPerformanceExpandedExcelV2Args {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
@@ -35415,6 +37644,7 @@ export interface ITeacherQueriesDownloadStudentsAcademicPerformanceExpandedExcel
   startDate: Scalars['DateTime']['input'];
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface ITeacherQueriesDownloadStudentsMarksResultDetailedExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -35426,6 +37656,7 @@ export interface ITeacherQueriesDownloadStudentsMarksResultDetailedExcelArgs {
   stageId: Scalars['Int']['input'];
   subjectId: Scalars['Int']['input'];
 }
+
 
 export interface ITeacherQueriesDownloadStudentsMonitoringExcelArgs {
   classSubjectId: Scalars['ID']['input'];
@@ -35440,6 +37671,7 @@ export interface ITeacherQueriesDownloadStudentsMonitoringExcelArgs {
   taskTypes: Array<InputMaybe<ITaskTypeEnum>>;
 }
 
+
 export interface ITeacherQueriesDownloadStudyPeriodMarksExcelArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -35448,6 +37680,7 @@ export interface ITeacherQueriesDownloadStudyPeriodMarksExcelArgs {
   stageId: Scalars['Int']['input'];
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface ITeacherQueriesDownloadTasksOnCheckExcelArgs {
   currentRole: Scalars['String']['input'];
@@ -35461,39 +37694,48 @@ export interface ITeacherQueriesDownloadTasksOnCheckExcelArgs {
   tasksDate: Scalars['DateTime']['input'];
 }
 
+
 export interface ITeacherQueriesExportStudentProgressArgs {
   exportRequest: IStudentPersonalProgressExportInput;
 }
+
 
 export interface ITeacherQueriesExportStudentProgressByTrajectoryForBtcArgs {
   exportRequest: IStudentPersonalProgressExportInput;
 }
 
+
 export interface ITeacherQueriesExportStudentProgressByTrajectoryForBtcv2Args {
   exportRequest: IStudentPersonalProgressExportBtcInput;
 }
+
 
 export interface ITeacherQueriesExportStudentProgressForBtcArgs {
   exportRequest: IStudentPersonalProgressExportInput;
 }
 
+
 export interface ITeacherQueriesExportStudentProgressForBtcv2Args {
   exportRequest: IStudentPersonalProgressExportBtcInput;
 }
+
 
 export interface ITeacherQueriesExportStudentProgressForBtcv3Args {
   exportRequest: IStudentProgressFilterBtcInputModelV2;
 }
 
+
 export interface ITeacherQueriesGetAcademicYearsArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetAggregatedStudentRadarChartDataArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   studentId: Scalars['ID']['input'];
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetAllExistedTasksQuantityArgs {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
@@ -35515,24 +37757,29 @@ export interface ITeacherQueriesGetAllExistedTasksQuantityArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetAllPlausibleModuleTasksFromSetsArgs {
   goalId: Scalars['ID']['input'];
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetAllowedTaskTypesByLevelArgs {
   level: Scalars['Float']['input'];
 }
+
 
 export interface ITeacherQueriesGetAvailableModuleTaskSetsArgs {
   moduleId: Scalars['ID']['input'];
   studentInSubgroupId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetAvailableModuleTaskSetsV2Args {
   moduleId: Scalars['ID']['input'];
   studentInSubgroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetAwardsArgs {
   assignmentTypeId?: InputMaybe<Scalars['Int']['input']>;
@@ -35543,6 +37790,7 @@ export interface ITeacherQueriesGetAwardsArgs {
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
 
+
 export interface ITeacherQueriesGetAwardsCountArgs {
   assignmentTypeId?: InputMaybe<Scalars['Int']['input']>;
   awardName?: InputMaybe<Scalars['String']['input']>;
@@ -35550,22 +37798,27 @@ export interface ITeacherQueriesGetAwardsCountArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetBadgesByKindIdArgs {
   kindId: Scalars['Int']['input'];
 }
+
 
 export interface ITeacherQueriesGetBookAvatarsByIdsArgs {
   bookIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetBooksByUmkIdsArgs {
   umkIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetBooksByUmkIdsAndBookTypeArgs {
   bookType: IBookTypeEnum;
   umkIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetClassPlansByFiltersArgs {
   academicYearIds: Array<Scalars['ID']['input']>;
@@ -35575,31 +37828,38 @@ export interface ITeacherQueriesGetClassPlansByFiltersArgs {
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetClassSubjectAssessmentsArgs {
   classSubjectId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetClassSubjectControlWorkInfoArgs {
   classSubjectControlWorkId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetClassSubjectControlWorksArgs {
   classSubjectId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetClassSubjectGroupsForTeacherArgs {
   academicYearId: Scalars['ID']['input'];
   teacherId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetClassSubjectIdByStudentIdAndTaskIdArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetClassSubjectMonitoringArgs {
   classSubjectId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetClassSubjectPerformanceArgs {
   classSubjectId: Scalars['ID']['input'];
@@ -35613,17 +37873,21 @@ export interface ITeacherQueriesGetClassSubjectPerformanceArgs {
   taskTypes: Array<ITaskTypeEnum>;
 }
 
+
 export interface ITeacherQueriesGetClassSubjectPerformanceByModulesArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetClassSubjectPlansByAcademicYearIdArgs {
   academicYearId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetClassSubjectStudentsArgs {
   classSubjectId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetClassSubjectStudentsMonitoringArgs {
   classSubjectId: Scalars['ID']['input'];
@@ -35632,15 +37896,18 @@ export interface ITeacherQueriesGetClassSubjectStudentsMonitoringArgs {
   sorting?: InputMaybe<ISortingField>;
 }
 
+
 export interface ITeacherQueriesGetClassSubjectsByAcademicYearIdArgs {
   academicYearId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetClassSubjectsByClassNameArgs {
   className?: InputMaybe<Scalars['String']['input']>;
   limit: Scalars['Int']['input'];
   offset: Scalars['Int']['input'];
 }
+
 
 export interface ITeacherQueriesGetClassSubjectsByFiltersArgs {
   classSubjectTitleTextSearch?: InputMaybe<Scalars['String']['input']>;
@@ -35657,13 +37924,16 @@ export interface ITeacherQueriesGetClassSubjectsByFiltersArgs {
   stageSubjectGroupIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface ITeacherQueriesGetClassSubjectsByIdsArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetClassSubjectsByIdsWithLevelsArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetClassSubjectsBySubjectArgs {
   limit: Scalars['Int']['input'];
@@ -35671,10 +37941,12 @@ export interface ITeacherQueriesGetClassSubjectsBySubjectArgs {
   subjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetClassSubjectsBySubjectIdAndStageIdArgs {
   stageId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetClassSubjectsByTeacherTrainingArgs {
   classSubjectTitleTextSearch?: InputMaybe<Scalars['String']['input']>;
@@ -35688,6 +37960,7 @@ export interface ITeacherQueriesGetClassSubjectsByTeacherTrainingArgs {
   subjectIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetClassSubjectsByTeacherTrainingWithEnumTypeArgs {
   classSubjectTitleTextSearch?: InputMaybe<Scalars['String']['input']>;
   filterAcademyYears: Array<Scalars['ID']['input']>;
@@ -35700,18 +37973,22 @@ export interface ITeacherQueriesGetClassSubjectsByTeacherTrainingWithEnumTypeArg
   subjectIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetClassSubjectsExtendedInfoArgs {
   classSubjectIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetClassSubjectsForFormMasterByStageGroupIdArgs {
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetClassSubjectsTaughtByTeacherBySubjectIdAndStageIdArgs {
   stageId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetClassSubjectsWithPerformanceByFiltersArgs {
   classSubjectTitleTextSearch?: InputMaybe<Scalars['String']['input']>;
@@ -35728,73 +38005,89 @@ export interface ITeacherQueriesGetClassSubjectsWithPerformanceByFiltersArgs {
   stageSubjectGroupIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface ITeacherQueriesGetControlWorksByIdsArgs {
   classSubjectControlWorkIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetControlWorksByModuleIdArgs {
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetCountUnreadMessagesArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetCurrentSchoolBusinessAdminsArgs {
   onlyWithEmails?: InputMaybe<Scalars['Boolean']['input']>;
   paging?: InputMaybe<IPagingInput>;
 }
 
+
 export interface ITeacherQueriesGetCurrentStudyPeriodsByStageArgs {
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetEventsByGoalIdArgs {
   goalId: Scalars['ID']['input'];
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetEventsByGoalIdsArgs {
   goalIds: Array<Scalars['ID']['input']>;
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetExamModuleByIdArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetExperienceHistoryDateArgs {
   schoolId?: InputMaybe<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherQueriesGetFeedbackStatisticsAverageScoreArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeacherQueriesGetFilterLessonPlansArgs {
   isArchived?: InputMaybe<Scalars['Boolean']['input']>;
   searchString?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetGoalAvailableSchoolsArgs {
   goalId: Scalars['ID']['input'];
   paging?: InputMaybe<IPagingInput>;
 }
+
 
 export interface ITeacherQueriesGetGoalAvailableUsersArgs {
   goalId: Scalars['ID']['input'];
   paging?: InputMaybe<IPagingInput>;
 }
 
+
 export interface ITeacherQueriesGetGoalConsistencyInfoArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetGoalCurrentAndAvailableScopeTypesArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetGoalsByDatePeriodAndStageSubjectGroupArgs {
   endDate?: InputMaybe<Scalars['DateTime']['input']>;
@@ -35802,9 +38095,11 @@ export interface ITeacherQueriesGetGoalsByDatePeriodAndStageSubjectGroupArgs {
   startDate?: InputMaybe<Scalars['DateTime']['input']>;
 }
 
+
 export interface ITeacherQueriesGetGoalsNumberByStageGroupIdArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetGovernmentMarkTypeBySchoolAndStageArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -35812,9 +38107,11 @@ export interface ITeacherQueriesGetGovernmentMarkTypeBySchoolAndStageArgs {
   stageId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetHomeworkMetaBySelectionIdArgs {
   selectionId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeacherQueriesGetJournalCellsArgs {
   classSubjectId: Scalars['ID']['input'];
@@ -35822,44 +38119,54 @@ export interface ITeacherQueriesGetJournalCellsArgs {
   studyPeriodId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetJournalFinalStudentMarksArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   stageSubjectGroupId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetJournalNotificationsArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetLearningActivitiesBySchoolAndSubjectArgs {
   schoolId: Scalars['UUID']['input'];
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetLearningActivitiesBySubjectAndStageArgs {
   stageId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetLessonPlanByIdArgs {
   lessonPlanId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetLessonPlanByIdV2Args {
   lessonPlanId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetLessonPlanByLessonIdArgs {
   lessonId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetLessonPlanMetaBySelectionIdArgs {
   selectionId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherQueriesGetLessonPlanRecommendationByModuleIdArgs {
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetLessonPlansArgs {
   isArchived?: InputMaybe<Scalars['Boolean']['input']>;
@@ -35867,46 +38174,56 @@ export interface ITeacherQueriesGetLessonPlansArgs {
   searchString?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetLessonPlansByGoalIdAndClassSubjectIdArgs {
   classSubjectId: Scalars['ID']['input'];
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetLessonPlansByGoalIdsAndClassSubjectIdArgs {
   classSubjectId: Scalars['ID']['input'];
   goalIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetLessonPlansByIdsArgs {
   lessonPlanIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetLessonPlansCountArgs {
   isArchived?: InputMaybe<Scalars['Boolean']['input']>;
   searchString?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetLessonsForWeekArgs {
   classSubjectId: Scalars['ID']['input'];
   weekStart: Scalars['DateTime']['input'];
 }
+
 
 export interface ITeacherQueriesGetLessonsWithLearningActivitiesArgs {
   classSubjectId: Scalars['ID']['input'];
   studyPeriodId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetLessonsWithPublishedLessonPlanArgs {
   lessonIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetMasterTeacherDashBoardBtcArgs {
   filter: IBtcTeacherDashboardFilterInputModel;
 }
 
+
 export interface ITeacherQueriesGetModuleTaskSetsArgs {
   moduleId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetModulesArgs {
   authorFIOTextSearch?: InputMaybe<Scalars['String']['input']>;
@@ -35936,17 +38253,21 @@ export interface ITeacherQueriesGetModulesArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetModulesByBookIdArgs {
   bookId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetModulesByIdsArgs {
   ids?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface ITeacherQueriesGetModulesByIdsV2Args {
   ids?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
+
 
 export interface ITeacherQueriesGetModulesCountArgs {
   authorFIOTextSearch?: InputMaybe<Scalars['String']['input']>;
@@ -35970,6 +38291,7 @@ export interface ITeacherQueriesGetModulesCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetModulesForPlanArgs {
   fLaboriousnessFrom?: InputMaybe<Scalars['Int']['input']>;
   fLaboriousnessTo?: InputMaybe<Scalars['Int']['input']>;
@@ -35982,6 +38304,7 @@ export interface ITeacherQueriesGetModulesForPlanArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetModulesProgressBySubjectAndStageReportArgs {
   currentRole: Scalars['String']['input'];
   endDate: Scalars['DateTime']['input'];
@@ -35989,18 +38312,22 @@ export interface ITeacherQueriesGetModulesProgressBySubjectAndStageReportArgs {
   startDate: Scalars['DateTime']['input'];
 }
 
+
 export interface ITeacherQueriesGetMotivationBlockByGoalIdArgs {
   id: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetMotivationBlockSectionsArgs {
   id: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetMyRegionsByTeacherTrainingArgs {
   schoolIds: Array<Scalars['UUID']['input']>;
   studentIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetMySchoolsByTeacherTrainingArgs {
   filterAcademyYears: Array<Scalars['ID']['input']>;
@@ -36009,12 +38336,14 @@ export interface ITeacherQueriesGetMySchoolsByTeacherTrainingArgs {
   studentIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetMySchoolsByTeacherTrainingWithEnumTypeArgs {
   filterAcademyYears: Array<Scalars['ID']['input']>;
   learningTypes: Array<ILearningTypeEnum>;
   regionIds: Array<Scalars['UUID']['input']>;
   studentIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetMyStudentsArgs {
   moduleIds: Array<Scalars['ID']['input']>;
@@ -36026,15 +38355,18 @@ export interface ITeacherQueriesGetMyStudentsArgs {
   taskIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetMySubjectsArgs {
   filterAcademyYears?: InputMaybe<Array<Scalars['ID']['input']>>;
   learningTypes?: InputMaybe<Array<ILearningTypeEnum>>;
 }
 
+
 export interface ITeacherQueriesGetMySubjectsWithActiveGroupsArgs {
   filterAcademyYears?: InputMaybe<Array<Scalars['ID']['input']>>;
   learningTypes?: InputMaybe<Array<ILearningTypeEnum>>;
 }
+
 
 export interface ITeacherQueriesGetNeedCheckTasksForDashboardBootcampArgs {
   ascending: Scalars['Boolean']['input'];
@@ -36042,6 +38374,7 @@ export interface ITeacherQueriesGetNeedCheckTasksForDashboardBootcampArgs {
   more3daysInStatus: Scalars['Boolean']['input'];
   paging: IPagingInput;
 }
+
 
 export interface ITeacherQueriesGetNeedCheckTeacherStudentTasksArgs {
   filteringDateFrom?: InputMaybe<Scalars['Date']['input']>;
@@ -36051,23 +38384,28 @@ export interface ITeacherQueriesGetNeedCheckTeacherStudentTasksArgs {
   paging?: InputMaybe<IPagingInput>;
 }
 
+
 export interface ITeacherQueriesGetNestedClassSubjectsByStageSubjectGroupIdArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetNotesBetweenDateArgs {
   fromDate: Scalars['DateTime']['input'];
   toDate: Scalars['DateTime']['input'];
 }
 
+
 export interface ITeacherQueriesGetNotesByDateArgs {
   atDate: Scalars['Date']['input'];
 }
+
 
 export interface ITeacherQueriesGetNotificationsArgs {
   paging?: InputMaybe<IPagingInput>;
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface ITeacherQueriesGetNotificationsByTypesArgs {
   includeOnlyCurrentYearNotifications?: InputMaybe<Scalars['Boolean']['input']>;
@@ -36076,9 +38414,11 @@ export interface ITeacherQueriesGetNotificationsByTypesArgs {
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
+
 export interface ITeacherQueriesGetNotificationsCountArgs {
   wasReadIncluded?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface ITeacherQueriesGetPedagogicalTechniquesArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -36086,11 +38426,13 @@ export interface ITeacherQueriesGetPedagogicalTechniquesArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetPersonalTrajectoryArgs {
   goalId?: InputMaybe<Scalars['ID']['input']>;
   studentId: Scalars['ID']['input'];
   taskId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetPortfolioDocumentsArgs {
   documentAmount?: InputMaybe<Scalars['String']['input']>;
@@ -36098,15 +38440,18 @@ export interface ITeacherQueriesGetPortfolioDocumentsArgs {
   documentType?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetRecommendedDurationForModulesArgs {
   classSubjectId: Scalars['ID']['input'];
   goalIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetScheduleArgs {
   from: Scalars['DateTime']['input'];
   to: Scalars['DateTime']['input'];
 }
+
 
 export interface ITeacherQueriesGetScheduleByStageSubjectGroupArgs {
   from: Scalars['DateTime']['input'];
@@ -36114,22 +38459,26 @@ export interface ITeacherQueriesGetScheduleByStageSubjectGroupArgs {
   to: Scalars['DateTime']['input'];
 }
 
+
 export interface ITeacherQueriesGetSchoolMarkTypeGroupConfigurationsBySchoolAndStageArgs {
   academicYearId: Scalars['ID']['input'];
   schoolId: Scalars['UUID']['input'];
   stageId: Scalars['Int']['input'];
 }
 
+
 export interface ITeacherQueriesGetSchoolMonitoringArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   schoolMonitoringInput?: InputMaybe<ISchoolMonitoringInput>;
 }
+
 
 export interface ITeacherQueriesGetSchoolStageMarksArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   schoolId: Scalars['UUID']['input'];
   stageId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetSchoolTeachersArgs {
   page?: InputMaybe<IPagingInput>;
@@ -36138,10 +38487,12 @@ export interface ITeacherQueriesGetSchoolTeachersArgs {
   stageGroupNameTeacher?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 }
 
+
 export interface ITeacherQueriesGetSoftSkillTypesArgs {
   isArchive?: InputMaybe<Scalars['Boolean']['input']>;
   sortingFields?: InputMaybe<Array<InputMaybe<ISortingField>>>;
 }
+
 
 export interface ITeacherQueriesGetSoftSkillTypesV2Args {
   isArchive?: InputMaybe<Scalars['Boolean']['input']>;
@@ -36149,10 +38500,12 @@ export interface ITeacherQueriesGetSoftSkillTypesV2Args {
   taskId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStageGroupStudentRequestsArgs {
   stageGroupId?: InputMaybe<Scalars['ID']['input']>;
   status?: InputMaybe<IStageGroupStudentRequestStatus>;
 }
+
 
 export interface ITeacherQueriesGetStageGroupsBySchoolAndTeacherArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -36160,32 +38513,39 @@ export interface ITeacherQueriesGetStageGroupsBySchoolAndTeacherArgs {
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStageGroupsS21PublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStageSubjectGroupStudentsByYearArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStageSubjectGroupsByStageGroupAndSubjectArgs {
   stageGroupId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStagesArgs {
   isSchool21?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStagesForTeacherArgs {
   filterAcademyYears?: InputMaybe<Array<Scalars['ID']['input']>>;
   learningTypes?: InputMaybe<Array<ILearningTypeEnum>>;
 }
 
+
 export interface ITeacherQueriesGetStagesForTeacherWithoutFormMasterArgs {
   filterAcademyYears?: InputMaybe<Array<Scalars['ID']['input']>>;
   learningTypes?: InputMaybe<Array<ILearningTypeEnum>>;
 }
+
 
 export interface ITeacherQueriesGetStudentAttendanceArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -36194,53 +38554,64 @@ export interface ITeacherQueriesGetStudentAttendanceArgs {
   subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface ITeacherQueriesGetStudentAttendanceStatisticsByPeriodArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   studentId: Scalars['ID']['input'];
   studyPeriodId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentDiaryForTeacherArgs {
   date: Scalars['Date']['input'];
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentEffortEstimationArgs {
   studentTaskId: Scalars['ID']['input'];
   studentUserId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentFeedbackArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentIdByUserIdBtcArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentIdByUserIdForMasterTeacherBtcArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentInSubgroupWithPersonalizedPlanArgs {
   studentInSubgroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentJournalPerformanceArgs {
   stageId: Scalars['Int']['input'];
   studyPeriodId: Scalars['Int']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentModuleArgs {
   moduleId: Scalars['ID']['input'];
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentModuleInformationArgs {
   moduleId: Scalars['ID']['input'];
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStudentModuleInformationWithAvailablePlaylistsArgs {
   moduleId: Scalars['ID']['input'];
@@ -36248,18 +38619,22 @@ export interface ITeacherQueriesGetStudentModuleInformationWithAvailablePlaylist
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentModuleV2Args {
   moduleId: Scalars['ID']['input'];
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentModulesForProgressReportArgs {
   filter: IStudentProgressSearchModulesInput;
 }
 
+
 export interface ITeacherQueriesGetStudentModulesForProgressReportForBtcArgs {
   filter: IStudentProgressSearchModulesInput;
 }
+
 
 export interface ITeacherQueriesGetStudentModulesTaskStatusQuantityWithEnumTypeArgs {
   moduleIds?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -36269,56 +38644,68 @@ export interface ITeacherQueriesGetStudentModulesTaskStatusQuantityWithEnumTypeA
   taskIds?: InputMaybe<Array<Scalars['ID']['input']>>;
 }
 
+
 export interface ITeacherQueriesGetStudentObjectivesByStatusesArgs {
   statuses: Array<IPersonalObjectiveStatusEnum>;
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentPlanGoalsWithTaskSetsForClassSubjectArgs {
   stageSubjectGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentProfileArgs {
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentProgressForBmArgs {
   filter: IStudentProgressFilterBtcInputModelV2;
 }
 
+
 export interface ITeacherQueriesGetStudentProgressForBmCountArgs {
   filter: IStudentProgressFilterBtcInputModelV2;
 }
+
 
 export interface ITeacherQueriesGetStudentProjectsByStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentRadarChartDataArgs {
   atDate?: InputMaybe<Scalars['Date']['input']>;
   studentId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentSkillRadarChartDataArgs {
   softSkillId?: InputMaybe<Scalars['ID']['input']>;
   studentId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentSubjectProgressStateWithDetailsArgs {
   studentId: Scalars['ID']['input'];
   subjectId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentTaskAnswersArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentTaskInfoArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentTaskStatusQuantityArgs {
   goalLevelValues: Array<Scalars['Float']['input']>;
@@ -36340,6 +38727,7 @@ export interface ITeacherQueriesGetStudentTaskStatusQuantityArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentTaskStatusQuantityCompetitionArgs {
   externalCompetitionIds: Array<Scalars['ID']['input']>;
   moduleIds: Array<Scalars['ID']['input']>;
@@ -36350,6 +38738,7 @@ export interface ITeacherQueriesGetStudentTaskStatusQuantityCompetitionArgs {
   taskIds: Array<Scalars['ID']['input']>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStudentTaskStatusQuantityWithEnumTypeArgs {
   goalLevelValues: Array<Scalars['Float']['input']>;
@@ -36372,6 +38761,7 @@ export interface ITeacherQueriesGetStudentTaskStatusQuantityWithEnumTypeArgs {
   taskTypes: Array<ITaskTypeEnum>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStudentTasksArgs {
   goalLevelValues: Array<Scalars['Float']['input']>;
@@ -36403,13 +38793,16 @@ export interface ITeacherQueriesGetStudentTasksArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentTasksByLessonArgs {
   lessonId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentTasksByLessonPlanArgs {
   lessonPlanId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentTasksCountArgs {
   goalLevelValues: Array<Scalars['Float']['input']>;
@@ -36436,6 +38829,7 @@ export interface ITeacherQueriesGetStudentTasksCountArgs {
   taskTypes: Array<ITaskTypeEnum>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStudentTasksCountWithEnumTypeArgs {
   goalLevelValues: Array<Scalars['Float']['input']>;
@@ -36465,6 +38859,7 @@ export interface ITeacherQueriesGetStudentTasksCountWithEnumTypeArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentTasksForExternalCompetitionsArgs {
   competitionTitleTextSearch?: InputMaybe<Scalars['String']['input']>;
   externalCompetitionIds: Array<Scalars['ID']['input']>;
@@ -36481,6 +38876,7 @@ export interface ITeacherQueriesGetStudentTasksForExternalCompetitionsArgs {
   taskIds: Array<Scalars['ID']['input']>;
   taskTitleTextSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStudentTasksWithEnumTypeArgs {
   goalLevelValues: Array<Scalars['Float']['input']>;
@@ -36515,6 +38911,7 @@ export interface ITeacherQueriesGetStudentTasksWithEnumTypeArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentTasksWithQuestionsArgs {
   classSubjectId: Scalars['ID']['input'];
   hasQuestion?: InputMaybe<Scalars['Boolean']['input']>;
@@ -36526,6 +38923,7 @@ export interface ITeacherQueriesGetStudentTasksWithQuestionsArgs {
   taskIds: Array<Scalars['ID']['input']>;
   taskSetId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentTasksWithStatusReplacementArgs {
   groupKeys: Array<IStudentTaskGroupTypeEnum>;
@@ -36543,6 +38941,7 @@ export interface ITeacherQueriesGetStudentTasksWithStatusReplacementArgs {
   taskIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentsAcademicPerformanceArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
@@ -36551,6 +38950,7 @@ export interface ITeacherQueriesGetStudentsAcademicPerformanceArgs {
   startDate: Scalars['DateTime']['input'];
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStudentsAcademicPerformanceByAttestationPeriodArgs {
   closeModuleDate: Scalars['Date']['input'];
@@ -36561,6 +38961,7 @@ export interface ITeacherQueriesGetStudentsAcademicPerformanceByAttestationPerio
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentsAcademicPerformanceByAttestationPeriodExpandedArgs {
   closeModuleDate: Scalars['Date']['input'];
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -36569,6 +38970,7 @@ export interface ITeacherQueriesGetStudentsAcademicPerformanceByAttestationPerio
   startDate: Scalars['DateTime']['input'];
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStudentsAcademicPerformanceByAttestationPeriodExpandedV2Args {
   closeModuleDate: Scalars['Date']['input'];
@@ -36579,6 +38981,7 @@ export interface ITeacherQueriesGetStudentsAcademicPerformanceByAttestationPerio
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentsAcademicPerformanceExpandedArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
@@ -36586,6 +38989,7 @@ export interface ITeacherQueriesGetStudentsAcademicPerformanceExpandedArgs {
   stageSubjectGroupId?: InputMaybe<Scalars['Int']['input']>;
   startDate: Scalars['DateTime']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentsAcademicPerformanceExpandedV2Args {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -36596,6 +39000,7 @@ export interface ITeacherQueriesGetStudentsAcademicPerformanceExpandedV2Args {
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentsAcademicPerformanceExpandedV3Args {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
@@ -36605,36 +39010,44 @@ export interface ITeacherQueriesGetStudentsAcademicPerformanceExpandedV3Args {
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentsForProgressArgs {
   filter: IStudentSearchFilterInput;
 }
 
+
 export interface ITeacherQueriesGetStudentsForProgressCountArgs {
   filter: IStudentSearchCountFilterInput;
 }
+
 
 export interface ITeacherQueriesGetStudentsForProgressCountForBtcArgs {
   filter: IStudentSearchCountFilterInput;
   mode?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentsForProgressCountForBtcv2Args {
   filter: IStudentSearchCountFilterBtcInput;
   mode?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudentsInSubgroupByIdsArgs {
   studentsInSubgroupIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStudentsInSubgroupByStudentInSubgroupIdArgs {
   paging?: InputMaybe<IPagingInput>;
   studentInSubgroupId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentsInSubgroupGridArgs {
   studentsInSubgroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentsMarksResultDetailedArgs {
   stageGroupId: Scalars['Int']['input'];
@@ -36642,6 +39055,7 @@ export interface ITeacherQueriesGetStudentsMarksResultDetailedArgs {
   studyPeriodId: Scalars['Int']['input'];
   subjectId: Scalars['Int']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentsMarksResultDetailedByDatesArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -36653,11 +39067,13 @@ export interface ITeacherQueriesGetStudentsMarksResultDetailedByDatesArgs {
   subjectId: Scalars['Int']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentsMarksSubjectsDetailedArgs {
   stageId: Scalars['Int']['input'];
   studentId: Scalars['UUID']['input'];
   studyPeriodId: Scalars['Int']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudentsMarksSubjectsDetailedByDatesArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -36667,47 +39083,58 @@ export interface ITeacherQueriesGetStudentsMarksSubjectsDetailedByDatesArgs {
   studentId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudentsProgressArgs {
   filter: IStudentProgressFilterInput;
 }
+
 
 export interface ITeacherQueriesGetStudentsProgressByTrajectoryForBtcArgs {
   filter: IStudentProgressFilterInput;
 }
 
+
 export interface ITeacherQueriesGetStudentsProgressByTrajectoryForBtcv2Args {
   filter: IStudentProgressFilterBtcInput;
 }
+
 
 export interface ITeacherQueriesGetStudentsProgressForBtcArgs {
   filter: IStudentProgressFilterInput;
 }
 
+
 export interface ITeacherQueriesGetStudentsProgressForBtcv2Args {
   filter: IStudentProgressFilterBtcInput;
 }
 
+
 export interface ITeacherQueriesGetStudentsSkillRadarChartDataArgs {
   stageGroupIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetStudentsWithPerformanceArgs {
   classSubjectGroupId: Scalars['ID']['input'];
   studyPeriodId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudyModuleGoalElementsForTaskSetArgs {
   playlistType: IPlaylistType;
   taskSetId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetStudyModuleNameRecommendationsByBookIdsArgs {
   bookIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudyModuleNameRecommendationsBySearchStringArgs {
   searchString: Scalars['String']['input'];
 }
+
 
 export interface ITeacherQueriesGetStudyPeriodMarksArgs {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
@@ -36717,54 +39144,66 @@ export interface ITeacherQueriesGetStudyPeriodMarksArgs {
   subjectId?: InputMaybe<Scalars['Int']['input']>;
 }
 
+
 export interface ITeacherQueriesGetStudyPeriodsByStudyPeriodSetArgs {
   studyPeriodSetId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetSubgroupsByIdsArgs {
   subgroupIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetSubjectsByStageGroupAntSchoolAndTeacherArgs {
   stageGroupId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetSubjectsByStageGroupsArgs {
   stageGroupIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetTaskAnswersArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetTaskAvailableSchoolsArgs {
   paging?: InputMaybe<IPagingInput>;
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetTaskAvailableUsersArgs {
   paging?: InputMaybe<IPagingInput>;
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetTaskConsistencyInfoArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetTaskCriteriaArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetTaskCriteriaPercentArgs {
   studentId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetTaskCriteriaPercentByStudentIdArgs {
   studentId: Scalars['ID']['input'];
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetTaskCriteriaValuesArgs {
   isConfirmed?: InputMaybe<Scalars['Boolean']['input']>;
@@ -36772,23 +39211,28 @@ export interface ITeacherQueriesGetTaskCriteriaValuesArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetTaskCurrentAndAvailableScopeTypesArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetTaskMessagesArgs {
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetTaskMetaArgs {
   language?: InputMaybe<Scalars['String']['input']>;
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface ITeacherQueriesGetTaskSetByGoalIdsArgs {
   goalIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetTaskSetPerformanceArgs {
   classSubjectId: Scalars['ID']['input'];
@@ -36803,6 +39247,7 @@ export interface ITeacherQueriesGetTaskSetPerformanceArgs {
   taskTypes: Array<ITaskTypeEnum>;
 }
 
+
 export interface ITeacherQueriesGetTaskSetSLotsByFilterArgs {
   isCheckSlot?: InputMaybe<Scalars['Boolean']['input']>;
   moduleIds: Array<Scalars['ID']['input']>;
@@ -36811,10 +39256,12 @@ export interface ITeacherQueriesGetTaskSetSLotsByFilterArgs {
   taskSetIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetTaskSetSlotByIdArgs {
   slotId: Scalars['ID']['input'];
   taskSetType: IPlaylistType;
 }
+
 
 export interface ITeacherQueriesGetTasksArgs {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
@@ -36842,14 +39289,17 @@ export interface ITeacherQueriesGetTasksArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetTasksByIdsArgs {
   ids: Array<Scalars['ID']['input']>;
   studentId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetTasksConsistencyInfoArgs {
   taskIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITeacherQueriesGetTasksOnCheckArgs {
   currentRole: Scalars['String']['input'];
@@ -36862,10 +39312,12 @@ export interface ITeacherQueriesGetTasksOnCheckArgs {
   tasksDate: Scalars['DateTime']['input'];
 }
 
+
 export interface ITeacherQueriesGetTasksOnCheckDetailedArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
   tasksOnCheckInput: ITasksOnCheckInput;
 }
+
 
 export interface ITeacherQueriesGetTasksWithCountArgs {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
@@ -36894,23 +39346,28 @@ export interface ITeacherQueriesGetTasksWithCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface ITeacherQueriesGetTeacherDashBoardBtcArgs {
   filter: IBtcTeacherDashboardFilterInputModel;
 }
 
+
 export interface ITeacherQueriesGetTeacherDiaryArgs {
   date: Scalars['Date']['input'];
 }
+
 
 export interface ITeacherQueriesGetTeacherScheduleArgs {
   from: Scalars['DateTime']['input'];
   to: Scalars['DateTime']['input'];
 }
 
+
 export interface ITeacherQueriesGetTeacherSchoolMetricsArgs {
   currentRole: Scalars['String']['input'];
   teacherSchoolMetricsInput?: InputMaybe<ISchoolMonitoringInput>;
 }
+
 
 export interface ITeacherQueriesGetTeacherSchoolMetricsExcelArgs {
   currentRole?: InputMaybe<Scalars['String']['input']>;
@@ -36918,32 +39375,39 @@ export interface ITeacherQueriesGetTeacherSchoolMetricsExcelArgs {
   teacherSchoolMetricsInput: ISchoolMonitoringInput;
 }
 
+
 export interface ITeacherQueriesGetTeacherTimetableByPeriodArgs {
   fromDateTime: Scalars['DateTime']['input'];
   toDateTime: Scalars['DateTime']['input'];
 }
 
+
 export interface ITeacherQueriesGetTimeSlotSetsByStageGroupArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetTodosArgs {
   limit: Scalars['Int']['input'];
   offset: Scalars['Int']['input'];
 }
 
+
 export interface ITeacherQueriesGetUmKsArgs {
   filter: IUmkFilterInput;
 }
+
 
 export interface ITeacherQueriesGetUmKsBySubjectIdsAndStageIdsArgs {
   stageIds: Array<Scalars['ID']['input']>;
   subjectIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITeacherQueriesGetUserExperienceArgs {
   userId: Scalars['ID']['input'];
 }
+
 
 export interface ITeacherQueriesGetUsersArgs {
   filterConfiguredUsers?: InputMaybe<Scalars['Boolean']['input']>;
@@ -36958,6 +39422,7 @@ export interface ITeacherQueriesGetUsersArgs {
   sortingFields: Array<ISortingField>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface ITeacherQueriesGetVcUrlArgs {
   roomTitle?: InputMaybe<Scalars['String']['input']>;
@@ -37211,7 +39676,7 @@ export interface ITeam {
 export enum ITeamCreateOptionEnum {
   Algorithmic = 'ALGORITHMIC',
   Manual = 'MANUAL',
-  Random = 'RANDOM',
+  Random = 'RANDOM'
 }
 
 export interface ITeamExitReason {
@@ -37226,7 +39691,7 @@ export enum ITeamExitReasonType {
   DeleteProject = 'DELETE_PROJECT',
   LeaveProject = 'LEAVE_PROJECT',
   LeaveProjectSchool_21 = 'LEAVE_PROJECT_SCHOOL_21',
-  RemovedByCaptain = 'REMOVED_BY_CAPTAIN',
+  RemovedByCaptain = 'REMOVED_BY_CAPTAIN'
 }
 
 export interface ITeamHistory {
@@ -37270,11 +39735,13 @@ export interface ITeamMutations {
   removeMemberFromTeamByThemselves: ITeamWithMembers;
 }
 
+
 export interface ITeamMutationsRemoveCaptainFromTeamArgs {
   exitReasonDescription?: InputMaybe<Scalars['String']['input']>;
   exitReasonId?: InputMaybe<Scalars['Int']['input']>;
   teamId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeamMutationsRemoveMemberFromTeamByCaptainArgs {
   deletedUserId: Scalars['UUID']['input'];
@@ -37282,6 +39749,7 @@ export interface ITeamMutationsRemoveMemberFromTeamByCaptainArgs {
   exitReasonId?: InputMaybe<Scalars['Int']['input']>;
   teamId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeamMutationsRemoveMemberFromTeamByThemselvesArgs {
   exitReasonDescription?: InputMaybe<Scalars['String']['input']>;
@@ -37306,29 +39774,36 @@ export interface ITeamQueries {
   getTeamMembersWithVacancyByTeam: Array<ITeamMemberWithVacancy>;
 }
 
+
 export interface ITeamQueriesGetDeclineReasonByIdArgs {
   declineReasonId: Scalars['UUID']['input'];
 }
+
 
 export interface ITeamQueriesGetRequestForUserByProjectIdArgs {
   projectId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeamQueriesGetTeamHistoryByExitReasonArgs {
   teamExitReasonId: Scalars['Int']['input'];
 }
+
 
 export interface ITeamQueriesGetTeamMembersByRoleArgs {
   teamRoleId: Scalars['Int']['input'];
 }
 
+
 export interface ITeamQueriesGetTeamMembersByTeamArgs {
   teamId: Scalars['UUID']['input'];
 }
 
+
 export interface ITeamQueriesGetTeamMembersWithVacancyByRoleArgs {
   teamRoleId: Scalars['Int']['input'];
 }
+
 
 export interface ITeamQueriesGetTeamMembersWithVacancyByTeamArgs {
   teamId: Scalars['UUID']['input'];
@@ -37337,7 +39812,7 @@ export interface ITeamQueriesGetTeamMembersWithVacancyByTeamArgs {
 export enum ITeamRole {
   Captain = 'CAPTAIN',
   Mentor = 'MENTOR',
-  Participant = 'PARTICIPANT',
+  Participant = 'PARTICIPANT'
 }
 
 export interface ITeamSettingTask {
@@ -37399,7 +39874,7 @@ export interface ITeamSizeInfo {
 export enum ITeamStatusEnum {
   Closed = 'CLOSED',
   Formed = 'FORMED',
-  Open = 'OPEN',
+  Open = 'OPEN'
 }
 
 export interface ITeamWithMembers {
@@ -37443,7 +39918,7 @@ export enum ITemplateType {
   DockerFiles = 'DOCKER_FILES',
   GitlabCyYmls = 'GITLAB_CY_YMLS',
   GitIgnores = 'GIT_IGNORES',
-  Licenses = 'LICENSES',
+  Licenses = 'LICENSES'
 }
 
 export interface ITemporaryRoleInput {
@@ -37578,7 +40053,7 @@ export enum IThermometerPmoStatusEnum {
   Blue = 'BLUE',
   Gray = 'GRAY',
   Green = 'GREEN',
-  Red = 'RED',
+  Red = 'RED'
 }
 
 export interface ITimeSlot {
@@ -37622,14 +40097,14 @@ export interface ITimeSlotSetInput {
 export enum ITimeSlotTypeEnum {
   BookedTime = 'BOOKED_TIME',
   Event = 'EVENT',
-  FreeTime = 'FREE_TIME',
+  FreeTime = 'FREE_TIME'
 }
 
 export enum ITimeStatus {
   Any = 'ANY',
   Completed = 'COMPLETED',
   Ongoing = 'ONGOING',
-  Upcoming = 'UPCOMING',
+  Upcoming = 'UPCOMING'
 }
 
 export enum ITimelineElementEnum {
@@ -37638,7 +40113,7 @@ export enum ITimelineElementEnum {
   CodeReviewRound_2 = 'CODE_REVIEW_ROUND_2',
   Internship = 'INTERNSHIP',
   MentorFeedback = 'MENTOR_FEEDBACK',
-  PeerReview = 'PEER_REVIEW',
+  PeerReview = 'PEER_REVIEW'
 }
 
 export enum ITimelineItemStatus {
@@ -37646,13 +40121,13 @@ export enum ITimelineItemStatus {
   Current = 'CURRENT',
   Disabled = 'DISABLED',
   Fail = 'FAIL',
-  Success = 'SUCCESS',
+  Success = 'SUCCESS'
 }
 
 export enum ITimelineItemType {
   Evaluation = 'EVALUATION',
   InProgress = 'IN_PROGRESS',
-  Registration = 'REGISTRATION',
+  Registration = 'REGISTRATION'
 }
 
 export interface ITimetable {
@@ -37725,7 +40200,7 @@ export interface ITimetableDraftV2 {
 export enum ITimetableGeneratorStatus {
   Error = 'ERROR',
   InProgress = 'IN_PROGRESS',
-  Success = 'SUCCESS',
+  Success = 'SUCCESS'
 }
 
 export interface ITimetableGroupedByPeriods {
@@ -37780,7 +40255,7 @@ export interface ITrajectory {
 
 export enum ITrajectoryAssignmentMode {
   Merge = 'MERGE',
-  Replacement = 'REPLACEMENT',
+  Replacement = 'REPLACEMENT'
 }
 
 export interface ITrajectoryMutations {
@@ -37796,15 +40271,18 @@ export interface ITrajectoryMutations {
   updateTrajectoryTemplateStatus: ITrajectoryTemplate;
 }
 
+
 export interface ITrajectoryMutationsAssignTrajectoryTemplateToStudentArgs {
   studentTrajectoryTemplateAssignmentInputModel: IStudentTrajectoryTemplateAssignmentInputModel;
 }
+
 
 export interface ITrajectoryMutationsChangePlanDatesTrajectoryStudentArgs {
   newPlanEndDate: Scalars['Date']['input'];
   studentId: Scalars['UUID']['input'];
   trajectory: Scalars['String']['input'];
 }
+
 
 export interface ITrajectoryMutationsChangeTrajectoryPlanDatesForStudentsArgs {
   beginPlanDate: Scalars['Date']['input'];
@@ -37813,29 +40291,35 @@ export interface ITrajectoryMutationsChangeTrajectoryPlanDatesForStudentsArgs {
   trajectory: Scalars['String']['input'];
 }
 
+
 export interface ITrajectoryMutationsCreateTrajectoryArgs {
   name: Scalars['String']['input'];
   slug: Scalars['String']['input'];
 }
 
+
 export interface ITrajectoryMutationsSavePulseJobCodeMapperArgs {
   pulseJobCodeMapperInputModel: IPulseJobCodeMapperInputModel;
 }
+
 
 export interface ITrajectoryMutationsSaveTrajectoryTemplateArgs {
   certificateTemplate?: InputMaybe<ICertificateTemplateInputModel>;
   trajectoryTemplate: ITrajectoryTemplateInputModel;
 }
 
+
 export interface ITrajectoryMutationsUpdateTrajectoryArgs {
   id: Scalars['ID']['input'];
   name: Scalars['String']['input'];
 }
 
+
 export interface ITrajectoryMutationsUpdateTrajectoryTemplateArgs {
   certificateTemplate?: InputMaybe<ICertificateTemplateInputModel>;
   trajectoryTemplate: ITrajectoryTemplateInputModel;
 }
+
 
 export interface ITrajectoryMutationsUpdateTrajectoryTemplateStatusArgs {
   status: ITrajectoryTemplateStatus;
@@ -37867,22 +40351,27 @@ export interface ITrajectoryQueries {
   getTrajectoryTemplateTypesV2: Array<ITrajectoryTemplateTypeModel>;
 }
 
+
 export interface ITrajectoryQueriesCountPulseJobCodeMapperByFilterArgs {
   filter: ITrajectoryTemplateJobCodeMapperFilter;
 }
+
 
 export interface ITrajectoryQueriesFilterTemplateAssignmentTasksArgs {
   templateAssignmentTaskFilter: ITemplateAssignmentTaskFilter;
 }
 
+
 export interface ITrajectoryQueriesFindPulseJobCodeByJobCodeTypeArgs {
   pulseJobCodeType: Array<IPulseJobCodeType>;
 }
+
 
 export interface ITrajectoryQueriesFindPulseJobCodeMapperByFilterArgs {
   filter: ITrajectoryTemplateJobCodeMapperFilter;
   page: IPagingInput;
 }
+
 
 export interface ITrajectoryQueriesFindTrajectoryTemplatesArgs {
   creatorUserIds?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -37892,43 +40381,53 @@ export interface ITrajectoryQueriesFindTrajectoryTemplatesArgs {
   types?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 }
 
+
 export interface ITrajectoryQueriesGetAccessibleTrajectoryTemplatesByStageGroupIdArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface ITrajectoryQueriesGetAllTrajectoryTemplatesWithStageGroupV2Args {
   trajectoryTemplateType: Scalars['String']['input'];
 }
 
+
 export interface ITrajectoryQueriesGetAssignedTrajectoriesArgs {
   studentIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface ITrajectoryQueriesGetMaxPlanEndDateByStudentIdAndTrajectoryArgs {
   studentId: Scalars['UUID']['input'];
   trajectory: Scalars['String']['input'];
 }
 
+
 export interface ITrajectoryQueriesGetRecommendedTrajectoryTemplateV2Args {
   studentId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
 }
 
+
 export interface ITrajectoryQueriesGetStudentAssignedTrajectoriesArgs {
   studentIds: Array<Scalars['UUID']['input']>;
 }
+
 
 export interface ITrajectoryQueriesGetTrajectoriesByIdsArgs {
   ids: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITrajectoryQueriesGetTrajectoriesByStageGroupIdsArgs {
   stageGroupIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface ITrajectoryQueriesGetTrajectoryByIdArgs {
   id: Scalars['ID']['input'];
 }
+
 
 export interface ITrajectoryQueriesGetTrajectoryTemplateByIdArgs {
   trajectoryTemplateId: Scalars['ID']['input'];
@@ -38024,7 +40523,7 @@ export interface ITrajectoryTemplateJobCodeMapperFilter {
 export enum ITrajectoryTemplateStatus {
   Deleted = 'DELETED',
   Draft = 'DRAFT',
-  Published = 'PUBLISHED',
+  Published = 'PUBLISHED'
 }
 
 export interface ITrajectoryTemplateTypeModel {
@@ -38045,7 +40544,7 @@ export enum ITransactionSource {
   InitialReward = 'INITIAL_REWARD',
   PointsLimit = 'POINTS_LIMIT',
   Project = 'PROJECT',
-  TransferStudent = 'TRANSFER_STUDENT',
+  TransferStudent = 'TRANSFER_STUDENT'
 }
 
 export interface ITransferInput {
@@ -38163,7 +40662,7 @@ export interface IUniversityStageGroupModel {
 export enum IUnpublishedChangesType {
   Plans = 'PLANS',
   Schools = 'SCHOOLS',
-  Verifiers = 'VERIFIERS',
+  Verifiers = 'VERIFIERS'
 }
 
 export interface IUpdatePenaltyInput {
@@ -38349,22 +40848,27 @@ export interface IUserChangeRequestMutations {
   rejectUserChangeRequest?: Maybe<IUserChangeRequest>;
 }
 
+
 export interface IUserChangeRequestMutationsCancelUserChangeRequestArgs {
   userChangeRequestId: Scalars['ID']['input'];
 }
+
 
 export interface IUserChangeRequestMutationsConfirmUserChangeRequestArgs {
   userChangeRequestId: Scalars['ID']['input'];
 }
 
+
 export interface IUserChangeRequestMutationsCreateUserChangeRequestArgs {
   userChangeRequest: IUserChangeRequestInput;
 }
+
 
 export interface IUserChangeRequestMutationsEditUserChangeRequestArgs {
   modifiedUserData: IModifiedUserDataInput;
   userChangeRequestId: Scalars['ID']['input'];
 }
+
 
 export interface IUserChangeRequestMutationsRejectUserChangeRequestArgs {
   reason?: InputMaybe<Scalars['String']['input']>;
@@ -38379,9 +40883,11 @@ export interface IUserChangeRequestQueries {
   getUserHasChangeRequest: Scalars['Boolean']['output'];
 }
 
+
 export interface IUserChangeRequestQueriesGetUserChangeRequestArgs {
   userChangeRequestId: Scalars['ID']['input'];
 }
+
 
 export interface IUserChangeRequestQueriesGetUserChangeRequestsArgs {
   filterByStatus?: InputMaybe<IChangeRequestStatusType>;
@@ -38391,11 +40897,13 @@ export interface IUserChangeRequestQueriesGetUserChangeRequestsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserChangeRequestQueriesGetUserChangeRequestsCountArgs {
   filterByStatus?: InputMaybe<IChangeRequestStatusType>;
   filterMyRequests?: InputMaybe<Scalars['Boolean']['input']>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IUserChangeRequestQueriesGetUserHasChangeRequestArgs {
   userLogin: Scalars['String']['input'];
@@ -38430,7 +40938,7 @@ export enum IUserCoinsHistoryItemType {
   BountyByAward = 'BOUNTY_BY_AWARD',
   HandReward = 'HAND_REWARD',
   ShopInStore = 'SHOP_IN_STORE',
-  TournamentReward = 'TOURNAMENT_REWARD',
+  TournamentReward = 'TOURNAMENT_REWARD'
 }
 
 export interface IUserCoinsHistoryModel {
@@ -38479,7 +40987,7 @@ export interface IUserDisbandRequestComment {
 
 export enum IUserDisbandRequestStatus {
   Submit = 'SUBMIT',
-  TeamDisbanded = 'TEAM_DISBANDED',
+  TeamDisbanded = 'TEAM_DISBANDED'
 }
 
 export interface IUserDraft {
@@ -38666,7 +41174,7 @@ export enum IUserGroupTypeEnum {
   StageGroup = 'STAGE_GROUP',
   StageSubjectGroup = 'STAGE_SUBJECT_GROUP',
   SystemAdmins = 'SYSTEM_ADMINS',
-  Team = 'TEAM',
+  Team = 'TEAM'
 }
 
 export interface IUserInfo {
@@ -38784,70 +41292,86 @@ export interface IUserMutations {
   verifyMobile: IEditMobileNumberVerifyResult;
 }
 
+
 export interface IUserMutationsAssignBtcTagsToEntityArgs {
   allTagIdsToAssign?: InputMaybe<Array<Scalars['ID']['input']>>;
   entityId: Scalars['ID']['input'];
   entityType: IBtcTagsEntityTypeModel;
 }
 
+
 export interface IUserMutationsChangeUsersActiveStatusArgs {
   userIds: Array<Scalars['UUID']['input']>;
   userStatus: IUserStatus;
 }
 
+
 export interface IUserMutationsCreateComplaintArgs {
   complaint: IComplaintInput;
 }
+
 
 export interface IUserMutationsCreateComplaintBtcArgs {
   complaint: IComplaintInput;
 }
 
+
 export interface IUserMutationsCreateMisprintReportArgs {
   misprintReport: IMisprintReportInput;
 }
+
 
 export interface IUserMutationsCreateSystemErrorArgs {
   systemError: ISystemErrorInput;
 }
 
+
 export interface IUserMutationsDeleteFeedbackArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IUserMutationsDeleteFeedbackBtcArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IUserMutationsEditMobileArgs {
   newMobileNumber: Scalars['String']['input'];
 }
+
 
 export interface IUserMutationsFinishOnboardingArgs {
   onboardingType: IOnboardingType;
 }
 
+
 export interface IUserMutationsResetOnboardingArgs {
   onboardingType: IOnboardingType;
 }
 
+
 export interface IUserMutationsSaveAndUpdateBtcTagsArgs {
   btcTags: Array<IBtcTagInputModel>;
 }
+
 
 export interface IUserMutationsSaveBtcTagArgs {
   btcTagsToSave: Array<IBtcTagInputModel>;
   btcTagsToUpdate: Array<IBtcTagInputModel>;
 }
 
+
 export interface IUserMutationsSaveBtcTagForUserArgs {
   tagIds: Array<Scalars['ID']['input']>;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IUserMutationsSaveBtcTagsArgs {
   btcTags: Array<IBtcTagInputModel>;
 }
+
 
 export interface IUserMutationsSaveBtcTagsForEntityArgs {
   btcTagInputModels: Array<IBtcTagInputModel>;
@@ -38855,13 +41379,16 @@ export interface IUserMutationsSaveBtcTagsForEntityArgs {
   entityType: IBtcTagsEntityTypeModel;
 }
 
+
 export interface IUserMutationsSaveFeedbackArgs {
   feedback: IFeedbackInput;
 }
 
+
 export interface IUserMutationsSaveFeedbackBtcArgs {
   feedback: IFeedbackInput;
 }
+
 
 export interface IUserMutationsSetCurrentOnboardingStepArgs {
   currentStepId: Scalars['ID']['input'];
@@ -38870,38 +41397,46 @@ export interface IUserMutationsSetCurrentOnboardingStepArgs {
   scriptId: Scalars['ID']['input'];
 }
 
+
 export interface IUserMutationsSetPasswordArgs {
   newPassword: Scalars['String']['input'];
   oldPassword: Scalars['String']['input'];
 }
+
 
 export interface IUserMutationsSetTemporaryPasswordsArgs {
   userIds: Array<Scalars['ID']['input']>;
   userLocalDateTime: Scalars['DateTime']['input'];
 }
 
+
 export interface IUserMutationsSetTemporaryPasswordsAndReturnPairsArgs {
   userIds: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IUserMutationsSetUserLocaleArgs {
   locale: Scalars['String']['input'];
 }
+
 
 export interface IUserMutationsSetUserRoleDefaultContextArgs {
   role: IRoles;
   schoolId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IUserMutationsSetUserRoleDefaultContext_V2Args {
   orgUnitId?: InputMaybe<Scalars['ID']['input']>;
   role: IRoles;
 }
 
+
 export interface IUserMutationsSwitchUserThemeArgs {
   isDarkThemeEnabled: Scalars['Boolean']['input'];
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IUserMutationsUpdateComplaintArgs {
   complaintId: Scalars['ID']['input'];
@@ -38909,16 +41444,19 @@ export interface IUserMutationsUpdateComplaintArgs {
   status: IComplaintAndSystemErrorStatus;
 }
 
+
 export interface IUserMutationsUpdateComplaintBtcArgs {
   complaintId: Scalars['ID']['input'];
   executorComment?: InputMaybe<Scalars['String']['input']>;
   status: IComplaintAndSystemErrorStatus;
 }
 
+
 export interface IUserMutationsUpdateComplaintsStatusBtcArgs {
   complaintIds: Array<Scalars['ID']['input']>;
   status: IComplaintAndSystemErrorStatus;
 }
+
 
 export interface IUserMutationsUpdateFullNameArgs {
   firstName: Scalars['String']['input'];
@@ -38926,16 +41464,19 @@ export interface IUserMutationsUpdateFullNameArgs {
   middleName?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserMutationsUpdateMisprintArgs {
   executorComment?: InputMaybe<Scalars['String']['input']>;
   misprintId: Scalars['ID']['input'];
   status: IComplaintAndSystemErrorStatus;
 }
 
+
 export interface IUserMutationsUpdateMisprintsStatusBtcArgs {
   misprintIds: Array<Scalars['ID']['input']>;
   status: IComplaintAndSystemErrorStatus;
 }
+
 
 export interface IUserMutationsUpdateProfileArgs {
   avatarUrl?: InputMaybe<Scalars['String']['input']>;
@@ -38944,9 +41485,11 @@ export interface IUserMutationsUpdateProfileArgs {
   mobilePhone?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserMutationsUpdateProfileEmailArgs {
   email?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IUserMutationsUpdateSystemErrorArgs {
   executorComment?: InputMaybe<Scalars['String']['input']>;
@@ -38954,14 +41497,17 @@ export interface IUserMutationsUpdateSystemErrorArgs {
   systemErrorId: Scalars['ID']['input'];
 }
 
+
 export interface IUserMutationsUpdateUserLoginSettingsArgs {
   settings: IUserLoginSettingsInput;
 }
+
 
 export interface IUserMutationsVerifyEmailArgs {
   returnTo: Scalars['String']['input'];
   returnToWithPath?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IUserMutationsVerifyMobileArgs {
   code: Scalars['String']['input'];
@@ -39075,26 +41621,32 @@ export interface IUserProfileMutations {
   setProgressBarShowed: Scalars['Boolean']['output'];
 }
 
+
 export interface IUserProfileMutationsSaveCoverArgs {
   coverUrl?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserProfileMutationsSavePhotoArgs {
   photoUrl?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IUserProfileMutationsSavePhotoAndAvatarArgs {
   avatarId: Scalars['ID']['input'];
   photoUrl?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserProfileMutationsSaveProfileMetaArgs {
   userProfileMetaInput: IUserProfileMetaInput;
 }
 
+
 export interface IUserProfileMutationsSetAvatarArgs {
   avatarId: Scalars['ID']['input'];
 }
+
 
 export interface IUserProfileMutationsSetProgressBarShowedArgs {
   isShowed: Scalars['Boolean']['input'];
@@ -39114,29 +41666,36 @@ export interface IUserProfileQueries {
   getTeacherPublicProfile: ITeacherPublicProfile;
 }
 
+
 export interface IUserProfileQueriesGetAdminBusinessPublicProfileArgs {
   adminBusinessId: Scalars['UUID']['input'];
 }
+
 
 export interface IUserProfileQueriesGetBasePublicProfileArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IUserProfileQueriesGetParentPublicProfileArgs {
   parentId: Scalars['UUID']['input'];
 }
+
 
 export interface IUserProfileQueriesGetProfileCoversUserArgs {
   userId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
+
 export interface IUserProfileQueriesGetSoftSkillTypeProgressArgs {
   softSkillTypeId: Scalars['ID']['input'];
 }
 
+
 export interface IUserProfileQueriesGetStudentPublicProfileArgs {
   studentId: Scalars['UUID']['input'];
 }
+
 
 export interface IUserProfileQueriesGetTeacherPublicProfileArgs {
   teacherId: Scalars['UUID']['input'];
@@ -39254,10 +41813,12 @@ export interface IUserQueries {
   getWebinarRuRecord: IWebinarRecord;
 }
 
+
 export interface IUserQueriesCanAddComplaintArgs {
   catalogItemId?: InputMaybe<Scalars['UUID']['input']>;
   taskId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IUserQueriesCountComplaintsArgs {
   dateFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -39267,27 +41828,33 @@ export interface IUserQueriesCountComplaintsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesCountComplaintsBtcArgs {
   complaintFilter: IComplaintFilterInput;
 }
+
 
 export interface IUserQueriesCountFeedbacksArgs {
   taskId?: InputMaybe<Scalars['ID']['input']>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesCountFeedbacksBtcArgs {
   filter?: InputMaybe<IFeedbackFilterInputModel>;
 }
+
 
 export interface IUserQueriesCountMyFeedbacksArgs {
   taskId?: InputMaybe<Scalars['ID']['input']>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesCountStudentsReducedProgressForBtcArgs {
   filter: IStudentReducedProgressFilterBtcInputModel;
 }
+
 
 export interface IUserQueriesCountSystemErrorArgs {
   dateFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -39296,80 +41863,99 @@ export interface IUserQueriesCountSystemErrorArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesExportComplaintsBtcArgs {
   complaintFilter: IComplaintExportFilterInput;
 }
+
 
 export interface IUserQueriesExportFeedbackReportArgs {
   filter?: InputMaybe<IFeedbackFilterInputModel>;
 }
 
+
 export interface IUserQueriesExportMisprintReportsBtcArgs {
   misprintFilter: IMisprintExportFilterInput;
 }
+
 
 export interface IUserQueriesExportStudentReducedProgressBtcArgs {
   filter: IStudentReducedProgressFilterBtcInputModel;
 }
 
+
 export interface IUserQueriesFindAuditOperationTypesByCriteriaArgs {
   criteria: IAuditTypeSearchCriteriaInput;
 }
 
+
 export interface IUserQueriesGenerateUserLoginArgs {
   user?: InputMaybe<IUserInput>;
 }
+
 
 export interface IUserQueriesGetAccessTagsByEntityIdArgs {
   entityId: Scalars['ID']['input'];
   entityType: IBtcAccessTagsEntityTypeModel;
 }
 
+
 export interface IUserQueriesGetAllBackendConfigurationsArgs {
   entityIdList: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IUserQueriesGetAllBackendConfigurationsByTariffArgs {
   entityIdList: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IUserQueriesGetAllBackendConfigurationsByTariffV2Args {
   entityId: Scalars['String']['input'];
 }
+
 
 export interface IUserQueriesGetAllBackendConfigurationsTariffCompatibleArgs {
   entityIdList: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IUserQueriesGetAllBackendConfigurationsTariffCompatibleV2Args {
   entityId: Scalars['String']['input'];
 }
 
+
 export interface IUserQueriesGetAllBackendConfigurationsV2Args {
   entityId: Scalars['String']['input'];
 }
+
 
 export interface IUserQueriesGetAllEntitiesSpecifiedUserHasAccessToArgs {
   entityType: IBtcTagsEntityTypeModel;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IUserQueriesGetAllEntitiesUserHasAccessToArgs {
   entityType: IBtcTagsEntityTypeModel;
 }
+
 
 export interface IUserQueriesGetAllEntityTagsArgs {
   entityId: Scalars['ID']['input'];
   entityType: IBtcTagsEntityTypeModel;
 }
 
+
 export interface IUserQueriesGetAllTagsBtcArgs {
   filter: IContentEntityTagFilterInputModel;
 }
 
+
 export interface IUserQueriesGetAuditOperationTypeByEntityTypeArgs {
   entityTypeCode?: InputMaybe<Scalars['String']['input']>;
 }
+
 
 export interface IUserQueriesGetAuditRecordsArgs {
   action?: InputMaybe<IAuditOperationAction>;
@@ -39384,13 +41970,16 @@ export interface IUserQueriesGetAuditRecordsArgs {
   userIds: Array<Scalars['UUID']['input']>;
 }
 
+
 export interface IUserQueriesGetAvailableFroleSetsArgs {
   orgUnitId: Scalars['UUID']['input'];
 }
 
+
 export interface IUserQueriesGetComplaintReasonsArgs {
   filterSystemComplaints?: InputMaybe<Scalars['Boolean']['input']>;
 }
+
 
 export interface IUserQueriesGetComplaintsArgs {
   dateFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -39401,69 +41990,84 @@ export interface IUserQueriesGetComplaintsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesGetComplaintsBtcArgs {
   complaintFilter: IComplaintFilterInput;
 }
+
 
 export interface IUserQueriesGetConfigurationsArgs {
   entityIdList: Array<Scalars['ID']['input']>;
   frontConfigurationInput: Array<IFrontConfigurationInput>;
 }
 
+
 export interface IUserQueriesGetConfigurationsByTariffArgs {
   entityIdList: Array<Scalars['ID']['input']>;
   frontConfigurationInput: Array<IFrontConfigurationInput>;
 }
+
 
 export interface IUserQueriesGetConfigurationsByTariffV2Args {
   entityId: Scalars['String']['input'];
   frontConfigurationInput: Array<IFrontConfigurationInput>;
 }
 
+
 export interface IUserQueriesGetConfigurationsTariffCompatibleArgs {
   entityIdList: Array<Scalars['ID']['input']>;
   frontConfigurationInput: Array<IFrontConfigurationInput>;
 }
+
 
 export interface IUserQueriesGetConfigurationsTariffCompatibleV2Args {
   entityId: Scalars['String']['input'];
   frontConfigurationInput: Array<IFrontConfigurationInput>;
 }
 
+
 export interface IUserQueriesGetConfigurationsV2Args {
   entityId: Scalars['String']['input'];
   frontConfigurationInput: Array<IFrontConfigurationInput>;
 }
+
 
 export interface IUserQueriesGetEntitiesByAccessTagIdsArgs {
   entityType: IBtcAccessTagsEntityTypeModel;
   tagId: Array<Scalars['ID']['input']>;
 }
 
+
 export interface IUserQueriesGetEntitiesByTagIdArgs {
   entityType: IBtcTagsEntityTypeModel;
   tagId: Scalars['ID']['input'];
 }
 
+
 export interface IUserQueriesGetFeedbackArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IUserQueriesGetFeedbackBtcArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IUserQueriesGetFeedbackReportArgs {
   filter?: InputMaybe<IFeedbackFilterInputModel>;
 }
+
 
 export interface IUserQueriesGetFeedbackReportByIdArgs {
   feedbackId: Scalars['ID']['input'];
 }
 
+
 export interface IUserQueriesGetFeedbackStatisticsArgs {
   taskId: Scalars['ID']['input'];
 }
+
 
 export interface IUserQueriesGetFeedbacksArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -39471,11 +42075,13 @@ export interface IUserQueriesGetFeedbacksArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesGetFormMasterStageGroupsArgs {
   classTitleTextSearch?: InputMaybe<Scalars['String']['input']>;
   filterStages: Array<Scalars['ID']['input']>;
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
+
 
 export interface IUserQueriesGetFormMasterStageGroupsWithPerformanceArgs {
   classTitleTextSearch?: InputMaybe<Scalars['String']['input']>;
@@ -39483,28 +42089,34 @@ export interface IUserQueriesGetFormMasterStageGroupsWithPerformanceArgs {
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IUserQueriesGetFormMasterStageGroupsWithPerformanceV4Args {
   classTitleTextSearch?: InputMaybe<Scalars['String']['input']>;
   filterStages: Array<Scalars['ID']['input']>;
   userId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IUserQueriesGetGoalInfoArgs {
   childUserId?: InputMaybe<Scalars['UUID']['input']>;
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IUserQueriesGetHolidayBannersArgs {
   date: Scalars['Date']['input'];
 }
+
 
 export interface IUserQueriesGetHolidayStickerPacksArgs {
   date: Scalars['Date']['input'];
 }
 
+
 export interface IUserQueriesGetHolidayWelcomePagesArgs {
   date: Scalars['Date']['input'];
 }
+
 
 export interface IUserQueriesGetMisprintReportsArgs {
   dateFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -39515,9 +42127,11 @@ export interface IUserQueriesGetMisprintReportsArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesGetMisprintReportsBtcArgs {
   misprintFilter: IMisprintFilterInput;
 }
+
 
 export interface IUserQueriesGetMisprintReportsCountArgs {
   dateFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -39527,9 +42141,11 @@ export interface IUserQueriesGetMisprintReportsCountArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesGetMisprintReportsCountBtcArgs {
   misprintFilter: IMisprintFilterInput;
 }
+
 
 export interface IUserQueriesGetMyFeedbacksArgs {
   paging?: InputMaybe<IPagingInput>;
@@ -39537,9 +42153,11 @@ export interface IUserQueriesGetMyFeedbacksArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesGetOrganizationUnitArgs {
   orgUnitId: Scalars['UUID']['input'];
 }
+
 
 export interface IUserQueriesGetOrganizationUnitsArgs {
   filterProduct?: InputMaybe<Scalars['UUID']['input']>;
@@ -39549,13 +42167,16 @@ export interface IUserQueriesGetOrganizationUnitsArgs {
   type: IOrganizationUnitType;
 }
 
+
 export interface IUserQueriesGetSchoolArgs {
   schoolId: Scalars['UUID']['input'];
 }
 
+
 export interface IUserQueriesGetStudentsReducedProgressForBtcArgs {
   filter: IStudentReducedProgressFilterBtcInputModel;
 }
+
 
 export interface IUserQueriesGetSystemErrorArgs {
   dateFrom?: InputMaybe<Scalars['DateTime']['input']>;
@@ -39565,9 +42186,11 @@ export interface IUserQueriesGetSystemErrorArgs {
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
+
 export interface IUserQueriesGetTagsByUserIdArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IUserQueriesGetTaskInfoArgs {
   checkBucketId?: InputMaybe<Scalars['ID']['input']>;
@@ -39575,36 +42198,44 @@ export interface IUserQueriesGetTaskInfoArgs {
   taskId: Scalars['ID']['input'];
 }
 
+
 export interface IUserQueriesGetTypedUserGroupsArgs {
   groupType: IUserGroupTypeEnum;
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IUserQueriesGetUserOnboardingsByScriptIdArgs {
   scriptId: Scalars['String']['input'];
 }
+
 
 export interface IUserQueriesGetUserOnboardingsByScriptIdsArgs {
   scriptIds: Array<InputMaybe<Scalars['String']['input']>>;
 }
 
+
 export interface IUserQueriesGetUserOrgUnitsArgs {
   userId: Scalars['UUID']['input'];
 }
 
+
 export interface IUserQueriesGetUserViewSettingsArgs {
   userId: Scalars['UUID']['input'];
 }
+
 
 export interface IUserQueriesGetVcTokenArgs {
   onlineLessonId: Scalars['ID']['input'];
   role: IVcUserRole;
 }
 
+
 export interface IUserQueriesGetVcTokenV2Args {
   lessonPlanId: Scalars['ID']['input'];
   role: IVcUserRole;
 }
+
 
 export interface IUserQueriesGetWebinarRuRecordArgs {
   lessonPlanId: Scalars['ID']['input'];
@@ -39661,14 +42292,14 @@ export interface IUserSchoolRole {
 export enum IUserSecondFactorAuthSmsAction {
   Disable = 'DISABLE',
   Enable = 'ENABLE',
-  None = 'NONE',
+  None = 'NONE'
 }
 
 export enum IUserSecondFactorAuthTotpAction {
   Disable = 'DISABLE',
   Enable = 'ENABLE',
   None = 'NONE',
-  Reset = 'RESET',
+  Reset = 'RESET'
 }
 
 export interface IUserSoftSkillPercentage {
@@ -39689,7 +42320,7 @@ export interface IUserSoftSkillTypeProgress {
 
 export enum IUserStatus {
   Active = 'ACTIVE',
-  Blocked = 'BLOCKED',
+  Blocked = 'BLOCKED'
 }
 
 export interface IUserSurveyAnswerInput {
@@ -39748,6 +42379,7 @@ export interface IUserTournamentWidget {
   lastTournament?: Maybe<IGameTournament>;
   lastTournamentResult?: Maybe<IUserTournamentResult>;
 }
+
 
 export interface IUserTournamentWidgetGetMyCoalitionMembersArgs {
   page?: InputMaybe<IPagingInput>;
@@ -39850,7 +42482,7 @@ export interface IVcLink {
 
 export enum IVcUserRole {
   Member = 'MEMBER',
-  Owner = 'OWNER',
+  Owner = 'OWNER'
 }
 
 export interface IValidatedSchool {
@@ -39865,7 +42497,7 @@ export enum IValueType {
   Enum = 'ENUM',
   Float = 'FLOAT',
   Integer = 'INTEGER',
-  String = 'STRING',
+  String = 'STRING'
 }
 
 export interface IVerifiableInfo {
@@ -39902,13 +42534,13 @@ export interface IVerifierGroupUser {
 export enum IVideoConferenceOperationMode {
   DoNotSend = 'DO_NOT_SEND',
   DoNotSendAndLog = 'DO_NOT_SEND_AND_LOG',
-  SendAndLog = 'SEND_AND_LOG',
+  SendAndLog = 'SEND_AND_LOG'
 }
 
 export enum IVideoconferenceType {
   OtherVideoconference = 'OTHER_VIDEOCONFERENCE',
   VcSberdevices = 'VC_SBERDEVICES',
-  WebinarRu = 'WEBINAR_RU',
+  WebinarRu = 'WEBINAR_RU'
 }
 
 export interface IVillageAndCitySchools {
@@ -39944,7 +42576,7 @@ export enum IVisitJournalCellValueEnum {
   NotSet = 'NOT_SET',
   Visited = 'VISITED',
   WasIll = 'WAS_ILL',
-  WasLate = 'WAS_LATE',
+  WasLate = 'WAS_LATE'
 }
 
 export interface IVisitJournalLesson {
@@ -39961,6 +42593,7 @@ export interface IVisitJournalMutations {
   removeVisitJournalRule: Scalars['Boolean']['output'];
 }
 
+
 export interface IVisitJournalMutationsAddVisitJournalRuleArgs {
   comment?: InputMaybe<Scalars['String']['input']>;
   daysOfWeek?: InputMaybe<Array<Scalars['Int']['input']>>;
@@ -39972,9 +42605,11 @@ export interface IVisitJournalMutationsAddVisitJournalRuleArgs {
   value: IVisitJournalCellValueEnum;
 }
 
+
 export interface IVisitJournalMutationsEditVisitJournalCellsArgs {
   cells: Array<IEditVisitJournalCellInput>;
 }
+
 
 export interface IVisitJournalMutationsRemoveVisitJournalRuleArgs {
   visitJournalRuleId: Scalars['ID']['input'];
@@ -39986,9 +42621,11 @@ export interface IVisitJournalQueries {
   getVisitJournalRules?: Maybe<Array<Maybe<IGetVisitJournalRulesResponse>>>;
 }
 
+
 export interface IVisitJournalQueriesGetVisitJournalCellsByFilterArgs {
   filter: IVisitJournalSearchFilter;
 }
+
 
 export interface IVisitJournalQueriesGetVisitJournalRulesArgs {
   endDate?: InputMaybe<Scalars['DateTime']['input']>;
@@ -40052,7 +42689,7 @@ export interface IVisitLessonStatError {
 
 export enum IVisitLessonStatErrorCode {
   AttestationPeriodNotFound = 'ATTESTATION_PERIOD_NOT_FOUND',
-  WrongPeriod = 'WRONG_PERIOD',
+  WrongPeriod = 'WRONG_PERIOD'
 }
 
 export interface IVisitLessonStatQueries {
@@ -40065,22 +42702,27 @@ export interface IVisitLessonStatQueries {
   getVisitLessonStat: IVisitLessonStatResponse;
 }
 
+
 export interface IVisitLessonStatQueriesGetLessonsInfoArgs {
   lessonIds: Array<Scalars['ID']['input']>;
 }
+
 
 export interface IVisitLessonStatQueriesGetPeriodArgs {
   stageGroupId: Scalars['ID']['input'];
   stageSubjectId?: InputMaybe<Scalars['ID']['input']>;
 }
 
+
 export interface IVisitLessonStatQueriesGetStageGroupsArgs {
   academicYearId: Scalars['ID']['input'];
 }
 
+
 export interface IVisitLessonStatQueriesGetSubjectsArgs {
   stageGroupId: Scalars['ID']['input'];
 }
+
 
 export interface IVisitLessonStatQueriesGetVisitLessonStatArgs {
   visitLessonStatRequest: IVisitLessonStatRequest;
@@ -40111,7 +42753,7 @@ export interface IVisitLessonStatSorting {
 
 export enum IVisitLessonStatSortingField {
   LessonMissedPercentage = 'LESSON_MISSED_PERCENTAGE',
-  StudentName = 'STUDENT_NAME',
+  StudentName = 'STUDENT_NAME'
 }
 
 export interface IVisitLessonStudentStat {
@@ -40515,7 +43157,7 @@ export enum IWidgetGroupTypeEnum {
   Info = 'INFO',
   Interactive = 'INTERACTIVE',
   Link = 'LINK',
-  Mixed = 'MIXED',
+  Mixed = 'MIXED'
 }
 
 export interface IWidgetIframe {
@@ -40825,7 +43467,7 @@ export enum IWidgetTypeEnum {
   Sortable = 'SORTABLE',
   Test = 'TEST',
   Text = 'TEXT',
-  Video = 'VIDEO',
+  Video = 'VIDEO'
 }
 
 export interface IWidgetVariant {
@@ -40860,7 +43502,7 @@ export interface IWidgetVariationMetaInput {
 }
 
 export enum IWidgetVariationModeEnum {
-  ByWidgetBody = 'BY_WIDGET_BODY',
+  ByWidgetBody = 'BY_WIDGET_BODY'
 }
 
 export interface IWidgetVideo {
@@ -40943,6 +43585,7 @@ export interface IWorkshopMutations {
   setContentTags: Array<IContentTag>;
 }
 
+
 export interface IWorkshopMutationsCopyTaskFromArgs {
   frontDateTime?: InputMaybe<Scalars['DateTime']['input']>;
   order?: InputMaybe<Scalars['ID']['input']>;
@@ -40951,6 +43594,7 @@ export interface IWorkshopMutationsCopyTaskFromArgs {
   taskSetType?: InputMaybe<IPlaylistType>;
 }
 
+
 export interface IWorkshopMutationsCopyTaskFromV2Args {
   frontDateTime?: InputMaybe<Scalars['DateTime']['input']>;
   order?: InputMaybe<Scalars['ID']['input']>;
@@ -40958,6 +43602,7 @@ export interface IWorkshopMutationsCopyTaskFromV2Args {
   taskId: Scalars['ID']['input'];
   taskSetType?: InputMaybe<IPlaylistType>;
 }
+
 
 export interface IWorkshopMutationsSaveExamTestTaskArgs {
   content?: InputMaybe<IContentInput>;
@@ -40968,6 +43613,7 @@ export interface IWorkshopMutationsSaveExamTestTaskArgs {
   taskMeta?: InputMaybe<ITaskMetaInput>;
 }
 
+
 export interface IWorkshopMutationsSaveTaskArgs {
   content?: InputMaybe<IContentInput>;
   isSchool21?: InputMaybe<Scalars['Boolean']['input']>;
@@ -40977,6 +43623,7 @@ export interface IWorkshopMutationsSaveTaskArgs {
   taskMeta?: InputMaybe<ITaskMetaInput>;
 }
 
+
 export interface IWorkshopMutationsSaveTaskV2Args {
   content?: InputMaybe<IContentInput>;
   isSchool21?: InputMaybe<Scalars['Boolean']['input']>;
@@ -40985,6 +43632,7 @@ export interface IWorkshopMutationsSaveTaskV2Args {
   taskId?: InputMaybe<Scalars['ID']['input']>;
   taskMeta?: InputMaybe<ITaskMetaInput>;
 }
+
 
 export interface IWorkshopMutationsSetContentTagsArgs {
   contentTags: Array<IContentTagInput>;
@@ -41035,13 +43683,16 @@ export interface IS21InternshipQueries {
   getInternshipReviewDataInfoByStudent: IInternshipStudentReviewInfo;
 }
 
+
 export interface IS21InternshipQueriesGetInternshipDataByIdArgs {
   goalId: Scalars['ID']['input'];
 }
 
+
 export interface IS21InternshipQueriesGetInternshipReviewDataInfoArgs {
   goalId: Scalars['ID']['input'];
 }
+
 
 export interface IS21InternshipQueriesGetInternshipReviewDataInfoByStudentArgs {
   goalId: Scalars['ID']['input'];
@@ -41065,383 +43716,230 @@ export type IProjectModuleSaveMainInfoMutationVariables = Exact<{
   levels: Array<IStudyModuleLevelInput> | IStudyModuleLevelInput;
 }>;
 
-export type IProjectModuleSaveMainInfoMutation = {
-  __typename?: 'Mutation';
-  teacher?:
-    | {
-        __typename?: 'TeacherMutations';
-        saveModule: {
-          __typename?: 'StudyModule';
-          id: string;
-          title: string;
-          idea: string;
-          isStartedByStudents?: boolean | undefined | null;
-          scope?: IScopeEnum | undefined | null;
-          executionType?: IModuleExecutionType | undefined | null;
-          duration: number;
-          archived?: boolean | undefined | null;
-          createTime: Date;
-          modifyTime?: Date | undefined | null;
-          subject: { __typename?: 'Subject'; id: string };
-          stage: { __typename?: 'Stage'; id: string };
-          createUser: { __typename?: 'User'; id: string; login?: string | undefined | null };
-          modifyUser?: { __typename?: 'User'; id: string; login?: string | undefined | null } | undefined | null;
-          levels: Array<{
-            __typename?: 'StudyModuleLevel';
-            id: string;
-            level: number;
-            levelId: string;
-            goalElements: Array<{ __typename?: 'StudyModuleGoalElement'; id: string; letter: string; number: string }>;
-          }>;
-          taskSets: Array<{
-            __typename?: 'TaskSet';
-            id: string;
-            taskSetId: string;
-            slots: Array<{
-              __typename?: 'TaskSetSlot';
-              id: string;
-              slotId: string;
-              minimumNumberOfTasks: number;
-              isCheck: boolean;
-              goalElementId: string;
-              tasks: Array<{
-                __typename?: 'TaskIntoSlot';
-                id: string;
-                taskIntoSlotId: string;
-                order: string;
-                task: {
-                  __typename?: 'Task';
-                  id: string;
-                  title: string;
-                  tags: Array<string>;
-                  assignmentType: ITaskAssignmentEnum;
-                  contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
-                };
-              }>;
-            }>;
-          }>;
-          contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
-        };
-      }
-    | undefined
-    | null;
-};
 
-export type IModuleConstructorStudyModuleFragment = {
-  __typename?: 'StudyModule';
-  id: string;
-  title: string;
-  idea: string;
-  isStartedByStudents?: boolean | undefined | null;
-  scope?: IScopeEnum | undefined | null;
-  executionType?: IModuleExecutionType | undefined | null;
-  duration: number;
-  archived?: boolean | undefined | null;
-  createTime: Date;
-  modifyTime?: Date | undefined | null;
-  subject: { __typename?: 'Subject'; id: string };
-  stage: { __typename?: 'Stage'; id: string };
-  createUser: { __typename?: 'User'; id: string; login?: string | undefined | null };
-  modifyUser?: { __typename?: 'User'; id: string; login?: string | undefined | null } | undefined | null;
-  levels: Array<{
-    __typename?: 'StudyModuleLevel';
-    id: string;
-    level: number;
-    levelId: string;
-    goalElements: Array<{ __typename?: 'StudyModuleGoalElement'; id: string; letter: string; number: string }>;
-  }>;
-  taskSets: Array<{
-    __typename?: 'TaskSet';
-    id: string;
-    taskSetId: string;
-    slots: Array<{
-      __typename?: 'TaskSetSlot';
-      id: string;
-      slotId: string;
-      minimumNumberOfTasks: number;
-      isCheck: boolean;
-      goalElementId: string;
-      tasks: Array<{
-        __typename?: 'TaskIntoSlot';
-        id: string;
-        taskIntoSlotId: string;
-        order: string;
-        task: {
-          __typename?: 'Task';
-          id: string;
-          title: string;
-          tags: Array<string>;
-          assignmentType: ITaskAssignmentEnum;
-          contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
-        };
-      }>;
-    }>;
-  }>;
-  contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
-};
+export type IProjectModuleSaveMainInfoMutation = { __typename?: 'Mutation', teacher?: { __typename?: 'TeacherMutations', saveModule: { __typename?: 'StudyModule', id: string, title: string, idea: string, isStartedByStudents?: boolean | undefined | null, scope?: IScopeEnum | undefined | null, executionType?: IModuleExecutionType | undefined | null, duration: number, archived?: boolean | undefined | null, createTime: Date, modifyTime?: Date | undefined | null, subject: { __typename?: 'Subject', id: string }, stage: { __typename?: 'Stage', id: string }, createUser: { __typename?: 'User', id: string, login?: string | undefined | null }, modifyUser?: { __typename?: 'User', id: string, login?: string | undefined | null } | undefined | null, levels: Array<{ __typename?: 'StudyModuleLevel', id: string, level: number, levelId: string, goalElements: Array<{ __typename?: 'StudyModuleGoalElement', id: string, letter: string, number: string }> }>, taskSets: Array<{ __typename?: 'TaskSet', id: string, taskSetId: string, slots: Array<{ __typename?: 'TaskSetSlot', id: string, slotId: string, minimumNumberOfTasks: number, isCheck: boolean, goalElementId: string, tasks: Array<{ __typename?: 'TaskIntoSlot', id: string, taskIntoSlotId: string, order: string, task: { __typename?: 'Task', id: string, title: string, tags: Array<string>, assignmentType: ITaskAssignmentEnum, contentTags?: Array<{ __typename?: 'ContentTag', tagId: string, tagType: IContentTagTypeEnum, tagName: string }> | undefined | null } }> }> }>, contentTags?: Array<{ __typename?: 'ContentTag', tagId: string, tagType: IContentTagTypeEnum, tagName: string }> | undefined | null } } | undefined | null };
 
-export type IModuleEditorFragment = { __typename?: 'User'; id: string; login?: string | undefined | null };
+export type IModuleConstructorStudyModuleFragment = { __typename?: 'StudyModule', id: string, title: string, idea: string, isStartedByStudents?: boolean | undefined | null, scope?: IScopeEnum | undefined | null, executionType?: IModuleExecutionType | undefined | null, duration: number, archived?: boolean | undefined | null, createTime: Date, modifyTime?: Date | undefined | null, subject: { __typename?: 'Subject', id: string }, stage: { __typename?: 'Stage', id: string }, createUser: { __typename?: 'User', id: string, login?: string | undefined | null }, modifyUser?: { __typename?: 'User', id: string, login?: string | undefined | null } | undefined | null, levels: Array<{ __typename?: 'StudyModuleLevel', id: string, level: number, levelId: string, goalElements: Array<{ __typename?: 'StudyModuleGoalElement', id: string, letter: string, number: string }> }>, taskSets: Array<{ __typename?: 'TaskSet', id: string, taskSetId: string, slots: Array<{ __typename?: 'TaskSetSlot', id: string, slotId: string, minimumNumberOfTasks: number, isCheck: boolean, goalElementId: string, tasks: Array<{ __typename?: 'TaskIntoSlot', id: string, taskIntoSlotId: string, order: string, task: { __typename?: 'Task', id: string, title: string, tags: Array<string>, assignmentType: ITaskAssignmentEnum, contentTags?: Array<{ __typename?: 'ContentTag', tagId: string, tagType: IContentTagTypeEnum, tagName: string }> | undefined | null } }> }> }>, contentTags?: Array<{ __typename?: 'ContentTag', tagId: string, tagType: IContentTagTypeEnum, tagName: string }> | undefined | null };
 
-export type IModuleConstructorLevelFragment = {
-  __typename?: 'StudyModuleLevel';
-  id: string;
-  level: number;
-  levelId: string;
-  goalElements: Array<{ __typename?: 'StudyModuleGoalElement'; id: string; letter: string; number: string }>;
-};
+export type IModuleEditorFragment = { __typename?: 'User', id: string, login?: string | undefined | null };
 
-export type IModuleConstructorTaskSetFragment = {
-  __typename?: 'TaskSet';
-  id: string;
-  taskSetId: string;
-  slots: Array<{
-    __typename?: 'TaskSetSlot';
-    id: string;
-    slotId: string;
-    minimumNumberOfTasks: number;
-    isCheck: boolean;
-    goalElementId: string;
-    tasks: Array<{
-      __typename?: 'TaskIntoSlot';
-      id: string;
-      taskIntoSlotId: string;
-      order: string;
-      task: {
-        __typename?: 'Task';
-        id: string;
-        title: string;
-        tags: Array<string>;
-        assignmentType: ITaskAssignmentEnum;
-        contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
-      };
-    }>;
-  }>;
-};
+export type IModuleConstructorLevelFragment = { __typename?: 'StudyModuleLevel', id: string, level: number, levelId: string, goalElements: Array<{ __typename?: 'StudyModuleGoalElement', id: string, letter: string, number: string }> };
 
-export type IModuleConstructorTaskFragment = {
-  __typename?: 'Task';
-  id: string;
-  title: string;
-  tags: Array<string>;
-  assignmentType: ITaskAssignmentEnum;
-  contentTags?: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }> | undefined | null;
-};
+export type IModuleConstructorTaskSetFragment = { __typename?: 'TaskSet', id: string, taskSetId: string, slots: Array<{ __typename?: 'TaskSetSlot', id: string, slotId: string, minimumNumberOfTasks: number, isCheck: boolean, goalElementId: string, tasks: Array<{ __typename?: 'TaskIntoSlot', id: string, taskIntoSlotId: string, order: string, task: { __typename?: 'Task', id: string, title: string, tags: Array<string>, assignmentType: ITaskAssignmentEnum, contentTags?: Array<{ __typename?: 'ContentTag', tagId: string, tagType: IContentTagTypeEnum, tagName: string }> | undefined | null } }> }> };
+
+export type IModuleConstructorTaskFragment = { __typename?: 'Task', id: string, title: string, tags: Array<string>, assignmentType: ITaskAssignmentEnum, contentTags?: Array<{ __typename?: 'ContentTag', tagId: string, tagType: IContentTagTypeEnum, tagName: string }> | undefined | null };
 
 export type ISaveCourseMetaMutationVariables = Exact<{
   courseMeta: ICourseMetaInput;
 }>;
 
-export type ISaveCourseMetaMutation = {
-  __typename?: 'Mutation';
-  systemAdmin?:
-    | {
-        __typename?: 'SystemAdminMutations';
-        saveCourseMeta: {
-          __typename?: 'CourseMeta';
-          courseId: string;
-          name: string;
-          description: string;
-          experience: number;
-          percentageOfCompletion: number;
-          courseType: ICourseType;
-          createTime: Date;
-          modifyTime?: Date | undefined | null;
-          isArchived?: boolean | undefined | null;
-          attemptCountingFormula?: IAttemptCountingFormulaEnum | undefined | null;
-          isUnlimitedAttempts?: boolean | undefined | null;
-          attemptsCount?: number | undefined | null;
-          contentTags: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }>;
-          subject: { __typename?: 'Subject'; id: string; name: string; fullName?: string | undefined | null };
-          createUser: { __typename?: 'User'; login?: string | undefined | null };
-          modifyUser?: { __typename?: 'User'; login?: string | undefined | null } | undefined | null;
-        };
-      }
-    | undefined
-    | null;
-};
 
-export type ICourseMetaFragment = {
-  __typename?: 'CourseMeta';
-  courseId: string;
-  name: string;
-  description: string;
-  experience: number;
-  percentageOfCompletion: number;
-  courseType: ICourseType;
-  createTime: Date;
-  modifyTime?: Date | undefined | null;
-  isArchived?: boolean | undefined | null;
-  attemptCountingFormula?: IAttemptCountingFormulaEnum | undefined | null;
-  isUnlimitedAttempts?: boolean | undefined | null;
-  attemptsCount?: number | undefined | null;
-  contentTags: Array<{ __typename?: 'ContentTag'; tagId: string; tagType: IContentTagTypeEnum; tagName: string }>;
-  subject: { __typename?: 'Subject'; id: string; name: string; fullName?: string | undefined | null };
-  createUser: { __typename?: 'User'; login?: string | undefined | null };
-  modifyUser?: { __typename?: 'User'; login?: string | undefined | null } | undefined | null;
-};
+export type ISaveCourseMetaMutation = { __typename?: 'Mutation', systemAdmin?: { __typename?: 'SystemAdminMutations', saveCourseMeta: { __typename?: 'CourseMeta', courseId: string, name: string, description: string, experience: number, percentageOfCompletion: number, courseType: ICourseType, createTime: Date, modifyTime?: Date | undefined | null, isArchived?: boolean | undefined | null, attemptCountingFormula?: IAttemptCountingFormulaEnum | undefined | null, isUnlimitedAttempts?: boolean | undefined | null, attemptsCount?: number | undefined | null, contentTags: Array<{ __typename?: 'ContentTag', tagId: string, tagType: IContentTagTypeEnum, tagName: string }>, subject: { __typename?: 'Subject', id: string, name: string, fullName?: string | undefined | null }, createUser: { __typename?: 'User', login?: string | undefined | null }, modifyUser?: { __typename?: 'User', login?: string | undefined | null } | undefined | null } } | undefined | null };
+
+export type ICourseMetaFragment = { __typename?: 'CourseMeta', courseId: string, name: string, description: string, experience: number, percentageOfCompletion: number, courseType: ICourseType, createTime: Date, modifyTime?: Date | undefined | null, isArchived?: boolean | undefined | null, attemptCountingFormula?: IAttemptCountingFormulaEnum | undefined | null, isUnlimitedAttempts?: boolean | undefined | null, attemptsCount?: number | undefined | null, contentTags: Array<{ __typename?: 'ContentTag', tagId: string, tagType: IContentTagTypeEnum, tagName: string }>, subject: { __typename?: 'Subject', id: string, name: string, fullName?: string | undefined | null }, createUser: { __typename?: 'User', login?: string | undefined | null }, modifyUser?: { __typename?: 'User', login?: string | undefined | null } | undefined | null };
+
+export type ISetTemporaryPasswordsAndReturnPairsMutationVariables = Exact<{
+  userIds: Array<Scalars['ID']['input']> | Scalars['ID']['input'];
+}>;
+
+
+export type ISetTemporaryPasswordsAndReturnPairsMutation = { __typename?: 'Mutation', user?: { __typename?: 'UserMutations', setTemporaryPasswordsAndReturnPairs: Array<{ __typename?: 'LogoPass', login: string, password: string } | undefined | null> } | undefined | null };
+
+export type IGetCurrentUserQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type IGetCurrentUserQuery = { __typename?: 'Query', user?: { __typename?: 'UserQueries', getCurrentUser: { __typename: 'User', id: string, avatarUrl: string, login?: string | undefined | null, firstName: string, middleName?: string | undefined | null, lastName: string, currentSchoolStudentId?: string | undefined | null } } | undefined | null };
+
+export type ICurrentUserFragment = { __typename: 'User', id: string, avatarUrl: string, login?: string | undefined | null, firstName: string, middleName?: string | undefined | null, lastName: string, currentSchoolStudentId?: string | undefined | null };
 
 export const ModuleEditorFragmentDoc = gql`
-  fragment ModuleEditor on User {
+    fragment ModuleEditor on User {
+  id
+  login
+}
+    `;
+export const ModuleConstructorLevelFragmentDoc = gql`
+    fragment ModuleConstructorLevel on StudyModuleLevel {
+  id
+  level
+  levelId
+  goalElements {
     id
+    letter
+    number
+  }
+}
+    `;
+export const ModuleConstructorTaskFragmentDoc = gql`
+    fragment ModuleConstructorTask on Task {
+  id
+  title
+  tags
+  contentTags {
+    tagId
+    tagType
+    tagName
+  }
+  assignmentType
+}
+    `;
+export const ModuleConstructorTaskSetFragmentDoc = gql`
+    fragment ModuleConstructorTaskSet on TaskSet {
+  id
+  taskSetId
+  slots {
+    id
+    slotId
+    minimumNumberOfTasks
+    isCheck
+    goalElementId
+    tasks {
+      id
+      taskIntoSlotId
+      order
+      task {
+        ...ModuleConstructorTask
+      }
+    }
+  }
+}
+    ${ModuleConstructorTaskFragmentDoc}`;
+export const ModuleConstructorStudyModuleFragmentDoc = gql`
+    fragment ModuleConstructorStudyModule on StudyModule {
+  id
+  title
+  idea
+  subject {
+    id
+  }
+  stage {
+    id
+  }
+  isStartedByStudents
+  scope
+  executionType
+  duration
+  archived
+  createTime
+  modifyTime
+  createUser {
+    ...ModuleEditor
+  }
+  modifyUser {
+    ...ModuleEditor
+  }
+  levels {
+    ...ModuleConstructorLevel
+  }
+  taskSets {
+    ...ModuleConstructorTaskSet
+  }
+  contentTags {
+    tagId
+    tagType
+    tagName
+  }
+}
+    ${ModuleEditorFragmentDoc}
+${ModuleConstructorLevelFragmentDoc}
+${ModuleConstructorTaskSetFragmentDoc}`;
+export const CourseMetaFragmentDoc = gql`
+    fragment CourseMeta on CourseMeta {
+  courseId
+  name
+  description
+  contentTags {
+    tagId
+    tagType
+    tagName
+  }
+  subject {
+    id
+    name
+    fullName
+  }
+  experience
+  percentageOfCompletion
+  courseType
+  createTime
+  modifyTime
+  createUser {
     login
   }
-`;
-export const ModuleConstructorLevelFragmentDoc = gql`
-  fragment ModuleConstructorLevel on StudyModuleLevel {
-    id
-    level
-    levelId
-    goalElements {
-      id
-      letter
-      number
-    }
+  modifyUser {
+    login
   }
-`;
-export const ModuleConstructorTaskFragmentDoc = gql`
-  fragment ModuleConstructorTask on Task {
-    id
-    title
-    tags
-    contentTags {
-      tagId
-      tagType
-      tagName
-    }
-    assignmentType
-  }
-`;
-export const ModuleConstructorTaskSetFragmentDoc = gql`
-  fragment ModuleConstructorTaskSet on TaskSet {
-    id
-    taskSetId
-    slots {
-      id
-      slotId
-      minimumNumberOfTasks
-      isCheck
-      goalElementId
-      tasks {
-        id
-        taskIntoSlotId
-        order
-        task {
-          ...ModuleConstructorTask
-        }
-      }
-    }
-  }
-  ${ModuleConstructorTaskFragmentDoc}
-`;
-export const ModuleConstructorStudyModuleFragmentDoc = gql`
-  fragment ModuleConstructorStudyModule on StudyModule {
-    id
-    title
-    idea
-    subject {
-      id
-    }
-    stage {
-      id
-    }
-    isStartedByStudents
-    scope
-    executionType
-    duration
-    archived
-    createTime
-    modifyTime
-    createUser {
-      ...ModuleEditor
-    }
-    modifyUser {
-      ...ModuleEditor
-    }
-    levels {
-      ...ModuleConstructorLevel
-    }
-    taskSets {
-      ...ModuleConstructorTaskSet
-    }
-    contentTags {
-      tagId
-      tagType
-      tagName
-    }
-  }
-  ${ModuleEditorFragmentDoc}
-  ${ModuleConstructorLevelFragmentDoc}
-  ${ModuleConstructorTaskSetFragmentDoc}
-`;
-export const CourseMetaFragmentDoc = gql`
-  fragment CourseMeta on CourseMeta {
-    courseId
-    name
-    description
-    contentTags {
-      tagId
-      tagType
-      tagName
-    }
-    subject {
-      id
-      name
-      fullName
-    }
-    experience
-    percentageOfCompletion
-    courseType
-    createTime
-    modifyTime
-    createUser {
-      login
-    }
-    modifyUser {
-      login
-    }
-    isArchived
-    attemptCountingFormula
-    isUnlimitedAttempts
-    attemptsCount
-  }
-`;
+  isArchived
+  attemptCountingFormula
+  isUnlimitedAttempts
+  attemptsCount
+}
+    `;
+export const CurrentUserFragmentDoc = gql`
+    fragment CurrentUser on User {
+  id
+  avatarUrl
+  login
+  firstName
+  middleName
+  lastName
+  currentSchoolStudentId
+  __typename
+}
+    `;
 export const ProjectModuleSaveMainInfoDocument = gql`
-  mutation projectModuleSaveMainInfo($moduleId: ID, $module: StudyModuleMetaInput!, $levels: [StudyModuleLevelInput!]!) {
-    teacher {
-      saveModule(moduleId: $moduleId, module: $module, levels: $levels) {
-        ...ModuleConstructorStudyModule
-      }
+    mutation projectModuleSaveMainInfo($moduleId: ID, $module: StudyModuleMetaInput!, $levels: [StudyModuleLevelInput!]!) {
+  teacher {
+    saveModule(moduleId: $moduleId, module: $module, levels: $levels) {
+      ...ModuleConstructorStudyModule
     }
   }
-  ${ModuleConstructorStudyModuleFragmentDoc}
-`;
+}
+    ${ModuleConstructorStudyModuleFragmentDoc}`;
 export const SaveCourseMetaDocument = gql`
-  mutation saveCourseMeta($courseMeta: CourseMetaInput!) {
-    systemAdmin {
-      saveCourseMeta(courseMeta: $courseMeta) {
-        ...CourseMeta
-      }
+    mutation saveCourseMeta($courseMeta: CourseMetaInput!) {
+  systemAdmin {
+    saveCourseMeta(courseMeta: $courseMeta) {
+      ...CourseMeta
     }
   }
-  ${CourseMetaFragmentDoc}
-`;
-export type Requester<C = {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R> | AsyncIterable<R>;
+}
+    ${CourseMetaFragmentDoc}`;
+export const SetTemporaryPasswordsAndReturnPairsDocument = gql`
+    mutation setTemporaryPasswordsAndReturnPairs($userIds: [ID!]!) {
+  user {
+    setTemporaryPasswordsAndReturnPairs(userIds: $userIds) {
+      login
+      password
+    }
+  }
+}
+    `;
+export const GetCurrentUserDocument = gql`
+    query getCurrentUser {
+  user {
+    getCurrentUser {
+      ...CurrentUser
+      __typename
+    }
+  }
+}
+    ${CurrentUserFragmentDoc}`;
+export type Requester<C = {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R> | AsyncIterable<R>
 export function getSdk<C>(requester: Requester<C>) {
   return {
     projectModuleSaveMainInfo(variables: IProjectModuleSaveMainInfoMutationVariables, options?: C): Promise<IProjectModuleSaveMainInfoMutation> {
-      return requester<IProjectModuleSaveMainInfoMutation, IProjectModuleSaveMainInfoMutationVariables>(
-        ProjectModuleSaveMainInfoDocument,
-        variables,
-        options,
-      ) as Promise<IProjectModuleSaveMainInfoMutation>;
+      return requester<IProjectModuleSaveMainInfoMutation, IProjectModuleSaveMainInfoMutationVariables>(ProjectModuleSaveMainInfoDocument, variables, options) as Promise<IProjectModuleSaveMainInfoMutation>;
     },
     saveCourseMeta(variables: ISaveCourseMetaMutationVariables, options?: C): Promise<ISaveCourseMetaMutation> {
-      return requester<ISaveCourseMetaMutation, ISaveCourseMetaMutationVariables>(
-        SaveCourseMetaDocument,
-        variables,
-        options,
-      ) as Promise<ISaveCourseMetaMutation>;
+      return requester<ISaveCourseMetaMutation, ISaveCourseMetaMutationVariables>(SaveCourseMetaDocument, variables, options) as Promise<ISaveCourseMetaMutation>;
     },
+    setTemporaryPasswordsAndReturnPairs(variables: ISetTemporaryPasswordsAndReturnPairsMutationVariables, options?: C): Promise<ISetTemporaryPasswordsAndReturnPairsMutation> {
+      return requester<ISetTemporaryPasswordsAndReturnPairsMutation, ISetTemporaryPasswordsAndReturnPairsMutationVariables>(SetTemporaryPasswordsAndReturnPairsDocument, variables, options) as Promise<ISetTemporaryPasswordsAndReturnPairsMutation>;
+    },
+    getCurrentUser(variables?: IGetCurrentUserQueryVariables, options?: C): Promise<IGetCurrentUserQuery> {
+      return requester<IGetCurrentUserQuery, IGetCurrentUserQueryVariables>(GetCurrentUserDocument, variables, options) as Promise<IGetCurrentUserQuery>;
+    }
   };
 }
 export type Sdk = ReturnType<typeof getSdk>;

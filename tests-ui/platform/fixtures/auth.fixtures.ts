@@ -21,7 +21,7 @@ export const test = base.extend<AuthFixtures>({
   ],
 
   authPage: async ({ authAppInit }, use) => {
-    await use(new AuthPage(authAppInit.page, authAppInit.currentContext, ENV.PLATFORM_URL));
+    await use(new AuthPage(authAppInit.page, authAppInit.context, ENV.PLATFORM_URL));
   },
 
   gqlHelper: async ({ authAppInit }, use) => {

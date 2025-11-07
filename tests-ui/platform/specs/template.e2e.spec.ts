@@ -4,7 +4,7 @@ import { USERS } from '../../../utils/data';
 import * as gqlTypes from '../../../tests-api/gql-shemas/generated/graphql-types';
 import { OtpHelper } from '../../../utils/helpers';
 
-test.describe('Авторизация', () => {
+test.describe('Сценарии для отладки', () => {
   test.beforeEach(async ({ authPage }) => {
     await authPage.openAuth();
     await expect(authPage.usernameField.getLocator).toBeVisible();

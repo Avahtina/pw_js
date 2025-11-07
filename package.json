@@ -42,7 +42,7 @@
     "prettier:check": "prettier tests-*/** --check",
     "prettier:fix": "prettier tests-*/** --write",
     "prepare": "husky",
-    "deleteTestData": "TEARDOWN=1 npx playwright test --config=tests-ui/playwright.config.ts --project=teardown"
+    "codegen": "graphql-codegen"
   },
   "dependencies": {
     "otpauth": "^9.4.1"

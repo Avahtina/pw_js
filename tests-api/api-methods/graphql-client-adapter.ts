@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { BaseActionsApi } from './base-actions.api';
 import { BaseRequests } from './base-requests';
 import { Kind, type DocumentNode, type OperationDefinitionNode } from 'graphql';

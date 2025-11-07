@@ -1,0 +1,10 @@
+query getCurrentUser {
+    user {
+        getCurrentUser {
+            ...CurrentUser
+            __typename
+        }
+    }
+}
+
+fragment CurrentUser on User {  id  avatarUrl  login  firstName  middleName  lastName  currentSchoolStudentId  __typename}

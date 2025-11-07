@@ -1,10 +1,14 @@
-import { APIRequestContext, test, expect, BrowserContext, request } from '@playwright/test';
+import { APIRequestContext, BrowserContext, expect, request, test } from '@playwright/test';
 import {
+  getSdk,
+  IGetCurrentUserQuery,
+  IGetCurrentUserQueryVariables,
   IProjectModuleSaveMainInfoMutation,
   IProjectModuleSaveMainInfoMutationVariables,
   ISaveCourseMetaMutation,
   ISaveCourseMetaMutationVariables,
-  getSdk,
+  ISetTemporaryPasswordsAndReturnPairsMutation,
+  ISetTemporaryPasswordsAndReturnPairsMutationVariables,
 } from '../../gql-shemas/generated/graphql-types';
 import { BaseActionsApi } from '../base-actions.api';
 import { BaseRequests } from '../base-requests';
@@ -45,6 +49,32 @@ export class GraphQLApi extends BaseRequests {
   }
 
   /**
+   * Мутация: SetTemporaryPasswordsAndReturnPairs
+   * Устанавливает временные пароли переданным пользователям. Выдает список связок логинов паролей
+   */
+  async setTemporaryPasswordsAndReturnPairs(
+    vars: ISetTemporaryPasswordsAndReturnPairsMutationVariables,
+  ): Promise<BaseActionsApi<ISetTemporaryPasswordsAndReturnPairsMutation>> {
+    return this.callMutation<ISetTemporaryPasswordsAndReturnPairsMutation, ISetTemporaryPasswordsAndReturnPairsMutationVariables>(
+      this.sdk.setTemporaryPasswordsAndReturnPairs,
+      vars,
+      'setTemporaryPasswordsAndReturnPairs',
+    );
+  }
+
+  /**
+   * Запрос: GetCurrentUser
+   * Получить данные по текущему пользователю
+   */
+  async getCurrentUser(vars: IGetCurrentUserQueryVariables): Promise<BaseActionsApi<IGetCurrentUserQuery>> {
+    return this.callMutation<IGetCurrentUserQuery, IGetCurrentUserQueryVariables>(
+      this.sdk.getCurrentUser,
+      vars,
+      'getCurrentUser',
+    );
+  }
+
+  /**
    * Заменяет текущий API-контекст на новый, с куками из BrowserContext
    */
   async useCookiesFromBrowser(browserContext: BrowserContext, extraHeaders: Record<string, string> = {}): Promise<void> {
@@ -74,9 +104,9 @@ export class GraphQLApi extends BaseRequests {
   }
 
   /**
-   * Универсальный приватный метод для всех мутаций SDK
+   * Универсальный метод для всех мутаций SDK
    */
-  private async callMutation<T, V>(mutation: (vars: V) => Promise<T>, vars: V, stepName: string, expectedStatus = 200): Promise<BaseActionsApi<T>> {
+  async callMutation<T, V>(mutation: (vars: V) => Promise<T>, vars: V, stepName: string, expectedStatus = 200): Promise<BaseActionsApi<T>> {
     return test.step(`GraphQL: ${stepName}`, async () => {
       const body = await mutation(vars);
       const result = new BaseActionsApi<T>({
@@ -87,6 +117,10 @@ export class GraphQLApi extends BaseRequests {
       });
 
       expect(result.getStatus).toBe(expectedStatus);
+
+      console.log(`GraphQL: ${result.getBody}`);
+      console.log(`GraphQL: ${result.getStatus}`);
+      console.log(`GraphQL: ${result.getGraphQLErrors()}`);
       return result;
     });
   }
