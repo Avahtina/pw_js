@@ -3,7 +3,7 @@ import path from 'path';
 import fs from 'fs';
 
 function globalSetup(): void {
-  const env = process.env.ENV || 'dev';
+  const env = process.env.ENV || 'stage';
   const envFilePath = path.resolve(__dirname, `../utils/envs/.env.${env}`);
 
   if (!fs.existsSync(envFilePath)) {

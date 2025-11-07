@@ -33,19 +33,14 @@ export class GraphQLApi extends BaseRequests {
    * Мутация: ProjectModuleSaveMainInfo
    */
   async projectModuleSaveMainInfo(vars: IProjectModuleSaveMainInfoMutationVariables): Promise<BaseActionsApi<IProjectModuleSaveMainInfoMutation>> {
-    return this.callMutation<IProjectModuleSaveMainInfoMutation, IProjectModuleSaveMainInfoMutationVariables>(
-      this.sdk.projectModuleSaveMainInfo,
-      vars,
-      'projectModuleSaveMainInfo',
-      200,
-    );
+    return this.callMutation(this.sdk.projectModuleSaveMainInfo, vars, 200);
   }
 
   /**
    * Мутация: SaveCourseMeta
    */
   async saveCourseMeta(vars: ISaveCourseMetaMutationVariables): Promise<BaseActionsApi<ISaveCourseMetaMutation>> {
-    return this.callMutation<ISaveCourseMetaMutation, ISaveCourseMetaMutationVariables>(this.sdk.saveCourseMeta, vars, 'saveCourseMeta request', 200);
+    return this.callMutation(this.sdk.saveCourseMeta, vars, 200);
   }
 
   /**
@@ -55,11 +50,7 @@ export class GraphQLApi extends BaseRequests {
   async setTemporaryPasswordsAndReturnPairs(
     vars: ISetTemporaryPasswordsAndReturnPairsMutationVariables,
   ): Promise<BaseActionsApi<ISetTemporaryPasswordsAndReturnPairsMutation>> {
-    return this.callMutation<ISetTemporaryPasswordsAndReturnPairsMutation, ISetTemporaryPasswordsAndReturnPairsMutationVariables>(
-      this.sdk.setTemporaryPasswordsAndReturnPairs,
-      vars,
-      'setTemporaryPasswordsAndReturnPairs',
-    );
+    return this.callMutation(this.sdk.setTemporaryPasswordsAndReturnPairs, vars);
   }
 
   /**
@@ -67,11 +58,7 @@ export class GraphQLApi extends BaseRequests {
    * Получить данные по текущему пользователю
    */
   async getCurrentUser(vars: IGetCurrentUserQueryVariables): Promise<BaseActionsApi<IGetCurrentUserQuery>> {
-    return this.callMutation<IGetCurrentUserQuery, IGetCurrentUserQueryVariables>(
-      this.sdk.getCurrentUser,
-      vars,
-      'getCurrentUser',
-    );
+    return this.callMutation(this.sdk.getCurrentUser, vars);
   }
 
   /**
@@ -106,8 +93,10 @@ export class GraphQLApi extends BaseRequests {
   /**
    * Универсальный метод для всех мутаций SDK
    */
-  async callMutation<T, V>(mutation: (vars: V) => Promise<T>, vars: V, stepName: string, expectedStatus = 200): Promise<BaseActionsApi<T>> {
-    return test.step(`GraphQL: ${stepName}`, async () => {
+  async callMutation<T, V>(mutation: (vars: V) => Promise<T>, vars: V, expectedStatus = 200): Promise<BaseActionsApi<T>> {
+    const operationName = mutation.name || 'Unknown GraphQL Operation';
+
+    return test.step(`GraphQL: ${operationName}`, async () => {
       const body = await mutation(vars);
       const result = new BaseActionsApi<T>({
         status: expectedStatus,
@@ -117,10 +106,6 @@ export class GraphQLApi extends BaseRequests {
       });
 
       expect(result.getStatus).toBe(expectedStatus);
-
-      console.log(`GraphQL: ${result.getBody}`);
-      console.log(`GraphQL: ${result.getStatus}`);
-      console.log(`GraphQL: ${result.getGraphQLErrors()}`);
       return result;
     });
   }
