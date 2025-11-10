@@ -150,17 +150,6 @@ pages:
     - echo "Содержимое allure.env:"
     - cat ${CI_PROJECT_DIR}/allure.env
 
-#trigger_notify:
-#  stage: notify
-#  needs:
-#    - job: pages
-#      artifacts: true
-#  script:
-#    - echo "ALLURE_JOB_ID=${ALLURE_JOB_ID}"
-#    - echo "FILE_RESULT=${FILE_RESULT}"
-#    - curl -X POST -F "token=$DOWNSTREAM_TRIGGER_TOKEN" -F "ref=main" -F "variables[ENV_TYPE]=$ENV" -F "variables[SUITE]=$SUITE" -F "variables[SUITE_API]=$SUITE_API" -F "variables[FILE_RESULT]=$FILE_RESULT" -F "variables[ALLURE_JOB_ID]=$ALLURE_JOB_ID" -F "variables[TMS_TEST_RUN_ID]=$TMS_TEST_RUN_ID" -F "variables[PARENT_CI_PIPELINE_SOURCE]=$CI_PIPELINE_SOURCE" "https://gitlab.sdp.21-school.ru/api/v4/projects/446/trigger/pipeline"
-#  extends: .common_rules
-
 trigger_notify:
   stage: notify
   needs:
@@ -175,8 +164,9 @@ trigger_notify:
     ENV_TYPE: "$ENV"
     SUITE_API: "$SUITE_API"
     FILE_RESULT: "$FILE_RESULT"
+    NOTIFICATION_TYPE: "E2E_TESTS"
     ALLURE_JOB_ID: "$ALLURE_JOB_ID"
     TMS_TEST_RUN_ID: "$TMS_TEST_RUN_ID"
-    PARENT_CI_PIPELINE_SOURCE: "$CI_PIPELINE_SOURCE"
+    PARENT_CI_PIPELINE_SOURCE: "$PARENT_CI_PIPELINE_SOURCE"
   extends: .common_rules
 
