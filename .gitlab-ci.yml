@@ -8,6 +8,7 @@ stages:
   - lint
   - test
   - deploy
+  - notify
 
 # Глобальные переменные
 variables:
@@ -139,3 +140,14 @@ pages:
     - cd ${CI_PROJECT_DIR}/result
     - allure generate allure-results -o result
     - cp -r ./result ${CI_PROJECT_DIR}/public
+
+trigger_notify:
+  stage: notify
+  needs:
+    - job: pages
+      artifacts: true
+  trigger:
+    project: s21_qa/s21-notifier
+    branch: main
+    strategy: depend
+  extends: .common_rules
