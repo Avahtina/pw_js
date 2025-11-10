@@ -136,13 +136,16 @@ pages:
     reports:
       dotenv: allure.env
   script:
-    - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
     - cd ${CI_PROJECT_DIR}/result
     - allure generate allure-results -o result
     - cp -r ./result ${CI_PROJECT_DIR}/public
 
     - FILE_B64=$(base64 -w0 ${CI_PROJECT_DIR}/public/export/influxDbData.txt)
+    - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
+    - echo $ALLURE_JOB_ID
+
     - echo "FILE_RESULT=$FILE_B64" >> allure.env
+    - echo $FILE_RESULT
 
 trigger_notify:
   stage: notify
@@ -151,13 +154,14 @@ trigger_notify:
       artifacts: true
   script:
     - curl -X POST \
-      -F token=glptt-1002767378a0d416136228d3ba4c8d51b6d791dc \
-      -F ref=main \
+      -F "token=glptt-1002767378a0d416136228d3ba4c8d51b6d791dc" \
+      -F "ref=main" \
       -F "variables[ENV_TYPE]=$ENV" \
       -F "variables[SUITE]=$SUITE" \
       -F "variables[SUITE_API]=$SUITE_API" \
       -F "variables[FILE_RESULT]=$FILE_RESULT" \
       -F "variables[ALLURE_JOB_ID]=$ALLURE_JOB_ID" \
       -F "variables[TMS_TEST_RUN_ID]=$TMS_TEST_RUN_ID" \
-      https://gitlab.sdp.21-school.ru/api/v4/projects/446/trigger/pipeline
+      -F "variables[PARENT_CI_PIPELINE_SOURCE]=$CI_PIPELINE_SOURCE" \
+      "https://gitlab.sdp.21-school.ru/api/v4/projects/446/trigger/pipeline"
   extends: .common_rules
