@@ -141,13 +141,23 @@ pages:
     - allure generate allure-results -o result
     - cp -r ./result ${CI_PROJECT_DIR}/public
 
+    - FILE_B64=$(base64 -w0 ${CI_PROJECT_DIR}/public/export/influxDbData.txt)
+    - echo "FILE_RESULT=$FILE_B64" >> allure.env
+
 trigger_notify:
   stage: notify
   needs:
     - job: pages
       artifacts: true
-  trigger:
-    project: s21_qa/s21-notifier
-    branch: main
-    strategy: depend
+  script:
+    - curl -X POST \
+      -F token=glptt-1002767378a0d416136228d3ba4c8d51b6d791dc \
+      -F ref=main \
+      -F "variables[ENV]=$ENV" \
+      -F "variables[SUITE]=$SUITE" \
+      -F "variables[SUITE_API]=$SUITE_API" \
+      -F "variables[FILE_RESULT]=$FILE_RESULT" \
+      -F "variables[ALLURE_JOB_ID]=$ALLURE_JOB_ID" \
+      -F "variables[TMS_TEST_RUN_ID]=$TMS_TEST_RUN_ID" \
+      https://gitlab.sdp.21-school.ru/api/v4/projects/446/trigger/pipeline
   extends: .common_rules
