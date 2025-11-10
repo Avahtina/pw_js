@@ -124,7 +124,6 @@ pages:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
   stage: deploy
   allow_failure: true
-  extends: .common_rules
   pages: true
   needs:
     - job: test
@@ -149,7 +148,9 @@ pages:
     # Проверяем содержимое allure.env
     - echo "Содержимое allure.env:"
     - cat ${CI_PROJECT_DIR}/allure.env
+  extends: .common_rules
 
+# Джоба для триггера отправки уведомления в канал #QA-E2E-Reports
 trigger_notify:
   stage: notify
   needs:
