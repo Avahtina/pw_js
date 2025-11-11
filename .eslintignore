@@ -1,4 +1,7 @@
 # Common
+node_modules/
+playwright-report/
+test-results/
 tests/test-attachments/*
 *.json
 
