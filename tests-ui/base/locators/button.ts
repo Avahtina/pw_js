@@ -1,5 +1,5 @@
-import { Locator, test } from '@playwright/test';
-import { BaseElement } from './base-element';
+import {Locator, test} from '@playwright/test';
+import {BaseElement} from './base-element';
 
 export class Button extends BaseElement {
   constructor(locator: Locator, name: string) {
@@ -16,7 +16,7 @@ export class Button extends BaseElement {
       async () => {
         await this.locator.click();
       },
-      { box: true },
+      {box: true},
     );
   }
 
@@ -30,7 +30,7 @@ export class Button extends BaseElement {
       async () => {
         await this.locator.dblclick();
       },
-      { box: true },
+      {box: true},
     );
   }
 
@@ -39,9 +39,9 @@ export class Button extends BaseElement {
       `Нажать на кнопку [${this.name}] принудительно`,
       async () => {
         // eslint-disable-next-line playwright/no-force-option
-        await this.locator.click({ force: true });
+        await this.locator.click({force: true});
       },
-      { box: true },
+      {box: true},
     );
   }
 }

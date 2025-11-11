@@ -1,6 +1,6 @@
-import { test } from '@playwright/test';
+import {test} from '@playwright/test';
 
-import { BaseElement } from './base-element';
+import {BaseElement} from './base-element';
 
 export class MoreActions extends BaseElement {
   async chooseOption(option: string): Promise<void> {

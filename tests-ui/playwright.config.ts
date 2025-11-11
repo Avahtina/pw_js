@@ -1,4 +1,4 @@
-import type { PlaywrightTestConfig } from '@playwright/test';
+import type {PlaywrightTestConfig} from '@playwright/test';
 import * as process from 'process';
 import ENV from '../utils/ENV';
 
@@ -19,13 +19,13 @@ const argsConfig = {
 function generateLocalTestConfig(): PlaywrightTestConfig {
   return {
     use: {
-      viewport: { width: 1600, height: 900 },
+      viewport: {width: 1600, height: 900},
       channel: 'chromium',
       userAgent: 'SH21-QA-ENGINEER',
       headless: true,
       ignoreHTTPSErrors: true,
       locale: 'ru',
-      launchOptions: { args: argsConfig.local },
+      launchOptions: {args: argsConfig.local},
       baseURL: testURL,
       screenshot: 'only-on-failure',
       trace: 'retain-on-failure',
@@ -38,16 +38,16 @@ function generateLocalTestConfig(): PlaywrightTestConfig {
 function generateCITestConfig(): PlaywrightTestConfig {
   return {
     use: {
-      viewport: { width: 1920, height: 1080 },
+      viewport: {width: 1920, height: 1080},
       channel: 'chromium',
       userAgent: 'SH21-QA-ENGINEER',
       headless: true,
       ignoreHTTPSErrors: true,
       locale: 'ru',
-      launchOptions: { args: argsConfig.local },
+      launchOptions: {args: argsConfig.local},
       baseURL: testURL,
       screenshot: 'only-on-failure',
-      trace: { mode: 'on-first-retry', snapshots: true, screenshots: false, sources: true, attachments: true },
+      trace: {mode: 'on-first-retry', snapshots: true, screenshots: false, sources: true, attachments: true},
       actionTimeout: 8_000,
     },
     retries: 1,
@@ -84,7 +84,7 @@ const config: PlaywrightTestConfig = {
   ],
   reporter: process.env.CI
     ? [
-        ['junit', { outputFile: '../result/results-ui.xml' }],
+        ['junit', {outputFile: '../result/results-ui.xml'}],
         [
           'allure-playwright',
           {
@@ -99,11 +99,11 @@ const config: PlaywrightTestConfig = {
         ],
         ['list'],
       ]
-    : [['html', { open: 'never' }], ['list']],
+    : [['html', {open: 'never'}], ['list']],
   testDir: '.',
   forbidOnly: !!process.env.CI,
   maxFailures: 200,
-  expect: { timeout: 20_000 },
+  expect: {timeout: 20_000},
   timeout: 60_000,
   globalSetup: 'global-setup.ts',
 };

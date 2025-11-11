@@ -1,4 +1,4 @@
-import { GraphQLError, GraphQLServerResponse, ResponseData } from './base-requests';
+import {GraphQLError, GraphQLServerResponse, ResponseData} from './base-requests';
 
 export class BaseActionsApi<T> {
   response: ResponseData<T>;
@@ -19,7 +19,7 @@ export class BaseActionsApi<T> {
     return this.response.headers;
   }
 
-  get getCookies(): { [p: string]: string } {
+  get getCookies(): {[p: string]: string} {
     return this.response.cookies;
   }
 

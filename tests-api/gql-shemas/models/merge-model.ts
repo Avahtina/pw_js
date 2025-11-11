@@ -4,5 +4,5 @@
  * - Поля, которые есть в partial, остаются.
  */
 export function mergeWithDefaults<T>(partial: Partial<T> | undefined, defaults: T): T {
-  return { ...defaults, ...(partial ?? {}) };
+  return {...defaults, ...(partial ?? {})};
 }

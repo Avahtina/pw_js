@@ -1,6 +1,6 @@
-import { Locator } from '@playwright/test';
-import { Block, Button } from 'base/locators';
-import { ProjectsInitPage } from './projects.init.page';
+import {Locator} from '@playwright/test';
+import {Block, Button} from 'base/locators';
+import {ProjectsInitPage} from './projects.init.page';
 
 export class ProjectsRecommendedPage extends ProjectsInitPage {
   get buttonAvaliableForSub(): Button {

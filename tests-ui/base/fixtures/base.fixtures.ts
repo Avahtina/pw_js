@@ -1,5 +1,5 @@
-import { test as base, TestInfo } from '@playwright/test';
-import { TestItHelper } from '../../../utils/helpers/testit.helper';
+import {test as base, TestInfo} from '@playwright/test';
+import {TestItHelper} from '../../../utils/helpers/testit.helper';
 
 interface BaseFixtures {
   testIt: null;
@@ -19,8 +19,8 @@ export const test = base.extend<BaseFixtures>({
 
       await use(null);
     },
-    { auto: true },
+    {auto: true},
   ],
 });
 
-export { expect } from '../../../utils/extensions/expect';
+export {expect} from '../../../utils/extensions/expect';

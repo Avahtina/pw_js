@@ -1,10 +1,10 @@
-import { test, expect } from '../fixtures/auth.fixtures';
+import {test, expect} from '../fixtures/auth.fixtures';
 
-import { USERS } from '../../../utils/data';
-import { OtpHelper } from '../../../utils/helpers';
+import {USERS} from '../../../utils/data';
+import {OtpHelper} from '../../../utils/helpers';
 
 test.describe('Авторизация', () => {
-  test('#ID-88047 Войти под студентом', async ({ authPage }) => {
+  test('#ID-88047 Войти под студентом', async ({authPage}) => {
     await authPage.openAuth();
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
 
@@ -15,7 +15,7 @@ test.describe('Авторизация', () => {
     await expect(authPage.page).toHaveURL(authPage.baseURL);
   });
 
-  test('#ID-88052 Войти под ребенком', async ({ authPage }) => {
+  test('#ID-88052 Войти под ребенком', async ({authPage}) => {
     await authPage.openAuth();
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
 
@@ -26,7 +26,7 @@ test.describe('Авторизация', () => {
     await expect(authPage.page).toHaveURL(`${authPage.baseURL}/start/`);
   });
 
-  test('#ID-88053 Войти под сотрудником', async ({ authPage }) => {
+  test('#ID-88053 Войти под сотрудником', async ({authPage}) => {
     await authPage.openAuth();
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
 
@@ -43,7 +43,7 @@ test.describe('Авторизация', () => {
     await expect(authPage.page).toHaveURL(`${authPage.baseURL}/admin/`);
   });
 
-  test('#ID-88055 Восстановить пароль пользователю', async ({ authPage }) => {
+  test('#ID-88055 Восстановить пароль пользователю', async ({authPage}) => {
     await authPage.openAuth();
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
 
@@ -62,7 +62,7 @@ test.describe('Авторизация', () => {
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
   });
 
-  test('#ID-XXXX API', async ({ authPage, apiHelper }) => {
+  test('#ID-XXXX API', async ({authPage, apiHelper}) => {
     await authPage.openAuth();
     await authPage.usernameField.fill(USERS.admin.username);
     await authPage.passwordField.fill(USERS.admin.password);

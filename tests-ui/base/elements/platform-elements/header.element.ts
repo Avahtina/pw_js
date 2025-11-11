@@ -1,7 +1,7 @@
-import { Locator, Page } from '@playwright/test';
+import {Locator, Page} from '@playwright/test';
 
-import { BasePage } from '../page-objects/base-page';
-import { Block } from '../../locators';
+import {BasePage} from '../page-objects/base-page';
+import {Block} from '../../locators';
 
 export class HeaderElement extends BasePage {
   protected header: Locator;

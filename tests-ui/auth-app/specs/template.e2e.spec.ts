@@ -1,16 +1,16 @@
 import * as gqlModels from '../../../tests-api/gql-shemas/models';
-import { test, expect } from '../fixtures/auth.fixtures';
-import { USERS } from '../../../utils/data';
+import {test, expect} from '../fixtures/auth.fixtures';
+import {USERS} from '../../../utils/data';
 import * as gqlTypes from '../../../tests-api/gql-shemas/generated/graphql-types';
-import { OtpHelper } from '../../../utils/helpers';
+import {OtpHelper} from '../../../utils/helpers';
 
 test.describe('Сценарии для отладки', () => {
-  test.beforeEach(async ({ authPage }) => {
+  test.beforeEach(async ({authPage}) => {
     await authPage.openAuth();
     await expect(authPage.usernameField.getLocator).toBeVisible();
   });
 
-  test('проверка отображения', async ({ authPage }) => {
+  test('проверка отображения', async ({authPage}) => {
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
     await authPage.usernameField.fill(USERS.admin.username);
     await authPage.passwordField.fill(USERS.admin.password);
@@ -18,7 +18,7 @@ test.describe('Сценарии для отладки', () => {
   });
 
   // eslint-disable-next-line playwright/expect-expect
-  test('Должен сохранить мета-информацию курса', async ({ authPage, apiHelper }) => {
+  test('Должен сохранить мета-информацию курса', async ({authPage, apiHelper}) => {
     await authPage.usernameField.fill(USERS.admin.username);
     await authPage.passwordField.fill(USERS.admin.password);
     await authPage.loginButton.click();

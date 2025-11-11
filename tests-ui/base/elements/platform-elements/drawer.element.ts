@@ -1,5 +1,5 @@
-import { Locator, Page } from '@playwright/test';
-import { BasePage } from '../page-objects/base-page';
+import {Locator, Page} from '@playwright/test';
+import {BasePage} from '../page-objects/base-page';
 
 export class DrawerElement extends BasePage {
   protected drawer: Locator;

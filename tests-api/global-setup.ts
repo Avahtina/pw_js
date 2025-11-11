@@ -11,7 +11,7 @@ function globalSetup(): void {
     process.exit(1);
   }
 
-  dotenv.config({ path: envFilePath, override: true });
+  dotenv.config({path: envFilePath, override: true});
 }
 
 export default globalSetup;

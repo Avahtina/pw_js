@@ -1,6 +1,6 @@
-import { Page } from '@playwright/test';
-import { BasePage } from '../page-objects/base-page';
-import { Block, Button } from '../../locators';
+import {Page} from '@playwright/test';
+import {BasePage} from '../page-objects/base-page';
+import {Block, Button} from '../../locators';
 
 export class BaseElement extends BasePage {
   constructor(page: Page) {

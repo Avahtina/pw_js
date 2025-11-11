@@ -1,6 +1,6 @@
-import { APIRequestContext, Browser, BrowserContext, Page } from '@playwright/test';
-import { BasePage } from '../../../base/elements/page-objects/base-page';
-import { createNewAPIContext } from '../../../../utils/context/default.context';
+import {APIRequestContext, Browser, BrowserContext, Page} from '@playwright/test';
+import {BasePage} from '../../../base/elements/page-objects/base-page';
+import {createNewAPIContext} from '../../../../utils/context/default.context';
 
 export class StudentInit extends BasePage {
   context: BrowserContext;

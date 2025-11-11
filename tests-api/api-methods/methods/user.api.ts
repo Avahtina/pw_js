@@ -1,7 +1,7 @@
 import * as GraphqlTypes from '../../gql-shemas/generated/graphql-types';
 
-import { BaseActionsApi } from '../base-actions.api';
-import { GraphQLApi } from './graphql.api';
+import {BaseActionsApi} from '../base-actions.api';
+import {GraphQLApi} from './graphql.api';
 
 export class UserApi extends GraphQLApi {
   /**

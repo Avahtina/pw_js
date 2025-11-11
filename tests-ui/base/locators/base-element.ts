@@ -1,4 +1,4 @@
-import { Locator, test } from '@playwright/test';
+import {Locator, test} from '@playwright/test';
 
 export class BaseElement {
   protected readonly locator: Locator;
@@ -36,7 +36,7 @@ export class BaseElement {
       async () => {
         await this.locator.hover();
       },
-      { box: true },
+      {box: true},
     );
   }
 

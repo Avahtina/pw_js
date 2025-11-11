@@ -1,5 +1,5 @@
-import { APIRequestContext } from '@playwright/test';
-import { createNewAPIContext } from '../../utils/context/default.context';
+import {APIRequestContext} from '@playwright/test';
+import {createNewAPIContext} from '../../utils/context/default.context';
 
 export class ApiInit {
   requestContext: APIRequestContext;
