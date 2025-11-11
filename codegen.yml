@@ -23,8 +23,8 @@ generates:
       enumsAsTypes: false
       scalars:
         UUID: string
-        DateTime: Date
-        Date: Date
+        DateTime: string
+        Date: string
         Int: number
         Float: number
         Boolean: boolean
