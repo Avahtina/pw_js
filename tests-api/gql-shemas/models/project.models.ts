@@ -1,12 +1,12 @@
 import * as graphqlTypes from '../generated/graphql-types';
-import {CommonHelper, GeneratorHelper} from '../../../utils/helpers';
-import {mergeWithDefaults} from './merge-model';
+import { CommonHelper, GeneratorHelper } from '../../../utils/helpers';
+import { mergeWithDefaults } from './merge-model';
 
 // --- Course ---
 export class SaveCourseMetaRequestModel implements graphqlTypes.ISaveCourseMetaMutationVariables {
   courseMeta: graphqlTypes.ICourseMetaInput;
 
-  constructor(request: {courseMeta?: Partial<graphqlTypes.ICourseMetaInput>} = {}) {
+  constructor(request: { courseMeta?: Partial<graphqlTypes.ICourseMetaInput> } = {}) {
     const defaults: graphqlTypes.ICourseMetaInput = {
       name: CommonHelper.getUnique(GeneratorHelper.words(2)),
       description: GeneratorHelper.paragraph(1),

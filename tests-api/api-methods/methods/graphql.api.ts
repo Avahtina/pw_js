@@ -1,11 +1,11 @@
-import {DocumentNode} from 'graphql';
-import {APIRequestContext, BrowserContext, request, test} from '@playwright/test';
+import { DocumentNode } from 'graphql';
+import { APIRequestContext, BrowserContext, request, test } from '@playwright/test';
 
-import {BaseRequests} from '../base-requests';
-import {BaseActionsApi} from '../base-actions.api';
-import {expect} from '../../../utils/extensions/expect';
-import {getSdk} from '../../gql-shemas/generated/graphql-types';
-import {createGraphQLRequester} from '../adapter/graphql.adapter';
+import { BaseRequests } from '../base-requests';
+import { BaseActionsApi } from '../base-actions.api';
+import { expect } from '../../../utils/extensions/expect';
+import { getSdk } from '../../gql-shemas/generated/graphql-types';
+import { createGraphQLRequester } from '../adapter/graphql.adapter';
 
 /**
  * GraphQL API helper через Playwright APIRequestContext
@@ -34,7 +34,7 @@ export class GraphQLApi extends BaseRequests {
       Accept: '*/*',
     };
 
-    const mergedHeaders = {...baseHeaders, ...extraHeaders};
+    const mergedHeaders = { ...baseHeaders, ...extraHeaders };
     const newApiContext = await request.newContext({
       baseURL: this.baseURL,
       extraHTTPHeaders: mergedHeaders,

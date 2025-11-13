@@ -1,4 +1,4 @@
-import type {PlaywrightTestConfig} from '@playwright/test';
+import type { PlaywrightTestConfig } from '@playwright/test';
 import * as process from 'process';
 
 process.env.API_TESTS = 'true';
@@ -23,13 +23,13 @@ const config: PlaywrightTestConfig = {
   ],
   reporter: process.env.CI
     ? [
-        ['junit', {outputFile: '../result/results-api.xml'}],
-        ['allure-playwright', {outputFolder: 'result/allure-results'}],
+        ['junit', { outputFile: '../result/results-api.xml' }],
+        ['allure-playwright', { outputFolder: 'result/allure-results' }],
         ['testit-adapter-playwright'],
         ['list'],
-        ['html', {open: 'never'}],
+        ['html', { open: 'never' }],
       ]
-    : [['html', {open: 'never'}], ['list']],
+    : [['html', { open: 'never' }], ['list']],
   timeout: 90_000,
   retries: 0,
   forbidOnly: !!process.env.CI,

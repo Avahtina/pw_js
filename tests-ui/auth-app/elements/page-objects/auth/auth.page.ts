@@ -1,8 +1,8 @@
-import {BrowserContext, Page} from '@playwright/test';
-import {Block, Button, Input} from 'base/locators';
+import { BrowserContext, Page } from '@playwright/test';
+import { Block, Button, Input } from 'base/locators';
 
-import {BasePage} from 'base/elements/page-objects/base-page';
-import {BaseElement} from 'base/elements/platform-elements';
+import { BasePage } from 'base/elements/page-objects/base-page';
+import { BaseElement } from 'base/elements/platform-elements';
 
 export class AuthPage extends BasePage {
   baseURL: string;

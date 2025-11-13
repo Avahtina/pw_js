@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions,playwright/no-conditional-in-test */
-import {expect, Locator, test} from '@playwright/test';
-import {BaseElement} from './base-element';
+import { expect, Locator, test } from '@playwright/test';
+import { BaseElement } from './base-element';
 
 export class Switch extends BaseElement {
   constructor(locator: Locator, name: string) {
@@ -30,7 +30,7 @@ export class Switch extends BaseElement {
         await Promise.all([page.waitForTimeout(300), page.waitForResponse('**/api/**')]);
         state ? expect(await this.getState()).toEqual(state) : false;
       },
-      {box: true},
+      { box: true },
     );
   }
 }

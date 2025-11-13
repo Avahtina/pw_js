@@ -1,5 +1,5 @@
-import {Locator, test} from '@playwright/test';
-import {BaseElement} from './base-element';
+import { Locator, test } from '@playwright/test';
+import { BaseElement } from './base-element';
 
 export class Table extends BaseElement {
   constructor(locator: Locator, name: string) {
@@ -14,7 +14,7 @@ export class Table extends BaseElement {
         getCells = await this.locator.allInnerTexts();
         getCells = getCells.map((x) => x.replace(/\n/g, '').replace('⋮', ''));
       },
-      {box: true},
+      { box: true },
     );
     // @ts-ignore
     return getCells;

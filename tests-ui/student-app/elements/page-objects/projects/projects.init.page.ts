@@ -1,8 +1,8 @@
-import {Locator, Page} from '@playwright/test';
-import {Button} from 'base/locators';
+import { Locator, Page } from '@playwright/test';
+import { Button } from 'base/locators';
 
-import {BasePage} from '../../../../base/elements/page-objects/base-page';
-import {BaseElement} from 'base/elements/platform-elements/base.element';
+import { BasePage } from '../../../../base/elements/page-objects/base-page';
+import { BaseElement } from 'base/elements/platform-elements/base.element';
 
 export class ProjectsInitPage extends BasePage {
   baseURL: string;
@@ -15,19 +15,19 @@ export class ProjectsInitPage extends BasePage {
   }
 
   get tubRecommended(): Button {
-    return new Button(this.page.locator('[role="tab"]', {hasText: 'Recommended'}), 'вкладка Recommended');
+    return new Button(this.page.locator('[role="tab"]', { hasText: 'Recommended' }), 'вкладка Recommended');
   }
 
   get tubInvitations(): Button {
-    return new Button(this.page.locator('[role="tab"]', {hasText: 'Current'}), 'вкладка Invitations');
+    return new Button(this.page.locator('[role="tab"]', { hasText: 'Current' }), 'вкладка Invitations');
   }
 
   get tubFinished(): Button {
-    return new Button(this.page.locator('[role="tab"]', {hasText: 'Finished'}), 'вкладка Finished');
+    return new Button(this.page.locator('[role="tab"]', { hasText: 'Finished' }), 'вкладка Finished');
   }
 
   get tubCodeReview(): Button {
-    return new Button(this.page.locator('[role="tab"]', {hasText: 'Code Review'}), 'вкладка CodeReview');
+    return new Button(this.page.locator('[role="tab"]', { hasText: 'Code Review' }), 'вкладка CodeReview');
   }
 
   getProjectCardByTitle(title: string): Locator {

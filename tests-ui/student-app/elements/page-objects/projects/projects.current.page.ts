@@ -1,5 +1,5 @@
-import {Block} from 'base/locators';
-import {ProjectsInitPage} from './projects.init.page';
+import { Block } from 'base/locators';
+import { ProjectsInitPage } from './projects.init.page';
 
 export class ProjectsCurrentPage extends ProjectsInitPage {
   getStatusProject(titleProject: string): Block {

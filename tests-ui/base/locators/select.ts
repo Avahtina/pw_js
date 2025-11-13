@@ -1,5 +1,5 @@
-import {Locator, test} from '@playwright/test';
-import {BaseElement} from './base-element';
+import { Locator, test } from '@playwright/test';
+import { BaseElement } from './base-element';
 
 export class Select extends BaseElement {
   constructor(locator: Locator, name: string) {

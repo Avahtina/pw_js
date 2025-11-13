@@ -1,19 +1,19 @@
-import {APIRequestContext, APIResponse} from '@playwright/test';
-import {BaseActionsApi} from './base-actions.api';
+import { APIRequestContext, APIResponse } from '@playwright/test';
+import { BaseActionsApi } from './base-actions.api';
 
-const DEFAULT_HEADERS = {'Content-Type': 'application/json'};
+const DEFAULT_HEADERS = { 'Content-Type': 'application/json' };
 
 export interface ResponseData<T> {
   status: number;
   // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
   body?: T | unknown;
   headers: Record<string, string>;
-  cookies: {[key: string]: string};
+  cookies: { [key: string]: string };
 }
 
 export interface GraphQLError {
   message: string;
-  locations?: {line: number; column: number}[];
+  locations?: { line: number; column: number }[];
   path?: string[];
   extensions?: {
     code?: string;
@@ -170,11 +170,11 @@ export abstract class BaseRequests {
     headers: Record<string, string> = DEFAULT_HEADERS,
     operationName?: string,
   ): Promise<BaseActionsApi<T>> {
-    const payload = {query, variables, operationName};
+    const payload = { query, variables, operationName };
 
     try {
-      const response = await this.context.post(this.baseURL, {headers, data: payload});
-      const responseBody = await this.tryParseResponseBody<{data: T}>(response);
+      const response = await this.context.post(this.baseURL, { headers, data: payload });
+      const responseBody = await this.tryParseResponseBody<{ data: T }>(response);
 
       return new BaseActionsApi<T>({
         status: response.status(),
@@ -240,8 +240,8 @@ export abstract class BaseRequests {
   }
 
   // eslint-disable-next-line
-  parseCookies(setCookieHeaders: string | string[]): {[key: string]: string} {
-    const cookies: {[key: string]: string} = {};
+  parseCookies(setCookieHeaders: string | string[]): { [key: string]: string } {
+    const cookies: { [key: string]: string } = {};
     const cookieArray = Array.isArray(setCookieHeaders) ? setCookieHeaders : [setCookieHeaders];
     cookieArray.forEach((cookieStr) => {
       const [cookiePair] = cookieStr.split(';');

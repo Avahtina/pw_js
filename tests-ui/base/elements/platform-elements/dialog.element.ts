@@ -1,6 +1,6 @@
-import {Locator, Page} from '@playwright/test';
-import {BasePage} from '../page-objects/base-page';
-import {Block, Button} from '../../locators';
+import { Locator, Page } from '@playwright/test';
+import { BasePage } from '../page-objects/base-page';
+import { Block, Button } from '../../locators';
 
 export class DialogElement extends BasePage {
   protected modal: Locator;

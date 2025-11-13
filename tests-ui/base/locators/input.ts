@@ -1,5 +1,5 @@
-import {expect, Locator, test} from '@playwright/test';
-import {BaseElement} from './base-element';
+import { expect, Locator, test } from '@playwright/test';
+import { BaseElement } from './base-element';
 
 export class Input extends BaseElement {
   constructor(locator: Locator, name: string) {
@@ -12,7 +12,7 @@ export class Input extends BaseElement {
       async () => {
         await this.locator.fill(text);
       },
-      {box: true},
+      { box: true },
     );
   }
 
@@ -22,7 +22,7 @@ export class Input extends BaseElement {
       async () => {
         await this.locator.pressSequentially(text);
       },
-      {box: true},
+      { box: true },
     );
   }
 
@@ -39,7 +39,7 @@ export class Input extends BaseElement {
         await this.locator.page().keyboard.press('Home');
         await this.locator.pressSequentially(text);
       },
-      {box: true},
+      { box: true },
     );
   }
 
@@ -52,7 +52,7 @@ export class Input extends BaseElement {
         await this.locator.page().keyboard.press('Meta+A');
         await this.locator.pressSequentially(text);
       },
-      {box: true},
+      { box: true },
     );
   }
 
@@ -63,7 +63,7 @@ export class Input extends BaseElement {
       async () => {
         await this.locator.setInputFiles(pathToFile);
       },
-      {box: true},
+      { box: true },
     );
   }
 
@@ -75,7 +75,7 @@ export class Input extends BaseElement {
         await this.locator.click();
         await this.locator.page().keyboard.press('Enter');
       },
-      {box: true},
+      { box: true },
     );
   }
 
@@ -97,7 +97,7 @@ export class Input extends BaseElement {
         }
         expect(await this.getValue()).toEqual(text);
       },
-      {box: true},
+      { box: true },
     );
   }
 }

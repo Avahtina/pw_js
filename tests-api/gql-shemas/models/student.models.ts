@@ -1,5 +1,5 @@
 import * as graphqlTypes from '../generated/graphql-types';
-import {GeneratorHelper} from '../../../utils/helpers';
+import { GeneratorHelper } from '../../../utils/helpers';
 
 export class StudyModuleMetaModel {
   avatarUrl?: string;
@@ -25,7 +25,7 @@ export class StudyModuleMetaModel {
   title!: string;
   typicalLessonDistribution?: string;
 
-  constructor(input: Partial<graphqlTypes.IStudyModuleMetaInput> & {landingTemplateId: string; subjectId: string; stageId: number}) {
+  constructor(input: Partial<graphqlTypes.IStudyModuleMetaInput> & { landingTemplateId: string; subjectId: string; stageId: number }) {
     this.avatarUrl = input.avatarUrl ?? GeneratorHelper.url();
     this.bookCoverUrl = input.bookCoverUrl ?? GeneratorHelper.url();
     this.coverUrl = input.coverUrl ?? GeneratorHelper.url();

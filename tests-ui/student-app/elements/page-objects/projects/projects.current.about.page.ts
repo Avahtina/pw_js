@@ -1,5 +1,5 @@
-import {Block, Button, MoreActions} from 'base/locators';
-import {ProjectsInitPage} from './projects.init.page';
+import { Block, Button, MoreActions } from 'base/locators';
+import { ProjectsInitPage } from './projects.init.page';
 
 export class ProjectsCurrentAboutPage extends ProjectsInitPage {
   get projectAction(): MoreActions {
@@ -19,10 +19,10 @@ export class ProjectsCurrentAboutPage extends ProjectsInitPage {
   }
 
   get giveUpButton(): Button {
-    return new Button(this.projectAction.getLocator.locator('button', {hasText: 'Give up'}), 'Кнопка сдаться');
+    return new Button(this.projectAction.getLocator.locator('button', { hasText: 'Give up' }), 'Кнопка сдаться');
   }
 
   projectActionButton(textButton: string): Button {
-    return new Button(this.projectAction.getLocator.locator('button', {hasText: textButton}), `Кнопка "${textButton}" на карточке виджета`);
+    return new Button(this.projectAction.getLocator.locator('button', { hasText: textButton }), `Кнопка "${textButton}" на карточке виджета`);
   }
 }
