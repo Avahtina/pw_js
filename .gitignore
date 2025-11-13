@@ -1,5 +1,5 @@
-/tests-ui/teleport.local-storage.json
-/utils/data/dictionaries.json
+### Common ###
+/utils/envs
 /utils/attachments
 /node_modules
 /playwright-report
@@ -10,7 +10,6 @@
 /.vscode
 /$CI_PROJECT_DIR
 /.eslintcache
-/tests-api/gql-shemas/shemas
 
 # Created by https://www.toptal.com/developers/gitignore/api/macos
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos
@@ -51,3 +50,14 @@ Temporary Items
 # End of https://www.toptal.com/developers/gitignore/api/macos
 
 !/.embeddings
+
+### GraphQL ###
+*.graphqls
+
+
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions

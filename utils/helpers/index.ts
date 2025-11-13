@@ -1,4 +1,4 @@
-export * from './all-api.helper';
+export * from './api.helper';
 export * from './data.helper';
 export * from './common.helper';
 export * from './generator.helper';

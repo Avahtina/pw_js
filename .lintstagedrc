@@ -1,0 +1,9 @@
+{
+  "*.{md,html,css}": [
+    "prettier --write"
+  ],
+  "*.{ts,tsx}": [
+    "eslint --max-warnings=0 --fix",
+    "prettier --ignore-path ./.prettierignore --write"
+  ]
+}

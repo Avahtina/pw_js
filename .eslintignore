@@ -1,7 +1,11 @@
+# Common
+node_modules/
+playwright-report/
+test-results/
 tests/test-attachments/*
 *.json
-graphql.d.ts
-tests-api/gql-shemas/generated/graphql-types.ts
-tests-api/api-methods/graphql-client-adapter.ts
-tests-api/gql-shemas/shemas
-tests-api/gql-shemas/graphql/mutation
+
+# GraphQL
+*.graphql
+*.graphqls
+graphql-types.ts

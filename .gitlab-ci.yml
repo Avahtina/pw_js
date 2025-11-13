@@ -8,6 +8,7 @@ stages:
   - lint
   - test
   - deploy
+  - notify
 
 # Глобальные переменные
 variables:
@@ -15,7 +16,7 @@ variables:
     value: 'SH21 E2E'
     description: 'Название Testrun в TestIt (итоговое название включает ENV)'
   SUITE:
-    value: '--project=S21'
+    value: '--project=AuthApp'
     description: 'Сьют для запуска авто-тестов E2E'
   SUITE_API:
     value: ''
@@ -123,7 +124,7 @@ pages:
   image: harbor.sdp.21-school.ru/qa/allure-cli:latest
   stage: deploy
   allow_failure: true
-  extends: .common_rules
+  pages: true
   needs:
     - job: test
       artifacts: true
@@ -134,8 +135,39 @@ pages:
     reports:
       dotenv: allure.env
   script:
-    - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> allure.env
-    - mkdir -p public
+    # Генерация Allure-отчёта
     - cd ${CI_PROJECT_DIR}/result
-    - allure generate allure-results -o result
-    - cp -r result ${CI_PROJECT_DIR}/public
+    - allure generate allure-results -o result || echo "Allure отчёт не сгенерирован"
+    - cp -r ./result ${CI_PROJECT_DIR}/public
+
+    # Формируем содержимое allure.env
+    - FILE_B64=$(base64 -w0 ${CI_PROJECT_DIR}/public/export/influxDbData.txt);
+    - echo "FILE_RESULT=${FILE_B64}" >> ${CI_PROJECT_DIR}/allure.env;
+    - echo "ALLURE_JOB_ID=${CI_JOB_ID}" >> ${CI_PROJECT_DIR}/allure.env
+
+    # Проверяем содержимое allure.env
+    - echo "Содержимое allure.env:"
+    - cat ${CI_PROJECT_DIR}/allure.env
+  extends: .common_rules
+
+# Джоба для триггера отправки уведомления в канал #QA-E2E-Reports
+trigger_notify:
+  stage: notify
+  needs:
+    - job: pages
+      artifacts: true
+  trigger:
+    project: s21_qa/s21-notifier
+    branch: main
+    strategy: depend
+  variables:
+    SUITE: "$SUITE"
+    ENV_TYPE: "$ENV"
+    SUITE_API: "$SUITE_API"
+    FILE_RESULT: "$FILE_RESULT"
+    ALLURE_JOB_ID: "$ALLURE_JOB_ID"
+    NOTIFICATION_TYPE: "E2E_REPORT"
+    PARENT_CI_PIPELINE_URL: "$CI_PIPELINE_URL"
+    PARENT_CI_PIPELINE_SOURCE: "$CI_PIPELINE_SOURCE"
+  extends: .common_rules
+

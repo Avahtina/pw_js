@@ -85,7 +85,7 @@ export class Input extends BaseElement {
       async () => {
         const responsePromise = this.locator.page().waitForResponse('**/api/**');
         await this.locator.fill(text);
-        await this.locator.evaluate(el => el.blur());
+        await this.locator.evaluate((el) => el.blur());
         const [response] = await Promise.all([
           responsePromise.catch(() => null),
           /* eslint-disable playwright/no-wait-for-timeout */

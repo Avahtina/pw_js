@@ -1,1 +1,1 @@
-export * from './date/date-format.enum';
+export * from './date.enum';

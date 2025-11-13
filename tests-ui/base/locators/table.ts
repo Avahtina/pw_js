@@ -12,7 +12,7 @@ export class Table extends BaseElement {
       `Получить значение ячеек у [${this.name}]`,
       async () => {
         getCells = await this.locator.allInnerTexts();
-        getCells = getCells.map(x => x.replace(/\n/g, '').replace('⋮', ''));
+        getCells = getCells.map((x) => x.replace(/\n/g, '').replace('⋮', ''));
       },
       { box: true },
     );

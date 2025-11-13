@@ -1,4 +1,10 @@
+# Common
 node_modules/
 playwright-report/
 test-results/
 *.json
+
+# GraphQL
+*.graphql
+*.graphqls
+graphql-types.ts

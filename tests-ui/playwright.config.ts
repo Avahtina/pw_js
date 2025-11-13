@@ -2,7 +2,7 @@ import type { PlaywrightTestConfig } from '@playwright/test';
 import * as process from 'process';
 import ENV from '../utils/ENV';
 
-const testURL = ENV.ADMIN_APP_URL;
+const testURL = ENV.PLATFORM_URL;
 
 const argsConfig = {
   local: [
@@ -60,8 +60,8 @@ const config: PlaywrightTestConfig = {
   ...testConfig,
   projects: [
     {
-      name: 'S21',
-      testDir: 's21/specs',
+      name: 'AuthApp',
+      testDir: 'auth-app/specs',
     },
     {
       name: 'firefox',
