@@ -12,11 +12,7 @@ const config = {
     Float: 'number',
     Boolean: 'boolean',
   },
-  preImport: `
-    // Type fixes for tuples
-    type StringTuple = [string, string];
-    type StringArray = string[];
-  `,
+  preImport: ``,
   introspection: {
     endpoint: './graphql/shemas/schema.gql',
     headers: {},

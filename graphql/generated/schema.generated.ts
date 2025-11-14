@@ -2,7 +2,6 @@
  * GQty AUTO-GENERATED CODE: PLEASE DO NOT MODIFY MANUALLY
  */
 
-// Type fixes for tuples
 type StringTuple = [string, string];
 type StringArray = string[];
 
@@ -38,13 +37,13 @@ export interface ASAPWidgetDetailsInput {
   fullText?: InputMaybe<Scalars['String']['input']>;
   fullTitle?: InputMaybe<Scalars['String']['input']>;
   pinned: Scalars['Boolean']['input'];
-  schoolIds: Array<Scalars['UUID']['input']>;
+  schoolIds: Scalars['UUID']['input'][];
   showFinishDate: Scalars['Boolean']['input'];
   smallImageId?: InputMaybe<Scalars['Int']['input']>;
   smallTitle: Scalars['String']['input'];
   smallUrl?: InputMaybe<Scalars['String']['input']>;
-  stageIds: Array<Scalars['Int']['input']>;
-  stageSubjectGroupIds: Array<Scalars['Int']['input']>;
+  stageIds: Scalars['Int']['input'][];
+  stageSubjectGroupIds: Scalars['Int']['input'][];
   startDate: Scalars['DateTime']['input'];
 }
 
@@ -113,7 +112,7 @@ export interface AcceleratorNotificationInput {
   body: Scalars['String']['input'];
   footer?: InputMaybe<Scalars['String']['input']>;
   header?: InputMaybe<Scalars['String']['input']>;
-  receiversIds: Array<Scalars['String']['input']>;
+  receiversIds: Scalars['String']['input'][];
   receiversType: AcceleratorNotificationReceiverGroupType;
   subject: Scalars['String']['input'];
 }
@@ -122,7 +121,7 @@ export interface AcceleratorNotificationItemInput {
   allOfOrgUnit: Scalars['Boolean']['input'];
   messageBody: Scalars['String']['input'];
   projectFlowId?: InputMaybe<Scalars['UUID']['input']>;
-  projects: Array<Scalars['UUID']['input']>;
+  projects: Scalars['UUID']['input'][];
   subject: Scalars['String']['input'];
 }
 
@@ -141,7 +140,7 @@ export enum AcceleratorNotificationStatus {
 }
 
 export interface AcceleratorProfileInput {
-  accVocabularyEducationOrganization?: InputMaybe<Array<InputMaybe<UserPositionOrganizationInput>>>;
+  accVocabularyEducationOrganization?: InputMaybe<InputMaybe<UserPositionOrganizationInput>[]>;
   active?: InputMaybe<Scalars['Boolean']['input']>;
   avatarUrl?: InputMaybe<Scalars['String']['input']>;
   birthdayDate?: InputMaybe<Scalars['DateTime']['input']>;
@@ -151,10 +150,10 @@ export interface AcceleratorProfileInput {
   favoriteArtists?: InputMaybe<Scalars['String']['input']>;
   favoriteBooks?: InputMaybe<Scalars['String']['input']>;
   favoriteFilms?: InputMaybe<Scalars['String']['input']>;
-  favoriteSportKinds: Array<Scalars['String']['input']>;
-  favoriteSubjects: Array<Scalars['Int']['input']>;
-  favoriteTaskFormats: Array<Scalars['String']['input']>;
-  favoriteWorkForms: Array<Scalars['String']['input']>;
+  favoriteSportKinds: Scalars['String']['input'][];
+  favoriteSubjects: Scalars['Int']['input'][];
+  favoriteTaskFormats: Scalars['String']['input'][];
+  favoriteWorkForms: Scalars['String']['input'][];
   firstName?: InputMaybe<Scalars['String']['input']>;
   gender?: InputMaybe<Gender>;
   id: Scalars['UUID']['input'];
@@ -168,7 +167,7 @@ export interface AcceleratorProfileInput {
   userAbout?: InputMaybe<Scalars['String']['input']>;
   userClassName?: InputMaybe<Scalars['String']['input']>;
   userNameSchoolAcceleratorAccess?: InputMaybe<Scalars['String']['input']>;
-  userPositionOrganizations: Array<UserPositionOrganizationInput>;
+  userPositionOrganizations: UserPositionOrganizationInput[];
   visibilityLevel?: InputMaybe<ProfileVisibilityLevel>;
   wantToBecome?: InputMaybe<Scalars['String']['input']>;
 }
@@ -205,9 +204,9 @@ export interface ActivityEventByStudentInputModel {
   location: Scalars['String']['input'];
   maxStudentCount: Scalars['Int']['input'];
   name: Scalars['String']['input'];
-  organizers?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
+  organizers?: InputMaybe<InputMaybe<Scalars['UUID']['input']>[]>;
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
-  stages: Array<InputMaybe<Scalars['ID']['input']>>;
+  stages: InputMaybe<Scalars['ID']['input']>[];
   startRegisterDate?: InputMaybe<Scalars['DateTime']['input']>;
   stopRegisterDate?: InputMaybe<Scalars['DateTime']['input']>;
 }
@@ -215,7 +214,7 @@ export interface ActivityEventByStudentInputModel {
 export interface ActivityEventInput {
   activityType: ActivityTypeInput;
   beginDate: Scalars['DateTime']['input'];
-  coalitions: Array<InputMaybe<Scalars['ID']['input']>>;
+  coalitions: InputMaybe<Scalars['ID']['input']>[];
   comment?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   endDate: Scalars['DateTime']['input'];
@@ -227,14 +226,14 @@ export interface ActivityEventInput {
   isVisible: Scalars['Boolean']['input'];
   isWaitListActive?: InputMaybe<Scalars['Boolean']['input']>;
   keySpeakers?: InputMaybe<Scalars['String']['input']>;
-  levels: Array<InputMaybe<Scalars['ID']['input']>>;
+  levels: InputMaybe<Scalars['ID']['input']>[];
   location: Scalars['String']['input'];
   maxStudentCount: Scalars['Int']['input'];
   name: Scalars['String']['input'];
-  organizers?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
+  organizers?: InputMaybe<InputMaybe<Scalars['UUID']['input']>[]>;
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
-  stageSubjectGroups: Array<InputMaybe<Scalars['ID']['input']>>;
-  stages: Array<InputMaybe<Scalars['ID']['input']>>;
+  stageSubjectGroups: InputMaybe<Scalars['ID']['input']>[];
+  stages: InputMaybe<Scalars['ID']['input']>[];
   startRegisterDate?: InputMaybe<Scalars['DateTime']['input']>;
   stopRegisterDate?: InputMaybe<Scalars['DateTime']['input']>;
 }
@@ -259,25 +258,25 @@ export interface AddLessonInput {
 export interface AdditionalAttributesInput {
   codeReviewCost?: InputMaybe<Scalars['Int']['input']>;
   codeReviewDuration?: InputMaybe<Scalars['Int']['input']>;
-  codeReviewSkillPercentage?: InputMaybe<Array<SoftSkillPercentageInput>>;
+  codeReviewSkillPercentage?: InputMaybe<SoftSkillPercentageInput[]>;
   cookiesCount: Scalars['Int']['input'];
   enableCiCd?: InputMaybe<GitlabCiCdType>;
   enableStepBack?: InputMaybe<Scalars['Boolean']['input']>;
   firstMistakeAuto?: InputMaybe<Scalars['Boolean']['input']>;
   firstMistakeP2p?: InputMaybe<Scalars['Boolean']['input']>;
-  groupSoftSkillPercentage: Array<SoftSkillPercentageInput>;
+  groupSoftSkillPercentage: SoftSkillPercentageInput[];
   maxCodeReviewCount?: InputMaybe<Scalars['Int']['input']>;
   p2pFormula: P2pFormulasType;
   percentageOfBonusAuto?: InputMaybe<Scalars['Int']['input']>;
   percentageOfBonusP2p?: InputMaybe<Scalars['Int']['input']>;
   percentageOfCompletion: Scalars['Int']['input'];
-  percentageOfCompletionMentorCheck?: InputMaybe<Array<MentorCheckInput>>;
+  percentageOfCompletionMentorCheck?: InputMaybe<MentorCheckInput[]>;
   periodOfVerification: Scalars['Int']['input'];
   pointTask: Scalars['Int']['input'];
   /** @deprecated Will be deleted. Use maxCodeReviewCount */
   requiredCodeReviewCount?: InputMaybe<Scalars['Int']['input']>;
   reviewUserCount: Scalars['Int']['input'];
-  softSkillPercentage: Array<SoftSkillPercentageInput>;
+  softSkillPercentage: SoftSkillPercentageInput[];
   staffCheck?: InputMaybe<Scalars['Boolean']['input']>;
   taskId: Scalars['ID']['input'];
 }
@@ -414,7 +413,7 @@ export enum AnswerStatusEnum {
 
 export interface AnswerToWidgetInput {
   answerBody?: InputMaybe<AnswerBodyInput>;
-  files?: InputMaybe<Array<FileInput>>;
+  files?: InputMaybe<FileInput[]>;
   variantId?: InputMaybe<Scalars['String']['input']>;
   widgetGroupType: WidgetGroupTypeEnum;
   widgetId: Scalars['UUID']['input'];
@@ -644,7 +643,7 @@ export enum AttestationPeriodResponseCode {
 
 export interface AttestationPeriodSetInputModel {
   academicYearId: Scalars['ID']['input'];
-  attestationPeriods: Array<AttestationPeriodInputModel>;
+  attestationPeriods: AttestationPeriodInputModel[];
   id?: InputMaybe<Scalars['ID']['input']>;
   name: Scalars['String']['input'];
   shortName?: InputMaybe<Scalars['String']['input']>;
@@ -711,7 +710,7 @@ export interface AwardBountyInput {
   crpValue?: InputMaybe<Scalars['Int']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   experienceValue: Scalars['Int']['input'];
-  softSkillPowers: Array<AwardBountySoftSkillPowerInput>;
+  softSkillPowers: AwardBountySoftSkillPowerInput[];
 }
 
 export interface AwardBountySoftSkillPowerInput {
@@ -720,7 +719,7 @@ export interface AwardBountySoftSkillPowerInput {
 }
 
 export interface AwardInputModel {
-  assignmentIds: Array<Scalars['ID']['input']>;
+  assignmentIds: Scalars['ID']['input'][];
   awardConditionId: Scalars['Int']['input'];
   awardId?: InputMaybe<Scalars['Int']['input']>;
   equipment?: InputMaybe<EquipmentInputModel>;
@@ -743,9 +742,9 @@ export interface BTCStudentsInfoInputModel {
 }
 
 export interface BadgeAwardInput {
-  assignmentIds: Array<Scalars['Int']['input']>;
+  assignmentIds: Scalars['Int']['input'][];
   avatarUrl: Scalars['String']['input'];
-  awardBounties?: InputMaybe<Array<AwardBountyInput>>;
+  awardBounties?: InputMaybe<AwardBountyInput[]>;
   awardConditionId: Scalars['Int']['input'];
   badgeKindId: Scalars['Int']['input'];
   /** @deprecated Use awardBounties. Will be deleted in r/24.0.0 */
@@ -776,7 +775,7 @@ export interface BannerContentInput {
   presetImageId?: InputMaybe<Scalars['String']['input']>;
   roles?: InputMaybe<BannerContentRolesEnum>;
   startDate?: InputMaybe<Scalars['Date']['input']>;
-  stories?: InputMaybe<Array<InputMaybe<BannerContentStoryInput>>>;
+  stories?: InputMaybe<InputMaybe<BannerContentStoryInput>[]>;
   subHeading?: InputMaybe<Scalars['String']['input']>;
 }
 
@@ -806,7 +805,7 @@ export interface BannerSectionInput {
   id?: InputMaybe<Scalars['ID']['input']>;
   schoolId?: InputMaybe<Scalars['ID']['input']>;
   sectionCode: Scalars['String']['input'];
-  sectionContent: Array<BannerContentInput>;
+  sectionContent: BannerContentInput[];
   stageId?: InputMaybe<Scalars['ID']['input']>;
 }
 
@@ -859,9 +858,9 @@ export enum BookingStatusEnum {
 }
 
 export interface BtcAccessTagFilterInputModel {
-  btcAccessTagTypes: Array<BtcAccessTagsTypeModel>;
+  btcAccessTagTypes: BtcAccessTagsTypeModel[];
   paging: PagingInput;
-  sortingFields?: InputMaybe<Array<InputMaybe<SortingField>>>;
+  sortingFields?: InputMaybe<InputMaybe<SortingField>[]>;
   textSearch: Scalars['String']['input'];
 }
 
@@ -890,18 +889,18 @@ export enum BtcAccessTagsTypeModel {
 
 export interface BtcCourseFilterInputModel {
   accessLimit?: InputMaybe<Scalars['Boolean']['input']>;
-  accessTagIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  authorUserIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  catalogItemIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  accessTagIds?: InputMaybe<Scalars['ID']['input'][]>;
+  authorUserIds?: InputMaybe<Scalars['UUID']['input'][]>;
+  catalogItemIds?: InputMaybe<Scalars['String']['input'][]>;
   certificateAvailable?: InputMaybe<Scalars['Boolean']['input']>;
-  courseIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  courseIds?: InputMaybe<Scalars['ID']['input'][]>;
   courseInfo?: InputMaybe<Scalars['String']['input']>;
   courseName?: InputMaybe<Scalars['String']['input']>;
-  goalIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  statuses?: InputMaybe<Array<BtcStudyStatus>>;
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  tags?: InputMaybe<Array<Scalars['String']['input']>>;
-  taskIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  goalIds?: InputMaybe<Scalars['ID']['input'][]>;
+  statuses?: InputMaybe<BtcStudyStatus[]>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
+  tags?: InputMaybe<Scalars['String']['input'][]>;
+  taskIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface BtcCourseGoalInputModel {
@@ -912,7 +911,7 @@ export interface BtcCourseGoalInputModel {
   isMandatory: Scalars['Boolean']['input'];
   laboriousness: Scalars['Int']['input'];
   orderNumber: Scalars['Int']['input'];
-  tasks?: InputMaybe<Array<BtcCourseGoalTaskInputModel>>;
+  tasks?: InputMaybe<BtcCourseGoalTaskInputModel[]>;
 }
 
 export interface BtcCourseGoalTaskInputModel {
@@ -932,7 +931,7 @@ export interface BtcCourseInputModel {
   accessLimit: Scalars['Boolean']['input'];
   accessLimitDate?: InputMaybe<Scalars['Date']['input']>;
   accessLimitDuration?: InputMaybe<Scalars['Int']['input']>;
-  accessTags?: InputMaybe<Array<BtcAccessTagInputModel>>;
+  accessTags?: InputMaybe<BtcAccessTagInputModel[]>;
   authorUserId: Scalars['UUID']['input'];
   catalogItemId?: InputMaybe<Scalars['String']['input']>;
   courseId?: InputMaybe<Scalars['ID']['input']>;
@@ -941,11 +940,11 @@ export interface BtcCourseInputModel {
   courseSkin?: InputMaybe<Scalars['String']['input']>;
   creatorUserId: Scalars['UUID']['input'];
   deadline: BtcStudyDeadlineInputModel;
-  goals?: InputMaybe<Array<BtcCourseGoalInputModel>>;
+  goals?: InputMaybe<BtcCourseGoalInputModel[]>;
   lastModifierUserId?: InputMaybe<Scalars['UUID']['input']>;
   progressCompleted?: InputMaybe<Scalars['Int']['input']>;
   status: BtcStudyStatus;
-  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  tags?: InputMaybe<Scalars['String']['input'][]>;
 }
 
 export enum BtcDeadlineType {
@@ -956,35 +955,35 @@ export enum BtcDeadlineType {
 
 export interface BtcExternalTeacherInputModel {
   paging?: InputMaybe<PagingInput>;
-  sortingFields?: InputMaybe<Array<InputMaybe<SortingField>>>;
+  sortingFields?: InputMaybe<InputMaybe<SortingField>[]>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
 export interface BtcStudentCourseFilterInputModel {
-  courseIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  courseIds?: InputMaybe<Scalars['ID']['input'][]>;
   isCompleted?: InputMaybe<Scalars['Boolean']['input']>;
   isManualCompleted?: InputMaybe<Scalars['Boolean']['input']>;
-  studentCourseIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  studentIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  studentTaskIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  trajectoryIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  studentCourseIds?: InputMaybe<Scalars['ID']['input'][]>;
+  studentIds?: InputMaybe<Scalars['UUID']['input'][]>;
+  studentTaskIds?: InputMaybe<Scalars['ID']['input'][]>;
+  trajectoryIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface BtcStudentTrajectoryFilterInputModel {
-  courseIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  courseIds?: InputMaybe<Scalars['ID']['input'][]>;
   isCompleted?: InputMaybe<Scalars['Boolean']['input']>;
   isManualCompleted?: InputMaybe<Scalars['Boolean']['input']>;
-  studentIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  studentTaskIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  studentTrajectoryIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  trajectoryIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  studentIds?: InputMaybe<Scalars['UUID']['input'][]>;
+  studentTaskIds?: InputMaybe<Scalars['ID']['input'][]>;
+  studentTrajectoryIds?: InputMaybe<Scalars['ID']['input'][]>;
+  trajectoryIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface BtcStudyAssignmentInputModel {
   assignmentMode: BtcStudyAssignmentMode;
   planEndDate?: InputMaybe<Scalars['Date']['input']>;
   planStartDate?: InputMaybe<Scalars['Date']['input']>;
-  studentIds: Array<Scalars['UUID']['input']>;
+  studentIds: Scalars['UUID']['input'][];
   studyId: Scalars['ID']['input'];
 }
 
@@ -1023,15 +1022,15 @@ export enum BtcTagsEntityTypeModel {
 
 export interface BtcTeacherDashboardFilterInputModel {
   dateTo?: InputMaybe<Scalars['DateTime']['input']>;
-  goalIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  goalIds?: InputMaybe<Scalars['ID']['input'][]>;
   isAsc?: InputMaybe<Scalars['Boolean']['input']>;
   /** @deprecated Использовать reviewersUserId */
   isIReviewer?: InputMaybe<Scalars['Boolean']['input']>;
   paging: PagingInput;
-  reviewersUserId?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  reviewersUserId?: InputMaybe<Scalars['UUID']['input'][]>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
   taskCheckType: TaskCheckEnum;
-  taskIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  taskIds?: InputMaybe<Scalars['ID']['input'][]>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
@@ -1042,12 +1041,12 @@ export interface BtcTrajectoryCourseInputModel {
 }
 
 export interface BtcTrajectoryFilterInputModel {
-  accessTagIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  catalogItemIds?: InputMaybe<Array<Scalars['String']['input']>>;
-  courseIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  stageGroupIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  tags?: InputMaybe<Array<Scalars['String']['input']>>;
-  trajectoryIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  accessTagIds?: InputMaybe<Scalars['ID']['input'][]>;
+  catalogItemIds?: InputMaybe<Scalars['String']['input'][]>;
+  courseIds?: InputMaybe<Scalars['ID']['input'][]>;
+  stageGroupIds?: InputMaybe<Scalars['ID']['input'][]>;
+  tags?: InputMaybe<Scalars['String']['input'][]>;
+  trajectoryIds?: InputMaybe<Scalars['ID']['input'][]>;
   trajectoryInfo?: InputMaybe<Scalars['String']['input']>;
   trajectoryName?: InputMaybe<Scalars['String']['input']>;
 }
@@ -1056,17 +1055,17 @@ export interface BtcTrajectoryInputModel {
   accessLimit: Scalars['Boolean']['input'];
   accessLimitDate?: InputMaybe<Scalars['Date']['input']>;
   accessLimitDuration?: InputMaybe<Scalars['Int']['input']>;
-  accessTags?: InputMaybe<Array<BtcAccessTagInputModel>>;
+  accessTags?: InputMaybe<BtcAccessTagInputModel[]>;
   authorUserId: Scalars['UUID']['input'];
   catalogItemId?: InputMaybe<Scalars['String']['input']>;
-  courses?: InputMaybe<Array<BtcTrajectoryCourseInputModel>>;
+  courses?: InputMaybe<BtcTrajectoryCourseInputModel[]>;
   creatorUserId?: InputMaybe<Scalars['UUID']['input']>;
   deadline: BtcStudyDeadlineInputModel;
   lastModifierUserId?: InputMaybe<Scalars['UUID']['input']>;
   progressCompleted?: InputMaybe<Scalars['Int']['input']>;
   stageGroupId?: InputMaybe<Scalars['ID']['input']>;
   status: BtcStudyStatus;
-  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  tags?: InputMaybe<Scalars['String']['input'][]>;
   trajectoryId?: InputMaybe<Scalars['ID']['input']>;
   trajectoryInfo?: InputMaybe<Scalars['String']['input']>;
   trajectoryName: Scalars['String']['input'];
@@ -1091,7 +1090,7 @@ export interface BusinessAdminInput {
   login?: InputMaybe<Scalars['String']['input']>;
   middleName?: InputMaybe<Scalars['String']['input']>;
   mobilePhone?: InputMaybe<Scalars['String']['input']>;
-  schoolIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  schoolIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface BusinessAdminRoleInput {
@@ -1119,7 +1118,7 @@ export interface CalendarEventFilterInput {
   keyPhrase?: InputMaybe<Scalars['String']['input']>;
   organizerGroupId?: InputMaybe<Scalars['UUID']['input']>;
   parentCalendarEventId?: InputMaybe<Scalars['UUID']['input']>;
-  participantGroupIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  participantGroupIds?: InputMaybe<Scalars['UUID']['input'][]>;
   participantUserId?: InputMaybe<Scalars['UUID']['input']>;
   recurrenceEndTs?: InputMaybe<Scalars['DateTime']['input']>;
   recurrenceRule?: InputMaybe<Scalars['String']['input']>;
@@ -1167,9 +1166,9 @@ export interface CalendarTaskInput {
 
 export interface CalendarThematicPlanFilter {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
-  stageSubjectGroupIds: Array<Scalars['ID']['input']>;
-  subjectIds: Array<Scalars['ID']['input']>;
+  stageIds: Scalars['ID']['input'][];
+  stageSubjectGroupIds: Scalars['ID']['input'][];
+  subjectIds: Scalars['ID']['input'][];
 }
 
 export interface CalendarThematicPlanInput {
@@ -1178,12 +1177,12 @@ export interface CalendarThematicPlanInput {
   orgUnitId: Scalars['UUID']['input'];
   plannedHours?: InputMaybe<Scalars['Int']['input']>;
   stageSubjectGroupId: Scalars['ID']['input'];
-  topics?: InputMaybe<Array<InputMaybe<CalendarThematicPlanTopicInput>>>;
+  topics?: InputMaybe<InputMaybe<CalendarThematicPlanTopicInput>[]>;
 }
 
 export interface CalendarThematicPlanTopicInput {
   calendarThematicPlanTopicId: Scalars['ID']['input'];
-  lessons?: InputMaybe<Array<InputMaybe<CalendarThematicPlanTopicLessonInput>>>;
+  lessons?: InputMaybe<InputMaybe<CalendarThematicPlanTopicLessonInput>[]>;
   topicHours: Scalars['Int']['input'];
   topicName: Scalars['String']['input'];
   topicNumber: Scalars['Int']['input'];
@@ -1244,7 +1243,7 @@ export enum ChangeRequestType {
 
 export interface ChangeScopeAndStatusForContentEntitiesRequest {
   contentEntityType: ContentEntityType;
-  entityIds: Array<Scalars['ID']['input']>;
+  entityIds: Scalars['ID']['input'][];
   productionStatus?: InputMaybe<ContentEntityProductionStatus>;
   scope?: InputMaybe<ScopeEnum>;
 }
@@ -1266,7 +1265,7 @@ export interface ChangeStudentModuleLaboriousnessAndDatesRequest {
 }
 
 export interface ChangeStudentTaskStatusInput {
-  criteriaEvaluations: Array<EvaluatedTaskCriterionInput>;
+  criteriaEvaluations: EvaluatedTaskCriterionInput[];
   governmentMarkId?: InputMaybe<Scalars['Int']['input']>;
   studentTaskId: Scalars['ID']['input'];
   studentTaskLessonInputModel?: InputMaybe<StudentTaskLessonInputModel>;
@@ -1274,8 +1273,8 @@ export interface ChangeStudentTaskStatusInput {
 }
 
 export interface ChangeStudentTaskStatusesRequest {
-  changeStudentTaskStatusInputModels: Array<ChangeStudentTaskStatusInput>;
-  sortingFields: Array<SortingField>;
+  changeStudentTaskStatusInputModels: ChangeStudentTaskStatusInput[];
+  sortingFields: SortingField[];
 }
 
 export interface ChangeTaskSetSlotRequest {
@@ -1291,7 +1290,7 @@ export interface ChangeTaskSetSlotsRequest {
   isNeedToCheckAffecting: Scalars['Boolean']['input'];
   isSchool21?: InputMaybe<Scalars['Boolean']['input']>;
   playlistType: PlaylistType;
-  slots: Array<TaskSetSlotInput>;
+  slots: TaskSetSlotInput[];
   taskSetId: Scalars['ID']['input'];
 }
 
@@ -1309,7 +1308,7 @@ export interface CheckAutoAwardsEventInput {
 }
 
 export interface CheckSequenceSettingsInput {
-  checks: Array<CheckWeightInput>;
+  checks: CheckWeightInput[];
   countingFormula: CountingFormulaType;
   taskId: Scalars['ID']['input'];
 }
@@ -1324,7 +1323,7 @@ export interface ChecklistFilledInput {
   comment: Scalars['String']['input'];
   filledChecklistId: Scalars['ID']['input'];
   quickAction?: InputMaybe<QuickAction>;
-  scoreQuestions?: InputMaybe<Array<ScoreQuestionInput>>;
+  scoreQuestions?: InputMaybe<ScoreQuestionInput[]>;
 }
 
 export interface ChecklistForUpdate {
@@ -1334,8 +1333,8 @@ export interface ChecklistForUpdate {
   introduction?: InputMaybe<Scalars['String']['input']>;
   language: Scalars['String']['input'];
   name?: InputMaybe<Scalars['String']['input']>;
-  quickActions?: InputMaybe<Array<QuickAction>>;
-  sectionList?: InputMaybe<Array<ChecklistSectionInput>>;
+  quickActions?: InputMaybe<QuickAction[]>;
+  sectionList?: InputMaybe<ChecklistSectionInput[]>;
   taskId: Scalars['ID']['input'];
 }
 
@@ -1345,8 +1344,8 @@ export interface ChecklistInput {
   introduction?: InputMaybe<Scalars['String']['input']>;
   language: Scalars['String']['input'];
   name?: InputMaybe<Scalars['String']['input']>;
-  quickActions?: InputMaybe<Array<QuickAction>>;
-  sectionList?: InputMaybe<Array<ChecklistSectionInput>>;
+  quickActions?: InputMaybe<QuickAction[]>;
+  sectionList?: InputMaybe<ChecklistSectionInput[]>;
   taskId: Scalars['ID']['input'];
 }
 
@@ -1354,13 +1353,13 @@ export interface ChecklistSectionInput {
   description?: InputMaybe<Scalars['String']['input']>;
   kindQuestionId: Scalars['ID']['input'];
   name: Scalars['String']['input'];
-  questionList?: InputMaybe<Array<InputMaybe<SectionQuestionInput>>>;
+  questionList?: InputMaybe<InputMaybe<SectionQuestionInput>[]>;
 }
 
 export interface ClassPlanFrameInput {
   achieveLevel: Scalars['Float']['input'];
   basePlaylistId?: InputMaybe<Scalars['ID']['input']>;
-  conditions: Array<PlanFrameConditionInput>;
+  conditions: PlanFrameConditionInput[];
   endDate: Scalars['String']['input'];
   isHardEndDate: Scalars['Boolean']['input'];
   laboriousness: Scalars['Int']['input'];
@@ -1387,13 +1386,13 @@ export interface ClassRoomInput {
 
 export interface ClassRoomInputModel {
   capacity: Scalars['Int']['input'];
-  classroomSpecializations?: InputMaybe<Array<ClassroomSpecializationInputModel>>;
+  classroomSpecializations?: InputMaybe<ClassroomSpecializationInputModel[]>;
   floor: Scalars['Int']['input'];
   id?: InputMaybe<Scalars['ID']['input']>;
   isActive: Scalars['Boolean']['input'];
   isHighlySpecialized?: InputMaybe<Scalars['Boolean']['input']>;
   number: Scalars['String']['input'];
-  specialization: Array<Scalars['String']['input']>;
+  specialization: Scalars['String']['input'][];
   teacherId?: InputMaybe<Scalars['ID']['input']>;
 }
 
@@ -1410,11 +1409,11 @@ export interface ClassSubjectInput {
   classSubjectGroupId?: InputMaybe<Scalars['ID']['input']>;
   hoursPerWeek?: InputMaybe<Scalars['String']['input']>;
   name: Scalars['String']['input'];
-  removedStudents?: InputMaybe<Array<Scalars['ID']['input']>>;
+  removedStudents?: InputMaybe<Scalars['ID']['input'][]>;
   requiresEquipment?: InputMaybe<Scalars['Boolean']['input']>;
   singleSubjectGroup?: InputMaybe<Scalars['Boolean']['input']>;
   stageGroupId: Scalars['ID']['input'];
-  students: Array<Scalars['ID']['input']>;
+  students: Scalars['ID']['input'][];
   subjectId: Scalars['ID']['input'];
   teacher?: InputMaybe<Scalars['ID']['input']>;
 }
@@ -1564,7 +1563,7 @@ export interface ComplaintInput {
   moduleId?: InputMaybe<Scalars['ID']['input']>;
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
   screenshot: Scalars['String']['input'];
-  selectedReasons: Array<Scalars['ID']['input']>;
+  selectedReasons: Scalars['ID']['input'][];
   systemVersion?: InputMaybe<Scalars['String']['input']>;
   taskId?: InputMaybe<Scalars['ID']['input']>;
   url: Scalars['String']['input'];
@@ -1601,13 +1600,13 @@ export interface ConfigurationDeleteInput {
 
 export interface ConfigurationFilterInput {
   configurationLevel?: InputMaybe<Scalars['String']['input']>;
-  groupNames?: InputMaybe<Array<Scalars['String']['input']>>;
-  propertyCodes?: InputMaybe<Array<Scalars['String']['input']>>;
-  propertyValues?: InputMaybe<Array<Scalars['String']['input']>>;
-  regionIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  schoolIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  schoolTags?: InputMaybe<Array<Scalars['String']['input']>>;
-  userIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  groupNames?: InputMaybe<Scalars['String']['input'][]>;
+  propertyCodes?: InputMaybe<Scalars['String']['input'][]>;
+  propertyValues?: InputMaybe<Scalars['String']['input'][]>;
+  regionIds?: InputMaybe<Scalars['UUID']['input'][]>;
+  schoolIds?: InputMaybe<Scalars['UUID']['input'][]>;
+  schoolTags?: InputMaybe<Scalars['String']['input'][]>;
+  userIds?: InputMaybe<Scalars['UUID']['input'][]>;
 }
 
 export interface ConfigurationInput {
@@ -1645,7 +1644,7 @@ export interface ContentBodyPageInput {
   pageId?: InputMaybe<Scalars['ID']['input']>;
   pageNumber: Scalars['Int']['input'];
   pageStyle?: InputMaybe<Scalars['String']['input']>;
-  sections: Array<ContentBodySectionInput>;
+  sections: ContentBodySectionInput[];
 }
 
 export interface ContentBodySectionInput {
@@ -1653,8 +1652,8 @@ export interface ContentBodySectionInput {
   sectionOrder?: InputMaybe<Scalars['Int']['input']>;
   sectionStyle?: InputMaybe<Scalars['String']['input']>;
   sectionType: SectionType;
-  sectionWidgets?: InputMaybe<Array<WidgetInput>>;
-  widgets: Array<ContentBodyWidgetInput>;
+  sectionWidgets?: InputMaybe<WidgetInput[]>;
+  widgets: ContentBodyWidgetInput[];
 }
 
 export interface ContentBodyWidgetInput {
@@ -1679,7 +1678,7 @@ export enum ContentEntityProductionStatus {
 
 export interface ContentEntityTagFilterInputModel {
   paging: PagingInput;
-  sortingFields?: InputMaybe<Array<InputMaybe<SortingField>>>;
+  sortingFields?: InputMaybe<InputMaybe<SortingField>[]>;
   textSearch: Scalars['String']['input'];
 }
 
@@ -1701,22 +1700,22 @@ export interface ContentInput {
   contentType: ContentTypeEnum;
   contentViewType?: InputMaybe<ContentViewTypeEnum>;
   externalTaskId?: InputMaybe<Scalars['ID']['input']>;
-  mbSectionList?: InputMaybe<Array<ContentMBSectionInput>>;
+  mbSectionList?: InputMaybe<ContentMBSectionInput[]>;
   motivationView?: InputMaybe<ContentMotivationViewInput>;
-  pages: Array<ContentBodyPageInput>;
+  pages: ContentBodyPageInput[];
   proView?: InputMaybe<ContentProViewInput>;
-  s21PageList?: InputMaybe<Array<ContentS21PageInput>>;
+  s21PageList?: InputMaybe<ContentS21PageInput[]>;
   s21View?: InputMaybe<ContentS21ViewInput>;
-  sectionList?: InputMaybe<Array<ContentSectionInput>>;
+  sectionList?: InputMaybe<ContentSectionInput[]>;
   simpleView?: InputMaybe<ContentSimpleViewInput>;
   /** @deprecated Will be deleted in 26.0.0 */
   taskContent?: InputMaybe<Scalars['String']['input']>;
   taskEvaluation?: InputMaybe<TaskEvaluationInput>;
-  widgetList?: InputMaybe<Array<ContentWidgetInput>>;
+  widgetList?: InputMaybe<ContentWidgetInput[]>;
 }
 
 export interface ContentItemUpdateInput {
-  categoryIds: Array<Scalars['ID']['input']>;
+  categoryIds: Scalars['ID']['input'][];
   contentAuthor?: InputMaybe<Scalars['String']['input']>;
   contentName: Scalars['String']['input'];
   contentPublisher?: InputMaybe<Scalars['String']['input']>;
@@ -1727,19 +1726,19 @@ export interface ContentItemUpdateInput {
   informational?: InputMaybe<Scalars['Boolean']['input']>;
   preparative?: InputMaybe<Scalars['Boolean']['input']>;
   previewUrl?: InputMaybe<Scalars['String']['input']>;
-  regions?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  regions?: InputMaybe<Scalars['UUID']['input'][]>;
   scope?: InputMaybe<ScopeEnum>;
-  stageIds: Array<AdditionalContentStage>;
+  stageIds: AdditionalContentStage[];
   startDate?: InputMaybe<Scalars['DateTime']['input']>;
-  subjectIds: Array<Scalars['ID']['input']>;
+  subjectIds: Scalars['ID']['input'][];
   subtitleLink?: InputMaybe<Scalars['String']['input']>;
-  subtitleLinks?: InputMaybe<Array<SubtitleLinkForLanguageInput>>;
-  tagIdsV2?: InputMaybe<Array<Scalars['ID']['input']>>;
-  tags: Array<Scalars['String']['input']>;
+  subtitleLinks?: InputMaybe<SubtitleLinkForLanguageInput[]>;
+  tagIdsV2?: InputMaybe<Scalars['ID']['input'][]>;
+  tags: Scalars['String']['input'][];
 }
 
 export interface ContentItemUpdateInputV2 {
-  categoryIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  categoryIds?: InputMaybe<Scalars['ID']['input'][]>;
   contentAuthor?: InputMaybe<Scalars['String']['input']>;
   contentName: Scalars['String']['input'];
   contentPublisher?: InputMaybe<Scalars['String']['input']>;
@@ -1751,15 +1750,15 @@ export interface ContentItemUpdateInputV2 {
   informational?: InputMaybe<Scalars['Boolean']['input']>;
   preparative?: InputMaybe<Scalars['Boolean']['input']>;
   previewUrl?: InputMaybe<Scalars['String']['input']>;
-  regions?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  regions?: InputMaybe<Scalars['UUID']['input'][]>;
   scope?: InputMaybe<ScopeEnum>;
-  stageIds: Array<Scalars['ID']['input']>;
+  stageIds: Scalars['ID']['input'][];
   startDate?: InputMaybe<Scalars['DateTime']['input']>;
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
   subtitleLink?: InputMaybe<Scalars['String']['input']>;
-  subtitleLinks?: InputMaybe<Array<SubtitleLinkForLanguageInput>>;
-  tagIdsV2?: InputMaybe<Array<Scalars['ID']['input']>>;
-  tags: Array<Scalars['String']['input']>;
+  subtitleLinks?: InputMaybe<SubtitleLinkForLanguageInput[]>;
+  tagIdsV2?: InputMaybe<Scalars['ID']['input'][]>;
+  tags: Scalars['String']['input'][];
 }
 
 export enum ContentKind {
@@ -1779,7 +1778,7 @@ export interface ContentMBSectionInput {
   blocksCount?: InputMaybe<Scalars['Int']['input']>;
   entityId: Scalars['ID']['input'];
   isLockedHeight: Scalars['Boolean']['input'];
-  items: Array<ContentMBSectionItemInput>;
+  items: ContentMBSectionItemInput[];
   sectionType: Scalars['String']['input'];
 }
 
@@ -1798,7 +1797,7 @@ export enum ContentMigrationEntityType {
 
 export interface ContentMotivationViewInput {
   entityId: Scalars['String']['input'];
-  items?: InputMaybe<Array<ContentMotivationViewItemInput>>;
+  items?: InputMaybe<ContentMotivationViewItemInput[]>;
 }
 
 export interface ContentMotivationViewItemInput {
@@ -1809,7 +1808,7 @@ export interface ContentMotivationViewItemInput {
 
 export interface ContentProViewInput {
   entityId: Scalars['String']['input'];
-  items?: InputMaybe<Array<ContentProViewItemInput>>;
+  items?: InputMaybe<ContentProViewItemInput[]>;
 }
 
 export interface ContentProViewItemInput {
@@ -1825,7 +1824,7 @@ export interface ContentProviderInput {
 
 export interface ContentS21PageInput {
   entityId: Scalars['ID']['input'];
-  items: Array<ContentS21PageItemInput>;
+  items: ContentS21PageItemInput[];
 }
 
 export interface ContentS21PageItemInput {
@@ -1836,7 +1835,7 @@ export interface ContentS21PageItemInput {
 
 export interface ContentS21ViewInput {
   entityId: Scalars['String']['input'];
-  items: Array<ContentS21ViewItemInput>;
+  items: ContentS21ViewItemInput[];
 }
 
 export interface ContentS21ViewItemInput {
@@ -1847,7 +1846,7 @@ export interface ContentS21ViewItemInput {
 
 export interface ContentSectionInput {
   entityId: Scalars['ID']['input'];
-  items: Array<ContentSectionItemInput>;
+  items: ContentSectionItemInput[];
   options?: InputMaybe<ContentSectionOptionsInput>;
 }
 
@@ -1871,7 +1870,7 @@ export interface ContentSectionOptionsInput {
 
 export interface ContentSimpleViewInput {
   entityId: Scalars['String']['input'];
-  items?: InputMaybe<Array<ContentSimpleViewItemInput>>;
+  items?: InputMaybe<ContentSimpleViewItemInput[]>;
 }
 
 export interface ContentSimpleViewItemInput {
@@ -1915,7 +1914,7 @@ export enum ContentViewTypeEnum {
 export interface ContentWidgetInput {
   body?: InputMaybe<WidgetBodyCompositionInput>;
   entityId: Scalars['ID']['input'];
-  items: Array<ContentWidgetItemInput>;
+  items: ContentWidgetItemInput[];
   variationMeta?: InputMaybe<WidgetVariationMetaInput>;
   widgetGroupType: WidgetGroupTypeEnum;
   widgetType: WidgetTypeEnum;
@@ -1941,15 +1940,15 @@ export enum ControlWorkStatus {
 }
 
 export interface CountInfoAutoInput {
-  autotests: Array<AutotestWithWeightInput>;
+  autotests: AutotestWithWeightInput[];
   sectionCategory: Scalars['String']['input'];
 }
 
 export interface CountInfoInput {
   percentageOfBonus: Scalars['Int']['input'];
   points: Scalars['Int']['input'];
-  questionSkills: Array<SkillWithNameInChecklistInput>;
-  taskSkills: Array<SkillWithNameInChecklistInput>;
+  questionSkills: SkillWithNameInChecklistInput[];
+  taskSkills: SkillWithNameInChecklistInput[];
 }
 
 export enum CountingFormulaType {
@@ -1967,7 +1966,7 @@ export interface CourseGoalWeightInput {
 export interface CourseMetaInput {
   attemptCountingFormula?: InputMaybe<AttemptCountingFormulaEnum>;
   attemptsCount?: InputMaybe<Scalars['Int']['input']>;
-  contentTags?: InputMaybe<Array<ContentTagInput>>;
+  contentTags?: InputMaybe<ContentTagInput[]>;
   courseId?: InputMaybe<Scalars['ID']['input']>;
   courseType: CourseType;
   description: Scalars['String']['input'];
@@ -1976,7 +1975,7 @@ export interface CourseMetaInput {
   name: Scalars['String']['input'];
   percentageOfCompletion: Scalars['Int']['input'];
   subjectId: Scalars['ID']['input'];
-  tags: Array<Scalars['String']['input']>;
+  tags: Scalars['String']['input'][];
 }
 
 export enum CoursePublishedStatus {
@@ -2029,7 +2028,7 @@ export enum CriteriaRecommendedValue {
 
 export interface CriteriaSetInput {
   criteriaThreshold: Scalars['Int']['input'];
-  criterias: Array<CriteriaInput>;
+  criterias: CriteriaInput[];
 }
 
 export enum CriteriaValue {
@@ -2099,18 +2098,18 @@ export interface DeadlineInput {
   deadlineTs: Scalars['DateTime']['input'];
   description: Scalars['String']['input'];
   isPersonal: Scalars['Boolean']['input'];
-  stageGroups?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  stageGroups?: InputMaybe<InputMaybe<Scalars['ID']['input']>[]>;
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
 export interface DeadlineS21Input {
   comment?: InputMaybe<Scalars['String']['input']>;
   deadlineParentId?: InputMaybe<Scalars['UUID']['input']>;
-  deadlineToDaysArray: Array<InputMaybe<Scalars['Int']['input']>>;
+  deadlineToDaysArray: InputMaybe<Scalars['Int']['input']>[];
   deadlineTs: Scalars['DateTime']['input'];
   description: Scalars['String']['input'];
   isPersonal: Scalars['Boolean']['input'];
-  stageGroups?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  stageGroups?: InputMaybe<InputMaybe<Scalars['ID']['input']>[]>;
   studentId?: InputMaybe<Scalars['UUID']['input']>;
 }
 
@@ -2141,7 +2140,7 @@ export enum DeclineType {
 export interface DetailTrajectoryBTCInputModel {
   planStartDateFrom?: InputMaybe<Scalars['Date']['input']>;
   planStartDateTo?: InputMaybe<Scalars['Date']['input']>;
-  trajectories?: InputMaybe<Array<Scalars['String']['input']>>;
+  trajectories?: InputMaybe<Scalars['String']['input'][]>;
 }
 
 export enum DifficultyLevelEnum {
@@ -2220,8 +2219,8 @@ export interface EDiaryRequestInput {
 
 export interface EJournalAvailableEJournalsFilterInput {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
-  stageGroupIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  stageSubjectGroupSubjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  stageGroupIds?: InputMaybe<Scalars['ID']['input'][]>;
+  stageSubjectGroupSubjectIds?: InputMaybe<Scalars['ID']['input'][]>;
   userStageGroupFormMaster?: InputMaybe<Scalars['Boolean']['input']>;
 }
 
@@ -2343,7 +2342,7 @@ export enum EntityType {
 }
 
 export interface EquipmentInputModel {
-  abilities?: InputMaybe<Array<AbilityPowerInputModel>>;
+  abilities?: InputMaybe<AbilityPowerInputModel[]>;
   avatarImg: CaptureFileInput;
   dressedImg: CaptureFileInput;
   equipmentLevelId: Scalars['ID']['input'];
@@ -2372,7 +2371,7 @@ export interface EvaluatedTaskCriterionInput {
 
 export interface EvaluationRuleGroupInput {
   logicalOperatorId?: InputMaybe<LogicalLinkTypeEnum>;
-  rulesInGroup: Array<EvaluationRuleInput>;
+  rulesInGroup: EvaluationRuleInput[];
 }
 
 export interface EvaluationRuleInput {
@@ -2391,7 +2390,7 @@ export interface EvaluationRuleValueInput {
   fieldId: Scalars['ID']['input'];
   operator: Scalars['String']['input'];
   subFieldKey?: InputMaybe<Scalars['String']['input']>;
-  value: Array<Scalars['String']['input']>;
+  value: Scalars['String']['input'][];
 }
 
 export interface EventData {
@@ -2437,11 +2436,11 @@ export interface ExamEventsSearchParametersInput {
   beginDate?: InputMaybe<Scalars['DateTime']['input']>;
   endDate?: InputMaybe<Scalars['DateTime']['input']>;
   examType?: InputMaybe<ExamType>;
-  excludedEventIds?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  excludedEventIds?: InputMaybe<InputMaybe<Scalars['ID']['input']>[]>;
   goalId?: InputMaybe<Scalars['ID']['input']>;
   schoolId?: InputMaybe<Scalars['UUID']['input']>;
-  stageSubjectGroupIds?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  stages?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  stageSubjectGroupIds?: InputMaybe<InputMaybe<Scalars['ID']['input']>[]>;
+  stages?: InputMaybe<InputMaybe<Scalars['ID']['input']>[]>;
 }
 
 export interface ExamInput {
@@ -2457,8 +2456,8 @@ export interface ExamInput {
   location: Scalars['String']['input'];
   maxStudentCount?: InputMaybe<Scalars['Int']['input']>;
   name: Scalars['String']['input'];
-  stageSubjectGroups: Array<Scalars['ID']['input']>;
-  stages: Array<Scalars['ID']['input']>;
+  stageSubjectGroups: Scalars['ID']['input'][];
+  stages: Scalars['ID']['input'][];
   startRegisterDate?: InputMaybe<Scalars['DateTime']['input']>;
   stopRegisterDate?: InputMaybe<Scalars['DateTime']['input']>;
 }
@@ -2479,7 +2478,7 @@ export interface ExamModuleLevelTaskGroupInput {
   levelId: Scalars['ID']['input'];
   levelOrder: Scalars['Int']['input'];
   note?: InputMaybe<Scalars['String']['input']>;
-  tasks?: InputMaybe<Array<ExamModuleTaskInput>>;
+  tasks?: InputMaybe<ExamModuleTaskInput[]>;
 }
 
 export interface ExamModuleSettingsInput {
@@ -2502,7 +2501,7 @@ export interface ExamModuleTaskInput {
 
 export interface ExamModuleTasksInput {
   goalId: Scalars['ID']['input'];
-  levelTaskGroups?: InputMaybe<Array<ExamModuleLevelTaskGroupInput>>;
+  levelTaskGroups?: InputMaybe<ExamModuleLevelTaskGroupInput[]>;
 }
 
 export enum ExamType {
@@ -2517,7 +2516,7 @@ export enum ExecuteDenyReason {
 
 export interface ExperienceLevelRangeInput {
   avatarId?: InputMaybe<Scalars['Int']['input']>;
-  awardIds: Array<Scalars['ID']['input']>;
+  awardIds: Scalars['ID']['input'][];
   bgStickerPartId?: InputMaybe<Scalars['Int']['input']>;
   leftBorder: Scalars['Int']['input'];
   rightBorder: Scalars['Int']['input'];
@@ -2559,7 +2558,7 @@ export interface ExternalTaskInput {
 }
 
 export interface ExternalWorkInput {
-  fileInputs: Array<FileInput>;
+  fileInputs: FileInput[];
   markId?: InputMaybe<Scalars['ID']['input']>;
   name: Scalars['String']['input'];
   percentageMark?: InputMaybe<Scalars['Float']['input']>;
@@ -2569,7 +2568,7 @@ export interface ExternalWorkInput {
 }
 
 export interface ExternalWorkV2Input {
-  fileInputs: Array<FileInput>;
+  fileInputs: FileInput[];
   markId?: InputMaybe<Scalars['ID']['input']>;
   name: Scalars['String']['input'];
   percentageMark?: InputMaybe<Scalars['Float']['input']>;
@@ -2612,7 +2611,7 @@ export enum FeedbackFormEnum {
 
 export interface FeedbackInput {
   comment?: InputMaybe<Scalars['String']['input']>;
-  feedbackSubjectsId?: InputMaybe<Array<Scalars['ID']['input']>>;
+  feedbackSubjectsId?: InputMaybe<Scalars['ID']['input'][]>;
   rating: Scalars['Int']['input'];
   taskId: Scalars['ID']['input'];
 }
@@ -2691,7 +2690,7 @@ export interface FilledChecklistInput {
   comment?: InputMaybe<Scalars['String']['input']>;
   filledChecklistId: Scalars['ID']['input'];
   quickAction?: InputMaybe<QuickAction>;
-  scoreQuestions: Array<ScoreQuestionInput>;
+  scoreQuestions: ScoreQuestionInput[];
 }
 
 export enum FilledChecklistStageEnum {
@@ -2706,8 +2705,8 @@ export enum FilledChecklistStatusRecordingEnum {
 }
 
 export interface FillingGapAnswerBodyInput {
-  answers: Array<FillingGapAnswerPairInput>;
-  cards?: InputMaybe<Array<FillingGapAnswerCardInput>>;
+  answers: FillingGapAnswerPairInput[];
+  cards?: InputMaybe<FillingGapAnswerCardInput[]>;
 }
 
 export interface FillingGapAnswerCardInput {
@@ -2740,7 +2739,7 @@ export interface FilterExternalTaskInput {
   offset?: InputMaybe<Scalars['Int']['input']>;
   path?: InputMaybe<Scalars['String']['input']>;
   shortcut?: InputMaybe<Scalars['String']['input']>;
-  sortFields?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sortFields?: InputMaybe<InputMaybe<Scalars['String']['input']>[]>;
   stage?: InputMaybe<Scalars['Int']['input']>;
   subject?: InputMaybe<Scalars['String']['input']>;
   subjectId?: InputMaybe<Scalars['ID']['input']>;
@@ -2816,7 +2815,7 @@ export interface FunctionalRoleSetFroleInput {
 
 export interface FunctionalRoleSetInput {
   description: Scalars['String']['input'];
-  functionalRoleSetFroles: Array<FunctionalRoleSetFroleInput>;
+  functionalRoleSetFroles: FunctionalRoleSetFroleInput[];
   functionalRoleSetId?: InputMaybe<Scalars['ID']['input']>;
   isScopeGlobal?: InputMaybe<Scalars['Boolean']['input']>;
   isScopeProduct?: InputMaybe<Scalars['Boolean']['input']>;
@@ -2858,8 +2857,8 @@ export interface GameCoalitionInputV3 {
 }
 
 export interface GameTournamentInput {
-  awardSettings?: InputMaybe<Array<TournamentAwardSettingInput>>;
-  gameCoalitionIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  awardSettings?: InputMaybe<TournamentAwardSettingInput[]>;
+  gameCoalitionIds?: InputMaybe<Scalars['ID']['input'][]>;
   id?: InputMaybe<Scalars['ID']['input']>;
   name: Scalars['String']['input'];
   stageId: Scalars['ID']['input'];
@@ -3074,7 +3073,7 @@ export enum HomeworkCalculatedStatus {
 export interface HomeworkInput {
   deadlineTs: Scalars['DateTime']['input'];
   homeworkId?: InputMaybe<Scalars['ID']['input']>;
-  homeworkTasks: Array<HomeworkTaskWithGoalElementIdInput>;
+  homeworkTasks: HomeworkTaskWithGoalElementIdInput[];
   note?: InputMaybe<Scalars['String']['input']>;
   stageSubjectGroupId: Scalars['ID']['input'];
 }
@@ -3097,9 +3096,9 @@ export interface IncomingAnswerContextInput {
 }
 
 export interface InnopolisDigitalContentFilter {
-  innopolisCourseTypeIds?: InputMaybe<Array<Scalars['Int']['input']>>;
-  innopolisExternalContentIds?: InputMaybe<Array<Scalars['String']['input']>>;
-  sberclassEntityIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  innopolisCourseTypeIds?: InputMaybe<Scalars['Int']['input'][]>;
+  innopolisExternalContentIds?: InputMaybe<Scalars['String']['input'][]>;
+  sberclassEntityIds?: InputMaybe<Scalars['String']['input'][]>;
   sberclassEntityType?: InputMaybe<Scalars['String']['input']>;
 }
 
@@ -3111,7 +3110,7 @@ export enum InvitationStatusEnum {
 
 export interface InviteCodeFilterInputModel {
   bmUserId?: InputMaybe<Scalars['UUID']['input']>;
-  codeIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  codeIds?: InputMaybe<Scalars['ID']['input'][]>;
   createDateFrom?: InputMaybe<Scalars['DateTime']['input']>;
   createDateTo?: InputMaybe<Scalars['DateTime']['input']>;
   paging?: InputMaybe<PagingInput>;
@@ -3345,7 +3344,7 @@ export interface LearningActivitySetElementInput {
 
 export interface LearningActivitySetInput {
   id: Scalars['ID']['input'];
-  learningActivitySetElements: Array<LearningActivitySetElementInput>;
+  learningActivitySetElements: LearningActivitySetElementInput[];
   name: Scalars['String']['input'];
 }
 
@@ -3361,7 +3360,7 @@ export interface LearningProgramDirectionInput {
   learningProgramId: Scalars['ID']['input'];
   stageId: Scalars['Int']['input'];
   subjectId: Scalars['ID']['input'];
-  userRoles: Array<ROLES>;
+  userRoles: ROLES[];
 }
 
 export enum LearningProgramDirectionStatus {
@@ -3472,7 +3471,7 @@ export interface LessonPlanInput {
   lessonId?: InputMaybe<Scalars['ID']['input']>;
   lessonNote?: InputMaybe<LessonNoteToLessonPlanInput>;
   lessonPlanId?: InputMaybe<Scalars['ID']['input']>;
-  lessonPlanTasks?: InputMaybe<Array<LessonPlanTaskWithGoalElementIdInput>>;
+  lessonPlanTasks?: InputMaybe<LessonPlanTaskWithGoalElementIdInput[]>;
   lessonTimeslotId?: InputMaybe<Scalars['ID']['input']>;
   lessonTopic?: InputMaybe<LessonTopicToLessonPlanInput>;
   onlineLesson?: InputMaybe<OnlineLessonToLessonPlanInput>;
@@ -3499,7 +3498,7 @@ export enum LessonPlanNoteType {
 }
 
 export interface LessonPlanRecommendationInput {
-  lessonRecommendations: Array<LessonRecommendationInput>;
+  lessonRecommendations: LessonRecommendationInput[];
   moduleId: Scalars['ID']['input'];
 }
 
@@ -3524,14 +3523,14 @@ export interface LessonPlanV4Input {
   lessonId?: InputMaybe<Scalars['ID']['input']>;
   lessonPlanId?: InputMaybe<Scalars['ID']['input']>;
   lessonTopic?: InputMaybe<Scalars['String']['input']>;
-  materialsToRemove?: InputMaybe<Array<Scalars['ID']['input']>>;
-  materialsToUpdate?: InputMaybe<Array<LessonPlanMaterialInput>>;
-  notesToRemove?: InputMaybe<Array<Scalars['ID']['input']>>;
-  notesToUpdate?: InputMaybe<Array<LessonPlanNoteInput>>;
+  materialsToRemove?: InputMaybe<Scalars['ID']['input'][]>;
+  materialsToUpdate?: InputMaybe<LessonPlanMaterialInput[]>;
+  notesToRemove?: InputMaybe<Scalars['ID']['input'][]>;
+  notesToUpdate?: InputMaybe<LessonPlanNoteInput[]>;
   stageSubjectGroupId?: InputMaybe<Scalars['ID']['input']>;
   subjectId?: InputMaybe<Scalars['ID']['input']>;
-  tasksToRemove?: InputMaybe<Array<Scalars['ID']['input']>>;
-  tasksToUpdate?: InputMaybe<Array<LessonPlanTaskInput>>;
+  tasksToRemove?: InputMaybe<Scalars['ID']['input'][]>;
+  tasksToUpdate?: InputMaybe<LessonPlanTaskInput[]>;
   videoLessonLink?: InputMaybe<Scalars['String']['input']>;
   videoconferenceType?: InputMaybe<VideoconferenceType>;
 }
@@ -3543,7 +3542,7 @@ export enum LessonProgressStatus {
 
 export interface LessonRecommendationInput {
   lessonOrder: Scalars['Int']['input'];
-  lessonRecommendationTasks: Array<LessonRecommendationTaskInput>;
+  lessonRecommendationTasks: LessonRecommendationTaskInput[];
 }
 
 export interface LessonRecommendationTaskInput {
@@ -3572,7 +3571,7 @@ export enum LessonTransferOperationCode {
 }
 
 export interface LineConnectorAnswerBodyInput {
-  answer: Array<LineConnectorAnswerCardPairInput>;
+  answer: LineConnectorAnswerCardPairInput[];
 }
 
 export interface LineConnectorAnswerCardPairInput {
@@ -3629,7 +3628,7 @@ export interface LocalCourseInput {
   globalCourseId: Scalars['ID']['input'];
   isDeadlineFree?: InputMaybe<Scalars['Boolean']['input']>;
   isPublished?: InputMaybe<Scalars['Boolean']['input']>;
-  localCourseGoals: Array<LocalCourseGoalInput>;
+  localCourseGoals: LocalCourseGoalInput[];
   localCourseId?: InputMaybe<Scalars['ID']['input']>;
   startDate?: InputMaybe<Scalars['DateTime']['input']>;
   startRegisterDate?: InputMaybe<Scalars['DateTime']['input']>;
@@ -3639,9 +3638,9 @@ export interface LocalCourseSearchCriteriaInput {
   assignedEntityType?: InputMaybe<LocalCourseAssignedEntityType>;
   globalCourseName?: InputMaybe<Scalars['String']['input']>;
   paging?: InputMaybe<PagingInput>;
-  sortingFields?: InputMaybe<Array<SortingField>>;
+  sortingFields?: InputMaybe<SortingField[]>;
   stageId?: InputMaybe<Scalars['ID']['input']>;
-  stageSubjectGroupIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  stageSubjectGroupIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export enum LocationEnum {
@@ -3656,8 +3655,8 @@ export enum LogicalLinkTypeEnum {
 }
 
 export interface ManageUserGroupsInput {
-  groups: Array<Scalars['ID']['input']>;
-  users: Array<Scalars['UUID']['input']>;
+  groups: Scalars['ID']['input'][];
+  users: Scalars['UUID']['input'][];
 }
 
 export interface MassiveLocalCourseAssignInput {
@@ -3683,7 +3682,7 @@ export enum MediatekaContentType {
 
 export interface MediatekaContentTypeFilter {
   contentType: AdditionalContentType;
-  subtypeIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  subtypeIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface MediatekaItemSorting {
@@ -3718,46 +3717,46 @@ export interface MediatekaItemsFilter {
   active?: InputMaybe<Scalars['Boolean']['input']>;
   contentFormat?: InputMaybe<AdditionalContentFormat>;
   /** @deprecated Использовать extendedContentTypeFilter */
-  contentTypes?: InputMaybe<Array<AdditionalContentType>>;
-  creatorsIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  contentTypes?: InputMaybe<AdditionalContentType[]>;
+  creatorsIds?: InputMaybe<Scalars['UUID']['input'][]>;
   endDate?: InputMaybe<Scalars['Date']['input']>;
-  excludeSelectionIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  extendedContentTypeFilter?: InputMaybe<Array<MediatekaContentTypeFilter>>;
-  externalContentIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  excludeSelectionIds?: InputMaybe<Scalars['UUID']['input'][]>;
+  extendedContentTypeFilter?: InputMaybe<MediatekaContentTypeFilter[]>;
+  externalContentIds?: InputMaybe<Scalars['String']['input'][]>;
   goodAffairMeta?: InputMaybe<Scalars['String']['input']>;
   isBookmarkedForCurrentUser?: InputMaybe<Scalars['Boolean']['input']>;
   isEducationalMaterial?: InputMaybe<Scalars['Boolean']['input']>;
-  mediatekaContentTypes?: InputMaybe<Array<MediatekaContentType>>;
+  mediatekaContentTypes?: InputMaybe<MediatekaContentType[]>;
   parentCategoryId?: InputMaybe<Scalars['ID']['input']>;
   preparative?: InputMaybe<Scalars['Boolean']['input']>;
-  productionStatuses?: InputMaybe<Array<InputMaybe<ContentEntityProductionStatus>>>;
-  regionIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  productionStatuses?: InputMaybe<InputMaybe<ContentEntityProductionStatus>[]>;
+  regionIds?: InputMaybe<Scalars['UUID']['input'][]>;
   selectionId?: InputMaybe<Scalars['UUID']['input']>;
-  softSkillIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  softSkillIds?: InputMaybe<Scalars['ID']['input'][]>;
   sorting?: InputMaybe<MediatekaItemSorting>;
-  stageIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  stageIds?: InputMaybe<Scalars['ID']['input'][]>;
   /** @deprecated Использовать stageIds */
-  stages?: InputMaybe<Array<AdditionalContentStage>>;
+  stages?: InputMaybe<AdditionalContentStage[]>;
   startDate?: InputMaybe<Scalars['Date']['input']>;
-  statuses?: InputMaybe<Array<MediatekaItemStatus>>;
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  statuses?: InputMaybe<MediatekaItemStatus[]>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
   tagFilterUnion?: InputMaybe<Scalars['Boolean']['input']>;
-  tagIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  taskTypes?: InputMaybe<Array<TaskTypeEnum>>;
+  tagIds?: InputMaybe<Scalars['ID']['input'][]>;
+  taskTypes?: InputMaybe<TaskTypeEnum[]>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
-  visibilityScopes?: InputMaybe<Array<ScopeEnum>>;
+  visibilityScopes?: InputMaybe<ScopeEnum[]>;
 }
 
 export interface MediatekaItemsInnopolisFilter {
   isBookmarkedForCurrentUser?: InputMaybe<Scalars['Boolean']['input']>;
-  itemIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  itemIds?: InputMaybe<Scalars['UUID']['input'][]>;
   plannedModulesOnly?: InputMaybe<Scalars['Boolean']['input']>;
   selectionId?: InputMaybe<Scalars['UUID']['input']>;
   sorting?: InputMaybe<MediatekaItemSorting>;
-  stageIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  stageIds?: InputMaybe<Scalars['ID']['input'][]>;
   stageSubjectGroupId?: InputMaybe<Scalars['ID']['input']>;
-  studentModuleStates?: InputMaybe<Array<StudentModuleState>>;
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  studentModuleStates?: InputMaybe<StudentModuleState[]>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
@@ -3784,15 +3783,15 @@ export enum MediatekaTagType {
 export interface MediatekaTagsFilter {
   searchString?: InputMaybe<Scalars['String']['input']>;
   tenant?: InputMaybe<Scalars['UUID']['input']>;
-  types: Array<MediatekaTagType>;
+  types: MediatekaTagType[];
 }
 
 export interface MediatekaTagsWithLinksFilter {
-  directions: Array<MediatekaTagLinkDirection>;
+  directions: MediatekaTagLinkDirection[];
   linkType: MediatekaTagToTagLinkType;
   /** @deprecated Будет использоваться массив id */
   tagId?: InputMaybe<Scalars['ID']['input']>;
-  tagIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  tagIds?: InputMaybe<Scalars['ID']['input'][]>;
   tenant?: InputMaybe<Scalars['UUID']['input']>;
 }
 
@@ -3837,13 +3836,13 @@ export interface MilestoneReportFilter {
   milestone?: InputMaybe<Scalars['String']['input']>;
   nameSearch?: InputMaybe<Scalars['String']['input']>;
   orgUnitId?: InputMaybe<Scalars['UUID']['input']>;
-  projectFlow?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
+  projectFlow?: InputMaybe<InputMaybe<Scalars['UUID']['input']>[]>;
   projectFlowId?: InputMaybe<Scalars['UUID']['input']>;
-  projectId?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
+  projectId?: InputMaybe<InputMaybe<Scalars['UUID']['input']>[]>;
   readyProject?: InputMaybe<Scalars['Boolean']['input']>;
-  region?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
+  region?: InputMaybe<InputMaybe<Scalars['UUID']['input']>[]>;
   score?: InputMaybe<Scalars['Int']['input']>;
-  terbank?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
+  terbank?: InputMaybe<InputMaybe<Scalars['UUID']['input']>[]>;
 }
 
 export interface MisprintExportFilterInput {
@@ -3870,7 +3869,7 @@ export interface MisprintReportInput {
   correctText: Scalars['String']['input'];
   moduleId?: InputMaybe<Scalars['ID']['input']>;
   pageUrl?: InputMaybe<Scalars['String']['input']>;
-  reasonIds: Array<Scalars['ID']['input']>;
+  reasonIds: Scalars['ID']['input'][];
   screenshotUrl?: InputMaybe<Scalars['String']['input']>;
   selectionLength: Scalars['Int']['input'];
   selectionStart: Scalars['Int']['input'];
@@ -3900,7 +3899,7 @@ export interface ModifiedUserDataInput {
   firstName: Scalars['String']['input'];
   lastName: Scalars['String']['input'];
   middleName?: InputMaybe<Scalars['String']['input']>;
-  userFroleSets: Array<ModifiedUserFroleSetInput>;
+  userFroleSets: ModifiedUserFroleSetInput[];
 }
 
 export interface ModifiedUserFroleSetInput {
@@ -3950,9 +3949,9 @@ export interface ModulesReportFilter {
   endDate?: InputMaybe<Scalars['Date']['input']>;
   noNameRegion: Scalars['Boolean']['input'];
   noNameTerbank: Scalars['Boolean']['input'];
-  regions?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  stageGroupIds: Array<InputMaybe<Scalars['Int']['input']>>;
-  terbanks?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  regions?: InputMaybe<InputMaybe<Scalars['String']['input']>[]>;
+  stageGroupIds: InputMaybe<Scalars['Int']['input']>[];
+  terbanks?: InputMaybe<InputMaybe<Scalars['String']['input']>[]>;
 }
 
 export enum MotivationBlockElementType {
@@ -3972,7 +3971,7 @@ export interface MotivationBlockInput {
   baseIdea?: InputMaybe<Scalars['String']['input']>;
   goalId: Scalars['ID']['input'];
   id?: InputMaybe<Scalars['UUID']['input']>;
-  motivationBlockSections: Array<MotivationBlockSectionInput>;
+  motivationBlockSections: MotivationBlockSectionInput[];
   problematicIssue?: InputMaybe<Scalars['String']['input']>;
 }
 
@@ -3985,7 +3984,7 @@ export interface MotivationBlockSectionElementInput {
 
 export interface MotivationBlockSectionInput {
   blocksCount: Scalars['Int']['input'];
-  elements: Array<MotivationBlockSectionElementInput>;
+  elements: MotivationBlockSectionElementInput[];
   id?: InputMaybe<Scalars['UUID']['input']>;
   motivationBlockId?: InputMaybe<Scalars['UUID']['input']>;
   position: Scalars['Int']['input'];
@@ -4202,7 +4201,7 @@ export interface PagingInput {
 }
 
 export interface ParentRoleInput {
-  children?: InputMaybe<Array<Scalars['ID']['input']>>;
+  children?: InputMaybe<Scalars['ID']['input'][]>;
   id?: InputMaybe<Scalars['ID']['input']>;
   schoolId: Scalars['ID']['input'];
   status?: InputMaybe<RoleStatus>;
@@ -4239,15 +4238,15 @@ export interface PenaltySlotInput {
   duration: Scalars['Int']['input'];
   endTime: Scalars['DateTime']['input'];
   maxStudentsCount: Scalars['Int']['input'];
-  stageIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  stageIds?: InputMaybe<Scalars['ID']['input'][]>;
   startTime: Scalars['DateTime']['input'];
 }
 
 export interface PeriodLessonPlanInput {
-  dates: Array<DatePeriodLessonPlanInput>;
+  dates: DatePeriodLessonPlanInput[];
   isVideoLesson: Scalars['Boolean']['input'];
   periodLessonPlanId?: InputMaybe<Scalars['ID']['input']>;
-  stageSubjectGroupIds: Array<Scalars['ID']['input']>;
+  stageSubjectGroupIds: Scalars['ID']['input'][];
   timeZone: Scalars['String']['input'];
 }
 
@@ -4295,7 +4294,7 @@ export enum PersonalPerformanceEnum {
 export interface PersonalPlanFrameInput {
   achieveLevel: Scalars['Float']['input'];
   basePlaylistId?: InputMaybe<Scalars['ID']['input']>;
-  conditions: Array<PlanFrameConditionInput>;
+  conditions: PlanFrameConditionInput[];
   endDate: Scalars['String']['input'];
   isHardEndDate: Scalars['Boolean']['input'];
   laboriousness: Scalars['Int']['input'];
@@ -4337,9 +4336,9 @@ export interface PersonalizeStudentModuleAndChangeTeacherTaskSetsRequest {
   assignedPlaylist?: InputMaybe<TaskSetInput>;
   assignedPlaylistId?: InputMaybe<Scalars['ID']['input']>;
   assignedPlaylistType?: InputMaybe<PlaylistType>;
-  changedTeacherTaskSets: Array<TaskSetInput>;
-  createdTeacherTaskSet: Array<TaskSetInput>;
-  deletedTeacherTaskSetIds: Array<Scalars['ID']['input']>;
+  changedTeacherTaskSets: TaskSetInput[];
+  createdTeacherTaskSet: TaskSetInput[];
+  deletedTeacherTaskSetIds: Scalars['ID']['input'][];
   endDate?: InputMaybe<Scalars['String']['input']>;
   goalLevelForAchieve?: InputMaybe<Scalars['Float']['input']>;
   isHardEndDate: Scalars['Boolean']['input'];
@@ -4469,14 +4468,14 @@ export interface ProjectFileInput {
 }
 
 export interface ProjectFilterInput {
-  branchIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  countryIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  branchIds?: InputMaybe<Scalars['UUID']['input'][]>;
+  countryIds?: InputMaybe<Scalars['UUID']['input'][]>;
   nameFragment?: InputMaybe<Scalars['String']['input']>;
   orgUnitId: Scalars['UUID']['input'];
-  projectRoleIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  regionIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  projectRoleIds?: InputMaybe<Scalars['UUID']['input'][]>;
+  regionIds?: InputMaybe<Scalars['UUID']['input'][]>;
   state?: InputMaybe<ProjectState>;
-  technologyIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  technologyIds?: InputMaybe<Scalars['UUID']['input'][]>;
 }
 
 export interface ProjectFlowSaveOrUpdate {
@@ -4484,7 +4483,7 @@ export interface ProjectFlowSaveOrUpdate {
   projectFlowId?: InputMaybe<Scalars['UUID']['input']>;
   projectFlowName: Scalars['String']['input'];
   projectFlowStartDate: Scalars['DateTime']['input'];
-  stageGroups?: InputMaybe<Array<Scalars['Float']['input']>>;
+  stageGroups?: InputMaybe<Scalars['Float']['input'][]>;
 }
 
 export enum ProjectFlowStatus {
@@ -4522,7 +4521,7 @@ export interface ProjectRoleInput {
 
 export interface ProjectStageInput {
   milestone: AcceleratorMilestone;
-  projectId: Array<InputMaybe<Scalars['UUID']['input']>>;
+  projectId: InputMaybe<Scalars['UUID']['input']>[];
 }
 
 export enum ProjectState {
@@ -4552,10 +4551,10 @@ export interface PulseJobCodeInputModel {
 }
 
 export interface PulseJobCodeMapperInputModel {
-  professions: Array<InputMaybe<PulseJobCodeInputModel>>;
-  sbergiles: Array<InputMaybe<PulseJobCodeInputModel>>;
+  professions: InputMaybe<PulseJobCodeInputModel>[];
+  sbergiles: InputMaybe<PulseJobCodeInputModel>[];
   trajectoryTemplateId: Scalars['ID']['input'];
-  units: Array<InputMaybe<PulseJobCodeInputModel>>;
+  units: InputMaybe<PulseJobCodeInputModel>[];
 }
 
 export enum PulseJobCodeType {
@@ -4605,7 +4604,7 @@ export interface RatingConfigurationInput {
   dependOfGoalMark: Scalars['Boolean']['input'];
   manualChangeAvailable: Scalars['Boolean']['input'];
   markDependencyOfExternalWork?: InputMaybe<Scalars['Int']['input']>;
-  planCompletingToMarkRelations: Array<PlanCompletingToMarkRelationInput>;
+  planCompletingToMarkRelations: PlanCompletingToMarkRelationInput[];
   schoolId: Scalars['ID']['input'];
   stageId: Scalars['ID']['input'];
 }
@@ -4708,7 +4707,7 @@ export enum ResultModuleCompletion {
 export interface ResumeFilterInput {
   inviteEndDate?: InputMaybe<Scalars['Date']['input']>;
   inviteStartDate?: InputMaybe<Scalars['Date']['input']>;
-  projectRoleId?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
+  projectRoleId?: InputMaybe<InputMaybe<Scalars['UUID']['input']>[]>;
   regionId?: InputMaybe<Scalars['UUID']['input']>;
   shortFioSearch: Scalars['String']['input'];
 }
@@ -4716,11 +4715,11 @@ export interface ResumeFilterInput {
 export interface ResumeInput {
   aboutMe: Scalars['String']['input'];
   avatarURL: Scalars['String']['input'];
-  educationDocs: Array<InputMaybe<EducationDocumentInput>>;
+  educationDocs: InputMaybe<EducationDocumentInput>[];
   educationOrgId: Scalars['UUID']['input'];
   educationOrgName: Scalars['String']['input'];
   email?: InputMaybe<Scalars['String']['input']>;
-  projectRoleId: Array<InputMaybe<Scalars['UUID']['input']>>;
+  projectRoleId: InputMaybe<Scalars['UUID']['input']>[];
   projectRoleOtherName?: InputMaybe<Scalars['String']['input']>;
   regionId: Scalars['UUID']['input'];
   regionName: Scalars['String']['input'];
@@ -4735,11 +4734,11 @@ export interface ResumeInput {
 export interface ResumePartialInput {
   aboutMe?: InputMaybe<Scalars['String']['input']>;
   avatarURL?: InputMaybe<Scalars['String']['input']>;
-  educationDocs?: InputMaybe<Array<InputMaybe<EducationDocumentInput>>>;
+  educationDocs?: InputMaybe<InputMaybe<EducationDocumentInput>[]>;
   educationOrgId?: InputMaybe<Scalars['UUID']['input']>;
   educationOrgName?: InputMaybe<Scalars['String']['input']>;
   email?: InputMaybe<Scalars['String']['input']>;
-  projectRoleId?: InputMaybe<Array<InputMaybe<Scalars['UUID']['input']>>>;
+  projectRoleId?: InputMaybe<InputMaybe<Scalars['UUID']['input']>[]>;
   projectRoleOtherName?: InputMaybe<Scalars['String']['input']>;
   regionId?: InputMaybe<Scalars['UUID']['input']>;
   regionName?: InputMaybe<Scalars['String']['input']>;
@@ -4760,7 +4759,7 @@ export interface ReviewFeedbackCategoryValueInput {
 export interface ReviewFeedbackInput {
   comment: Scalars['String']['input'];
   filledChecklistId: Scalars['ID']['input'];
-  reviewFeedbackCategoryValues: Array<ReviewFeedbackCategoryValueInput>;
+  reviewFeedbackCategoryValues: ReviewFeedbackCategoryValueInput[];
 }
 
 export enum RoleStatus {
@@ -4808,7 +4807,7 @@ export interface S21ClassPlanInput {
   classSubjectId: Scalars['ID']['input'];
   isPublished: Scalars['Boolean']['input'];
   isSynchronized?: InputMaybe<Scalars['Boolean']['input']>;
-  planGoals: Array<S21ClassPlanGoalInput>;
+  planGoals: S21ClassPlanGoalInput[];
   stagePlanId: Scalars['ID']['input'];
   startDate: Scalars['DateTime']['input'];
 }
@@ -4956,7 +4955,7 @@ export interface S21StudyProgramCourseInput {
 
 export interface S21StudyProgramInput {
   isPublic: Scalars['Boolean']['input'];
-  studyProgramCourses: Array<S21StudyProgramCourseInput>;
+  studyProgramCourses: S21StudyProgramCourseInput[];
   studyProgramId: Scalars['ID']['input'];
   studyProgramName: Scalars['String']['input'];
 }
@@ -4987,7 +4986,7 @@ export enum ScheduleCron {
 }
 
 export interface SchoolChannelsInput {
-  channels: Array<InputMaybe<ChannelInput>>;
+  channels: InputMaybe<ChannelInput>[];
   schoolId: Scalars['ID']['input'];
 }
 
@@ -5003,8 +5002,8 @@ export interface SchoolMarkTypeGroupConfigurationInput {
   isManualChangeAvailable: Scalars['Boolean']['input'];
   markDependencyOfExternalWork?: InputMaybe<Scalars['Float']['input']>;
   schoolMarkTypeGroup: SchoolMarkTypeGroupInput;
-  schoolMarkTypeGroupConfigurationRelation: Array<SchoolMarkTypeGroupConfigurationRelationInput>;
-  stages: Array<Scalars['ID']['input']>;
+  schoolMarkTypeGroupConfigurationRelation: SchoolMarkTypeGroupConfigurationRelationInput[];
+  stages: Scalars['ID']['input'][];
   updateTime?: InputMaybe<Scalars['DateTime']['input']>;
 }
 
@@ -5021,7 +5020,7 @@ export interface SchoolMarkTypeGroupInput {
   id: Scalars['ID']['input'];
   name: Scalars['String']['input'];
   schoolId: Scalars['UUID']['input'];
-  stageIds: Array<Scalars['ID']['input']>;
+  stageIds: Scalars['ID']['input'][];
   startAcademicYearId: Scalars['ID']['input'];
 }
 
@@ -5033,8 +5032,8 @@ export interface SchoolMonitoringInput {
 
 export interface SchoolReportPeriodsInput {
   reportPeriodSetId?: InputMaybe<Scalars['UUID']['input']>;
-  reportPeriods: Array<ReportPeriodInput>;
-  stageIds: Array<Scalars['ID']['input']>;
+  reportPeriods: ReportPeriodInput[];
+  stageIds: Scalars['ID']['input'][];
 }
 
 export enum SchoolSelfConfigurationErrorCode {
@@ -5043,7 +5042,7 @@ export enum SchoolSelfConfigurationErrorCode {
 
 export interface SchoolUpdateInput {
   active?: InputMaybe<Scalars['Boolean']['input']>;
-  addedTags: Array<Scalars['String']['input']>;
+  addedTags: Scalars['String']['input'][];
   address?: InputMaybe<Scalars['String']['input']>;
   fullName?: InputMaybe<Scalars['String']['input']>;
   individualPlan?: InputMaybe<Scalars['Boolean']['input']>;
@@ -5051,7 +5050,7 @@ export interface SchoolUpdateInput {
   logo?: InputMaybe<Scalars['String']['input']>;
   organizationType: OrganizationType;
   regionId: Scalars['UUID']['input'];
-  removedTags: Array<Scalars['String']['input']>;
+  removedTags: Scalars['String']['input'][];
   shortName?: InputMaybe<Scalars['String']['input']>;
   tenantConfiguration?: InputMaybe<TenantConfigurationInput>;
   timeZoneId: Scalars['String']['input'];
@@ -5065,8 +5064,8 @@ export enum ScopeEnum {
 
 export interface ScopeForSet {
   code?: InputMaybe<ScopeEnum>;
-  schools: Array<Scalars['ID']['input']>;
-  users?: InputMaybe<Array<Scalars['ID']['input']>>;
+  schools: Scalars['ID']['input'][];
+  users?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export enum ScopePresetEnum {
@@ -5179,11 +5178,11 @@ export enum SessionStatusFromExamus {
 export interface SettingsExamTestPageInput {
   numberOfDisplayedPageWidgets: Scalars['Int']['input'];
   pageId: Scalars['UUID']['input'];
-  softSkillsInPageSettings: Array<SoftSkillInExamTestPageSettingsInput>;
+  softSkillsInPageSettings: SoftSkillInExamTestPageSettingsInput[];
 }
 
 export interface SettingsExamTestPagesInput {
-  settingsExamTestPages: Array<SettingsExamTestPageInput>;
+  settingsExamTestPages: SettingsExamTestPageInput[];
   taskId: Scalars['ID']['input'];
 }
 
@@ -5239,7 +5238,7 @@ export interface SoftSkillTypePowerInput {
 }
 
 export interface SortableAnswerBodyInput {
-  answers: Array<SortableAnswerBodyPairInput>;
+  answers: SortableAnswerBodyPairInput[];
 }
 
 export interface SortableAnswerBodyPairInput {
@@ -5293,13 +5292,13 @@ export enum StageGroupStudentRequestStatus {
 }
 
 export interface StageGroupTimetableDraftInput {
-  lessonDrafts: Array<LessonDraft>;
+  lessonDrafts: LessonDraft[];
   stageGroupId: Scalars['ID']['input'];
 }
 
 export interface StagePlanFrameInput {
   achieveLevel: Scalars['Float']['input'];
-  conditions: Array<PlanFrameConditionInput>;
+  conditions: PlanFrameConditionInput[];
   countOfDays: Scalars['Int']['input'];
   id?: InputMaybe<Scalars['ID']['input']>;
   laboriousness: Scalars['Int']['input'];
@@ -5324,9 +5323,9 @@ export interface StageSubjectGroupDraftInput {
 export interface StageSubjectGroupFilter {
   academicYearId?: InputMaybe<Scalars['ID']['input']>;
   showStageSubjectGroupsWithoutCalendarThematicPlan?: InputMaybe<Scalars['Boolean']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
-  stageSubjectGroupIds: Array<Scalars['ID']['input']>;
-  subjectIds: Array<Scalars['ID']['input']>;
+  stageIds: Scalars['ID']['input'][];
+  stageSubjectGroupIds: Scalars['ID']['input'][];
+  subjectIds: Scalars['ID']['input'][];
 }
 
 export interface StatisticsCurrentMarksRequest {
@@ -5343,7 +5342,7 @@ export enum StatisticsMarkErrorCode {
 
 export interface StatisticsMarksRequest {
   academicYearId: Scalars['ID']['input'];
-  stageSubjectIds: Array<Scalars['ID']['input']>;
+  stageSubjectIds: Scalars['ID']['input'][];
   userId: Scalars['ID']['input'];
 }
 
@@ -5490,29 +5489,29 @@ export enum StudentPerformanceGroupEnum {
 
 export interface StudentPersonalProgressExportBTCInput {
   bootcampMaster?: InputMaybe<Scalars['UUID']['input']>;
-  filters?: InputMaybe<Array<Scalars['String']['input']>>;
-  goalIds: Array<Scalars['ID']['input']>;
+  filters?: InputMaybe<Scalars['String']['input'][]>;
+  goalIds: Scalars['ID']['input'][];
   isStudyOnline?: InputMaybe<Scalars['Boolean']['input']>;
   planStartDateFrom?: InputMaybe<Scalars['Date']['input']>;
   planStartDateTo?: InputMaybe<Scalars['Date']['input']>;
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
+  stageGroupIds: Scalars['ID']['input'][];
+  stageIds: Scalars['ID']['input'][];
   studentCity?: InputMaybe<Scalars['String']['input']>;
-  trajectories?: InputMaybe<Array<Scalars['String']['input']>>;
-  userIds: Array<Scalars['ID']['input']>;
+  trajectories?: InputMaybe<Scalars['String']['input'][]>;
+  userIds: Scalars['ID']['input'][];
 }
 
 export interface StudentPersonalProgressExportInput {
-  academicYearIds: Array<Scalars['ID']['input']>;
-  filters?: InputMaybe<Array<Scalars['String']['input']>>;
-  goalIds: Array<Scalars['ID']['input']>;
+  academicYearIds: Scalars['ID']['input'][];
+  filters?: InputMaybe<Scalars['String']['input'][]>;
+  goalIds: Scalars['ID']['input'][];
   planStartDateFrom?: InputMaybe<Scalars['Date']['input']>;
   planStartDateTo?: InputMaybe<Scalars['Date']['input']>;
   schoolId: Scalars['ID']['input'];
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
-  trajectories?: InputMaybe<Array<Scalars['String']['input']>>;
-  userIds: Array<Scalars['ID']['input']>;
+  stageGroupIds: Scalars['ID']['input'][];
+  stageIds: Scalars['ID']['input'][];
+  trajectories?: InputMaybe<Scalars['String']['input'][]>;
+  userIds: Scalars['ID']['input'][];
 }
 
 export enum StudentPlatformType {
@@ -5522,55 +5521,55 @@ export enum StudentPlatformType {
 
 export interface StudentProgressFilterBTCInput {
   bootcampMaster?: InputMaybe<Scalars['UUID']['input']>;
-  filters?: InputMaybe<Array<Scalars['String']['input']>>;
-  goalIds: Array<Scalars['ID']['input']>;
+  filters?: InputMaybe<Scalars['String']['input'][]>;
+  goalIds: Scalars['ID']['input'][];
   isStudyOnline?: InputMaybe<Scalars['Boolean']['input']>;
   paging: PagingInput;
   planStartDateFrom?: InputMaybe<Scalars['Date']['input']>;
   planStartDateTo?: InputMaybe<Scalars['Date']['input']>;
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
+  stageGroupIds: Scalars['ID']['input'][];
+  stageIds: Scalars['ID']['input'][];
   studentCity?: InputMaybe<Scalars['String']['input']>;
-  trajectories?: InputMaybe<Array<Scalars['String']['input']>>;
-  userIds: Array<Scalars['ID']['input']>;
+  trajectories?: InputMaybe<Scalars['String']['input'][]>;
+  userIds: Scalars['ID']['input'][];
 }
 
 export interface StudentProgressFilterBTCInputModelV2 {
   bootcampMaster?: InputMaybe<Scalars['UUID']['input']>;
   detailTrajectory?: InputMaybe<DetailTrajectoryBTCInputModel>;
-  filters?: InputMaybe<Array<Scalars['String']['input']>>;
-  goalIds: Array<Scalars['ID']['input']>;
+  filters?: InputMaybe<Scalars['String']['input'][]>;
+  goalIds: Scalars['ID']['input'][];
   isStudyOnline?: InputMaybe<Scalars['Boolean']['input']>;
   paging: PagingInput;
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
+  stageGroupIds: Scalars['ID']['input'][];
+  stageIds: Scalars['ID']['input'][];
   studentCity?: InputMaybe<Scalars['String']['input']>;
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  userIds: Array<Scalars['ID']['input']>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
+  userIds: Scalars['ID']['input'][];
 }
 
 export interface StudentProgressFilterInput {
-  academicYearIds: Array<Scalars['ID']['input']>;
-  filters?: InputMaybe<Array<Scalars['String']['input']>>;
-  goalIds: Array<Scalars['ID']['input']>;
+  academicYearIds: Scalars['ID']['input'][];
+  filters?: InputMaybe<Scalars['String']['input'][]>;
+  goalIds: Scalars['ID']['input'][];
   paging: PagingInput;
   planStartDateFrom?: InputMaybe<Scalars['Date']['input']>;
   planStartDateTo?: InputMaybe<Scalars['Date']['input']>;
   schoolId: Scalars['ID']['input'];
-  sortingFields: Array<SortingField>;
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
-  trajectories?: InputMaybe<Array<Scalars['String']['input']>>;
-  userIds: Array<Scalars['ID']['input']>;
+  sortingFields: SortingField[];
+  stageGroupIds: Scalars['ID']['input'][];
+  stageIds: Scalars['ID']['input'][];
+  trajectories?: InputMaybe<Scalars['String']['input'][]>;
+  userIds: Scalars['ID']['input'][];
 }
 
 export interface StudentProgressSearchModulesInput {
-  academicYearIds: Array<Scalars['ID']['input']>;
+  academicYearIds: Scalars['ID']['input'][];
   schoolId: Scalars['ID']['input'];
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
-  subjectIds?: InputMaybe<Array<Scalars['Int']['input']>>;
-  userIds: Array<Scalars['ID']['input']>;
+  stageGroupIds: Scalars['ID']['input'][];
+  stageIds: Scalars['ID']['input'][];
+  subjectIds?: InputMaybe<Scalars['Int']['input'][]>;
+  userIds: Scalars['ID']['input'][];
 }
 
 export enum StudentProjectStatus {
@@ -5582,14 +5581,14 @@ export enum StudentProjectStatus {
 }
 
 export interface StudentReducedProgressFilterBTCInputModel {
-  goalIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  goalIds?: InputMaybe<Scalars['ID']['input'][]>;
   paging?: InputMaybe<PagingInput>;
   planStartDateFrom?: InputMaybe<Scalars['Date']['input']>;
   planStartDateTo?: InputMaybe<Scalars['Date']['input']>;
-  stageGroupIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  trajectories?: InputMaybe<Array<Scalars['String']['input']>>;
-  userIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  stageGroupIds?: InputMaybe<Scalars['ID']['input'][]>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
+  trajectories?: InputMaybe<Scalars['String']['input'][]>;
+  userIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface StudentRoleInput {
@@ -5607,29 +5606,29 @@ export interface StudentSearchCountFilterBTCInput {
   isStudyOnline?: InputMaybe<Scalars['Boolean']['input']>;
   planStartDateFrom?: InputMaybe<Scalars['Date']['input']>;
   planStartDateTo?: InputMaybe<Scalars['Date']['input']>;
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
+  stageGroupIds: Scalars['ID']['input'][];
+  stageIds: Scalars['ID']['input'][];
   studentCity?: InputMaybe<Scalars['String']['input']>;
-  trajectories?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  trajectories?: InputMaybe<InputMaybe<Scalars['String']['input']>[]>;
 }
 
 export interface StudentSearchCountFilterInput {
-  academicYearIds: Array<Scalars['ID']['input']>;
+  academicYearIds: Scalars['ID']['input'][];
   planStartDateFrom?: InputMaybe<Scalars['Date']['input']>;
   planStartDateTo?: InputMaybe<Scalars['Date']['input']>;
   schoolId: Scalars['ID']['input'];
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
-  trajectories?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  stageGroupIds: Scalars['ID']['input'][];
+  stageIds: Scalars['ID']['input'][];
+  trajectories?: InputMaybe<InputMaybe<Scalars['String']['input']>[]>;
 }
 
 export interface StudentSearchFilterInput {
-  academicYearIds: Array<Scalars['ID']['input']>;
+  academicYearIds: Scalars['ID']['input'][];
   paging: PagingInput;
   schoolId: Scalars['ID']['input'];
-  sortingFields: Array<SortingField>;
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  stageIds: Array<Scalars['ID']['input']>;
+  sortingFields: SortingField[];
+  stageGroupIds: Scalars['ID']['input'][];
+  stageIds: Scalars['ID']['input'][];
   textSearch: Scalars['String']['input'];
 }
 
@@ -5709,7 +5708,7 @@ export enum StudentTaskGroupTypeEnum {
 }
 
 export interface StudentTaskLessonInputModel {
-  lessonMarkInputModel: Array<LessonMarkInputModel>;
+  lessonMarkInputModel: LessonMarkInputModel[];
   studentId: Scalars['UUID']['input'];
   taskId: Scalars['ID']['input'];
 }
@@ -5733,7 +5732,7 @@ export interface StudentTrajectoryTemplateAssignmentInputModel {
   planEndDate?: InputMaybe<Scalars['Date']['input']>;
   planStartDate: Scalars['Date']['input'];
   stageGroupId: Scalars['ID']['input'];
-  studentIds: Array<Scalars['ID']['input']>;
+  studentIds: Scalars['ID']['input'][];
   trajectoryTemplateId: Scalars['ID']['input'];
 }
 
@@ -5760,7 +5759,7 @@ export interface StudentWhiteListInputModel {
   isTwoFactor?: InputMaybe<Scalars['Boolean']['input']>;
   mobilePhone?: InputMaybe<Scalars['String']['input']>;
   note?: InputMaybe<Scalars['String']['input']>;
-  tagIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  tagIds?: InputMaybe<Scalars['ID']['input'][]>;
   trajectoryTemplateId?: InputMaybe<Scalars['ID']['input']>;
   utmSource?: InputMaybe<Scalars['String']['input']>;
 }
@@ -5786,12 +5785,12 @@ export interface StudyModuleGoalElementInput {
 }
 
 export interface StudyModuleLandingTemplateAttributesInput {
-  imageUrls: Array<Scalars['String']['input']>;
+  imageUrls: Scalars['String']['input'][];
   landingTemplateId: Scalars['ID']['input'];
 }
 
 export interface StudyModuleLevelInput {
-  goalElements: Array<StudyModuleGoalElementInput>;
+  goalElements: StudyModuleGoalElementInput[];
   level: Scalars['Float']['input'];
 }
 
@@ -5804,8 +5803,8 @@ export interface StudyModuleMetaInput {
   duration: Scalars['Int']['input'];
   executionType?: InputMaybe<ModuleExecutionType>;
   /** @deprecated Will be deleted in 24.0 */
-  files?: InputMaybe<Array<TaskInfoFileInput>>;
-  goalLevelTests?: InputMaybe<Array<GoalLevelTestInput>>;
+  files?: InputMaybe<TaskInfoFileInput[]>;
+  goalLevelTests?: InputMaybe<GoalLevelTestInput[]>;
   idea: Scalars['String']['input'];
   landingTemplateId: Scalars['ID']['input'];
   mainIdea?: InputMaybe<Scalars['String']['input']>;
@@ -5835,8 +5834,8 @@ export interface StudyPeriodSetInput {
   id?: InputMaybe<Scalars['ID']['input']>;
   isActive: Scalars['Boolean']['input'];
   name: Scalars['String']['input'];
-  stages: Array<Scalars['Int']['input']>;
-  studyPeriods: Array<StudyPeriodInput>;
+  stages: Scalars['Int']['input'][];
+  studyPeriods: StudyPeriodInput[];
 }
 
 export interface StudyProcessFileFailOrCancelInput {
@@ -5867,7 +5866,7 @@ export interface StudyProgramInput {
   academicYearId: Scalars['ID']['input'];
   id?: InputMaybe<Scalars['ID']['input']>;
   status: StudyProgramStatus;
-  subjectStudyHours: Array<SubjectStudyHoursInput>;
+  subjectStudyHours: SubjectStudyHoursInput[];
 }
 
 export enum StudyProgramStatus {
@@ -5876,7 +5875,7 @@ export enum StudyProgramStatus {
 }
 
 export interface SubjectContentInput {
-  categoryIds: Array<Scalars['ID']['input']>;
+  categoryIds: Scalars['ID']['input'][];
   contentAuthor: Scalars['String']['input'];
   contentName: Scalars['String']['input'];
   contentPublisher?: InputMaybe<Scalars['String']['input']>;
@@ -5889,17 +5888,17 @@ export interface SubjectContentInput {
   informational?: InputMaybe<Scalars['Boolean']['input']>;
   preparative?: InputMaybe<Scalars['Boolean']['input']>;
   previewUrl?: InputMaybe<Scalars['String']['input']>;
-  regions?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  regions?: InputMaybe<Scalars['UUID']['input'][]>;
   scope?: InputMaybe<ScopeEnum>;
   /** @deprecated Использовать stageIdsV2 */
-  stageIds?: InputMaybe<Array<AdditionalContentStage>>;
-  stageIdsV2?: InputMaybe<Array<Scalars['ID']['input']>>;
+  stageIds?: InputMaybe<AdditionalContentStage[]>;
+  stageIdsV2?: InputMaybe<Scalars['ID']['input'][]>;
   startDate?: InputMaybe<Scalars['DateTime']['input']>;
-  subjectIds: Array<Scalars['ID']['input']>;
+  subjectIds: Scalars['ID']['input'][];
   subtitleLink?: InputMaybe<Scalars['String']['input']>;
-  subtitleLinks?: InputMaybe<Array<SubtitleLinkForLanguageInput>>;
-  tagIdsV2?: InputMaybe<Array<Scalars['ID']['input']>>;
-  tags: Array<Scalars['String']['input']>;
+  subtitleLinks?: InputMaybe<SubtitleLinkForLanguageInput[]>;
+  tagIdsV2?: InputMaybe<Scalars['ID']['input'][]>;
+  tags: Scalars['String']['input'][];
 }
 
 export interface SubjectInput {
@@ -5944,8 +5943,8 @@ export interface SubstituteStageSubjectGroupTeacher {
 }
 
 export interface SubstituteTeachersInput {
-  stageGroupFormMasters?: InputMaybe<Array<SubstituteFormMaster>>;
-  stageSubjectGroupTeachers?: InputMaybe<Array<SubstituteStageSubjectGroupTeacher>>;
+  stageGroupFormMasters?: InputMaybe<SubstituteFormMaster[]>;
+  stageSubjectGroupTeachers?: InputMaybe<SubstituteStageSubjectGroupTeacher[]>;
 }
 
 export interface SubtitleLinkForLanguageInput {
@@ -5957,8 +5956,8 @@ export interface SummaryStatisticsFilterInput {
   dateFrom: Scalars['DateTime']['input'];
   dateTo: Scalars['DateTime']['input'];
   isGetWithZero: Scalars['Boolean']['input'];
-  stageGroupIds: Array<Scalars['ID']['input']>;
-  trajectoryTypeIds: Array<Scalars['ID']['input']>;
+  stageGroupIds: Scalars['ID']['input'][];
+  trajectoryTypeIds: Scalars['ID']['input'][];
 }
 
 export enum SurveyStatus {
@@ -6022,7 +6021,7 @@ export enum TaggedObjectsEnum {
 }
 
 export interface TariffsConfigurationsOfSchoolInput {
-  propertyCodes: Array<InputMaybe<Scalars['String']['input']>>;
+  propertyCodes: InputMaybe<Scalars['String']['input']>[];
   tariffId: Scalars['UUID']['input'];
 }
 
@@ -6075,7 +6074,7 @@ export interface TaskCriterionInput {
 
 export interface TaskEvaluationInput {
   acceptancePercent: Scalars['Int']['input'];
-  gradingScales: Array<GradingScaleInput>;
+  gradingScales: GradingScaleInput[];
 }
 
 export interface TaskFileInput {
@@ -6105,21 +6104,21 @@ export interface TaskIntoSlotInput {
 export interface TaskMetaInput {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
   assignmentType: TaskAssignmentEnum;
-  attachmentFiles: Array<TaskFileInput>;
+  attachmentFiles: TaskFileInput[];
   attemptsNumber?: InputMaybe<Scalars['Int']['input']>;
   author: Scalars['String']['input'];
   checkType: TaskCheckEnum;
-  checkTypes?: InputMaybe<Array<TaskCheckEnum>>;
-  coAuthorIds: Array<Scalars['UUID']['input']>;
+  checkTypes?: InputMaybe<TaskCheckEnum[]>;
+  coAuthorIds: Scalars['UUID']['input'][];
   /** @deprecated Field no longer supported */
   code?: InputMaybe<Scalars['String']['input']>;
-  contentTags?: InputMaybe<Array<ContentTagInput>>;
+  contentTags?: InputMaybe<ContentTagInput[]>;
   criteriaSet?: InputMaybe<CriteriaSetInput>;
   difficultyLevel?: InputMaybe<DifficultyLevelEnum>;
   externalSystemCode?: InputMaybe<Scalars['String']['input']>;
   externalSystemSync?: InputMaybe<Scalars['Boolean']['input']>;
   info: Scalars['String']['input'];
-  infoAttachmentFiles: Array<TaskInfoFileInput>;
+  infoAttachmentFiles: TaskInfoFileInput[];
   isOffline?: InputMaybe<Scalars['Boolean']['input']>;
   laboriousness: Scalars['Int']['input'];
   /** @deprecated Field no longer supported */
@@ -6132,12 +6131,12 @@ export interface TaskMetaInput {
   recommendationToExecution?: InputMaybe<RecommendationToExecutionEnum>;
   scope?: InputMaybe<ScopeForSet>;
   showAnswerInput?: InputMaybe<Scalars['Boolean']['input']>;
-  softSkillTypes: Array<SoftSkillTypePowerInput>;
+  softSkillTypes: SoftSkillTypePowerInput[];
   studentHint: Scalars['String']['input'];
   /** @deprecated Use contentTags instead */
-  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  tags?: InputMaybe<Scalars['String']['input'][]>;
   taskConfig?: InputMaybe<TaskConfigInput>;
-  taskCriteriaInput: Array<TaskCriterionInput>;
+  taskCriteriaInput: TaskCriterionInput[];
   taskExecutionType?: InputMaybe<ModuleExecutionType>;
   taskSolutionType?: InputMaybe<TaskSolutionTypeEnum>;
   teacherHint: Scalars['String']['input'];
@@ -6166,7 +6165,7 @@ export enum TaskSearchTypeEnum {
 export interface TaskSetInput {
   moduleId: Scalars['ID']['input'];
   name: Scalars['String']['input'];
-  slots: Array<TaskSetSlotInput>;
+  slots: TaskSetSlotInput[];
   taskSetId?: InputMaybe<Scalars['ID']['input']>;
   taskSetType: PlaylistType;
 }
@@ -6176,7 +6175,7 @@ export interface TaskSetSlotInput {
   goalElementId: Scalars['ID']['input'];
   minimumNumberOfTasks: Scalars['Int']['input'];
   slotType?: InputMaybe<PlaylistSlotTypeEnum>;
-  tasks: Array<TaskIntoSlotInput>;
+  tasks: TaskIntoSlotInput[];
 }
 
 export enum TaskSolutionTypeEnum {
@@ -6235,18 +6234,18 @@ export interface TasksOnCheckInput {
 
 export interface TeacherRoleInput {
   /** @deprecated Field no longer supported */
-  classroomIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  classroomIds?: InputMaybe<Scalars['ID']['input'][]>;
   id?: InputMaybe<Scalars['ID']['input']>;
   schoolId: Scalars['ID']['input'];
   status?: InputMaybe<RoleStatus>;
-  subjects?: InputMaybe<Array<Scalars['ID']['input']>>;
-  subjectsToRemove?: InputMaybe<Array<Scalars['ID']['input']>>;
+  subjects?: InputMaybe<Scalars['ID']['input'][]>;
+  subjectsToRemove?: InputMaybe<Scalars['ID']['input'][]>;
   /** @deprecated Field no longer supported */
   temporaryRoleInput?: InputMaybe<TemporaryRoleInput>;
 }
 
 export interface TeacherSchoolMetricsExcelInput {
-  filterDescriptions: Array<FilterDescription>;
+  filterDescriptions: FilterDescription[];
   metricOrder?: InputMaybe<Scalars['Int']['input']>;
   schoolMonitoringFilter: TeacherSchoolMetricsInput;
   showNonNullable: Scalars['Boolean']['input'];
@@ -6255,17 +6254,17 @@ export interface TeacherSchoolMetricsExcelInput {
 
 export interface TeacherSchoolMetricsInput {
   endDate: Scalars['Date']['input'];
-  stageGroupIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  stageIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  stageGroupIds?: InputMaybe<Scalars['ID']['input'][]>;
+  stageIds?: InputMaybe<Scalars['ID']['input'][]>;
   startDate: Scalars['Date']['input'];
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  teacherIds?: InputMaybe<Array<Scalars['UUID']['input']>>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
+  teacherIds?: InputMaybe<Scalars['UUID']['input'][]>;
 }
 
 export interface TeacherSearchInput {
   paging: PagingInput;
   searchString?: InputMaybe<Scalars['String']['input']>;
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export enum TeamCreateOptionEnum {
@@ -6315,7 +6314,7 @@ export enum TeamStatusEnum {
 
 export interface TemplateAssignmentTaskFilter {
   page: PagingInput;
-  stageGroupIds?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  stageGroupIds?: InputMaybe<InputMaybe<Scalars['ID']['input']>[]>;
   status?: InputMaybe<AsyncTaskStatus>;
   studentNameSearchQuery?: InputMaybe<Scalars['String']['input']>;
 }
@@ -6338,8 +6337,8 @@ export interface TemporaryRoleInput_FRONT {
 }
 
 export interface TenantConfigurationInput {
-  tenantToReadFrom: Array<Scalars['UUID']['input']>;
-  tenantToWriteTo: Array<Scalars['UUID']['input']>;
+  tenantToReadFrom: Scalars['UUID']['input'][];
+  tenantToWriteTo: Scalars['UUID']['input'][];
 }
 
 export interface TestAnswerBodyChoiceInput {
@@ -6347,7 +6346,7 @@ export interface TestAnswerBodyChoiceInput {
 }
 
 export interface TestAnswerBodyInput {
-  choices: Array<TestAnswerBodyChoiceInput>;
+  choices: TestAnswerBodyChoiceInput[];
 }
 
 export interface ThematicPlanCreationInput {
@@ -6361,9 +6360,9 @@ export interface ThematicPlanCreationInput {
 }
 
 export interface ThematicPlanFilter {
-  accessLevelIds?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  stageIds?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  subjectIds?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  accessLevelIds?: InputMaybe<InputMaybe<Scalars['ID']['input']>[]>;
+  stageIds?: InputMaybe<InputMaybe<Scalars['ID']['input']>[]>;
+  subjectIds?: InputMaybe<InputMaybe<Scalars['ID']['input']>[]>;
 }
 
 export interface ThematicPlanInput {
@@ -6374,11 +6373,11 @@ export interface ThematicPlanInput {
   thematicPlanHours: Scalars['Int']['input'];
   thematicPlanId: Scalars['ID']['input'];
   thematicPlanName: Scalars['String']['input'];
-  topics?: InputMaybe<Array<InputMaybe<ThematicPlanTopicInput>>>;
+  topics?: InputMaybe<InputMaybe<ThematicPlanTopicInput>[]>;
 }
 
 export interface ThematicPlanTopicInput {
-  lessons?: InputMaybe<Array<InputMaybe<ThematicPlanTopicLessonInput>>>;
+  lessons?: InputMaybe<InputMaybe<ThematicPlanTopicLessonInput>[]>;
   thematicPlanTopicId: Scalars['ID']['input'];
   topicHours: Scalars['Int']['input'];
   topicName: Scalars['String']['input'];
@@ -6414,8 +6413,8 @@ export interface TimeSlotSetInput {
   lessonLengthTypeId: Scalars['ID']['input'];
   name: Scalars['String']['input'];
   /** @deprecated Нужно получать классы в рамках года */
-  stageGroupIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  timeSlots: Array<TimeSlotInput>;
+  stageGroupIds?: InputMaybe<Scalars['ID']['input'][]>;
+  timeSlots: TimeSlotInput[];
 }
 
 export enum TimeSlotTypeEnum {
@@ -6471,7 +6470,7 @@ export interface TournamentAwardSettingInput {
   awardId?: InputMaybe<Scalars['Int']['input']>;
   coalitionPlace: Scalars['Int']['input'];
   coins?: InputMaybe<Scalars['Int']['input']>;
-  memberAwards?: InputMaybe<Array<TournamentAwardSettingInput>>;
+  memberAwards?: InputMaybe<TournamentAwardSettingInput[]>;
   memberPlace?: InputMaybe<Scalars['Int']['input']>;
 }
 
@@ -6502,20 +6501,20 @@ export interface TrajectoryTemplateInputModel {
   planEndDate?: InputMaybe<Scalars['Date']['input']>;
   stageGroupId?: InputMaybe<Scalars['ID']['input']>;
   status: TrajectoryTemplateStatus;
-  tags?: InputMaybe<Array<BtcTagInputModel>>;
+  tags?: InputMaybe<BtcTagInputModel[]>;
   trajectorySlug: Scalars['String']['input'];
-  trajectoryTemplateGoals?: InputMaybe<Array<InputMaybe<TrajectoryTemplateGoalInputModel>>>;
+  trajectoryTemplateGoals?: InputMaybe<InputMaybe<TrajectoryTemplateGoalInputModel>[]>;
   trajectoryTemplateId?: InputMaybe<Scalars['ID']['input']>;
   trajectoryTemplateName: Scalars['String']['input'];
   trajectoryTemplateTypeV2?: InputMaybe<Scalars['String']['input']>;
 }
 
 export interface TrajectoryTemplateJobCodeMapperFilter {
-  professionIds: Array<InputMaybe<Scalars['String']['input']>>;
-  sbergileIds: Array<InputMaybe<Scalars['String']['input']>>;
-  trajectoryTemplateIds: Array<InputMaybe<Scalars['ID']['input']>>;
-  trajectoryTemplateStatuses: Array<TrajectoryTemplateStatus>;
-  unitIds: Array<InputMaybe<Scalars['String']['input']>>;
+  professionIds: InputMaybe<Scalars['String']['input']>[];
+  sbergileIds: InputMaybe<Scalars['String']['input']>[];
+  trajectoryTemplateIds: InputMaybe<Scalars['ID']['input']>[];
+  trajectoryTemplateStatuses: TrajectoryTemplateStatus[];
+  unitIds: InputMaybe<Scalars['String']['input']>[];
 }
 
 export enum TrajectoryTemplateStatus {
@@ -6534,14 +6533,14 @@ export enum TransactionSource {
 
 export interface TransferInput {
   formMasterId?: InputMaybe<Scalars['ID']['input']>;
-  stageGroupIds: Array<Scalars['ID']['input']>;
+  stageGroupIds: Scalars['ID']['input'][];
   targetName: Scalars['String']['input'];
 }
 
 export interface UmkFilterInput {
   booksSearchText?: InputMaybe<Scalars['String']['input']>;
-  stageIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  subjectIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  stageIds?: InputMaybe<Scalars['ID']['input'][]>;
+  subjectIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface UniversityDomainInputModel {
@@ -6560,17 +6559,17 @@ export interface UniversityEmailFilterInputModel {
   isVisibleDefined?: InputMaybe<Scalars['Boolean']['input']>;
   paging?: InputMaybe<PagingInput>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
-  universityIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  universityIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface UniversityInfoFilterModel {
-  domains?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  domains?: InputMaybe<InputMaybe<Scalars['String']['input']>[]>;
   paging?: InputMaybe<PagingInput>;
-  universityIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  universityIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface UniversityInfoInputModel {
-  domains: Array<InputMaybe<UniversityDomainInputModel>>;
+  domains: InputMaybe<UniversityDomainInputModel>[];
   universityId?: InputMaybe<Scalars['ID']['input']>;
   universityName: Scalars['String']['input'];
 }
@@ -6579,8 +6578,8 @@ export interface UniversityModulesReportFilter {
   beginDate?: InputMaybe<Scalars['Date']['input']>;
   endDate?: InputMaybe<Scalars['Date']['input']>;
   noNameRegion: Scalars['Boolean']['input'];
-  regions?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  stageGroupIds: Array<InputMaybe<Scalars['Int']['input']>>;
+  regions?: InputMaybe<InputMaybe<Scalars['String']['input']>[]>;
+  stageGroupIds: InputMaybe<Scalars['Int']['input']>[];
 }
 
 export enum UnpublishedChangesType {
@@ -6635,7 +6634,7 @@ export interface UserDraftInvite {
   stageGroupId?: InputMaybe<Scalars['ID']['input']>;
   stageGroupName?: InputMaybe<Scalars['String']['input']>;
   userDraftId?: InputMaybe<Scalars['UUID']['input']>;
-  userDraftProfiles?: InputMaybe<Array<UserDraftProfileInput>>;
+  userDraftProfiles?: InputMaybe<UserDraftProfileInput[]>;
 }
 
 export interface UserDraftProfileInput {
@@ -6680,9 +6679,9 @@ export enum UserGroupTypeEnum {
 export interface UserInput {
   avatarUrl?: InputMaybe<Scalars['String']['input']>;
   birthDate?: InputMaybe<Scalars['String']['input']>;
-  businessAdminRoles?: InputMaybe<Array<BusinessAdminRoleInput>>;
-  deletedFilesIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  deletedFunctionalRoles: Array<FunctionalRoleInput>;
+  businessAdminRoles?: InputMaybe<BusinessAdminRoleInput[]>;
+  deletedFilesIds?: InputMaybe<Scalars['ID']['input'][]>;
+  deletedFunctionalRoles: FunctionalRoleInput[];
   email?: InputMaybe<Scalars['String']['input']>;
   firstName: Scalars['String']['input'];
   id?: InputMaybe<Scalars['ID']['input']>;
@@ -6691,14 +6690,14 @@ export interface UserInput {
   login?: InputMaybe<Scalars['String']['input']>;
   middleName?: InputMaybe<Scalars['String']['input']>;
   mobilePhone?: InputMaybe<Scalars['String']['input']>;
-  newAndUpdatedFunctionalRoles: Array<FunctionalRoleInput>;
-  parentRoles?: InputMaybe<Array<ParentRoleInput>>;
+  newAndUpdatedFunctionalRoles: FunctionalRoleInput[];
+  parentRoles?: InputMaybe<ParentRoleInput[]>;
   status?: InputMaybe<UserStatus>;
-  studentRoles?: InputMaybe<Array<StudentRoleInput>>;
+  studentRoles?: InputMaybe<StudentRoleInput[]>;
   systemAdminRole?: InputMaybe<SystemAdminRoleInput>;
-  teacherRoles?: InputMaybe<Array<TeacherRoleInput>>;
-  userFiles?: InputMaybe<Array<InputMaybe<UserFileInput>>>;
-  userFroleSets?: InputMaybe<Array<UserFroleSetInput>>;
+  teacherRoles?: InputMaybe<TeacherRoleInput[]>;
+  userFiles?: InputMaybe<InputMaybe<UserFileInput>[]>;
+  userFroleSets?: InputMaybe<UserFroleSetInput[]>;
 }
 
 export interface UserLoginSettingsInput {
@@ -6725,12 +6724,12 @@ export interface UserProfileMetaInput {
   favoriteArtists: Scalars['String']['input'];
   favoriteBooks: Scalars['String']['input'];
   favoriteFilms: Scalars['String']['input'];
-  favoriteSportKinds: Array<Scalars['String']['input']>;
-  favoriteSubjectIds: Array<Scalars['Int']['input']>;
-  favoriteTaskFormats: Array<Scalars['String']['input']>;
-  favoriteWorkForms: Array<Scalars['String']['input']>;
+  favoriteSportKinds: Scalars['String']['input'][];
+  favoriteSubjectIds: Scalars['Int']['input'][];
+  favoriteTaskFormats: Scalars['String']['input'][];
+  favoriteWorkForms: Scalars['String']['input'][];
   gender?: InputMaybe<Scalars['String']['input']>;
-  interests?: InputMaybe<Array<Scalars['String']['input']>>;
+  interests?: InputMaybe<Scalars['String']['input'][]>;
   interestsHobbies: Scalars['String']['input'];
   showBirthYear?: InputMaybe<Scalars['Boolean']['input']>;
   showContacts?: InputMaybe<Scalars['Boolean']['input']>;
@@ -6814,7 +6813,7 @@ export interface VisitJournalSearchFilter {
   endDate: Scalars['Date']['input'];
   stageSubjectGroupId: Scalars['ID']['input'];
   startDate: Scalars['Date']['input'];
-  studentIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  studentIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export enum VisitLessonStatErrorCode {
@@ -6826,7 +6825,7 @@ export interface VisitLessonStatRequest {
   dateFrom: Scalars['Date']['input'];
   dateTo: Scalars['Date']['input'];
   paging: PagingInput;
-  sorting: Array<VisitLessonStatSorting>;
+  sorting: VisitLessonStatSorting[];
   stageGroupId: Scalars['ID']['input'];
   stageSubjectId?: InputMaybe<Scalars['ID']['input']>;
   studentName?: InputMaybe<Scalars['String']['input']>;
@@ -6844,7 +6843,7 @@ export enum VisitLessonStatSortingField {
 }
 
 export interface WelcomePackFilterInputModel {
-  cities?: InputMaybe<Array<Scalars['ID']['input']>>;
+  cities?: InputMaybe<Scalars['ID']['input'][]>;
   dateFrom?: InputMaybe<Scalars['DateTime']['input']>;
   dateTo?: InputMaybe<Scalars['DateTime']['input']>;
   isCompleteTrajectory?: InputMaybe<Scalars['Boolean']['input']>;
@@ -6852,15 +6851,15 @@ export interface WelcomePackFilterInputModel {
   isIssued?: InputMaybe<Scalars['Boolean']['input']>;
   isSortByDate?: InputMaybe<Scalars['Boolean']['input']>;
   isSortByName?: InputMaybe<Scalars['Boolean']['input']>;
-  masters?: InputMaybe<Array<Scalars['UUID']['input']>>;
-  organisationsNames?: InputMaybe<Array<Scalars['String']['input']>>;
+  masters?: InputMaybe<Scalars['UUID']['input'][]>;
+  organisationsNames?: InputMaybe<Scalars['String']['input'][]>;
   paging?: InputMaybe<PagingInput>;
   textSearch?: InputMaybe<Scalars['String']['input']>;
 }
 
 export interface WidgetAnswerInput {
   answer?: InputMaybe<Scalars['String']['input']>;
-  files?: InputMaybe<Array<FileInput>>;
+  files?: InputMaybe<FileInput[]>;
   widgetId: Scalars['UUID']['input'];
   widgetType: ContentWidgetTypeEnum;
 }
@@ -6882,7 +6881,7 @@ export interface WidgetAudioInput {
 
 export interface WidgetAudioListInput {
   cover?: InputMaybe<WidgetAudioCoverInput>;
-  tracks: Array<WidgetAudioInput>;
+  tracks: WidgetAudioInput[];
 }
 
 export interface WidgetBodyCompositionInput {
@@ -6934,7 +6933,7 @@ export interface WidgetDocInput {
 
 export interface WidgetDocListInput {
   description?: InputMaybe<Scalars['String']['input']>;
-  uploadedDocuments?: InputMaybe<Array<WidgetDocInput>>;
+  uploadedDocuments?: InputMaybe<WidgetDocInput[]>;
 }
 
 export interface WidgetExternalTaskLinkInput {
@@ -6949,9 +6948,9 @@ export interface WidgetFillingGapAnswerPairChoiceInput {
 }
 
 export interface WidgetFillingGapAnswerPairInput {
-  dropDownChoices?: InputMaybe<Array<WidgetFillingGapAnswerPairChoiceInput>>;
+  dropDownChoices?: InputMaybe<WidgetFillingGapAnswerPairChoiceInput[]>;
   gapId: Scalars['ID']['input'];
-  inputChoices?: InputMaybe<Array<Scalars['String']['input']>>;
+  inputChoices?: InputMaybe<Scalars['String']['input'][]>;
   mode?: InputMaybe<GapMode>;
   value: Scalars['String']['input'];
 }
@@ -6960,14 +6959,14 @@ export interface WidgetFillingGapCardInput {
   cardId?: InputMaybe<Scalars['ID']['input']>;
   content?: InputMaybe<Scalars['String']['input']>;
   gapId?: InputMaybe<Scalars['ID']['input']>;
-  siblingCardIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  siblingCardIds?: InputMaybe<Scalars['ID']['input'][]>;
 }
 
 export interface WidgetFillingGapInput {
-  cards?: InputMaybe<Array<WidgetFillingGapCardInput>>;
+  cards?: InputMaybe<WidgetFillingGapCardInput[]>;
   caseSensitive: Scalars['Boolean']['input'];
   content: Scalars['String']['input'];
-  correctAnswers: Array<WidgetFillingGapAnswerPairInput>;
+  correctAnswers: WidgetFillingGapAnswerPairInput[];
   correctHint?: InputMaybe<Scalars['String']['input']>;
   description: Scalars['String']['input'];
   imgUrl: Scalars['String']['input'];
@@ -6992,7 +6991,7 @@ export interface WidgetGalleryImageInput {
 }
 
 export interface WidgetGalleryInput {
-  images: Array<WidgetGalleryImageInput>;
+  images: WidgetGalleryImageInput[];
   mode?: InputMaybe<Scalars['String']['input']>;
 }
 
@@ -7036,8 +7035,8 @@ export interface WidgetLineConnectorInput {
   description: Scalars['String']['input'];
   imgUrl: Scalars['String']['input'];
   incorrectHint?: InputMaybe<Scalars['String']['input']>;
-  leftCards: Array<WidgetLineConnectorCardInput>;
-  rightCards: Array<WidgetLineConnectorCardInput>;
+  leftCards: WidgetLineConnectorCardInput[];
+  rightCards: WidgetLineConnectorCardInput[];
   title: Scalars['String']['input'];
 }
 
@@ -7060,7 +7059,7 @@ export interface WidgetMiniTestChoiceInput {
 }
 
 export interface WidgetMiniTestInput {
-  choices?: InputMaybe<Array<WidgetMiniTestChoiceInput>>;
+  choices?: InputMaybe<WidgetMiniTestChoiceInput[]>;
   description?: InputMaybe<Scalars['String']['input']>;
   imgUrl?: InputMaybe<Scalars['String']['input']>;
   rightAnswerDescription?: InputMaybe<Scalars['String']['input']>;
@@ -7082,7 +7081,7 @@ export interface WidgetScormInput {
 
 export interface WidgetSimpleAnswerInput {
   caseSensitive: Scalars['Boolean']['input'];
-  correctAnswers: Array<Scalars['String']['input']>;
+  correctAnswers: Scalars['String']['input'][];
   correctHint?: InputMaybe<Scalars['String']['input']>;
   defaultValue?: InputMaybe<Scalars['String']['input']>;
   description: Scalars['String']['input'];
@@ -7103,14 +7102,14 @@ export interface WidgetSortableCardInput {
   groupId?: InputMaybe<Scalars['ID']['input']>;
   groupOrder?: InputMaybe<Scalars['Int']['input']>;
   imgUrl: Scalars['String']['input'];
-  siblingCardIds: Array<Scalars['ID']['input']>;
+  siblingCardIds: Scalars['ID']['input'][];
 }
 
 export interface WidgetSortableInput {
-  cards: Array<WidgetSortableCardInput>;
+  cards: WidgetSortableCardInput[];
   correctHint?: InputMaybe<Scalars['String']['input']>;
   description: Scalars['String']['input'];
-  groups: Array<WidgetSortableCardGroupInput>;
+  groups: WidgetSortableCardGroupInput[];
   imgUrl: Scalars['String']['input'];
   incorrectHint?: InputMaybe<Scalars['String']['input']>;
   orderSensitive: Scalars['Boolean']['input'];
@@ -7128,7 +7127,7 @@ export interface WidgetTestChoiceInput {
 }
 
 export interface WidgetTestInput {
-  choices: Array<WidgetTestChoiceInput>;
+  choices: WidgetTestChoiceInput[];
   defaultValue?: InputMaybe<Scalars['String']['input']>;
   description: Scalars['String']['input'];
   imgUrl: Scalars['String']['input'];
@@ -7178,7 +7177,7 @@ export interface WidgetVariantInput {
 
 export interface WidgetVariationMetaInput {
   numberOfSuccessfulPasses?: InputMaybe<Scalars['Int']['input']>;
-  variants: Array<WidgetVariantInput>;
+  variants: WidgetVariantInput[];
   variationFilePath?: InputMaybe<Scalars['String']['input']>;
   variationMode: WidgetVariationModeEnum;
 }
@@ -7193,7 +7192,7 @@ export interface WidgetVideoInput {
   expandedCoverLink: Scalars['String']['input'];
   originalCoverLink: Scalars['String']['input'];
   subtitleLink?: InputMaybe<Scalars['String']['input']>;
-  subtitleLinks?: InputMaybe<Array<SubtitleLinkForLanguageInput>>;
+  subtitleLinks?: InputMaybe<SubtitleLinkForLanguageInput[]>;
   title: Scalars['String']['input'];
   uploadedFromLocalDevice: Scalars['Boolean']['input'];
   videoId?: InputMaybe<Scalars['ID']['input']>;
@@ -30225,24 +30224,24 @@ export interface ASAPQueries {
   findASAPWidgetsByFilter: (args: {
     finishDate?: Maybe<Scalars['DateTime']['input']>;
     page: PagingInput;
-    schoolIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    schoolIds?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     searchString?: Maybe<Scalars['String']['input']>;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
-    stageIds?: Maybe<Array<Maybe<Scalars['Int']['input']>>>;
-    stageSubjectGroupsIds?: Maybe<Array<Maybe<Scalars['Int']['input']>>>;
+    sorting?: Maybe<Maybe<SortingField>[]>;
+    stageIds?: Maybe<Maybe<Scalars['Int']['input']>[]>;
+    stageSubjectGroupsIds?: Maybe<Maybe<Scalars['Int']['input']>[]>;
     startDate?: Maybe<Scalars['DateTime']['input']>;
-  }) => Array<ASAPWidgetDetails>;
+  }) => ASAPWidgetDetails[];
   findASAPWidgetsByFilterCount: (args?: {
     finishDate?: Maybe<Scalars['DateTime']['input']>;
-    schoolIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    schoolIds?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     searchString?: Maybe<Scalars['String']['input']>;
-    stageIds?: Maybe<Array<Maybe<Scalars['Int']['input']>>>;
-    stageSubjectGroupsIds?: Maybe<Array<Maybe<Scalars['Int']['input']>>>;
+    stageIds?: Maybe<Maybe<Scalars['Int']['input']>[]>;
+    stageSubjectGroupsIds?: Maybe<Maybe<Scalars['Int']['input']>[]>;
     startDate?: Maybe<Scalars['DateTime']['input']>;
   }) => Scalars['Int']['output'];
-  getASAPMessages: Array<ASAPMessage>;
+  getASAPMessages: ASAPMessage[];
   getASAPWidgetById: (args: { widgetId: Scalars['ID']['input'] }) => ASAPWidgetDetails;
-  getASAPWidgetImages: (args?: { imageTypes?: Maybe<Array<Maybe<ASAPWidgetImageTypeEnum>>> }) => Array<ASAPWidgetImage>;
+  getASAPWidgetImages: (args?: { imageTypes?: Maybe<Maybe<ASAPWidgetImageTypeEnum>[]> }) => ASAPWidgetImage[];
 }
 
 export interface ASAPWidgetDetails {
@@ -30257,21 +30256,21 @@ export interface ASAPWidgetDetails {
   fullText?: Maybe<Scalars['String']['output']>;
   fullTitle?: Maybe<Scalars['String']['output']>;
   pinned?: Scalars['Boolean']['output'];
-  schoolIds?: Array<Scalars['UUID']['output']>;
-  schools?: Maybe<Array<Maybe<School>>>;
+  schoolIds?: Scalars['UUID']['output'][];
+  schools?: Maybe<Maybe<School>[]>;
   showFinishDate?: Scalars['Boolean']['output'];
   smallImageId?: Maybe<Scalars['Int']['output']>;
   smallTitle?: Scalars['String']['output'];
   smallUrl?: Maybe<Scalars['String']['output']>;
-  stageIds?: Array<Scalars['Int']['output']>;
-  stageSubjectGroupIds?: Array<Scalars['Int']['output']>;
-  stageSubjectGroups?: Maybe<Array<Maybe<StageSubjectGroup>>>;
-  stages?: Maybe<Array<Maybe<Stage>>>;
+  stageIds?: Scalars['Int']['output'][];
+  stageSubjectGroupIds?: Scalars['Int']['output'][];
+  stageSubjectGroups?: Maybe<Maybe<StageSubjectGroup>[]>;
+  stages?: Maybe<Maybe<Stage>[]>;
   startDate?: Scalars['DateTime']['output'];
   tenantId?: Scalars['UUID']['output'];
   updatedBy?: Maybe<Scalars['String']['output']>;
   updatedTs?: Maybe<Scalars['DateTime']['output']>;
-  widgetImages?: Maybe<Array<Maybe<ASAPWidgetImage>>>;
+  widgetImages?: Maybe<Maybe<ASAPWidgetImage>[]>;
 }
 
 export interface ASAPWidgetImage {
@@ -30308,7 +30307,7 @@ export interface AcademicYear {
 export interface AcademicYearSubjects {
   __typename?: 'AcademicYearSubjects';
   academicYear: AcademicYear;
-  subjects: Array<Subject>;
+  subjects: Subject[];
 }
 
 export interface AccGigaChatResponse {
@@ -30358,7 +30357,7 @@ export interface AcceleratorMutations {
   __typename?: 'AcceleratorMutations';
   acceptTeamInvite: (args: { inviteId: Scalars['UUID']['input'] }) => Scalars['String']['output'];
   addNotificationItemToQueue: (args: { notificationItem: AcceleratorNotificationItemInput }) => Scalars['String']['output'];
-  addOrUpdateAccNotes: (args: { noteInputModels: Array<AccNoteInput> }) => Maybe<Scalars['Int']['output']>;
+  addOrUpdateAccNotes: (args: { noteInputModels: AccNoteInput[] }) => Maybe<Scalars['Int']['output']>;
   addStudentToSecondAcceleratorSchool?: Scalars['String']['output'];
   /**
    * @deprecated Неактуально, используйте joinToAccelerator
@@ -30366,7 +30365,7 @@ export interface AcceleratorMutations {
   addUserToAcceleratorAsLearner?: Scalars['Boolean']['output'];
   approveRequests: (args: {
     agreementType: Scalars['String']['input'];
-    requestIds: Array<Maybe<Scalars['UUID']['input']>>;
+    requestIds: Maybe<Scalars['UUID']['input']>[];
   }) => Scalars['String']['output'];
   /**
    * @deprecated Использовать studentTransferToSecondStage
@@ -30382,7 +30381,7 @@ export interface AcceleratorMutations {
   createOrUpdateResume: (args: { resumeInput: ResumeInput }) => Scalars['String']['output'];
   createOrUpdateResumeBySteps: (args: { resumeInput: ResumePartialInput }) => Scalars['String']['output'];
   createProject: (args: { project: ProjectInput }) => Project;
-  deleteAccNotesByIds: (args: { noteIds: Array<Scalars['ID']['input']> }) => Array<AccNote>;
+  deleteAccNotesByIds: (args: { noteIds: Scalars['ID']['input'][] }) => AccNote[];
   deleteAcceleratorSurvey: (args: { surveyId: Scalars['UUID']['input'] }) => Scalars['String']['output'];
   deleteProjectFlowById: (args: { projectFlowId: Scalars['UUID']['input'] }) => Scalars['String']['output'];
   deleteProjectRole: (args: { vacancyId: Scalars['UUID']['input'] }) => Scalars['String']['output'];
@@ -30421,7 +30420,7 @@ export interface AcceleratorMutations {
   }) => JoinTeamRequest;
   rejectTeamInvite: (args: { inviteId: Scalars['UUID']['input'] }) => Scalars['String']['output'];
   removeCalendarEvent: (args: { eventId: Scalars['UUID']['input'] }) => Scalars['String']['output'];
-  removeProjectFiles: (args: { id: Array<Scalars['UUID']['input']> }) => Scalars['String']['output'];
+  removeProjectFiles: (args: { id: Scalars['UUID']['input'][] }) => Scalars['String']['output'];
   revokeTeamInvite: (args: { inviteId: Scalars['UUID']['input'] }) => Scalars['String']['output'];
   saveAccCalendarEvent: (args: { accOnlineCalendarEventInput: AccOnlineCalendarEventInput }) => AccOnlineCalendarEvent;
   /**
@@ -30435,7 +30434,7 @@ export interface AcceleratorMutations {
   saveNotification: (args: { acceleratorNotificationInput: AcceleratorNotificationInput }) => Scalars['String']['output'];
   saveOrUpdateProjectFlow: (args: { projectFlowSaveOrUpdate: ProjectFlowSaveOrUpdate }) => Scalars['String']['output'];
   saveOrUpdateProjectRole: (args?: { projectRoleInput?: Maybe<ProjectRoleInput> }) => Scalars['String']['output'];
-  sendNtoScore: (args: { activity: Scalars['String']['input']; userIds: Array<Scalars['UUID']['input']> }) => NtoSendScoreResponse;
+  sendNtoScore: (args: { activity: Scalars['String']['input']; userIds: Scalars['UUID']['input'][] }) => NtoSendScoreResponse;
   sendTeamInvite: (args: { inviteRequestInput: InviteRequestInput }) => Scalars['UUID']['output'];
   setInfo: (args: {
     countryId?: Maybe<Scalars['UUID']['input']>;
@@ -30455,7 +30454,7 @@ export interface AcceleratorMutations {
     userEmail: Scalars['String']['input'];
   }) => Scalars['String']['output'];
   transferUserToAcceleratorStageGroup?: Scalars['String']['output'];
-  updateAccNoteCompleteness: (args: { isCompleted: Scalars['Boolean']['input']; noteId: Scalars['ID']['input'] }) => Array<Maybe<AccNote>>;
+  updateAccNoteCompleteness: (args: { isCompleted: Scalars['Boolean']['input']; noteId: Scalars['ID']['input'] }) => Maybe<AccNote>[];
   updateParentEmail: (args: { newParentEmail: Scalars['String']['input'] }) => Scalars['String']['output'];
   updateProject: (args: { id: Scalars['UUID']['input']; project: ProjectInput }) => Project;
   updateProjectAvailableForRequests: (args: {
@@ -30478,7 +30477,7 @@ export interface AcceleratorNotificationModel {
   body?: Scalars['String']['output'];
   errorCount?: Maybe<Scalars['Int']['output']>;
   id?: Scalars['UUID']['output'];
-  receivers: Array<AcceleratorNotificationReceiverGroup>;
+  receivers: AcceleratorNotificationReceiverGroup[];
   receiversCount?: Maybe<Scalars['Int']['output']>;
   receiversType?: AcceleratorNotificationReceiverGroupType;
   sentCount?: Maybe<Scalars['Int']['output']>;
@@ -30513,10 +30512,10 @@ export interface AcceleratorProfile {
   favoriteArtists?: Maybe<Scalars['String']['output']>;
   favoriteBooks?: Maybe<Scalars['String']['output']>;
   favoriteFilms?: Maybe<Scalars['String']['output']>;
-  favoriteSportKinds?: Array<Scalars['String']['output']>;
-  favoriteSubjects: Array<FavoriteSubject>;
-  favoriteTaskFormats?: Array<Scalars['String']['output']>;
-  favoriteWorkForms?: Array<Scalars['String']['output']>;
+  favoriteSportKinds?: Scalars['String']['output'][];
+  favoriteSubjects: FavoriteSubject[];
+  favoriteTaskFormats?: Scalars['String']['output'][];
+  favoriteWorkForms?: Scalars['String']['output'][];
   firstName?: Maybe<Scalars['String']['output']>;
   gender?: Maybe<Gender>;
   id?: Scalars['UUID']['output'];
@@ -30530,14 +30529,14 @@ export interface AcceleratorProfile {
   userAbout?: Maybe<Scalars['String']['output']>;
   userClassName?: Maybe<Scalars['String']['output']>;
   userNameSchoolAcceleratorAccess?: Maybe<Scalars['String']['output']>;
-  userPositionOrganizations: Array<UserPositionOrganization>;
+  userPositionOrganizations: UserPositionOrganization[];
   visibilityLevel?: Maybe<ProfileVisibilityLevel>;
   wantToBecome?: Maybe<Scalars['String']['output']>;
 }
 
 export interface AcceleratorQueries {
   __typename?: 'AcceleratorQueries';
-  checkProfile: (args: { userId: Scalars['UUID']['input'] }) => Array<Scalars['String']['output']>;
+  checkProfile: (args: { userId: Scalars['UUID']['input'] }) => Scalars['String']['output'][];
   checkStatusModulesReport: StatusModulesReport;
   checkStatusUniversityModulesReport: StatusModulesReport;
   createModulesReportXls: (args: { filter: ModulesReportFilter }) => DefaultResponse;
@@ -30552,18 +30551,15 @@ export interface AcceleratorQueries {
   exportReferralReportToXLS: ReportExcelFile;
   exportRegistrationReportToXLS: (args: { beginDate: Scalars['String']['input']; endDate?: Maybe<Scalars['String']['input']> }) => ReportExcelFile;
   exportUniversityModulesReportToXLS: (args: { filter: UniversityModulesReportFilter }) => ReportExcelFile;
-  findAccCalendarEventsByFilter: (args: { filter: CalendarEventFilterInput; page?: Maybe<PagingInput> }) => Array<AccOnlineCalendarEvent>;
-  findCalendarEventsByFilter: (args: { filter: CalendarEventFilterInput; page?: Maybe<PagingInput> }) => Array<OnlineCalendarEvent>;
+  findAccCalendarEventsByFilter: (args: { filter: CalendarEventFilterInput; page?: Maybe<PagingInput> }) => AccOnlineCalendarEvent[];
+  findCalendarEventsByFilter: (args: { filter: CalendarEventFilterInput; page?: Maybe<PagingInput> }) => OnlineCalendarEvent[];
   getAccAgreementLink?: Scalars['String']['output'];
   getAccCurrentUserInfo: AccUserInfoModel;
-  getAccGigaChatPresentation: (args: { fileName: Scalars['String']['input']; filePath: Scalars['String']['input'] }) => Array<AccGigaChatResponse>;
-  getAccGigaChatResponse: (args: {
-    conversationId?: Maybe<Scalars['UUID']['input']>;
-    messages: Array<AccGigaChatMessageInput>;
-  }) => Array<AccGigaChatResponse>;
+  getAccGigaChatPresentation: (args: { fileName: Scalars['String']['input']; filePath: Scalars['String']['input'] }) => AccGigaChatResponse[];
+  getAccGigaChatResponse: (args: { conversationId?: Maybe<Scalars['UUID']['input']>; messages: AccGigaChatMessageInput[] }) => AccGigaChatResponse[];
   getAccGigaChatToken?: Scalars['String']['output'];
   getAccModuleById: (args: { goalId: Scalars['ID']['input'] }) => Maybe<StudentModule>;
-  getAccNotesByDate: (args: { atDate: Scalars['Date']['input'] }) => Array<AccNote>;
+  getAccNotesByDate: (args: { atDate: Scalars['Date']['input'] }) => AccNote[];
   getAcceleratorLearnerBlockChangingProjectDate?: Maybe<Scalars['DateTime']['output']>;
   getAcceleratorLearnerSchoolId?: Maybe<Scalars['UUID']['output']>;
   getAcceleratorLearnerSecondMilestoneStartDate?: Maybe<Scalars['DateTime']['output']>;
@@ -30573,7 +30569,7 @@ export interface AcceleratorQueries {
     schoolId?: Maybe<Scalars['UUID']['input']>;
     userId?: Maybe<Scalars['UUID']['input']>;
   }) => AcceleratorMemberStatus;
-  getAcceleratorSchools: Array<AcceleratorSchool>;
+  getAcceleratorSchools: AcceleratorSchool[];
   getAcceleratorStudentBlockChangingProjectDate?: Maybe<Scalars['DateTime']['output']>;
   getAcceleratorStudentLimitRemains?: Scalars['Int']['output'];
   getAcceleratorStudentSchoolId?: Maybe<Scalars['UUID']['output']>;
@@ -30581,61 +30577,55 @@ export interface AcceleratorQueries {
   getAcceleratorStudentSecondStageSchoolId?: Maybe<Scalars['UUID']['output']>;
   getAcceleratorStudentZeroStageSchoolId?: Maybe<Scalars['UUID']['output']>;
   getAgreementDataByRequestId: (args: { requestId: Scalars['UUID']['input'] }) => AgreementDataModel;
-  getAllBranches: Array<Branch>;
-  getAllCalendarEventTypes: Array<CalendarEventType>;
-  getAllCustomers: Array<Customer>;
+  getAllBranches: Branch[];
+  getAllCalendarEventTypes: CalendarEventType[];
+  getAllCustomers: Customer[];
   getAllNotifications: (args?: {
     filter?: Maybe<AcceleratorNotificationFilter>;
     orgUnitId?: Maybe<Scalars['UUID']['input']>;
-  }) => Array<AcceleratorNotificationShortModel>;
-  getAllProjectFlowsWithPaging: (args: { page: PagingInput }) => Array<ProjectFlow>;
-  getAllProjectRolesFromDirectory: Array<ProjectRoleFromDirectory>;
-  getAllProjects: (args?: { orgUnitId?: Maybe<Scalars['UUID']['input']> }) => Array<ProjectCard>;
-  getAllProjectsForEmailNotification: (args?: { orgUnitId?: Maybe<Scalars['UUID']['input']> }) => Array<ProjectCard>;
+  }) => AcceleratorNotificationShortModel[];
+  getAllProjectFlowsWithPaging: (args: { page: PagingInput }) => ProjectFlow[];
+  getAllProjectRolesFromDirectory: ProjectRoleFromDirectory[];
+  getAllProjects: (args?: { orgUnitId?: Maybe<Scalars['UUID']['input']> }) => ProjectCard[];
+  getAllProjectsForEmailNotification: (args?: { orgUnitId?: Maybe<Scalars['UUID']['input']> }) => ProjectCard[];
   getAllReferralsForReferrerForConfigurator: (args: {
     page: PagingInput;
     referralType?: Maybe<Scalars['String']['input']>;
     referrerUserId: Scalars['UUID']['input'];
-  }) => Array<ReferralConfigurator>;
-  getAllReferralsForUser: (args?: { referralType?: Maybe<Scalars['String']['input']> }) => Array<ReferralUser>;
-  getAllReferrersForConfigurator: (args: { page: PagingInput; referralType?: Maybe<Scalars['String']['input']> }) => Array<ReferrerConfigurator>;
+  }) => ReferralConfigurator[];
+  getAllReferralsForUser: (args?: { referralType?: Maybe<Scalars['String']['input']> }) => ReferralUser[];
+  getAllReferrersForConfigurator: (args: { page: PagingInput; referralType?: Maybe<Scalars['String']['input']> }) => ReferrerConfigurator[];
   getAllRequestsByStatus: (args: {
     paging: PagingInput;
     searchShortFio: Scalars['String']['input'];
     status: Scalars['String']['input'];
   }) => RequestDataModel;
   getAllResumesByFilters: (args: { paging: PagingInput; resumeFilter: ResumeFilterInput }) => ResumesData;
-  getAllStageGroups: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => Array<StageGroup>;
-  getAllStageGroupsForEmailNotification: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => Array<StageGroup>;
-  getAllStageGroupsForMoving: Array<StageGroupType>;
-  getAllTechnologies: Array<Technology>;
-  getAllUniversityProjects: Array<Maybe<ProjectCard>>;
-  getAllUniversityStageGroups: Array<Maybe<UniversityStageGroupModel>>;
-  getAvailableEventTypesByUserId: (args: {
-    schoolId?: Maybe<Scalars['UUID']['input']>;
-    userId: Scalars['UUID']['input'];
-  }) => Array<CalendarEventType>;
+  getAllStageGroups: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => StageGroup[];
+  getAllStageGroupsForEmailNotification: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => StageGroup[];
+  getAllStageGroupsForMoving: StageGroupType[];
+  getAllTechnologies: Technology[];
+  getAllUniversityProjects: Maybe<ProjectCard>[];
+  getAllUniversityStageGroups: Maybe<UniversityStageGroupModel>[];
+  getAvailableEventTypesByUserId: (args: { schoolId?: Maybe<Scalars['UUID']['input']>; userId: Scalars['UUID']['input'] }) => CalendarEventType[];
   /**
    * @deprecated Использовать findAccCalendarEventsByFilter
    */
-  getAvailableGroupTypesByEventTypeIds: (args: { eventTypeIds: Array<Scalars['Int']['input']> }) => Array<GroupType>;
+  getAvailableGroupTypesByEventTypeIds: (args: { eventTypeIds: Scalars['Int']['input'][] }) => GroupType[];
   getBranchById: (args: { id: Scalars['UUID']['input'] }) => Maybe<Branch>;
-  getCalendarEventsByParticipantGroup: (args: { groupId: Scalars['UUID']['input'] }) => Array<OnlineCalendarEvent>;
-  getCalendarEventsByType: (args: { eventTypeId: Scalars['Int']['input'] }) => Array<OnlineCalendarEvent>;
-  getCalendarEventsByTypeAndPartGroup: (args: {
-    eventTypeId: Scalars['Int']['input'];
-    groupId: Scalars['UUID']['input'];
-  }) => Array<OnlineCalendarEvent>;
+  getCalendarEventsByParticipantGroup: (args: { groupId: Scalars['UUID']['input'] }) => OnlineCalendarEvent[];
+  getCalendarEventsByType: (args: { eventTypeId: Scalars['Int']['input'] }) => OnlineCalendarEvent[];
+  getCalendarEventsByTypeAndPartGroup: (args: { eventTypeId: Scalars['Int']['input']; groupId: Scalars['UUID']['input'] }) => OnlineCalendarEvent[];
   getCalendarEventsByTypeAndPartGroupAndStatus: (args: {
     eventTypeId: Scalars['Int']['input'];
     groupId: Scalars['UUID']['input'];
     status?: Maybe<Scalars['String']['input']>;
-  }) => Array<OnlineCalendarEvent>;
+  }) => OnlineCalendarEvent[];
   getCalendersScheduleTasksByUserId: (args: {
     endTime?: Maybe<Scalars['DateTime']['input']>;
     startTime?: Maybe<Scalars['DateTime']['input']>;
     userId: Scalars['UUID']['input'];
-  }) => Array<ScheduledStudentTask>;
+  }) => ScheduledStudentTask[];
   getCountsToSecondStageTransfer: (args: {
     projectFlowId?: Maybe<Scalars['UUID']['input']>;
     secondSchoolId: Scalars['UUID']['input'];
@@ -30644,35 +30634,35 @@ export interface AcceleratorQueries {
   getCurrentUserProject?: Maybe<Project>;
   getCurrentUserResume: ResumeModel;
   getCustomerById: (args: { id: Scalars['UUID']['input'] }) => Maybe<Customer>;
-  getGroupsByUserId: (args: { groupTypeId?: Maybe<Scalars['Int']['input']>; userId: Scalars['UUID']['input'] }) => Array<Group>;
-  getGroupsByUserIdWithGroupTypes: (args: { groupTypeIds: Array<Scalars['Int']['input']>; userId: Scalars['UUID']['input'] }) => Array<Group>;
+  getGroupsByUserId: (args: { groupTypeId?: Maybe<Scalars['Int']['input']>; userId: Scalars['UUID']['input'] }) => Group[];
+  getGroupsByUserIdWithGroupTypes: (args: { groupTypeIds: Scalars['Int']['input'][]; userId: Scalars['UUID']['input'] }) => Group[];
   getLastCapitanActivity: (args: { projectId: Scalars['UUID']['input'] }) => Scalars['Date']['output'];
   getMilestoneByOrgUnitId: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => AcceleratorMilestone;
   getNextCaptainCandidate: (args: { teamId: Scalars['UUID']['input'] }) => Maybe<TeamMember>;
   getNotificationById: (args: { id: Scalars['UUID']['input'] }) => AcceleratorNotificationModel;
   getNtoScore: (args: { filterAvailable?: Maybe<Scalars['Boolean']['input']>; paging: PagingInput }) => NtoScoreResponse;
   getNtoWidgetData: NtoWidget;
-  getParticipantGroupsByEvent: (args: { eventId: Scalars['UUID']['input'] }) => Array<Group>;
+  getParticipantGroupsByEvent: (args: { eventId: Scalars['UUID']['input'] }) => Group[];
   getProfileById: (args: { userId: Scalars['UUID']['input'] }) => Maybe<AcceleratorProfile>;
   getProjectById: (args: { id: Scalars['UUID']['input'] }) => Project;
   getProjectFlowById: (args: { projectFlowId: Scalars['UUID']['input'] }) => ProjectFlowWithStageGroups;
   getProjectFlowByUserId: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => Maybe<ProjectFlow>;
-  getProjectFlowStageGroups: (args?: { projectFlowId?: Maybe<Scalars['UUID']['input']> }) => Array<ProjectFlowStageGroup>;
+  getProjectFlowStageGroups: (args?: { projectFlowId?: Maybe<Scalars['UUID']['input']> }) => ProjectFlowStageGroup[];
   getProjectPageByFilter: (args: { paging: PagingInput; projectFilter: ProjectFilterInput }) => ProjectPage;
   getProjectPageInvitedByFilter: (args: { paging: PagingInput; projectFilter: ProjectFilterInput }) => ProjectPage;
   getProjectPageRequestByFilter: (args: { paging: PagingInput; projectFilter: ProjectFilterInput }) => ProjectPage;
   getProjectPageViewedByFilter: (args: { paging: PagingInput; projectFilter: ProjectFilterInput }) => ProjectPage;
   getProjectRoleByVacancyId: (args: { vacancyId: Scalars['UUID']['input'] }) => ProjectRole;
-  getProjectRolesByProjectId: (args: { isOpen?: Maybe<Scalars['Boolean']['input']>; projectId: Scalars['UUID']['input'] }) => Array<ProjectRole>;
-  getProjectVacanciesForCapitan: (args: { projectId: Scalars['UUID']['input'] }) => Array<ProjectRoleForCapitan>;
-  getProjectsByFilters: (args: { page?: Maybe<PagingInput>; projectFilter: ProjectFilterInput }) => Array<ProjectCard>;
-  getProjectsByUserStageFilters: (args: { page?: Maybe<PagingInput>; projectFilter: ProjectFilterInput }) => Array<ProjectCard>;
-  getProjectsInvitedUserByFilter: (args: { paging: PagingInput; projectFilter: ProjectFilterInput }) => Array<Maybe<ProjectViewedModel>>;
-  getProjectsViewedUserByFilter: (args: { paging: PagingInput; projectFilter: ProjectFilterInput }) => Array<Maybe<ProjectViewedModel>>;
+  getProjectRolesByProjectId: (args: { isOpen?: Maybe<Scalars['Boolean']['input']>; projectId: Scalars['UUID']['input'] }) => ProjectRole[];
+  getProjectVacanciesForCapitan: (args: { projectId: Scalars['UUID']['input'] }) => ProjectRoleForCapitan[];
+  getProjectsByFilters: (args: { page?: Maybe<PagingInput>; projectFilter: ProjectFilterInput }) => ProjectCard[];
+  getProjectsByUserStageFilters: (args: { page?: Maybe<PagingInput>; projectFilter: ProjectFilterInput }) => ProjectCard[];
+  getProjectsInvitedUserByFilter: (args: { paging: PagingInput; projectFilter: ProjectFilterInput }) => Maybe<ProjectViewedModel>[];
+  getProjectsViewedUserByFilter: (args: { paging: PagingInput; projectFilter: ProjectFilterInput }) => Maybe<ProjectViewedModel>[];
   getRefreshNtoScoreStatus?: Scalars['String']['output'];
   getRequestById: (args: { requestId: Scalars['UUID']['input'] }) => Maybe<JoinTeamRequest>;
-  getRequestsByTeam: (args: { teamId: Scalars['UUID']['input'] }) => Array<JoinTeamRequest>;
-  getRequestsByUser: (args: { userId: Scalars['UUID']['input'] }) => Array<JoinTeamRequest>;
+  getRequestsByTeam: (args: { teamId: Scalars['UUID']['input'] }) => JoinTeamRequest[];
+  getRequestsByUser: (args: { userId: Scalars['UUID']['input'] }) => JoinTeamRequest[];
   getResumeByIdForCapitan: (args: { resumeId: Scalars['UUID']['input'] }) => ResumeForCapitan;
   getResumeByIdForStudent: (args: { resumeId: Scalars['UUID']['input'] }) => ResumeForStudent;
   getStageGroupForMoving: StageGroupType;
@@ -30681,7 +30671,7 @@ export interface AcceleratorQueries {
   getTeamInvitesByFilters: (args: { paging: PagingInput; resumeFilter: ResumeFilterInput }) => ResumesData;
   getTeamInvitesCounter?: Scalars['Int']['output'];
   getTechnologyById: (args: { id: Scalars['UUID']['input'] }) => Maybe<Technology>;
-  getTerbanksWithRegions: Array<Maybe<TerbanksModel>>;
+  getTerbanksWithRegions: Maybe<TerbanksModel>[];
   getUniversityActiveStudentsCount: UniversityActiveStudentsCount;
   getUniversityNumberOfStudentsOnStage: UniversityNumberOfStudentsOnStage;
   getUserInvitesCounter?: Scalars['Int']['output'];
@@ -30692,21 +30682,21 @@ export interface AcceleratorQueries {
   isProjectAvailableForRequest: (args: { projectId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
   isProjectFlowActive?: Scalars['Boolean']['output'];
   isUserAlreadyJoinedAccelerator: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => AcceleratorJoinCheckResult;
-  loadEducationalOrganizations: (args: { filter: EducationalOrganizationFilter }) => Array<ShortOrganizationModel>;
-  loadListNotificationItems: Array<AcceleratorNotificationItemModel>;
+  loadEducationalOrganizations: (args: { filter: EducationalOrganizationFilter }) => ShortOrganizationModel[];
+  loadListNotificationItems: AcceleratorNotificationItemModel[];
   loadMetrics: (args: {
     endDate: Scalars['DateTime']['input'];
     metricId: AcceleratorMetric;
     page?: Maybe<PagingInput>;
-    sort?: Maybe<Array<SortingField>>;
-  }) => Array<Survey>;
-  loadMilestoneReport: (args: { filter: MilestoneReportFilter; page?: Maybe<PagingInput>; sort?: Maybe<SortingField> }) => Array<MilestoneReport>;
-  loadOrganizations: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => Array<ShortOrganizationModel>;
-  loadPositions: Array<Position>;
-  loadRegions: (args?: { searchText?: Maybe<Scalars['String']['input']> }) => Array<Region>;
-  loadRunningSurveysWithoutAnswer: Array<ActiveSurveyWithoutAnswer>;
+    sort?: Maybe<SortingField[]>;
+  }) => Survey[];
+  loadMilestoneReport: (args: { filter: MilestoneReportFilter; page?: Maybe<PagingInput>; sort?: Maybe<SortingField> }) => MilestoneReport[];
+  loadOrganizations: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => ShortOrganizationModel[];
+  loadPositions: Position[];
+  loadRegions: (args?: { searchText?: Maybe<Scalars['String']['input']> }) => Region[];
+  loadRunningSurveysWithoutAnswer: ActiveSurveyWithoutAnswer[];
   notificationReceiversCount: (args: {
-    receiversIds: Array<Scalars['String']['input']>;
+    receiversIds: Scalars['String']['input'][];
     receiversType: AcceleratorNotificationReceiverGroupType;
   }) => Scalars['Int']['output'];
 }
@@ -30727,11 +30717,11 @@ export interface AcceptAnswerResponse {
 
 export interface ActiveLearningDayLessonsInfo {
   __typename?: 'ActiveLearningDayLessonsInfo';
-  lessonPlans: Array<LessonPlan>;
+  lessonPlans: LessonPlan[];
   nextLearningDayDate?: Maybe<Scalars['DateTime']['output']>;
-  nextLearningDayLessons: Array<StudentLesson>;
-  plannedStudentTasks: Array<StudentTask>;
-  todayLessons: Array<StudentLesson>;
+  nextLearningDayLessons: StudentLesson[];
+  plannedStudentTasks: StudentTask[];
+  todayLessons: StudentLesson[];
 }
 
 export interface ActiveSurveyWithoutAnswer {
@@ -30746,7 +30736,7 @@ export interface ActivityEvent {
   activityType?: Scalars['String']['output'];
   averageFeedbackRating?: Scalars['Float']['output'];
   beginDate?: Scalars['DateTime']['output'];
-  comments?: Maybe<Array<ParticipantEventComment>>;
+  comments?: Maybe<ParticipantEventComment[]>;
   createDate?: Scalars['DateTime']['output'];
   currentStudentsCount?: Scalars['Int']['output'];
   currentWaitListStudentsCount?: Scalars['Int']['output'];
@@ -30770,7 +30760,7 @@ export interface ActivityEvent {
   location?: Scalars['String']['output'];
   maxStudentCount?: Maybe<Scalars['Int']['output']>;
   name?: Scalars['String']['output'];
-  organizers?: Maybe<Array<User>>;
+  organizers?: Maybe<User[]>;
   schoolId?: Scalars['ID']['output'];
   startRegisterDate?: Maybe<Scalars['DateTime']['output']>;
   status?: Maybe<ParticipantEventStatus>;
@@ -30788,28 +30778,28 @@ export interface ActivityType {
 
 export interface AddStudyStepSubjectLearningActivitiesResult {
   __typename?: 'AddStudyStepSubjectLearningActivitiesResult';
-  studyStepSubjectLearningActivitiesAdditionResults: Array<StudyStepSubjectLearningActivitiesAdditionResult>;
-  subjectLearningActivities: Array<StudyStepSubjectLearningActivities>;
+  studyStepSubjectLearningActivitiesAdditionResults: StudyStepSubjectLearningActivitiesAdditionResult[];
+  subjectLearningActivities: StudyStepSubjectLearningActivities[];
 }
 
 export interface AdditionalAttributes {
   __typename?: 'AdditionalAttributes';
   codeReviewCost?: Maybe<Scalars['Int']['output']>;
   codeReviewDuration?: Maybe<Scalars['Int']['output']>;
-  codeReviewSkillPercentage: Array<SoftSkillPercentage>;
+  codeReviewSkillPercentage: SoftSkillPercentage[];
   cookiesCount?: Scalars['Int']['output'];
   enableCiCd?: Maybe<GitlabCiCdType>;
   enableStepBack?: Maybe<Scalars['Boolean']['output']>;
   firstMistakeAuto?: Scalars['Boolean']['output'];
   firstMistakeP2p?: Scalars['Boolean']['output'];
   gitDockerImageName?: Maybe<Scalars['String']['output']>;
-  groupSoftSkillPercentage: Array<SoftSkillPercentage>;
+  groupSoftSkillPercentage: SoftSkillPercentage[];
   maxCodeReviewCount?: Maybe<Scalars['Int']['output']>;
   p2pFormula?: P2pFormulasType;
   percentageOfBonusAuto?: Scalars['Int']['output'];
   percentageOfBonusP2p?: Scalars['Int']['output'];
   percentageOfCompletion?: Scalars['Int']['output'];
-  percentageOfCompletionMentorCheck?: Maybe<Array<MentorFeedBacksPercentage>>;
+  percentageOfCompletionMentorCheck?: Maybe<MentorFeedBacksPercentage[]>;
   periodOfVerification?: Scalars['Int']['output'];
   pointTask?: Scalars['Int']['output'];
   /**
@@ -30817,7 +30807,7 @@ export interface AdditionalAttributes {
    */
   requiredCodeReviewCount?: Maybe<Scalars['Int']['output']>;
   reviewUserCount?: Scalars['Int']['output'];
-  softSkillPercentage: Array<SoftSkillPercentage>;
+  softSkillPercentage: SoftSkillPercentage[];
   staffCheck?: Scalars['Boolean']['output'];
   taskId?: Scalars['ID']['output'];
 }
@@ -30830,7 +30820,7 @@ export interface AdditionalCheckButtonStateModel {
 
 export interface AdditionalCheckCampus {
   __typename?: 'AdditionalCheckCampus';
-  availableVerifiersLogins?: Array<Scalars['String']['output']>;
+  availableVerifiersLogins?: Scalars['String']['output'][];
   campusName?: Scalars['String']['output'];
   schoolId?: Scalars['UUID']['output'];
 }
@@ -30838,7 +30828,7 @@ export interface AdditionalCheckCampus {
 export interface AdditionalCheckInitialData {
   __typename?: 'AdditionalCheckInitialData';
   additionalCheckButtonState?: Maybe<AdditionalCheckButtonStateModel>;
-  additionalCheckCampuses: Array<AdditionalCheckCampus>;
+  additionalCheckCampuses: AdditionalCheckCampus[];
   additionalCheckWillNotAffectTheOverallAttemptResult?: Scalars['Boolean']['output'];
   checkDurationMinutes?: Scalars['Int']['output'];
   studentAnswerId?: Scalars['ID']['output'];
@@ -30854,9 +30844,9 @@ export interface AdditionalChecklist {
 export interface AdminBusinessPublicProfile {
   __typename?: 'AdminBusinessPublicProfile';
   avatarUrl?: Maybe<Scalars['String']['output']>;
-  contacts: Array<ContactData>;
+  contacts: ContactData[];
   firstName?: Scalars['String']['output'];
-  functionalRoles: Array<FunctionalRoleData>;
+  functionalRoles: FunctionalRoleData[];
   lastName?: Scalars['String']['output'];
   middleName?: Maybe<Scalars['String']['output']>;
 }
@@ -30869,7 +30859,7 @@ export interface AgendaAdditionalInfo {
 
 export interface AgendaEvent {
   __typename?: 'AgendaEvent';
-  additionalInfo?: Maybe<Array<AgendaAdditionalInfo>>;
+  additionalInfo?: Maybe<AgendaAdditionalInfo[]>;
   agendaEventType?: AgendaEventType;
   agendaItemContext: AgendaItemContext;
   description?: Scalars['String']['output'];
@@ -30886,21 +30876,21 @@ export interface AgendaItemContext {
 
 export interface AggregatedSkillStudentRadarChart {
   __typename?: 'AggregatedSkillStudentRadarChart';
-  digitalSkillData: Array<StudentRadarChartBySkill>;
-  softSkillData: Array<StudentRadarChartBySkill>;
+  digitalSkillData: StudentRadarChartBySkill[];
+  softSkillData: StudentRadarChartBySkill[];
   stageGroupId?: Scalars['ID']['output'];
-  testCompleteResults: Array<Maybe<IsSelfAssessmentTestComplete>>;
+  testCompleteResults: Maybe<IsSelfAssessmentTestComplete>[];
   testFactComplete?: Scalars['Boolean']['output'];
 }
 
 export interface AggregatedStudentRadarChart {
   __typename?: 'AggregatedStudentRadarChart';
-  subjectData: Array<StudentRadarChartBySubject>;
+  subjectData: StudentRadarChartBySubject[];
 }
 
 export interface AgreementDataModel {
   __typename?: 'AgreementDataModel';
-  agreements: Array<Maybe<AgreementModel>>;
+  agreements: Maybe<AgreementModel>[];
   isMarketAgreement?: Scalars['Boolean']['output'];
   isPdnAgreement?: Scalars['Boolean']['output'];
 }
@@ -30914,10 +30904,10 @@ export interface AgreementModel {
 
 export interface AnalyticsDataAcademicPerformance {
   __typename?: 'AnalyticsDataAcademicPerformance';
-  recommendedProfiles?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
-  recommendedSubjects?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
-  successfulSubjects?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
-  warningSubjects?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  recommendedProfiles?: Maybe<Maybe<Scalars['String']['output']>[]>;
+  recommendedSubjects?: Maybe<Maybe<Scalars['String']['output']>[]>;
+  successfulSubjects?: Maybe<Maybe<Scalars['String']['output']>[]>;
+  warningSubjects?: Maybe<Maybe<Scalars['String']['output']>[]>;
 }
 
 export interface AnswerFile {
@@ -30938,10 +30928,7 @@ export interface AnswerRelatedHomeworkProgressInfo {
 
 export interface ApiMigrationMutations {
   __typename?: 'ApiMigrationMutations';
-  acceptTaskBatch: (args: {
-    migrationCallName: Scalars['String']['input'];
-    pairs: Array<Student2TaskPairForAcceptInput>;
-  }) => Scalars['Boolean']['output'];
+  acceptTaskBatch: (args: { migrationCallName: Scalars['String']['input']; pairs: Student2TaskPairForAcceptInput[] }) => Scalars['Boolean']['output'];
   assignGlobalContentForSystemAdmins: SystemAdminMigrationResult;
   /**
    * @deprecated Использовать initQueue/migrateUsingQueue/deleteQueue
@@ -30949,11 +30936,11 @@ export interface ApiMigrationMutations {
   bookToCatalogItem: (args?: { limit?: Maybe<Scalars['Int']['input']> }) => MigrationToCatalogResult;
   changeTaskStatusAndAnswerStatusBatch: (args: {
     migrationCallName: Scalars['String']['input'];
-    taskStatusAndAnswerStatusList: Array<Maybe<TaskStatusAndAnswerStatusForChangeInput>>;
+    taskStatusAndAnswerStatusList: Maybe<TaskStatusAndAnswerStatusForChangeInput>[];
   }) => Scalars['Boolean']['output'];
   createTaskMessageReadFacts: (args: { dateUntil: Scalars['Date']['input']; messageCount: Scalars['Int']['input'] }) => Scalars['Boolean']['output'];
   deleteQueue: (args: { entityType: ContentMigrationEntityType }) => Scalars['Int']['output'];
-  directAchieveBatch: (args: { goalId: Scalars['ID']['input']; students: Array<Scalars['UUID']['input']> }) => Scalars['Boolean']['output'];
+  directAchieveBatch: (args: { goalId: Scalars['ID']['input']; students: Scalars['UUID']['input'][] }) => Scalars['Boolean']['output'];
   /**
    * @deprecated Использовать initQueue/migrateUsingQueue/deleteQueue
    */
@@ -31008,17 +30995,17 @@ export interface ApiMigrationMutations {
   }) => Scalars['Int']['output'];
   migratePythonTasks: (args: {
     batchSize: Scalars['Int']['input'];
-    goalIds?: Maybe<Array<Scalars['ID']['input']>>;
+    goalIds?: Maybe<Scalars['ID']['input'][]>;
     migrationCallName: Scalars['String']['input'];
-    taskIds?: Maybe<Array<Scalars['ID']['input']>>;
-    tenantIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    taskIds?: Maybe<Scalars['ID']['input'][]>;
+    tenantIds?: Maybe<Scalars['UUID']['input'][]>;
   }) => Scalars['Int']['output'];
   migrateScormTasks: (args: {
     batchSize: Scalars['Int']['input'];
-    goalIds?: Maybe<Array<Scalars['ID']['input']>>;
+    goalIds?: Maybe<Scalars['ID']['input'][]>;
     migrationCallName: Scalars['String']['input'];
-    taskIds?: Maybe<Array<Scalars['ID']['input']>>;
-    tenantIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    taskIds?: Maybe<Scalars['ID']['input'][]>;
+    tenantIds?: Maybe<Scalars['UUID']['input'][]>;
   }) => Scalars['Int']['output'];
   migrateStartBatch: (args: { migrationCallName: Scalars['String']['input'] }) => Scalars['Int']['output'];
   migrateStudentAnswerContentsFromPGToMongo: (args: { amount: Scalars['Int']['input'] }) => Scalars['Boolean']['output'];
@@ -31031,17 +31018,17 @@ export interface ApiMigrationMutations {
   }) => Scalars['Int']['output'];
   migrateSurveyHTMLContentToGeneric: (args: {
     batchSize: Scalars['Int']['input'];
-    goalIds?: Maybe<Array<Scalars['ID']['input']>>;
+    goalIds?: Maybe<Scalars['ID']['input'][]>;
     migrationCallName: Scalars['String']['input'];
-    taskIds?: Maybe<Array<Scalars['ID']['input']>>;
-    tenantIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    taskIds?: Maybe<Scalars['ID']['input'][]>;
+    tenantIds?: Maybe<Scalars['UUID']['input'][]>;
   }) => Scalars['Int']['output'];
   migrateSurveyJSONContentToGeneric: (args: {
     batchSize: Scalars['Int']['input'];
-    goalIds?: Maybe<Array<Scalars['ID']['input']>>;
+    goalIds?: Maybe<Scalars['ID']['input'][]>;
     migrationCallName: Scalars['String']['input'];
-    taskIds?: Maybe<Array<Scalars['ID']['input']>>;
-    tenantIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    taskIds?: Maybe<Scalars['ID']['input'][]>;
+    tenantIds?: Maybe<Scalars['UUID']['input'][]>;
   }) => Scalars['Int']['output'];
   migrateTaskContentToPostgres: (args: {
     batchSize: Scalars['Int']['input'];
@@ -31080,12 +31067,12 @@ export interface ApiMigrationMutations {
     moduleId?: Maybe<Scalars['ID']['input']>;
     periodAsDateModify?: Maybe<Scalars['Boolean']['input']>;
   }) => MigrationToCatalogResult;
-  processPersonalObjectiveRelatedEventsManually: (args: { eventIds: Array<Scalars['UUID']['input']> }) => Scalars['Boolean']['output'];
+  processPersonalObjectiveRelatedEventsManually: (args: { eventIds: Scalars['UUID']['input'][] }) => Scalars['Boolean']['output'];
   retryCountRecalculation: (args: {
     migrationCallName: Scalars['String']['input'];
-    studentTaskIds: Array<Scalars['ID']['input']>;
+    studentTaskIds: Scalars['ID']['input'][];
   }) => Scalars['Boolean']['output'];
-  syncGoals: (args: { goalIds: Array<Scalars['Int']['input']>; syncTasks: Scalars['Boolean']['input'] }) => Scalars['Boolean']['output'];
+  syncGoals: (args: { goalIds: Scalars['Int']['input'][]; syncTasks: Scalars['Boolean']['input'] }) => Scalars['Boolean']['output'];
   /**
    * @deprecated Использовать initQueue/migrateUsingQueue/deleteQueue
    */
@@ -31129,7 +31116,7 @@ export interface ApplicationBuildInfo {
   buildNumber?: Maybe<Scalars['String']['output']>;
   commitId?: Maybe<Scalars['String']['output']>;
   commitUserName?: Maybe<Scalars['String']['output']>;
-  flywayMigrationVersions?: Maybe<Array<flywayMigrationVersion>>;
+  flywayMigrationVersions?: Maybe<flywayMigrationVersion[]>;
   tags?: Maybe<Scalars['String']['output']>;
 }
 
@@ -31164,7 +31151,7 @@ export interface AssignTaskSetToStudentResponse {
   __typename?: 'AssignTaskSetToStudentResponse';
   isSuccess?: Scalars['Boolean']['output'];
   module?: Maybe<StudentModule>;
-  taskSets?: Maybe<Array<TaskSet>>;
+  taskSets?: Maybe<TaskSet[]>;
 }
 
 export interface AssignedTrajectoryModel {
@@ -31199,20 +31186,20 @@ export interface AssistantDisplayType3D {
 export interface AsyncExecutionData {
   __typename?: 'AsyncExecutionData';
   percent?: Scalars['Float']['output'];
-  taskByStatuses: Array<AsyncTasksStatusCount>;
+  taskByStatuses: AsyncTasksStatusCount[];
   taskGroupId?: Scalars['ID']['output'];
 }
 
 export interface AsyncReport {
   __typename?: 'AsyncReport';
-  columns: Array<AsyncReportColumn>;
+  columns: AsyncReportColumn[];
   reportId?: Scalars['Int']['output'];
-  rows?: Array<Scalars['JsonNode']['output']>;
+  rows?: Scalars['JsonNode']['output'][];
 }
 
 export interface AsyncReportColumn {
   __typename?: 'AsyncReportColumn';
-  childColumnNames?: Maybe<Array<Scalars['String']['output']>>;
+  childColumnNames?: Maybe<Scalars['String']['output'][]>;
   description?: Scalars['String']['output'];
   name?: Scalars['String']['output'];
   type?: Maybe<AsyncReportParamType>;
@@ -31229,7 +31216,7 @@ export interface AsyncReportItem {
    */
   mailingId?: Maybe<Scalars['Int']['output']>;
   modified?: Maybe<Scalars['DateTime']['output']>;
-  parameters: Array<ParamValue>;
+  parameters: ParamValue[];
   reportId?: Scalars['Int']['output'];
   scheduleId?: Maybe<Scalars['Int']['output']>;
   scheduleStatus: AsyncReportMailingStatus;
@@ -31256,7 +31243,7 @@ export interface AsyncReportMutations {
   __typename?: 'AsyncReportMutations';
   createAsyncReport: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
-    params: Array<AsyncReportInputParamModel>;
+    params: AsyncReportInputParamModel[];
     report?: Maybe<AsyncReportName>;
   }) => AsyncReportResponse;
   createReportSchedule: (args: {
@@ -31264,8 +31251,8 @@ export interface AsyncReportMutations {
     firstRun: Scalars['DateTime']['input'];
     lastRun: Scalars['DateTime']['input'];
     name: Scalars['String']['input'];
-    params: Array<AsyncReportInputParamModel>;
-    recipients: Array<Scalars['UUID']['input']>;
+    params: AsyncReportInputParamModel[];
+    recipients: Scalars['UUID']['input'][];
     reportType: AsyncReportName;
     scheduleCron: ScheduleCron;
   }) => Scalars['Int']['output'];
@@ -31273,21 +31260,21 @@ export interface AsyncReportMutations {
   deleteSchedule: (args: { reportScheduleId: Scalars['Int']['input'] }) => Scalars['Boolean']['output'];
   pauseSchedule: (args: { reportScheduleId: Scalars['Int']['input'] }) => Scalars['Boolean']['output'];
   sendReportToUser: (args: { asyncReportId: Scalars['Int']['input']; userId: Scalars['UUID']['input'] }) => Scalars['Int']['output'];
-  sendReportToUsers: (args: { asyncReportId: Scalars['Int']['input']; userIds: Array<Scalars['UUID']['input']> }) => Scalars['Int']['output'];
+  sendReportToUsers: (args: { asyncReportId: Scalars['Int']['input']; userIds: Scalars['UUID']['input'][] }) => Scalars['Int']['output'];
   startSchedule: (args: { reportScheduleId: Scalars['Int']['input'] }) => Scalars['Boolean']['output'];
   updateReportSchedule: (args: {
     firstRun: Scalars['DateTime']['input'];
     lastRun: Scalars['DateTime']['input'];
     name: Scalars['String']['input'];
-    params: Array<AsyncReportInputParamModel>;
-    recipientsToAdd?: Maybe<Array<Scalars['UUID']['input']>>;
-    recipientsToRemove?: Maybe<Array<Scalars['UUID']['input']>>;
+    params: AsyncReportInputParamModel[];
+    recipientsToAdd?: Maybe<Scalars['UUID']['input'][]>;
+    recipientsToRemove?: Maybe<Scalars['UUID']['input'][]>;
     reportScheduleId: Scalars['Int']['input'];
     reportType: AsyncReportName;
   }) => Scalars['Boolean']['output'];
   updateReportScheduleRecipients: (args: {
-    recipientsToAdd?: Maybe<Array<Scalars['UUID']['input']>>;
-    recipientsToRemove?: Maybe<Array<Scalars['UUID']['input']>>;
+    recipientsToAdd?: Maybe<Scalars['UUID']['input'][]>;
+    recipientsToRemove?: Maybe<Scalars['UUID']['input'][]>;
     reportScheduleId: Scalars['Int']['input'];
   }) => Scalars['Boolean']['output'];
 }
@@ -31320,19 +31307,19 @@ export interface AsyncReportQueries {
   /**
    * @deprecated No longer supported
    */
-  getAsyncReportMailingStatuses: (args: { reportId: Scalars['Int']['input'] }) => Array<AsyncReportMailingStatusByUsers>;
-  getAsyncReportNames: (args?: { asyncReportGroup?: Maybe<AsyncReportGroup> }) => Array<AsyncReportNameModel>;
-  getAsyncReportParams: (args: { reportName: AsyncReportName }) => Array<AsyncReportParamModel>;
+  getAsyncReportMailingStatuses: (args: { reportId: Scalars['Int']['input'] }) => AsyncReportMailingStatusByUsers[];
+  getAsyncReportNames: (args?: { asyncReportGroup?: Maybe<AsyncReportGroup> }) => AsyncReportNameModel[];
+  getAsyncReportParams: (args: { reportName: AsyncReportName }) => AsyncReportParamModel[];
   getAsyncReportSchedule: (args: { reportScheduleId: Scalars['Int']['input'] }) => AsyncReportSchedule;
-  getAsyncReportScheduleHistory: (args: { reportScheduleId: Scalars['Int']['input'] }) => Array<AsyncReportItem>;
+  getAsyncReportScheduleHistory: (args: { reportScheduleId: Scalars['Int']['input'] }) => AsyncReportItem[];
   getAsyncReportScheduleStatus: (args: { reportId: Scalars['Int']['input'] }) => Maybe<AsyncReportMailingStatus>;
-  getAsyncReportScheduleStatuses: (args: { reportId: Scalars['Int']['input'] }) => Array<AsyncReportScheduleStatusByUser>;
-  getAsyncReportSchedules: (args?: { reportType?: Maybe<AsyncReportName> }) => Array<AsyncReportSchedule>;
+  getAsyncReportScheduleStatuses: (args: { reportId: Scalars['Int']['input'] }) => AsyncReportScheduleStatusByUser[];
+  getAsyncReportSchedules: (args?: { reportType?: Maybe<AsyncReportName> }) => AsyncReportSchedule[];
   getAsyncReports: (args?: {
     asyncReportGroup?: Maybe<AsyncReportGroup>;
     currentRole?: Maybe<Scalars['String']['input']>;
     reportType?: Maybe<AsyncReportName>;
-  }) => Array<AsyncReportItem>;
+  }) => AsyncReportItem[];
   getNewAsyncReportSchedule: (args: { reportName: AsyncReportName }) => AsyncReportSchedule;
 }
 
@@ -31345,7 +31332,7 @@ export interface AsyncReportRecipient {
 
 export interface AsyncReportResponse {
   __typename?: 'AsyncReportResponse';
-  errors?: Array<Scalars['String']['output']>;
+  errors?: Scalars['String']['output'][];
   report?: Maybe<AsyncReportItem>;
 }
 
@@ -31357,9 +31344,9 @@ export interface AsyncReportSchedule {
   lastRun?: Maybe<Scalars['DateTime']['output']>;
   name?: Scalars['String']['output'];
   nextRun?: Maybe<Scalars['DateTime']['output']>;
-  nextRunParams: Array<ParamValue>;
-  paramModels?: Maybe<Array<AsyncReportParamModel>>;
-  recipients: Array<AsyncReportRecipient>;
+  nextRunParams: ParamValue[];
+  paramModels?: Maybe<AsyncReportParamModel[]>;
+  recipients: AsyncReportRecipient[];
   reportType?: Scalars['String']['output'];
   scheduleId?: Maybe<Scalars['Int']['output']>;
   state?: Maybe<AsyncReportScheduleState>;
@@ -31402,7 +31389,7 @@ export interface AttemptCheckDetailInfo {
   projectName?: Scalars['String']['output'];
   resultDate?: Maybe<Scalars['DateTime']['output']>;
   solutionInfo?: Maybe<SolutionInfo>;
-  studentFeedbackResults?: Maybe<Array<StudentFeedbackResult>>;
+  studentFeedbackResults?: Maybe<StudentFeedbackResult[]>;
   studentFeedbackStatus?: Maybe<StudentFeedbackStatusEnum>;
   studentGoalAttemptId?: Scalars['ID']['output'];
   studentLogin?: Scalars['String']['output'];
@@ -31428,10 +31415,10 @@ export interface AttendanceAndAchievementQueries {
   __typename?: 'AttendanceAndAchievementQueries';
   getScheduleEventsVisitJournalInfo: (args: {
     childUserId?: Maybe<Scalars['ID']['input']>;
-    excludeVisitJournalValues?: Maybe<Array<VisitJournalCellValueEnum>>;
+    excludeVisitJournalValues?: Maybe<VisitJournalCellValueEnum[]>;
     lessonsFromDate: Scalars['Date']['input'];
     lessonsToDate: Scalars['Date']['input'];
-    subjectIds?: Maybe<Array<Scalars['ID']['input']>>;
+    subjectIds?: Maybe<Scalars['ID']['input'][]>;
   }) => ScheduleEventsVisitJournalInfoResponse;
 }
 
@@ -31476,7 +31463,7 @@ export interface AttestationPeriodMarkMutations {
     attestationPeriodTypeId?: Maybe<Scalars['ID']['input']>;
     classSubjectId: Scalars['ID']['input'];
     name: Scalars['String']['input'];
-  }) => Array<Maybe<StudentStageSubjectStudyPeriod>>;
+  }) => Maybe<StudentStageSubjectStudyPeriod>[];
   createExternalWorkV2: (args: { externalWorkV2Input: ExternalWorkV2Input }) => StudentInSubgroup;
   recalculateAndUpdateAcademicPerformanceOfStageSubjectGroupStudents: (args: {
     attestationPeriodId: Scalars['ID']['input'];
@@ -31507,13 +31494,13 @@ export interface AttestationPeriodMarkQueries {
   __typename?: 'AttestationPeriodMarkQueries';
   getAttestationPeriodMarks: (args?: { attestationPeriodMarksRequestInput?: Maybe<AttestationPeriodMarksRequestInput> }) => ClassSubject;
   getAttestationPeriodStudentMarks: (args?: { attestationPeriodMarksRequestInput?: Maybe<AttestationPeriodMarksRequestInput> }) => ClassSubject;
-  getSchoolMarks: Array<SchoolMark>;
+  getSchoolMarks: SchoolMark[];
   getStageSubjectGroupInfo: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => StageSubjectGroupInfoForMarks;
 }
 
 export interface AttestationPeriodMarksModel {
   __typename?: 'AttestationPeriodMarksModel';
-  modules: Array<StudentModule>;
+  modules: StudentModule[];
   studentId?: Scalars['ID']['output'];
   studentSubjectAcademicPerformance: StudentSubjectAcademicPerformance;
 }
@@ -31531,34 +31518,34 @@ export interface AttestationPeriodMutations {
   __typename?: 'AttestationPeriodMutations';
   changeAttestationPeriodSet: (args: { attestationPeriodSet: AttestationPeriodSetInputModel }) => AttestationPeriodSetModel;
   changeStageSubjectGroupAttestation: (args: {
-    stageSubjectGroupAttestation: Array<StageSubjectGroupAttestationInputModel>;
-  }) => Array<StageSubjectGroupAttestationEntryModel>;
+    stageSubjectGroupAttestation: StageSubjectGroupAttestationInputModel[];
+  }) => StageSubjectGroupAttestationEntryModel[];
   createAttestationPeriodSet: (args: { attestationPeriodSet: AttestationPeriodSetInputModel }) => AttestationPeriodSetModel;
   deleteAttestationPeriodSet: (args: { attestationPeriodSetId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
 }
 
 export interface AttestationPeriodQueries {
   __typename?: 'AttestationPeriodQueries';
-  getAttestationPeriodSets: (args: { academicYearId: Scalars['ID']['input'] }) => Array<AttestationPeriodSetModel>;
+  getAttestationPeriodSets: (args: { academicYearId: Scalars['ID']['input'] }) => AttestationPeriodSetModel[];
   getCurrentAcademicYearAttestation: (args?: { childUserId?: Maybe<Scalars['ID']['input']> }) => AttestationPeriodSetResponse;
   getStageSubjectGroupAttestations: (args: {
     academicYearId: Scalars['ID']['input'];
     stageId: Scalars['ID']['input'];
-  }) => Array<StageSubjectGroupAttestationEntryModel>;
-  getSubjectsByStage: (args: { academicYearId: Scalars['ID']['input']; stageId: Scalars['ID']['input'] }) => Array<Subject>;
+  }) => StageSubjectGroupAttestationEntryModel[];
+  getSubjectsByStage: (args: { academicYearId: Scalars['ID']['input']; stageId: Scalars['ID']['input'] }) => Subject[];
 }
 
 export interface AttestationPeriodSetFinalMarks {
   __typename?: 'AttestationPeriodSetFinalMarks';
-  attestationPeriods: Array<EJournalFinalPeriod>;
-  stageSubjectMarks: Array<StageSubjectFinalMarks>;
+  attestationPeriods: EJournalFinalPeriod[];
+  stageSubjectMarks: StageSubjectFinalMarks[];
 }
 
 export interface AttestationPeriodSetModel {
   __typename?: 'AttestationPeriodSetModel';
   academicYearId?: Maybe<Scalars['ID']['output']>;
   assigned?: Scalars['Boolean']['output'];
-  attestationPeriods: Array<AttestationPeriodModel>;
+  attestationPeriods: AttestationPeriodModel[];
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
   shortName?: Maybe<Scalars['String']['output']>;
@@ -31569,22 +31556,22 @@ export interface AttestationPeriodSetResponse {
   /**
    * @deprecated Использовать responseCodes
    */
-  attestationPeriodSetWithStageSubjectGroups: Array<AttestationPeriodSetWithStageSubjectGroups>;
+  attestationPeriodSetWithStageSubjectGroups: AttestationPeriodSetWithStageSubjectGroups[];
   responseCode?: AttestationPeriodResponseCode;
-  responseCodes?: Array<AttestationPeriodResponseCode>;
+  responseCodes?: AttestationPeriodResponseCode[];
 }
 
 export interface AttestationPeriodSetStatisticsMarks {
   __typename?: 'AttestationPeriodSetStatisticsMarks';
-  attestationPeriods: Array<EJournalFinalPeriod>;
-  stageSubjectMarks: Array<StageSubjectStatisticsMarks>;
+  attestationPeriods: EJournalFinalPeriod[];
+  stageSubjectMarks: StageSubjectStatisticsMarks[];
 }
 
 export interface AttestationPeriodSetWithStageSubjectGroups {
   __typename?: 'AttestationPeriodSetWithStageSubjectGroups';
   attestationPeriodSet: AttestationPeriodSetModel;
   attestationType?: AttestationTypeModel;
-  stageSubjectGroupAttestationPeriods: Array<StageSubjectGroupAttestationModel>;
+  stageSubjectGroupAttestationPeriods: StageSubjectGroupAttestationModel[];
 }
 
 export interface AttestationPeriodStatisticsMark {
@@ -31626,7 +31613,7 @@ export interface AuditOperationType {
 export interface AuditRecordsResponse {
   __typename?: 'AuditRecordsResponse';
   count?: Scalars['Int']['output'];
-  records: Array<AuditMessage>;
+  records: AuditMessage[];
 }
 
 export interface AuditableEntityType {
@@ -31668,7 +31655,7 @@ export interface AutoEvaluationInfo {
 
 export interface AutotestInfo {
   __typename?: 'AutotestInfo';
-  autotests: Array<AutotestWithWeight>;
+  autotests: AutotestWithWeight[];
   kindQuestion: KindQuestion;
 }
 
@@ -31690,7 +31677,7 @@ export interface AvailableClassForAssignmentCourse {
 
 export interface AvailableCodeReviews {
   __typename?: 'AvailableCodeReviews';
-  codeReviews: Array<CodeReview>;
+  codeReviews: CodeReview[];
   limitInfo: CodeReviewLimitInfo;
 }
 
@@ -31703,8 +31690,8 @@ export interface AvailablePublicationActions {
 export interface AvailablePublicationCourses {
   __typename?: 'AvailablePublicationCourses';
   allCoursesAvailable?: Scalars['Boolean']['output'];
-  publishedCourseIds?: Array<Scalars['ID']['output']>;
-  unpublishedCourseIds?: Array<Scalars['ID']['output']>;
+  publishedCourseIds?: Scalars['ID']['output'][];
+  unpublishedCourseIds?: Scalars['ID']['output'][];
 }
 
 export interface AvailableScopes {
@@ -31712,8 +31699,8 @@ export interface AvailableScopes {
   /**
    * @deprecated Не используется в бизнес-логике
    */
-  scopePresets?: Array<ScopePresetEnum>;
-  scopes?: Array<ScopeEnum>;
+  scopePresets?: ScopePresetEnum[];
+  scopes?: ScopeEnum[];
 }
 
 export interface AvailableTimeZone {
@@ -31755,8 +31742,8 @@ export interface AverageLogtime {
 
 export interface Award {
   __typename?: 'Award';
-  assignments: Array<AwardAssignmentType>;
-  awardBounties: Array<AwardBounty>;
+  assignments: AwardAssignmentType[];
+  awardBounties: AwardBounty[];
   awardCondition: AwardCondition;
   awardType?: AwardTypeEnum;
   badge?: Maybe<Badge>;
@@ -31794,14 +31781,14 @@ export interface AwardBounty {
   __typename?: 'AwardBounty';
   awardBountyId?: Scalars['ID']['output'];
   awardLevelId?: Maybe<Scalars['Int']['output']>;
-  awardMetricConditions: Array<AwardMetricCondition>;
+  awardMetricConditions: AwardMetricCondition[];
   coalitionPoints?: Scalars['Int']['output'];
   coins?: Scalars['Int']['output'];
   cookies?: Scalars['Int']['output'];
   crpValue?: Scalars['Int']['output'];
   description?: Maybe<Scalars['String']['output']>;
   experienceValue?: Scalars['Int']['output'];
-  softSkillPowers: Array<AwardBountySoftSkillPower>;
+  softSkillPowers: AwardBountySoftSkillPower[];
 }
 
 export interface AwardBountySoftSkillPower {
@@ -31845,10 +31832,10 @@ export interface AwardMutations {
 
 export interface AwardQueries {
   __typename?: 'AwardQueries';
-  getAllEquipmentAward: Array<Award>;
+  getAllEquipmentAward: Award[];
   getAllInfoForCreateAward: InfoForCreateAward;
   getAwardById: (args: { awardId: Scalars['ID']['input'] }) => Award;
-  getAwardInfoForModule: (args: { moduleId: Scalars['ID']['input'] }) => Array<InfoWhereAwardIsUsed>;
+  getAwardInfoForModule: (args: { moduleId: Scalars['ID']['input'] }) => InfoWhereAwardIsUsed[];
   getAwardInfoWithModuleInfo: (args: { awardId: Scalars['ID']['input'] }) => Maybe<InfoWhereAwardIsUsed>;
   getAwards: (args?: {
     assignmentTypeId?: Maybe<Scalars['Int']['input']>;
@@ -31856,8 +31843,8 @@ export interface AwardQueries {
     badgeKindTypeId?: Maybe<Scalars['Int']['input']>;
     page?: Maybe<PagingInput>;
     schoolId?: Maybe<Scalars['ID']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<Award>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
+  }) => Award[];
   getAwardsCount: (args?: {
     assignmentTypeId?: Maybe<Scalars['Int']['input']>;
     awardName?: Maybe<Scalars['String']['input']>;
@@ -31870,16 +31857,16 @@ export interface AwardQueries {
     badgeKindTypeId?: Maybe<Scalars['Int']['input']>;
     page?: Maybe<PagingInput>;
     schoolId?: Maybe<Scalars['ID']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<AwardV2>;
-  getS21AwardAssignmentTypes: Array<AssignmentType>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
+  }) => AwardV2[];
+  getS21AwardAssignmentTypes: AssignmentType[];
   getUserAwardHistoryByAwardId: (args: {
     awardId: Scalars['ID']['input'];
     login?: Maybe<Scalars['String']['input']>;
     paging: PagingInput;
     schoolId?: Maybe<Scalars['UUID']['input']>;
-    sortingFields: Array<SortingField>;
-  }) => Array<UserAwardHistory>;
+    sortingFields: SortingField[];
+  }) => UserAwardHistory[];
   getUserAwardHistoryByAwardIdCount: (args: {
     awardId: Scalars['ID']['input'];
     login?: Maybe<Scalars['String']['input']>;
@@ -31890,7 +31877,7 @@ export interface AwardQueries {
 export interface AwardV2 {
   __typename?: 'AwardV2';
   assignmentType?: Scalars['Int']['output'];
-  awardBounties: Array<AwardBounty>;
+  awardBounties: AwardBounty[];
   awardCondition: AwardCondition;
   awardType?: AwardTypeEnum;
   badge?: Maybe<BadgeV2>;
@@ -31964,7 +31951,7 @@ export interface BannerContent {
   presetImageId?: Maybe<Scalars['String']['output']>;
   roles?: Maybe<BannerContentRolesEnum>;
   startDate?: Maybe<Scalars['Date']['output']>;
-  stories?: Maybe<Array<Maybe<BannerContentStory>>>;
+  stories?: Maybe<Maybe<BannerContentStory>[]>;
   subHeading?: Maybe<Scalars['String']['output']>;
 }
 
@@ -31992,7 +31979,7 @@ export interface BannerSection {
   schoolId?: Maybe<Scalars['ID']['output']>;
   schoolName?: Maybe<Scalars['String']['output']>;
   sectionCode?: Scalars['String']['output'];
-  sectionContent: Array<BannerContent>;
+  sectionContent: BannerContent[];
   sectionDescription?: Maybe<Scalars['String']['output']>;
   sectionName?: Scalars['String']['output'];
   stageId?: Maybe<Scalars['ID']['output']>;
@@ -32020,7 +32007,7 @@ export interface BgSticker {
   description?: Scalars['String']['output'];
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
-  parts: Array<BgStickerPart>;
+  parts: BgStickerPart[];
   url?: Scalars['String']['output'];
 }
 
@@ -32055,12 +32042,12 @@ export interface BigChallengeMutations {
 
 export interface BigChallengeQuery {
   __typename?: 'BigChallengeQuery';
-  bigChallengesV2: (args: { stageId: Scalars['ID']['input'] }) => Array<BigChallengeV2>;
+  bigChallengesV2: (args: { stageId: Scalars['ID']['input'] }) => BigChallengeV2[];
   isEligibleToChangeBigChallenge: (args: { studentId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
   recommendedBigChallenges: (args?: {
     maxCount?: Maybe<Scalars['Int']['input']>;
     studentId?: Maybe<Scalars['UUID']['input']>;
-  }) => Maybe<Array<Maybe<BigChallengeV3>>>;
+  }) => Maybe<Maybe<BigChallengeV3>[]>;
 }
 
 export interface BigChallengeV2 {
@@ -32070,7 +32057,7 @@ export interface BigChallengeV2 {
   name?: Scalars['String']['output'];
   shortDescription?: Scalars['String']['output'];
   stageId?: Scalars['ID']['output'];
-  subjects: Array<ChallengeSubjectCategory>;
+  subjects: ChallengeSubjectCategory[];
   type?: Scalars['String']['output'];
 }
 
@@ -32082,7 +32069,7 @@ export interface BigChallengeV3 {
   pointsRequired?: Scalars['Int']['output'];
   shortDescription?: Scalars['String']['output'];
   stageId?: Scalars['ID']['output'];
-  subjects: Array<ChallengeSubjectCategory>;
+  subjects: ChallengeSubjectCategory[];
   type?: Scalars['String']['output'];
 }
 
@@ -32115,7 +32102,7 @@ export interface BigChallengeWithStudentProgressV3 {
 
 export interface Book {
   __typename?: 'Book';
-  authors: Array<Author>;
+  authors: Author[];
   bookUmkId?: Maybe<Scalars['ID']['output']>;
   coverUrl?: Maybe<Scalars['String']['output']>;
   id?: Scalars['ID']['output'];
@@ -32136,7 +32123,7 @@ export interface BookAvatar {
 export interface BookingAttemptStatistic {
   __typename?: 'BookingAttemptStatistic';
   averagePercent?: Scalars['Int']['output'];
-  bookingVerifiableList: Array<BookingAttemptVerifiable>;
+  bookingVerifiableList: BookingAttemptVerifiable[];
   countAttempts?: Scalars['Int']['output'];
   selectionStageEnum?: SelectionStageEnum;
 }
@@ -32232,7 +32219,7 @@ export interface BtcCourseGoalModel {
   orderNumber?: Scalars['Int']['output'];
   subjectId?: Scalars['ID']['output'];
   subjectName?: Scalars['String']['output'];
-  tasks?: Maybe<Array<BtcCourseGoalTaskModel>>;
+  tasks?: Maybe<BtcCourseGoalTaskModel[]>;
 }
 
 export interface BtcCourseGoalTaskModel {
@@ -32255,7 +32242,7 @@ export interface BtcCourseGoalTaskModel {
 export interface BtcCourseModel {
   __typename?: 'BtcCourseModel';
   accessLimit?: Maybe<BtcStudyAccessLimitModel>;
-  accessTags?: Maybe<Array<BtcAccessTagModel>>;
+  accessTags?: Maybe<BtcAccessTagModel[]>;
   authorUserId?: Scalars['UUID']['output'];
   catalogItemId?: Maybe<Scalars['String']['output']>;
   courseId?: Scalars['ID']['output'];
@@ -32264,17 +32251,17 @@ export interface BtcCourseModel {
   courseSkin?: Maybe<Scalars['String']['output']>;
   creationInfo: BtcRowSystemInfo;
   deadline: BtcStudyDeadlineModel;
-  goals?: Maybe<Array<BtcCourseGoalModel>>;
+  goals?: Maybe<BtcCourseGoalModel[]>;
   modificationInfo?: Maybe<BtcRowSystemInfo>;
   progressCompleted?: Scalars['Int']['output'];
   status?: BtcStudyStatus;
-  tags?: Maybe<Array<Scalars['String']['output']>>;
+  tags?: Maybe<Scalars['String']['output'][]>;
 }
 
 export interface BtcCourseMutations {
   __typename?: 'BtcCourseMutations';
-  assignCourseToStudents: (args: { studyAssignment: BtcStudyAssignmentInputModel }) => Array<Scalars['UUID']['output']>;
-  assignTrajectoryToStudents: (args: { studyAssignment: BtcStudyAssignmentInputModel }) => Array<Scalars['UUID']['output']>;
+  assignCourseToStudents: (args: { studyAssignment: BtcStudyAssignmentInputModel }) => Scalars['UUID']['output'][];
+  assignTrajectoryToStudents: (args: { studyAssignment: BtcStudyAssignmentInputModel }) => Scalars['UUID']['output'][];
   changeCourseStatus: (args: { courseId: Scalars['ID']['input']; status: BtcStudyStatus }) => BtcStudyStatus;
   /**
    * @deprecated Необходимо использовать changePlanDatesAssignTrajectory или changePlanDatesAssignCourse
@@ -32283,20 +32270,20 @@ export interface BtcCourseMutations {
     courseId: Scalars['ID']['input'];
     planEndDate: Scalars['Date']['input'];
     planStartDate: Scalars['Date']['input'];
-    studentIds: Array<Scalars['UUID']['input']>;
-  }) => Array<Scalars['UUID']['output']>;
+    studentIds: Scalars['UUID']['input'][];
+  }) => Scalars['UUID']['output'][];
   changePlanDatesAssignCourseByStudentIdsAndCourseId: (args: {
     courseId: Scalars['String']['input'];
     planEndDate: Scalars['Date']['input'];
     planStartDate: Scalars['Date']['input'];
-    studentIds: Array<Scalars['UUID']['input']>;
-  }) => Array<Scalars['UUID']['output']>;
+    studentIds: Scalars['UUID']['input'][];
+  }) => Scalars['UUID']['output'][];
   changePlanDatesAssignTrajectory: (args: {
     planEndDate: Scalars['Date']['input'];
     planStartDate: Scalars['Date']['input'];
-    studentIds: Array<Scalars['UUID']['input']>;
+    studentIds: Scalars['UUID']['input'][];
     trajectoryId: Scalars['ID']['input'];
-  }) => Array<Scalars['UUID']['output']>;
+  }) => Scalars['UUID']['output'][];
   changeTaskStatus: (args: {
     courseId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
@@ -32315,10 +32302,10 @@ export interface BtcCourseQueries {
   countCoursesByFilter: (args: { filter: BtcCourseFilterInputModel }) => Scalars['Int']['output'];
   countTrajectoriesByFilter: (args: { filter: BtcTrajectoryFilterInputModel }) => Scalars['Int']['output'];
   countTrajectoryAssignments: (args: { filter: BtcStudentTrajectoryFilterInputModel }) => Scalars['Int']['output'];
-  findCourseAssignments: (args: { filter: BtcStudentCourseFilterInputModel; page: PagingInput }) => Array<Maybe<BtcStudentCourseModel>>;
-  findCoursesByFilter: (args: { filter: BtcCourseFilterInputModel; page: PagingInput }) => Array<BtcCourseModel>;
-  findTrajectoriesByFilter: (args: { filter: BtcTrajectoryFilterInputModel; page: PagingInput }) => Array<BtcTrajectoryModel>;
-  findTrajectoryAssignments: (args: { filter: BtcStudentTrajectoryFilterInputModel; page: PagingInput }) => Array<Maybe<BtcStudentTrajectoryModel>>;
+  findCourseAssignments: (args: { filter: BtcStudentCourseFilterInputModel; page: PagingInput }) => Maybe<BtcStudentCourseModel>[];
+  findCoursesByFilter: (args: { filter: BtcCourseFilterInputModel; page: PagingInput }) => BtcCourseModel[];
+  findTrajectoriesByFilter: (args: { filter: BtcTrajectoryFilterInputModel; page: PagingInput }) => BtcTrajectoryModel[];
+  findTrajectoryAssignments: (args: { filter: BtcStudentTrajectoryFilterInputModel; page: PagingInput }) => Maybe<BtcStudentTrajectoryModel>[];
   getCourseById: (args: { courseId: Scalars['ID']['input'] }) => BtcCourseModel;
   getTrajectoryById: (args: { trajectoryId: Scalars['ID']['input'] }) => BtcTrajectoryModel;
 }
@@ -32330,7 +32317,7 @@ export interface BtcExternalTeacherModel {
   lastName?: Scalars['String']['output'];
   login?: Scalars['String']['output'];
   middleName?: Maybe<Scalars['String']['output']>;
-  stageGroupIds?: Maybe<Array<Scalars['ID']['output']>>;
+  stageGroupIds?: Maybe<Scalars['ID']['output'][]>;
   userId?: Scalars['UUID']['output'];
 }
 
@@ -32363,7 +32350,7 @@ export interface BtcStudentCourseGoalModel {
   studentGoalId?: Scalars['ID']['output'];
   subjectId?: Scalars['ID']['output'];
   subjectName?: Scalars['String']['output'];
-  tasks?: Maybe<Array<BtcStudentCourseGoalTaskModel>>;
+  tasks?: Maybe<BtcStudentCourseGoalTaskModel[]>;
 }
 
 export interface BtcStudentCourseGoalTaskModel {
@@ -32391,7 +32378,7 @@ export interface BtcStudentCourseModel {
   completedTs?: Maybe<Scalars['DateTime']['output']>;
   course: BtcCourseModel;
   creationInfo: BtcRowSystemInfo;
-  goals?: Maybe<Array<BtcStudentCourseGoalModel>>;
+  goals?: Maybe<BtcStudentCourseGoalModel[]>;
   isCompleted?: Scalars['Boolean']['output'];
   isMandatory?: Maybe<Scalars['Boolean']['output']>;
   isManualCompleted?: Maybe<Scalars['Boolean']['output']>;
@@ -32438,7 +32425,7 @@ export interface BtcStudentTrajectoryModel {
   actualStartDate?: Maybe<Scalars['Date']['output']>;
   assignmentMode?: BtcStudyAssignmentMode;
   completedTs?: Maybe<Scalars['DateTime']['output']>;
-  courses?: Maybe<Array<BtcStudentTrajectoryCourseModel>>;
+  courses?: Maybe<BtcStudentTrajectoryCourseModel[]>;
   creationInfo: BtcRowSystemInfo;
   isCompleted?: Scalars['Boolean']['output'];
   isManualCompleted?: Maybe<Scalars['Boolean']['output']>;
@@ -32503,10 +32490,10 @@ export interface BtcTaskStatusModel {
 
 export interface BtcTeacherDashboardFilterParamsModel {
   __typename?: 'BtcTeacherDashboardFilterParamsModel';
-  goals: Array<GoalShortInfo>;
-  subjects: Array<Subject>;
-  tasks: Array<Task>;
-  teachersInfo?: Maybe<Array<SimpleUserInfoModel>>;
+  goals: GoalShortInfo[];
+  subjects: Subject[];
+  tasks: Task[];
+  teachersInfo?: Maybe<SimpleUserInfoModel[]>;
 }
 
 export interface BtcTrajectoryCourseModel {
@@ -32520,17 +32507,17 @@ export interface BtcTrajectoryCourseModel {
 export interface BtcTrajectoryModel {
   __typename?: 'BtcTrajectoryModel';
   accessLimit?: Maybe<BtcStudyAccessLimitModel>;
-  accessTags?: Maybe<Array<BtcAccessTagModel>>;
+  accessTags?: Maybe<BtcAccessTagModel[]>;
   authorUserId?: Scalars['UUID']['output'];
   catalogItemId?: Maybe<Scalars['String']['output']>;
-  courses?: Maybe<Array<BtcTrajectoryCourseModel>>;
+  courses?: Maybe<BtcTrajectoryCourseModel[]>;
   creationInfo: BtcRowSystemInfo;
   deadline: BtcStudyDeadlineModel;
   modificationInfo?: Maybe<BtcRowSystemInfo>;
   progressCompleted?: Scalars['Int']['output'];
   stageGroupId?: Maybe<Scalars['ID']['output']>;
   status?: BtcStudyStatus;
-  tags?: Maybe<Array<Scalars['String']['output']>>;
+  tags?: Maybe<Scalars['String']['output'][]>;
   trajectoryId?: Scalars['ID']['output'];
   trajectoryInfo?: Maybe<Scalars['String']['output']>;
   trajectoryName?: Scalars['String']['output'];
@@ -32540,7 +32527,7 @@ export interface BtcTrajectoryModel {
 export interface Building {
   __typename?: 'Building';
   address?: Scalars['String']['output'];
-  classrooms: Array<ClassRoom>;
+  classrooms: ClassRoom[];
   id?: Scalars['ID']['output'];
   isActive?: Scalars['Boolean']['output'];
   name?: Scalars['String']['output'];
@@ -32553,7 +32540,7 @@ export interface BusinessAdmin {
   email?: Scalars['String']['output'];
   id?: Scalars['ID']['output'];
   login?: Maybe<Scalars['String']['output']>;
-  schoolIds?: Array<Scalars['ID']['output']>;
+  schoolIds?: Scalars['ID']['output'][];
   user: User;
 }
 
@@ -32564,7 +32551,7 @@ export interface BusinessAdminMutations {
    */
   S21CoinsGroupTransaction: (args: {
     comment?: Maybe<Scalars['String']['input']>;
-    logins: Array<Scalars['String']['input']>;
+    logins: Scalars['String']['input'][];
     transactionAmount: Scalars['Int']['input'];
   }) => Scalars['Boolean']['output'];
   /**
@@ -32590,13 +32577,13 @@ export interface BusinessAdminMutations {
   }) => GroupCoinsTransactionResponseModel;
   S21CoinsGroupTransactionV2: (args: {
     comment?: Maybe<Scalars['String']['input']>;
-    logins: Array<Scalars['String']['input']>;
+    logins: Scalars['String']['input'][];
     transactionAmount: Scalars['Int']['input'];
   }) => GroupCoinsTransactionResponseModel;
   S21MassAddAwardToUsers: (args: {
     awardId: Scalars['ID']['input'];
     comment?: Maybe<Scalars['String']['input']>;
-    logins: Array<Scalars['String']['input']>;
+    logins: Scalars['String']['input'][];
   }) => S21MassAddAwardToUsersResponse;
   S21MassAddAwardToUsersByFilter: (args: {
     awardId: Scalars['ID']['input'];
@@ -32609,7 +32596,7 @@ export interface BusinessAdminMutations {
   }) => S21MassAddAwardToUsersResponse;
   activateBusinessAdminRole: (args: { schoolId: Scalars['ID']['input']; userId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   activateParentRole: (args: {
-    childrenIds: Array<Scalars['UUID']['input']>;
+    childrenIds: Scalars['UUID']['input'][];
     schoolId: Scalars['ID']['input'];
     userId: Scalars['ID']['input'];
   }) => Maybe<Scalars['Boolean']['output']>;
@@ -32621,30 +32608,30 @@ export interface BusinessAdminMutations {
   }) => Maybe<Scalars['Boolean']['output']>;
   activateTeacherRole: (args: {
     schoolId: Scalars['ID']['input'];
-    subjectIds: Array<Scalars['ID']['input']>;
+    subjectIds: Scalars['ID']['input'][];
     userId: Scalars['ID']['input'];
   }) => Maybe<Scalars['Boolean']['output']>;
   addExternalTeachersToStageGroup: (args: {
     stageGroupId: Scalars['ID']['input'];
-    userIds: Array<Scalars['UUID']['input']>;
+    userIds: Scalars['UUID']['input'][];
   }) => Scalars['Boolean']['output'];
   addLesson: (args: { lessonInput: AddLessonInput }) => Scalars['Int']['output'];
-  addLessons: (args: { lessonInput: Array<AddLessonInput> }) => Scalars['Int']['output'];
+  addLessons: (args: { lessonInput: AddLessonInput[] }) => Scalars['Int']['output'];
   addStageGroupPsychologistEmail: (args: {
     email: Scalars['String']['input'];
-    stageGroupIds: Array<Scalars['ID']['input']>;
+    stageGroupIds: Scalars['ID']['input'][];
   }) => Scalars['String']['output'];
   addStudyStepSubjectLearningActivities: (args: {
-    learningActivitySetElementIds: Array<Scalars['ID']['input']>;
+    learningActivitySetElementIds: Scalars['ID']['input'][];
     studyStepId: Scalars['ID']['input'];
-    subjectIds: Array<Scalars['ID']['input']>;
+    subjectIds: Scalars['ID']['input'][];
   }) => Maybe<AddStudyStepSubjectLearningActivitiesResult>;
   addSubjectLearningActivity: (args: {
     learningActivityId: Scalars['ID']['input'];
     schoolId: Scalars['UUID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<LearningActivity>;
-  addUsersToUserGroups: (args: { request: ManageUserGroupsInput }) => Array<UserGroup>;
+  }) => LearningActivity[];
+  addUsersToUserGroups: (args: { request: ManageUserGroupsInput }) => UserGroup[];
   approveDeadlineShiftRequest: (args: {
     daysToShift: Scalars['Int']['input'];
     deadlineShiftRequestId: Scalars['UUID']['input'];
@@ -32652,14 +32639,11 @@ export interface BusinessAdminMutations {
   }) => DeadlineShiftRequest;
   archiveAward: (args: { awardId: Scalars['ID']['input'] }) => Award;
   assignBtcAccessTagsToEntity: (args: {
-    allTagIdsToAssign?: Maybe<Array<Scalars['ID']['input']>>;
+    allTagIdsToAssign?: Maybe<Scalars['ID']['input'][]>;
     entityId: Scalars['ID']['input'];
     entityType: BtcAccessTagsEntityTypeModel;
-  }) => Array<BtcAccessTagModel>;
-  assignBtcAccessTagsToUser: (args: {
-    tagIds?: Maybe<Array<Scalars['ID']['input']>>;
-    userId: Scalars['UUID']['input'];
-  }) => Array<BtcAccessTagToUserModel>;
+  }) => BtcAccessTagModel[];
+  assignBtcAccessTagsToUser: (args: { tagIds?: Maybe<Scalars['ID']['input'][]>; userId: Scalars['UUID']['input'] }) => BtcAccessTagToUserModel[];
   blockUsersOfStageGroup: (args: { stageGroupId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   /**
    * @deprecated use school21 mutation
@@ -32668,9 +32652,9 @@ export interface BusinessAdminMutations {
   /**
    * @deprecated No longer supported
    */
-  changeClassPlan: (args: { frames: Array<ClassPlanFrameInput>; planId: Scalars['ID']['input'] }) => ClassPlan;
+  changeClassPlan: (args: { frames: ClassPlanFrameInput[]; planId: Scalars['ID']['input'] }) => ClassPlan;
   changeClassPlanWithChecking: (args: {
-    frames: Array<ClassPlanFrameInput>;
+    frames: ClassPlanFrameInput[];
     isNeedToCheckAffecting: Scalars['Boolean']['input'];
     planId: Scalars['ID']['input'];
   }) => ClassPlanChangeResponse;
@@ -32680,7 +32664,7 @@ export interface BusinessAdminMutations {
   }) => Scalars['Boolean']['output'];
   changeClusterState: (args: { clusterId: Scalars['Int']['input']; isActive: Scalars['Boolean']['input'] }) => Scalars['Int']['output'];
   changeCoalitionMemberPoints: (args: {
-    changeCoalitionMemberPoints: Array<ChangeCoalitionMemberPointsInput>;
+    changeCoalitionMemberPoints: ChangeCoalitionMemberPointsInput[];
     coalitionId: Scalars['ID']['input'];
   }) => Scalars['Boolean']['output'];
   changeCoalitionMemberPointsByFilter: (args: {
@@ -32695,35 +32679,35 @@ export interface BusinessAdminMutations {
   changeCoalitionMemberPointsByLogins: (args: {
     amount: Scalars['Int']['input'];
     comment?: Maybe<Scalars['String']['input']>;
-    logins: Array<Scalars['String']['input']>;
+    logins: Scalars['String']['input'][];
   }) => ChangeCoalitionMemberPointsResponse;
   changeCoalitionPoints: (args: {
-    changeCoalitionPoints: Array<ChangeCoalitionPointsInput>;
+    changeCoalitionPoints: ChangeCoalitionPointsInput[];
     tournamentId: Scalars['ID']['input'];
   }) => Scalars['Boolean']['output'];
   changeLesson: (args: { lessonId: Scalars['ID']['input']; lessonInput: LessonInput }) => Lesson;
   /**
    * @deprecated use sc21BaTaskCheck#savePrivateFeedback
    */
-  changeStagePlan: (args: { frames: Array<StagePlanFrameInput>; stagePlanId: Scalars['ID']['input']; status: PlanStatusEnum }) => StagePlan;
-  checkAutoAwards: (args: { inputs: Array<CheckAutoAwardsEventInput> }) => Scalars['Boolean']['output'];
+  changeStagePlan: (args: { frames: StagePlanFrameInput[]; stagePlanId: Scalars['ID']['input']; status: PlanStatusEnum }) => StagePlan;
+  checkAutoAwards: (args: { inputs: CheckAutoAwardsEventInput[] }) => Scalars['Boolean']['output'];
   closeTournament: (args: { tournamentId: Scalars['ID']['input'] }) => GameTournament;
   copyAndActivatePersonalPlans: (args: {
     studentId: Scalars['String']['input'];
     trajectorySlug: Scalars['String']['input'];
-  }) => Array<Maybe<Scalars['ID']['output']>>;
+  }) => Maybe<Scalars['ID']['output']>[];
   copyBadgeAward: (args: { awardId: Scalars['ID']['input'] }) => Award;
   copyBasePlaylist: (args: {
     basePlaylistId: Scalars['ID']['input'];
-    classSubjectIds: Array<Scalars['ID']['input']>;
+    classSubjectIds: Scalars['ID']['input'][];
     excludePersonalPlansFromChangingClassPlan?: Maybe<Scalars['Boolean']['input']>;
-    studentInSubgroupIds: Array<Scalars['ID']['input']>;
+    studentInSubgroupIds: Scalars['ID']['input'][];
   }) => TaskSet;
   copyClassPlan: (args: {
     classPlanId: Scalars['ID']['input'];
-    classSubjectIds: Array<Scalars['ID']['input']>;
+    classSubjectIds: Scalars['ID']['input'][];
     status: PlanStatusEnum;
-    studentInSubgroupIds: Array<Scalars['ID']['input']>;
+    studentInSubgroupIds: Scalars['ID']['input'][];
   }) => ClassPlan;
   /**
    * @deprecated Под удаление. Использовать новую схему content.graphqls, метод copyModule
@@ -32739,32 +32723,28 @@ export interface BusinessAdminMutations {
     allStudyPrograms: Scalars['Boolean']['input'];
     destinationAcademicYearId: Scalars['ID']['input'];
     sourceAcademicYearId: Scalars['ID']['input'];
-    stageGroupList?: Maybe<Array<Scalars['ID']['input']>>;
-  }) => Array<Scalars['String']['output']>;
+    stageGroupList?: Maybe<Scalars['ID']['input'][]>;
+  }) => Scalars['String']['output'][];
   createAvatar: (args: { avatarInput: AvatarInput }) => Scalars['ID']['output'];
   createBadgeAward: (args: { badgeInput: BadgeAwardInput }) => Award;
   /**
    * @deprecated Classroom has new mandatory field, use saveBuilding method
    */
-  createBuilding: (args: { address: Scalars['String']['input']; classrooms: Array<ClassRoomInput>; name: Scalars['String']['input'] }) => Building;
-  createClassPlan: (args: {
-    classSubjectId: Scalars['ID']['input'];
-    frames: Array<ClassPlanFrameInput>;
-    status?: Maybe<PlanStatusEnum>;
-  }) => ClassPlan;
+  createBuilding: (args: { address: Scalars['String']['input']; classrooms: ClassRoomInput[]; name: Scalars['String']['input'] }) => Building;
+  createClassPlan: (args: { classSubjectId: Scalars['ID']['input']; frames: ClassPlanFrameInput[]; status?: Maybe<PlanStatusEnum> }) => ClassPlan;
   createClassRoom: (args: { buildingID: Scalars['ID']['input']; classRoom: ClassRoomInputModel }) => ClassRoom;
-  createClassSubjectGroups: (args: { inputModels: Array<ClassSubjectBaseInput> }) => Array<ClassSubject>;
+  createClassSubjectGroups: (args: { inputModels: ClassSubjectBaseInput[] }) => ClassSubject[];
   createDeadline: (args: {
     deadline: DeadlineInput;
     deadlineInfo?: Maybe<DeadlineS21Input>;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
   }) => Deadline;
   createExam: (args: { exam: ExamInput }) => Exam;
   createManualTimeTableDraft: (args: {
     academicYearId: Scalars['ID']['input'];
     name?: Maybe<Scalars['String']['input']>;
     schoolDaysCountPerWeek: Scalars['Int']['input'];
-    stageGroupIds: Array<Scalars['ID']['input']>;
+    stageGroupIds: Scalars['ID']['input'][];
   }) => TimetableDraftV2;
   createOrUpdateS21Cluster: (args: { classroomInputModel: ClassRoomInputModel; planMeta: Scalars['String']['input'] }) => Scalars['Int']['output'];
   createPeriodLessonPlans: (args: { periodInput: PeriodLessonPlanInput }) => Maybe<Scalars['Boolean']['output']>;
@@ -32777,20 +32757,20 @@ export interface BusinessAdminMutations {
     academicYearId: Scalars['ID']['input'];
     stageGroup: StageGroupInput;
     teacherId: Scalars['ID']['input'];
-  }) => Array<ClassSubject>;
+  }) => ClassSubject[];
   createStagePlan: (args: {
-    frames: Array<StagePlanFrameInput>;
+    frames: StagePlanFrameInput[];
     globalPlanId?: Maybe<Scalars['ID']['input']>;
     stageId: Scalars['ID']['input'];
     status: PlanStatusEnum;
     subjectId: Scalars['ID']['input'];
   }) => StagePlan;
   createTimetableDraftLessons: (args: {
-    lessonDrafts: Array<StageGroupTimetableDraftInput>;
+    lessonDrafts: StageGroupTimetableDraftInput[];
     timetableDraftId: Scalars['ID']['input'];
-  }) => Array<ExtendedLessonDraft>;
+  }) => ExtendedLessonDraft[];
   createUniversitiesWithDomains: (args: { universityInfoInputModel: UniversityInfoInputModel }) => Scalars['ID']['output'];
-  createUserInvites: (args: { userDraftInvites: Array<UserDraftInvite> }) => Array<UserDraftOperationsResult>;
+  createUserInvites: (args: { userDraftInvites: UserDraftInvite[] }) => UserDraftOperationsResult[];
   deactivateClassRoom: (args: { classRoomId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   deactivateUserDraft: (args: { email: Scalars['String']['input']; userDraftId: Scalars['ID']['input'] }) => UserDraftOperationsResult;
   deleteBuilding: (args: { buildingID: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
@@ -32799,7 +32779,7 @@ export interface BusinessAdminMutations {
   deleteDeadline: (args: { deadlineId: Scalars['UUID']['input'] }) => Deadline;
   deleteExternalTeachersFromStageGroup: (args: {
     stageGroupId: Scalars['ID']['input'];
-    userIds: Array<Scalars['UUID']['input']>;
+    userIds: Scalars['UUID']['input'][];
   }) => Scalars['Boolean']['output'];
   deleteGameCoalition: (args: { gameCoalitionId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   deleteGameTournament: (args: { gameTournamentId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
@@ -32813,7 +32793,7 @@ export interface BusinessAdminMutations {
     studentState?: Maybe<StudentStateEnum>;
     taskId?: Maybe<Scalars['Int']['input']>;
   }) => DeleteGitlabProjectsResponse;
-  deleteGitlabProjectsByExternalSystemProjectIds: (args: { projectIds: Array<Scalars['Int']['input']> }) => DeleteGitlabProjectsResponse;
+  deleteGitlabProjectsByExternalSystemProjectIds: (args: { projectIds: Scalars['Int']['input'][] }) => DeleteGitlabProjectsResponse;
   deleteGitlabProjectsV2: (args: {
     schoolId: Scalars['UUID']['input'];
     stageGroupId: Scalars['ID']['input'];
@@ -32833,15 +32813,12 @@ export interface BusinessAdminMutations {
   deleteLesson: (args: { deleteAllRepeatAtSameDayOfWeek: Scalars['Boolean']['input']; lessonId: Scalars['ID']['input'] }) => Scalars['Int']['output'];
   deleteParentRole: (args: { schoolId: Scalars['ID']['input']; userId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   deletePeriodLessonPlan: (args: { periodLessonPlanId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
-  deletePlatfProjectSolutions: (args: { studentAnswerIds: Array<Scalars['Int']['input']> }) => DeletePlatfProjectSolutionsResponse;
-  deleteSchoolMarkTypeGroup: (args: {
-    schoolId: Scalars['UUID']['input'];
-    schoolMarkTypeGroupId: Scalars['ID']['input'];
-  }) => Array<SchoolMarkTypeGroup>;
+  deletePlatfProjectSolutions: (args: { studentAnswerIds: Scalars['Int']['input'][] }) => DeletePlatfProjectSolutionsResponse;
+  deleteSchoolMarkTypeGroup: (args: { schoolId: Scalars['UUID']['input']; schoolMarkTypeGroupId: Scalars['ID']['input'] }) => SchoolMarkTypeGroup[];
   deleteSchoolMarkTypeGroupConfiguration: (args: {
     schoolId: Scalars['UUID']['input'];
     schoolMarkTypeGroupConfigurationId: Scalars['ID']['input'];
-  }) => Array<SchoolMarkTypeGroupConfiguration>;
+  }) => SchoolMarkTypeGroupConfiguration[];
   deleteStudentByMobilePhoneOrEmailOrUtmSource: (args?: {
     email?: Maybe<Scalars['String']['input']>;
     mobilePhone?: Maybe<Scalars['String']['input']>;
@@ -32854,10 +32831,10 @@ export interface BusinessAdminMutations {
     learningActivityId: Scalars['ID']['input'];
     schoolId: Scalars['UUID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<LearningActivity>;
+  }) => LearningActivity[];
   deleteTimetableDraft: (args: { timetableDraftId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   deleteTimetableDraftLessons: (args: {
-    lessonDraftIds: Array<Scalars['ID']['input']>;
+    lessonDraftIds: Scalars['ID']['input'][];
     timetableDraftId: Scalars['ID']['input'];
   }) => Scalars['Boolean']['output'];
   deleteUserInvite: (args: { userDraftId: Scalars['UUID']['input'] }) => UserDraftOperationsResult;
@@ -32870,9 +32847,9 @@ export interface BusinessAdminMutations {
   editBuilding: (args: {
     address: Scalars['String']['input'];
     buildingID: Scalars['ID']['input'];
-    editedClassrooms: Array<ClassRoomInput>;
+    editedClassrooms: ClassRoomInput[];
     name: Scalars['String']['input'];
-    newClassrooms: Array<ClassRoomInput>;
+    newClassrooms: ClassRoomInput[];
   }) => Building;
   editExperienceLevelRange: (args: {
     expLevelId: Scalars['ID']['input'];
@@ -32885,9 +32862,9 @@ export interface BusinessAdminMutations {
   /**
    * @deprecated use school21 mutation
    */
-  expelStudents: (args: { students: Array<Scalars['UUID']['input']> }) => Maybe<ExpelResult>;
-  formTeamsForLocalCourseGoal: (args: { localCourseGoalId: Scalars['ID']['input'] }) => Array<ProjectTeamMembers>;
-  formTeamsForStageSubjectGroupPlanGoal: (args: { stageSubjectGroupPlanGoalId: Scalars['ID']['input'] }) => Array<ProjectTeamMembers>;
+  expelStudents: (args: { students: Scalars['UUID']['input'][] }) => Maybe<ExpelResult>;
+  formTeamsForLocalCourseGoal: (args: { localCourseGoalId: Scalars['ID']['input'] }) => ProjectTeamMembers[];
+  formTeamsForStageSubjectGroupPlanGoal: (args: { stageSubjectGroupPlanGoalId: Scalars['ID']['input'] }) => ProjectTeamMembers[];
   /**
    * @deprecated use school21 mutation
    */
@@ -32895,22 +32872,22 @@ export interface BusinessAdminMutations {
   /**
    * @deprecated use school21 mutation
    */
-  freezeStudents: (args: { students: Array<Scalars['UUID']['input']> }) => Maybe<ExpelResult>;
+  freezeStudents: (args: { students: Scalars['UUID']['input'][] }) => Maybe<ExpelResult>;
   generateInviteCodes: (args: {
     comment?: Maybe<Scalars['String']['input']>;
     numberOfCodes: Scalars['ID']['input'];
     utmId: Scalars['ID']['input'];
-  }) => Array<InviteCodeModel>;
+  }) => InviteCodeModel[];
   generateSchedule: (args: {
     academicYearId: Scalars['ID']['input'];
-    buildingIds: Array<Scalars['ID']['input']>;
+    buildingIds: Scalars['ID']['input'][];
     isNoWritingWorkSubjectsAfterPhysicalExercise: Scalars['Boolean']['input'];
     name?: Maybe<Scalars['String']['input']>;
-    scheduleConstraints?: Maybe<Array<ScheduleConstraintInput>>;
+    scheduleConstraints?: Maybe<ScheduleConstraintInput[]>;
     schoolDaysCountPerWeek: Scalars['Int']['input'];
-    stageGroupIds: Array<Scalars['ID']['input']>;
+    stageGroupIds: Scalars['ID']['input'][];
   }) => Scalars['Boolean']['output'];
-  graduateStudents: (args: { graduateStudents: Array<Scalars['ID']['input']>; stageGroupId: Scalars['ID']['input'] }) => StageGroup;
+  graduateStudents: (args: { graduateStudents: Scalars['ID']['input'][]; stageGroupId: Scalars['ID']['input'] }) => StageGroup;
   handleAllProjectDeadlines?: Maybe<Scalars['Boolean']['output']>;
   insertNewStudent: (args: { studentWhiteListInputModel: StudentWhiteListInputModel }) => Maybe<Scalars['Boolean']['output']>;
   issuedWelcomePack: (args: {
@@ -32925,20 +32902,20 @@ export interface BusinessAdminMutations {
     copyStudyPeriods: Scalars['Boolean']['input'];
     destinationAcademicYearId: Scalars['ID']['input'];
     sourceAcademicYearId: Scalars['ID']['input'];
-    stageGroupIdsToGraduate: Array<Scalars['ID']['input']>;
-    stageGroupsToTransfer: Array<TransferInput>;
+    stageGroupIdsToGraduate: Scalars['ID']['input'][];
+    stageGroupsToTransfer: TransferInput[];
   }) => Scalars['ID']['output'];
   modifyLessons: (args?: {
-    deletedLessons?: Maybe<Array<Scalars['ID']['input']>>;
-    editedLessons?: Maybe<Array<LessonInput>>;
-    newLessons?: Maybe<Array<LessonInput>>;
+    deletedLessons?: Maybe<Scalars['ID']['input'][]>;
+    editedLessons?: Maybe<LessonInput[]>;
+    newLessons?: Maybe<LessonInput[]>;
   }) => Scalars['Boolean']['output'];
   moveToAnotherCoalition: (args: { newCoalitionId: Scalars['Int']['input']; userId: Scalars['ID']['input'] }) => CoalitionMember;
   readAllNotifications?: Scalars['Boolean']['output'];
   readByObject: (args: {
     objectId: Scalars['String']['input'];
     objectType: Scalars['String']['input'];
-    typeIds: Array<Scalars['ID']['input']>;
+    typeIds: Scalars['ID']['input'][];
   }) => Scalars['Boolean']['output'];
   readNotification: (args: { notificationId: Scalars['ID']['input'] }) => Scalars['ID']['output'];
   /**
@@ -32948,14 +32925,14 @@ export interface BusinessAdminMutations {
   /**
    * @deprecated use school21 mutation
    */
-  reinstateStudents: (args: { reinstateStudents: Array<ReinstateStudentInput> }) => Maybe<ExpelResult>;
+  reinstateStudents: (args: { reinstateStudents: ReinstateStudentInput[] }) => Maybe<ExpelResult>;
   rejectDeadlineShiftRequest: (args: { deadlineShiftRequestId: Scalars['UUID']['input'] }) => DeadlineShiftRequest;
   /**
    * @deprecated Использовать saveStudyPeriodSet. Под удаление
    */
-  removeClassSubjectGroups: (args: { classSubjectIds: Array<Scalars['ID']['input']> }) => StageGroup;
+  removeClassSubjectGroups: (args: { classSubjectIds: Scalars['ID']['input'][] }) => StageGroup;
   removeStageGroupPsychologistEmail: (args: { email: Scalars['String']['input'] }) => Scalars['String']['output'];
-  removeUsersFromUserGroups: (args: { request: ManageUserGroupsInput }) => Array<UserGroup>;
+  removeUsersFromUserGroups: (args: { request: ManageUserGroupsInput }) => UserGroup[];
   renameS21Cluster: (args: {
     clusterId: Scalars['Int']['input'];
     name: Scalars['String']['input'];
@@ -32967,18 +32944,18 @@ export interface BusinessAdminMutations {
    */
   retryS21ClassPlanSavingWithCurrentVersion: (args: { stageSubjectGroupPlanId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   revertS21ClassPlanToLastSuccessVersion: (args: { stageSubjectGroupPlanId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  saveBtcAccessTags: (args: { btcAccessTags: Array<BtcAccessTagInputModel> }) => Array<BtcAccessTagModel>;
-  saveBuilding: (args: { address: Scalars['String']['input']; classrooms: Array<ClassRoomInputModel>; name: Scalars['String']['input'] }) => Building;
+  saveBtcAccessTags: (args: { btcAccessTags: BtcAccessTagInputModel[] }) => BtcAccessTagModel[];
+  saveBuilding: (args: { address: Scalars['String']['input']; classrooms: ClassRoomInputModel[]; name: Scalars['String']['input'] }) => Building;
   saveClassPlanProjects: (args: { classPlan: S21ClassPlanInput }) => S21ClassPlan;
   saveClassSubjectGroup: (args: { classSubject: ClassSubjectInput }) => ClassSubject;
   saveClassSubjectGroups: (args: {
-    classSubject: Array<ClassSubjectInput>;
+    classSubject: ClassSubjectInput[];
     distributeStudentsToNewStageSubjectGroups?: Maybe<Scalars['Boolean']['input']>;
-    notDistributedStudents?: Maybe<Array<Scalars['UUID']['input']>>;
-  }) => Array<ClassSubject>;
+    notDistributedStudents?: Maybe<Scalars['UUID']['input'][]>;
+  }) => ClassSubject[];
   saveExternalTeacher: (args: {
     isEnabled: Scalars['Boolean']['input'];
-    stageGroupIdsToSave: Array<Scalars['ID']['input']>;
+    stageGroupIdsToSave: Scalars['ID']['input'][];
     userId: Scalars['UUID']['input'];
   }) => Scalars['ID']['output'];
   /**
@@ -32993,13 +32970,13 @@ export interface BusinessAdminMutations {
     goalId: Scalars['ID']['input'];
     moduleAttemptSettings: ModuleAttemptsSettingsInput;
   }) => ModuleAttemptsSettings;
-  savePrivateFeedback: (args: { feedbacks: Array<PrivateFeedbackInput>; filledChecklistId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
+  savePrivateFeedback: (args: { feedbacks: PrivateFeedbackInput[]; filledChecklistId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   saveS21ClassSubjectGroup: (args: { classSubject: ClassSubjectInput; startDate: Scalars['DateTime']['input'] }) => ClassSubject;
-  saveS21GlobalSchoolViews: (args: { s21SchoolViews: Array<S21SchoolViewSettingsInput> }) => Array<S21SchoolViewSettings>;
-  saveS21SchoolViews: (args: { s21SchoolViews: Array<S21SchoolViewSettingsInput> }) => Array<S21SchoolViewSettings>;
+  saveS21GlobalSchoolViews: (args: { s21SchoolViews: S21SchoolViewSettingsInput[] }) => S21SchoolViewSettings[];
+  saveS21SchoolViews: (args: { s21SchoolViews: S21SchoolViewSettingsInput[] }) => S21SchoolViewSettings[];
   saveSchool: (args: { schoolUpdate: SchoolUpdateInput }) => ValidatedSchool;
   saveSchoolLearningActivityWeights: (args: {
-    learningActivities: Array<LearningActivityInput>;
+    learningActivities: LearningActivityInput[];
     schoolId: Scalars['UUID']['input'];
   }) => Maybe<Scalars['Boolean']['output']>;
   saveSchoolMarkTypeGroup: (args: { schoolMarkTypeGroup: SchoolMarkTypeGroupInput }) => SchoolMarkTypeGroup;
@@ -33009,42 +32986,39 @@ export interface BusinessAdminMutations {
   saveStageGroup: (args: {
     formMaster?: Maybe<Scalars['ID']['input']>;
     learningType?: Maybe<LearningTypeEnum>;
-    newStudents?: Maybe<Array<Scalars['ID']['input']>>;
-    removedStudents?: Maybe<Array<Scalars['ID']['input']>>;
+    newStudents?: Maybe<Scalars['ID']['input'][]>;
+    removedStudents?: Maybe<Scalars['ID']['input'][]>;
     stageGroupId: Scalars['ID']['input'];
-    stageSubjectGroupIds?: Maybe<Array<Scalars['ID']['input']>>;
+    stageSubjectGroupIds?: Maybe<Scalars['ID']['input'][]>;
   }) => StageGroup;
   saveStageGroupBTC: (args: {
     formMaster?: Maybe<Scalars['ID']['input']>;
     learningType?: Maybe<LearningTypeEnum>;
-    removedStudents?: Maybe<Array<Scalars['ID']['input']>>;
+    removedStudents?: Maybe<Scalars['ID']['input'][]>;
     stageGroupId: Scalars['ID']['input'];
-    stageSubjectGroupIds?: Maybe<Array<Scalars['ID']['input']>>;
-    studentsInfo?: Maybe<Array<BTCStudentsInfoInputModel>>;
+    stageSubjectGroupIds?: Maybe<Scalars['ID']['input'][]>;
+    studentsInfo?: Maybe<BTCStudentsInfoInputModel[]>;
   }) => StageGroup;
   saveStageGroupHelpEmail: (args: {
     email?: Maybe<Scalars['String']['input']>;
     enabled: Scalars['Boolean']['input'];
     stageGroupId: Scalars['ID']['input'];
   }) => StageGroupHelpEmailModel;
-  saveStageGroups: (args: { academicYearId: Scalars['ID']['input']; stageGroups: Array<StageGroupInput> }) => Array<StageGroup>;
+  saveStageGroups: (args: { academicYearId: Scalars['ID']['input']; stageGroups: StageGroupInput[] }) => StageGroup[];
   saveStudyPeriodSet: (args: { academicYearId: Scalars['ID']['input']; updatedStudyPeriodSet: StudyPeriodSetInput }) => Scalars['UUID']['output'];
-  saveStudyPeriodSets: (args: {
-    academicYearId: Scalars['ID']['input'];
-    updatedStudyPeriodSets?: Maybe<Array<StudyPeriodSetInput>>;
-  }) => Array<StudyPeriodSet>;
+  saveStudyPeriodSets: (args: { academicYearId: Scalars['ID']['input']; updatedStudyPeriodSets?: Maybe<StudyPeriodSetInput[]> }) => StudyPeriodSet[];
   saveStudyProgram: (args: { studyProgram: StudyProgramInput }) => StudyProgram;
-  saveSubjectsForBTC: (args: { subjects: Array<SubjectInput> }) => Array<Subject>;
-  saveSubjectsForOrganization: (args: { orgUnitId: Scalars['String']['input']; subjects: Array<SubjectInput> }) => Array<Subject>;
+  saveSubjectsForBTC: (args: { subjects: SubjectInput[] }) => Subject[];
+  saveSubjectsForOrganization: (args: { orgUnitId: Scalars['String']['input']; subjects: SubjectInput[] }) => Subject[];
   saveTaskAdditionalAttributes: (args: { additionalAttributes: AdditionalAttributesInput }) => Scalars['Boolean']['output'];
   saveTimeSlotSets: (args?: {
-    deletedTimeSlotSets?: Maybe<Array<TimeSlotSetInput>>;
-    editedTimeSlotSets?: Maybe<Array<TimeSlotSetInput>>;
-    newTimeSlotSets?: Maybe<Array<TimeSlotSetInput>>;
-  }) => Array<TimeSlotSet>;
+    deletedTimeSlotSets?: Maybe<TimeSlotSetInput[]>;
+    editedTimeSlotSets?: Maybe<TimeSlotSetInput[]>;
+    newTimeSlotSets?: Maybe<TimeSlotSetInput[]>;
+  }) => TimeSlotSet[];
   saveTimetableDraftV2: (args: {
     lessonDraftVersion: LessonDraftVersion;
-    timetableDraftChanges: Array<TimetableDraftChangeInput>;
+    timetableDraftChanges: TimetableDraftChangeInput[];
     timetableDraftId: Scalars['ID']['input'];
   }) => Scalars['Boolean']['output'];
   saveUser: (args: { user: UserInput }) => User;
@@ -33058,7 +33032,7 @@ export interface BusinessAdminMutations {
   setExpTaskTypePower: (args: { expTaskTypeId: Scalars['ID']['input']; power: Scalars['Int']['input'] }) => Scalars['Boolean']['output'];
   setMandatoryDataFilled: (args: { schoolId: Scalars['UUID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   setUserLocale: (args: { locale: Scalars['String']['input']; userId: Scalars['UUID']['input'] }) => Scalars['String']['output'];
-  shiftDeadlines: (args: { shiftDeadlines: Array<ShiftDeadline> }) => Array<Maybe<DeadlineStudentInfo>>;
+  shiftDeadlines: (args: { shiftDeadlines: ShiftDeadline[] }) => Maybe<DeadlineStudentInfo>[];
   shiftSingleDeadline: (args: { shiftDeadline: ShiftDeadline }) => DeadlineStudentInfo;
   /**
    * @deprecated Не поддерживается. Используйте deleteGitlabProjectsV2
@@ -33073,7 +33047,7 @@ export interface BusinessAdminMutations {
   /**
    * @deprecated use school21 mutation
    */
-  unfreezeStudents: (args: { students: Array<Scalars['UUID']['input']> }) => Maybe<ExpelResult>;
+  unfreezeStudents: (args: { students: Scalars['UUID']['input'][] }) => Maybe<ExpelResult>;
   updateAllowedStatusByMobilePhoneOrEmailOrUtmSource: (args: {
     allowed: Scalars['Boolean']['input'];
     email?: Maybe<Scalars['String']['input']>;
@@ -33084,9 +33058,9 @@ export interface BusinessAdminMutations {
   updateBuilding: (args: {
     address: Scalars['String']['input'];
     buildingID: Scalars['ID']['input'];
-    editedClassrooms: Array<ClassRoomInputModel>;
+    editedClassrooms: ClassRoomInputModel[];
     name: Scalars['String']['input'];
-    newClassrooms: Array<ClassRoomInputModel>;
+    newClassrooms: ClassRoomInputModel[];
   }) => Building;
   updateCertificateTemplateForStudent: (args: { issuedId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => IssuedCertificateModel;
   updateClassRoom: (args: { buildingID: Scalars['ID']['input']; classRoom: ClassRoomInputModel }) => ClassRoom;
@@ -33095,31 +33069,31 @@ export interface BusinessAdminMutations {
     deadline: DeadlineInput;
     deadlineId: Scalars['UUID']['input'];
     deadlineInfo?: Maybe<DeadlineS21Input>;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
   }) => Deadline;
   /**
    * @deprecated Использовать saveGameCoalitionV2, удалить после переезда в новую админку ш21
    */
   updateExam: (args: { exam: ExamInput; examId: Scalars['ID']['input'] }) => Exam;
-  updateGlobalPlanGoalPoints: (args: { goalPoints: Array<GoalPointInput> }) => Maybe<Scalars['Boolean']['output']>;
-  updateInviteCodeStatus: (args: { codeIds: Array<Scalars['ID']['input']>; status: InviteCodeStatus }) => Array<InviteCodeModel>;
+  updateGlobalPlanGoalPoints: (args: { goalPoints: GoalPointInput[] }) => Maybe<Scalars['Boolean']['output']>;
+  updateInviteCodeStatus: (args: { codeIds: Scalars['ID']['input'][]; status: InviteCodeStatus }) => InviteCodeModel[];
   updateIsTwoFactorForUtmSource: (args: { isTwoFactor: Scalars['Boolean']['input']; utmId: Scalars['ID']['input'] }) => UtmSourceModel;
   updatePeriodLessonPlan: (args: { periodInput: PeriodLessonPlanInput }) => PeriodLessonPlanExtended;
   updatePeriodLessonPlanById: (args: { periodLessonPlanId: Scalars['ID']['input'] }) => PeriodLessonPlanExtended;
-  updatePeriodLessonPlansByIds: (args: { periodLessonPlanIds: Array<Scalars['ID']['input']> }) => Array<PeriodLessonPlanExtended>;
+  updatePeriodLessonPlansByIds: (args: { periodLessonPlanIds: Scalars['ID']['input'][] }) => PeriodLessonPlanExtended[];
   updateStageGroupsForTimeSlotSet: (args: {
     academicYearId: Scalars['ID']['input'];
-    stageGroupIds: Array<Scalars['ID']['input']>;
+    stageGroupIds: Scalars['ID']['input'][];
     timeSlotSetId: Scalars['ID']['input'];
   }) => Maybe<Scalars['Boolean']['output']>;
   /**
    * @deprecated Use createTimetableDraftLessons/updateTimetableDraftLessons/deleteTimetableDraftLessons instead
    */
-  updateTimetableDraft: (args: { lessonDrafts: Array<LessonDraft>; timetableDraftId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
+  updateTimetableDraft: (args: { lessonDrafts: LessonDraft[]; timetableDraftId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   updateTimetableDraftLessons: (args: {
-    lessonDrafts: Array<StageGroupTimetableDraftInput>;
+    lessonDrafts: StageGroupTimetableDraftInput[];
     timetableDraftId: Scalars['ID']['input'];
-  }) => Array<ExtendedLessonDraft>;
+  }) => ExtendedLessonDraft[];
   updateUniversityWithDomains: (args: { universityInfoInputModel: UniversityInfoInputModel }) => UniversityInfoModel;
   updateUserInvite: (args: { userDraftInvite: UserDraftInvite }) => UserDraftOperationsResult;
   updateUserSecondFactorAuth: (args: {
@@ -33131,8 +33105,8 @@ export interface BusinessAdminMutations {
 
 export interface BusinessAdminQueries {
   __typename?: 'BusinessAdminQueries';
-  checkGitlabProjectIdsExistence: (args: { projectIds: Array<Scalars['Int']['input']> }) => GitlabProjectIdsExistenceResponse;
-  checkGoalsContainTasks: (args: { goalIds: Array<Maybe<Scalars['ID']['input']>> }) => Scalars['Boolean']['output'];
+  checkGitlabProjectIdsExistence: (args: { projectIds: Scalars['Int']['input'][] }) => GitlabProjectIdsExistenceResponse;
+  checkGoalsContainTasks: (args: { goalIds: Maybe<Scalars['ID']['input']>[] }) => Scalars['Boolean']['output'];
   checkHowToDeleteClassroom: (args: { classroomId: Scalars['ID']['input'] }) => ClassroomDeletionCode;
   checkIfCanDeleteClassroom: (args: { classroomId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   checkIfCanDeleteStage: (args: { stageId: Scalars['ID']['input']; studyPeriodSetId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
@@ -33150,7 +33124,7 @@ export interface BusinessAdminQueries {
   }) => Scalars['Boolean']['output'];
   checkIfCanDeleteTimeSlot: (args: { timeSlotId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   checkIfCanDeleteTimeSlotSet: (args: { timeSlotSetId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  checkS21ClassPlanPeriodsRelocatedToPast: (args: { classPlan: S21ClassPlanInput }) => Array<Scalars['String']['output']>;
+  checkS21ClassPlanPeriodsRelocatedToPast: (args: { classPlan: S21ClassPlanInput }) => Scalars['String']['output'][];
   countAllExternalTeachers: (args: { btcExternalTeacherInputModel: BtcExternalTeacherInputModel }) => Scalars['Int']['output'];
   countAllInviteCodes: (args: { filter: InviteCodeFilterInputModel }) => Scalars['ID']['output'];
   countAllUniversities: (args: { universityInfoFilter: UniversityInfoFilterModel }) => Scalars['ID']['output'];
@@ -33237,7 +33211,7 @@ export interface BusinessAdminQueries {
   findAllStageSubjectGroupsOfSchool: (args?: {
     schoolId?: Maybe<Scalars['UUID']['input']>;
     stageId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<StageSubjectGroup>;
+  }) => StageSubjectGroup[];
   /**
    * @deprecated Не поддерживается. Используйте findGitlabProjectsV3
    */
@@ -33276,18 +33250,18 @@ export interface BusinessAdminQueries {
     stageId: Scalars['ID']['input'];
     studentState?: Maybe<StudentStateEnum>;
   }) => PlatfProjectSolutions;
-  findSchoolsByCurrentRegion: Array<School>;
-  findSchoolsByRegions: (args?: { regionIds?: Maybe<Array<Scalars['ID']['input']>> }) => Array<School>;
-  findStageGroupsByGoalIdsFromStageSubjectGroupPlan: (args: { goalIds: Array<Scalars['ID']['input']> }) => Array<StageGroupInfo>;
-  findStageSubjectGroupPlanByGoalIds: (args: { goalIds: Array<Scalars['ID']['input']> }) => Array<ClassSubject>;
+  findSchoolsByCurrentRegion: School[];
+  findSchoolsByRegions: (args?: { regionIds?: Maybe<Scalars['ID']['input'][]> }) => School[];
+  findStageGroupsByGoalIdsFromStageSubjectGroupPlan: (args: { goalIds: Scalars['ID']['input'][] }) => StageGroupInfo[];
+  findStageSubjectGroupPlanByGoalIds: (args: { goalIds: Scalars['ID']['input'][] }) => ClassSubject[];
   /**
    * @deprecated Рекомендуется использовать оптимизированный запрос getStageGroupsV2
    */
-  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => Array<AcademicYear>;
+  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => AcademicYear[];
   /**
    * @deprecated use event.getActivityEventFeedback
    */
-  getActivityEventFeedback: (args: { activityEventId: Scalars['ID']['input']; page: PagingInput }) => Array<Maybe<StudentEventFeedback>>;
+  getActivityEventFeedback: (args: { activityEventId: Scalars['ID']['input']; page: PagingInput }) => Maybe<StudentEventFeedback>[];
   /**
    * @deprecated use event.getActivityEventFeedbackCount
    */
@@ -33295,35 +33269,35 @@ export interface BusinessAdminQueries {
   /**
    * @deprecated use School21:getActivityTypes
    */
-  getActivityTypes: Array<ActivityType>;
-  getAllAccessTagsByUserId: (args: { userId: Scalars['UUID']['input'] }) => Array<BtcAccessTagToUserModel>;
-  getAllBtcAccessTags: (args: { filter: BtcAccessTagFilterInputModel }) => Array<BtcAccessTagModel>;
-  getAllExperienceLevels: Array<Maybe<ExperienceLevel>>;
-  getAllExternalTeachers: (args: { btcExternalTeacherInputModel: BtcExternalTeacherInputModel }) => Array<BtcExternalTeacherModel>;
+  getActivityTypes: ActivityType[];
+  getAllAccessTagsByUserId: (args: { userId: Scalars['UUID']['input'] }) => BtcAccessTagToUserModel[];
+  getAllBtcAccessTags: (args: { filter: BtcAccessTagFilterInputModel }) => BtcAccessTagModel[];
+  getAllExperienceLevels: Maybe<ExperienceLevel>[];
+  getAllExternalTeachers: (args: { btcExternalTeacherInputModel: BtcExternalTeacherInputModel }) => BtcExternalTeacherModel[];
   getAllInStudentWhiteList: (args?: {
     createDateFrom?: Maybe<Scalars['DateTime']['input']>;
     createDateTo?: Maybe<Scalars['DateTime']['input']>;
     paging?: Maybe<PagingInput>;
-  }) => Array<StudentWhiteListModel>;
-  getAllInviteCodes: (args: { filter: InviteCodeFilterInputModel }) => Array<InviteCodeModel>;
+  }) => StudentWhiteListModel[];
+  getAllInviteCodes: (args: { filter: InviteCodeFilterInputModel }) => InviteCodeModel[];
   /**
    * @deprecated Запрос для получения всех регионов в UserQueries
    */
-  getAllRegions: Array<Region>;
-  getAllSafeSchool: (args?: { isActive?: Maybe<Scalars['Boolean']['input']> }) => Array<SafeSchool>;
-  getAllStageGroupsFromStudentWhitelists: Array<StageGroup>;
-  getAllStages: Array<Stage>;
-  getAllUniversities: Array<UniversityModel>;
-  getAllUniversitiesDomains?: Array<Scalars['String']['output']>;
-  getAllUniversitiesInfo: (args: { universityInfoFilter: UniversityInfoFilterModel }) => Array<UniversityInfoModel>;
-  getAllUtmSources: (args: { filter: UtmSourceFilterInputModel }) => Array<UtmSourceModel>;
-  getArchiveStageGroups: (args: { stageGroupIds: Array<Scalars['ID']['input']> }) => Array<Scalars['ID']['output']>;
-  getAvailablePermissions?: Array<Scalars['String']['output']>;
+  getAllRegions: Region[];
+  getAllSafeSchool: (args?: { isActive?: Maybe<Scalars['Boolean']['input']> }) => SafeSchool[];
+  getAllStageGroupsFromStudentWhitelists: StageGroup[];
+  getAllStages: Stage[];
+  getAllUniversities: UniversityModel[];
+  getAllUniversitiesDomains?: Scalars['String']['output'][];
+  getAllUniversitiesInfo: (args: { universityInfoFilter: UniversityInfoFilterModel }) => UniversityInfoModel[];
+  getAllUtmSources: (args: { filter: UtmSourceFilterInputModel }) => UtmSourceModel[];
+  getArchiveStageGroups: (args: { stageGroupIds: Scalars['ID']['input'][] }) => Scalars['ID']['output'][];
+  getAvailablePermissions?: Scalars['String']['output'][];
   /**
    * @deprecated use school21 query
    */
   getAvatarByUserId: (args: { userId: Scalars['UUID']['input'] }) => Maybe<Scalars['String']['output']>;
-  getAvatars: Array<Avatar>;
+  getAvatars: Avatar[];
   getAwardById: (args: { awardId: Scalars['ID']['input'] }) => Award;
   getAwards: (args?: {
     assignmentTypeId?: Maybe<Scalars['Int']['input']>;
@@ -33331,8 +33305,8 @@ export interface BusinessAdminQueries {
     badgeKindTypeId?: Maybe<Scalars['Int']['input']>;
     page?: Maybe<PagingInput>;
     schoolId?: Maybe<Scalars['ID']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<Award>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
+  }) => Award[];
   getAwardsCount: (args?: {
     assignmentTypeId?: Maybe<Scalars['Int']['input']>;
     awardName?: Maybe<Scalars['String']['input']>;
@@ -33342,26 +33316,26 @@ export interface BusinessAdminQueries {
   /**
    * @deprecated Использовать getBTCStudentCitiesV2 с возвратом доплнительной информации по городу
    */
-  getBTCStudentCities?: Array<Scalars['String']['output']>;
-  getBTCStudentsInfoForMyClasses: (args: { studentIds: Array<Scalars['UUID']['input']> }) => Array<BTCStudentsInfoModel>;
-  getBadges: Array<Badge>;
+  getBTCStudentCities?: Scalars['String']['output'][];
+  getBTCStudentsInfoForMyClasses: (args: { studentIds: Scalars['UUID']['input'][] }) => BTCStudentsInfoModel[];
+  getBadges: Badge[];
   /**
    * @deprecated use school21 query
    */
-  getBadgesPublicProfile: (args: { userId: Scalars['UUID']['input'] }) => Array<UserBadgeAward>;
-  getBootcampMastersList: Array<BootcampMasterModel>;
-  getBtcStudentCitiesV2: Array<BtcStudentCityModel>;
-  getBuildings: Array<Building>;
+  getBadgesPublicProfile: (args: { userId: Scalars['UUID']['input'] }) => UserBadgeAward[];
+  getBootcampMastersList: BootcampMasterModel[];
+  getBtcStudentCitiesV2: BtcStudentCityModel[];
+  getBuildings: Building[];
   getCalendarEventsCount: (args: {
     after?: Maybe<Scalars['DateTime']['input']>;
     before?: Maybe<Scalars['DateTime']['input']>;
     endDateAfter?: Maybe<Scalars['DateTime']['input']>;
     endDateBefore?: Maybe<Scalars['DateTime']['input']>;
-    eventCodes: Array<Scalars['String']['input']>;
+    eventCodes: Scalars['String']['input'][];
     nameFilter?: Maybe<Scalars['String']['input']>;
-    statuses?: Maybe<Array<Maybe<ParticipantEventStatus>>>;
+    statuses?: Maybe<Maybe<ParticipantEventStatus>[]>;
   }) => Scalars['Int']['output'];
-  getCertificateForStudentsStageGroups: (args: { stageGroupIds: Array<Scalars['ID']['input']> }) => Maybe<Array<IssuedCertificateModel>>;
+  getCertificateForStudentsStageGroups: (args: { stageGroupIds: Scalars['ID']['input'][] }) => Maybe<IssuedCertificateModel[]>;
   /**
    * @deprecated use school21 query
    */
@@ -33369,33 +33343,33 @@ export interface BusinessAdminQueries {
   getClassSubjectPlansByAcademicYearId: (args: {
     academicYearId: Scalars['ID']['input'];
     filterStageId?: Maybe<Scalars['ID']['input']>;
-    filterStageSubjectGroupLearningTypes?: Maybe<Array<LearningTypeEnum>>;
+    filterStageSubjectGroupLearningTypes?: Maybe<LearningTypeEnum[]>;
     filterStageSubjectGroupName?: Maybe<Scalars['String']['input']>;
     filterSubjectId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<ClassSubject>;
-  getClassSubjects: Array<ClassSubject>;
-  getClassSubjectsByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => Array<ClassSubject>;
+  }) => ClassSubject[];
+  getClassSubjects: ClassSubject[];
+  getClassSubjectsByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => ClassSubject[];
   getClassSubjectsByClassName: (args: {
     className?: Maybe<Scalars['String']['input']>;
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
-  }) => Array<ClassSubject>;
-  getClassSubjectsByIds: (args: { classSubjectIds: Array<Scalars['ID']['input']> }) => Array<ClassSubject>;
+  }) => ClassSubject[];
+  getClassSubjectsByIds: (args: { classSubjectIds: Scalars['ID']['input'][] }) => ClassSubject[];
   getClassSubjectsBySubjectIdAndStageId: (args: {
     schoolId?: Maybe<Scalars['UUID']['input']>;
     stageId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<ClassSubject>;
-  getClassSubjectsExtendedInfo: (args: { classSubjectIds: Array<Scalars['ID']['input']> }) => Array<ClassSubject>;
+  }) => ClassSubject[];
+  getClassSubjectsExtendedInfo: (args: { classSubjectIds: Scalars['ID']['input'][] }) => ClassSubject[];
   getClassroomById: (args: { classroomId: Scalars['Int']['input'] }) => ClassRoom;
   /**
    * @deprecated do not use. Will be deleted in 29.0
    */
   getClusterPlanStudents: ClusterPlanStudents;
   getClusterPlanStudentsByClusterId: (args?: { clusterId?: Maybe<Scalars['ID']['input']> }) => ClusterPlanStudents;
-  getClustersSummary: (args: { clusterState: ClusterState; sortingFields?: Maybe<Array<Maybe<SortingField>>> }) => Array<ClusterSummaryModel>;
-  getCoalitionBackgrounds: Array<CoalitionBackground>;
-  getCoalitionMasterAvatars: Array<CoalitionMasterAvatar>;
+  getClustersSummary: (args: { clusterState: ClusterState; sortingFields?: Maybe<Maybe<SortingField>[]> }) => ClusterSummaryModel[];
+  getCoalitionBackgrounds: CoalitionBackground[];
+  getCoalitionMasterAvatars: CoalitionMasterAvatar[];
   /**
    * @deprecated Используйте getLastGivingsV2
    */
@@ -33403,19 +33377,19 @@ export interface BusinessAdminQueries {
     coalitionId: Scalars['Int']['input'];
     pagingInput: PagingInput;
     searchString?: Maybe<Scalars['String']['input']>;
-    sortingFields?: Maybe<Array<SortingField>>;
-  }) => Array<CoalitionMemberInfoModel>;
-  getCoalitionsByActivityId: (args: { activityEventId: Scalars['ID']['input'] }) => Array<GameCoalition>;
-  getCoalitionsBySchoolIdAndStageId: (args: { schoolId: Scalars['UUID']['input']; stageId: Scalars['ID']['input'] }) => Array<GameCoalition>;
-  getContentFilterData: Array<ContentFilterData>;
-  getControlWorksModules: Array<ClassSubjectControlWork>;
+    sortingFields?: Maybe<SortingField[]>;
+  }) => CoalitionMemberInfoModel[];
+  getCoalitionsByActivityId: (args: { activityEventId: Scalars['ID']['input'] }) => GameCoalition[];
+  getCoalitionsBySchoolIdAndStageId: (args: { schoolId: Scalars['UUID']['input']; stageId: Scalars['ID']['input'] }) => GameCoalition[];
+  getContentFilterData: ContentFilterData[];
+  getControlWorksModules: ClassSubjectControlWork[];
   getCourses: (args?: {
     courseType?: Maybe<CourseType>;
-    filterExceptCourses?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterExceptCourses?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     name?: Maybe<Scalars['String']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-    tags?: Maybe<Array<Scalars['String']['input']>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
+    tags?: Maybe<Scalars['String']['input'][]>;
   }) => CourseSearchResult;
   getCurrentStudentCountByExamID: (args: { examId: Scalars['ID']['input'] }) => Scalars['Int']['output'];
   getDeadline: (args: { deadlineId: Scalars['UUID']['input'] }) => Deadline;
@@ -33425,27 +33399,27 @@ export interface BusinessAdminQueries {
     createdTo?: Maybe<Scalars['DateTime']['input']>;
     login?: Maybe<Scalars['String']['input']>;
     page: PagingInput;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
+    sorting?: Maybe<Maybe<SortingField>[]>;
     stageGroup?: Maybe<Scalars['ID']['input']>;
     status?: Maybe<DeadlineShiftRequestStatus>;
-  }) => Array<Maybe<DeadlineShiftRequest>>;
-  getDeadlineStageGroups: (args: { academicYearId: Scalars['ID']['input'] }) => Array<StageGroup>;
+  }) => Maybe<DeadlineShiftRequest>[];
+  getDeadlineStageGroups: (args: { academicYearId: Scalars['ID']['input'] }) => StageGroup[];
   getDeadlines: (args: {
     createdFrom?: Maybe<Scalars['DateTime']['input']>;
     createdTo?: Maybe<Scalars['DateTime']['input']>;
     deadlineFrom?: Maybe<Scalars['DateTime']['input']>;
-    deadlineStatuses?: Maybe<Array<Maybe<DeadlineStatus>>>;
+    deadlineStatuses?: Maybe<Maybe<DeadlineStatus>[]>;
     deadlineTo?: Maybe<Scalars['DateTime']['input']>;
     isPersonal?: Maybe<Scalars['Boolean']['input']>;
     page: PagingInput;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
+    sorting?: Maybe<Maybe<SortingField>[]>;
     stageGroupId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Maybe<Deadline>>;
+  }) => Maybe<Deadline>[];
   getDeadlinesCount: (args?: {
     createdFrom?: Maybe<Scalars['DateTime']['input']>;
     createdTo?: Maybe<Scalars['DateTime']['input']>;
     deadlineFrom?: Maybe<Scalars['DateTime']['input']>;
-    deadlineStatuses?: Maybe<Array<Maybe<DeadlineStatus>>>;
+    deadlineStatuses?: Maybe<Maybe<DeadlineStatus>[]>;
     deadlineTo?: Maybe<Scalars['DateTime']['input']>;
     isPersonal?: Maybe<Scalars['Boolean']['input']>;
     stageGroupId?: Maybe<Scalars['ID']['input']>;
@@ -33457,14 +33431,14 @@ export interface BusinessAdminQueries {
     createdFrom?: Maybe<Scalars['DateTime']['input']>;
     createdTo?: Maybe<Scalars['DateTime']['input']>;
     deadlineFrom?: Maybe<Scalars['DateTime']['input']>;
-    deadlineStatuses: Array<DeadlineStatus>;
+    deadlineStatuses: DeadlineStatus[];
     deadlineTo?: Maybe<Scalars['DateTime']['input']>;
     isClosest: Scalars['Boolean']['input'];
     page: PagingInput;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
+    sorting?: Maybe<Maybe<SortingField>[]>;
     stageGroupId?: Maybe<Scalars['ID']['input']>;
     studentLogin?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<DeadlineStudentInfo>>;
+  }) => Maybe<DeadlineStudentInfo>[];
   /**
    * @deprecated Use school21 query
    */
@@ -33472,7 +33446,7 @@ export interface BusinessAdminQueries {
     createdFrom?: Maybe<Scalars['DateTime']['input']>;
     createdTo?: Maybe<Scalars['DateTime']['input']>;
     deadlineFrom?: Maybe<Scalars['DateTime']['input']>;
-    deadlineStatuses: Array<DeadlineStatus>;
+    deadlineStatuses: DeadlineStatus[];
     deadlineTo?: Maybe<Scalars['DateTime']['input']>;
     isClosest: Scalars['Boolean']['input'];
     stageGroupId?: Maybe<Scalars['ID']['input']>;
@@ -33486,7 +33460,7 @@ export interface BusinessAdminQueries {
    * @deprecated use school21 query
    */
   getEventsReport: (args: {
-    eventCodes: Array<Scalars['String']['input']>;
+    eventCodes: Scalars['String']['input'][];
     from: Scalars['DateTime']['input'];
     schoolId?: Maybe<Scalars['UUID']['input']>;
     timeZone?: Maybe<Scalars['String']['input']>;
@@ -33494,74 +33468,60 @@ export interface BusinessAdminQueries {
   }) => ReportExcelFile;
   getExam: (args: { examId: Scalars['ID']['input'] }) => Exam;
   getExamCount?: Scalars['Int']['output'];
-  getExamModules: (args: { page: PagingInput; textInput?: Maybe<Scalars['String']['input']> }) => Array<Maybe<StudyModule>>;
+  getExamModules: (args: { page: PagingInput; textInput?: Maybe<Scalars['String']['input']> }) => Maybe<StudyModule>[];
   /**
    * @deprecated Следует использовать общую реализацию businessAdmin.getEventStudents
    */
-  getExamStudents: (args: { examId: Scalars['ID']['input']; page: PagingInput }) => Array<StudentEvent>;
-  getExams: (args: { page: PagingInput; sortingField?: Maybe<SortingField> }) => Array<Exam>;
-  getExamsByFilter: (args: {
-    paging: PagingInput;
-    params: ExamEventsSearchParametersInput;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<Exam>;
+  getExamStudents: (args: { examId: Scalars['ID']['input']; page: PagingInput }) => StudentEvent[];
+  getExams: (args: { page: PagingInput; sortingField?: Maybe<SortingField> }) => Exam[];
+  getExamsByFilter: (args: { paging: PagingInput; params: ExamEventsSearchParametersInput; sortingFields?: Maybe<Maybe<SortingField>[]> }) => Exam[];
   getExamsByFilterCount: (args: { params: ExamEventsSearchParametersInput }) => Scalars['Int']['output'];
   getExperienceHistoryDate: (args: { schoolId?: Maybe<Scalars['ID']['input']>; userId: Scalars['UUID']['input'] }) => UserExperienceHistoryDate;
   /**
    * @deprecated use school21 query
    */
   getExperiencePublicProfile: (args: { userId: Scalars['UUID']['input'] }) => Maybe<UserExperience>;
-  getExternalSummaryStatisticsReportBtc: (args: { filter: SummaryStatisticsFilterInput }) => Array<SummaryStatistics>;
+  getExternalSummaryStatisticsReportBtc: (args: { filter: SummaryStatisticsFilterInput }) => SummaryStatistics[];
   getExternalTeachersByStageGroupId: (args: {
     btcExternalTeacherInputModel: BtcExternalTeacherInputModel;
     stageGroupId: Scalars['ID']['input'];
-  }) => Array<BtcExternalTeacherModel>;
+  }) => BtcExternalTeacherModel[];
   getFeedbackStatisticsAverageScore: (args: { studentId: Scalars['UUID']['input'] }) => FeedbackStatisticsAverageScore;
-  getFormMasterStageGroups: (args: {
-    academicYearId?: Maybe<Scalars['ID']['input']>;
-    userId: Scalars['UUID']['input'];
-  }) => Array<Maybe<StageGroupInfo>>;
-  getFunctionalRoles: (args: { request: Array<SchoolFunctionalRoleInput> }) => Array<FunctionalRole>;
-  getFunctionalRolesBtc: (args: {
-    isExternalTeacher?: Maybe<Scalars['Boolean']['input']>;
-    request: Array<SchoolFunctionalRoleInput>;
-  }) => Array<FunctionalRole>;
+  getFormMasterStageGroups: (args: { academicYearId?: Maybe<Scalars['ID']['input']>; userId: Scalars['UUID']['input'] }) => Maybe<StageGroupInfo>[];
+  getFunctionalRoles: (args: { request: SchoolFunctionalRoleInput[] }) => FunctionalRole[];
+  getFunctionalRolesBtc: (args: { isExternalTeacher?: Maybe<Scalars['Boolean']['input']>; request: SchoolFunctionalRoleInput[] }) => FunctionalRole[];
   getGoalsByDatePeriodAndStageSubjectGroup: (args: {
     endDate?: Maybe<Scalars['DateTime']['input']>;
     stageSubjectGroupId: Scalars['ID']['input'];
     startDate?: Maybe<Scalars['DateTime']['input']>;
-  }) => Array<Goal>;
+  }) => Goal[];
   getGoalsByStageAndStageSubjectGroupIds: (args: {
     stageId?: Maybe<Scalars['Int']['input']>;
-    stageSubjectGroupIds: Array<Scalars['Int']['input']>;
-  }) => Array<S21Goal>;
-  getGovernmentMarkTypes: Array<GovernmentMarkType>;
+    stageSubjectGroupIds: Scalars['Int']['input'][];
+  }) => S21Goal[];
+  getGovernmentMarkTypes: GovernmentMarkType[];
   getInternalSummaryStatisticsReportBtc: (args: { filter: SummaryStatisticsFilterInput }) => SummaryStatisticsReport;
-  getInviteCodeStatuses: Array<InviteCodeStatusModel>;
-  getInviteCodesAuthorByUtmId: (args: { utmId: Scalars['ID']['input'] }) => Array<SimpleUserInfoModel>;
-  getInviteCodesReportBtc: (args: { filter: InviteCodeFilterInputModel }) => Array<InviteCodeReportModel>;
+  getInviteCodeStatuses: InviteCodeStatusModel[];
+  getInviteCodesAuthorByUtmId: (args: { utmId: Scalars['ID']['input'] }) => SimpleUserInfoModel[];
+  getInviteCodesReportBtc: (args: { filter: InviteCodeFilterInputModel }) => InviteCodeReportModel[];
   getIsExternalTeacherFlag: (args: { userId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
   /**
    * @deprecated Используйте getLastGivingsV3
    */
-  getLastGivings: (args: { pagingInput: PagingInput; userFilterInput: UserFilterInput }) => Array<UserLastGiving>;
-  getLastGivingsV2: (args: {
-    pagingInput: PagingInput;
-    sortingFields?: Maybe<Array<SortingField>>;
-    userFilterInput: UserFilterInput;
-  }) => Array<UserLastGiving>;
+  getLastGivings: (args: { pagingInput: PagingInput; userFilterInput: UserFilterInput }) => UserLastGiving[];
+  getLastGivingsV2: (args: { pagingInput: PagingInput; sortingFields?: Maybe<SortingField[]>; userFilterInput: UserFilterInput }) => UserLastGiving[];
   getLastGivingsV3: (args: {
     pagingInput: PagingInput;
-    sortingFields?: Maybe<Array<SortingField>>;
+    sortingFields?: Maybe<SortingField[]>;
     userFilterInput: UserFilterInput;
   }) => UserLastGivingsResponse;
   getLastMassTransferTask: (args: { sourceAcademicYearId: Scalars['ID']['input'] }) => Maybe<MassTransferTask>;
-  getLearningActivitiesBySchool: (args: { schoolId: Scalars['UUID']['input'] }) => Array<LearningActivity>;
+  getLearningActivitiesBySchool: (args: { schoolId: Scalars['UUID']['input'] }) => LearningActivity[];
   /**
    * @deprecated Use getStudyStepSubjectLearningActivities
    */
-  getLearningActivitiesBySchoolSubjects: (args: { schoolId: Scalars['UUID']['input'] }) => Array<SubjectLearningActivities>;
-  getLearningActivitySets: Array<LearningActivitySet>;
+  getLearningActivitiesBySchoolSubjects: (args: { schoolId: Scalars['UUID']['input'] }) => SubjectLearningActivities[];
+  getLearningActivitySets: LearningActivitySet[];
   getLesson: (args: { lessonId: Scalars['ID']['input'] }) => Lesson;
   getLessonPlanByIdV2: (args: { lessonPlanId: Scalars['ID']['input'] }) => LessonPlanV4Response;
   getLessonsTransferResult: (args: {
@@ -33570,7 +33530,7 @@ export interface BusinessAdminQueries {
     now: Scalars['DateTime']['input'];
     repeatEndDate: Scalars['Date']['input'];
     repeatType: CreateLessonRepeat;
-  }) => Array<LessonTransferValidationResult>;
+  }) => LessonTransferValidationResult[];
   /**
    * @deprecated Не поддерживается. Используйте findGitlabProjectsV2
    */
@@ -33578,29 +33538,29 @@ export interface BusinessAdminQueries {
     idForFilter?: Maybe<Scalars['ID']['input']>;
     isStage?: Maybe<Scalars['Boolean']['input']>;
   }) => LocalMulticampusSettingAndAllStagesAndStageSubjectGroups;
-  getMarkTypes?: Array<Scalars['String']['output']>;
+  getMarkTypes?: Scalars['String']['output'][];
   getModuleAttemptsSettings: (args: { goalId: Scalars['ID']['input'] }) => Maybe<ModuleAttemptsSettings>;
   /**
    * @deprecated Следует использовать sc21BaCalendar.getModulesForFreeSlot
    */
-  getModulesForFreeSlot: Array<Goal>;
+  getModulesForFreeSlot: Goal[];
   getModulesProgressBySubjectAndStageReport: (args: {
     currentRole: Scalars['String']['input'];
     endDate: Scalars['DateTime']['input'];
     stageSubjectGroupId?: Maybe<Scalars['Int']['input']>;
     startDate: Scalars['DateTime']['input'];
-  }) => Array<ModulesProgressBySubjectAndStage>;
-  getNestedClassSubjectsByStageSubjectGroupId: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => Array<ClassSubject>;
-  getNotifications: (args?: { paging?: Maybe<PagingInput>; wasReadIncluded?: Maybe<Scalars['Boolean']['input']> }) => Array<Notification>;
+  }) => ModulesProgressBySubjectAndStage[];
+  getNestedClassSubjectsByStageSubjectGroupId: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => ClassSubject[];
+  getNotifications: (args?: { paging?: Maybe<PagingInput>; wasReadIncluded?: Maybe<Scalars['Boolean']['input']> }) => Notification[];
   getNotificationsByTypes: (args: {
     includeOnlyCurrentYearNotifications?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    typeIds: Array<Scalars['ID']['input']>;
+    typeIds: Scalars['ID']['input'][];
     wasReadIncluded?: Maybe<Scalars['Boolean']['input']>;
-  }) => Array<Notification>;
+  }) => Notification[];
   getNotificationsCount: (args?: { wasReadIncluded?: Maybe<Scalars['Boolean']['input']> }) => Scalars['Int']['output'];
-  getP2PLeaderBoard: (args: { filter: P2PLeaderBoardInput }) => Array<P2PLeaderBoardStudentModel>;
-  getPeriodLessonPlansWithStatuses: (args: { academicYearId: Scalars['ID']['input'] }) => Array<PeriodLessonPlanExtended>;
+  getP2PLeaderBoard: (args: { filter: P2PLeaderBoardInput }) => P2PLeaderBoardStudentModel[];
+  getPeriodLessonPlansWithStatuses: (args: { academicYearId: Scalars['ID']['input'] }) => PeriodLessonPlanExtended[];
   getPlanModulesForDashboard: (args: {
     paging?: Maybe<PagingInput>;
     planId: Scalars['ID']['input'];
@@ -33608,18 +33568,15 @@ export interface BusinessAdminQueries {
     sorting?: Maybe<SortingField>;
   }) => DashboardPlanModules;
   getProjectTeamMembersByAnswerId: (args: { studentAnswerId: Scalars['ID']['input'] }) => Maybe<ProjectTeamMembers>;
-  getRecommendedDurationForModules: (args: {
-    classSubjectId: Scalars['ID']['input'];
-    goalIds: Array<Scalars['ID']['input']>;
-  }) => Array<GoalDurationMap>;
+  getRecommendedDurationForModules: (args: { classSubjectId: Scalars['ID']['input']; goalIds: Scalars['ID']['input'][] }) => GoalDurationMap[];
   getS21ClassPlanByStageSubjectGroupId: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => S21ClassPlan;
-  getS21GlobalSchoolViewSettings: Array<S21SchoolViewSettings>;
-  getS21SchoolViewSettings: Array<S21SchoolViewSettings>;
+  getS21GlobalSchoolViewSettings: S21SchoolViewSettings[];
+  getS21SchoolViewSettings: S21SchoolViewSettings[];
   getS21StageGroupPlan: (args: { schoolId?: Maybe<Scalars['UUID']['input']>; stagePlanId: Scalars['ID']['input'] }) => S21StagePlan;
-  getSafeSchoolsByIds: (args: { ids: Array<Scalars['UUID']['input']> }) => Array<SafeSchool>;
+  getSafeSchoolsByIds: (args: { ids: Scalars['UUID']['input'][] }) => SafeSchool[];
   getSaveStudyPeriodSetAsyncTaskByAsyncTaskId: (args: { asyncTaskId: Scalars['UUID']['input'] }) => AsyncTask;
   getSaveStudyPeriodSetAsyncTaskByStudyPeriodSetId: (args: { studyPeriodSetId: Scalars['ID']['input'] }) => Maybe<AsyncTask>;
-  getScheduleConstraints: Array<ScheduleConstraint>;
+  getScheduleConstraints: ScheduleConstraint[];
   getSchool: (args: { schoolId: Scalars['ID']['input'] }) => School;
   getSchoolGameCoalition: (args: { gameCoalitionId: Scalars['Int']['input'] }) => GameCoalition;
   getSchoolGameCoalitionMembers: (args: {
@@ -33627,16 +33584,16 @@ export interface BusinessAdminQueries {
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
     searchString: Scalars['String']['input'];
-    sortingFields?: Maybe<Array<SortingField>>;
-  }) => Array<User>;
+    sortingFields?: Maybe<SortingField[]>;
+  }) => User[];
   getSchoolGameCoalitionTournamentMembers: (args: {
     gameCoalitionId: Scalars['Int']['input'];
     gameTournamentId: Scalars['Int']['input'];
     page: PagingInput;
     searchString: Scalars['String']['input'];
-    sortingFields: Array<SortingField>;
-  }) => Array<CoalitionMemberPowerRank>;
-  getSchoolGameCoalitions: (args: { limit: Scalars['Int']['input']; offset: Scalars['Int']['input'] }) => Array<GameCoalition>;
+    sortingFields: SortingField[];
+  }) => CoalitionMemberPowerRank[];
+  getSchoolGameCoalitions: (args: { limit: Scalars['Int']['input']; offset: Scalars['Int']['input'] }) => GameCoalition[];
   getSchoolGameCoalitionsCount?: Scalars['Int']['output'];
   getSchoolGameCoalitionsCountV2: (args: {
     nameSearch?: Maybe<Scalars['String']['input']>;
@@ -33646,20 +33603,20 @@ export interface BusinessAdminQueries {
   /**
    * @deprecated EDU-44085б. Will be deleted in 29.0
    */
-  getSchoolGameCoalitionsNotInTournament: (args: { gameTournamentId: Scalars['ID']['input'] }) => Array<GameCoalition>;
+  getSchoolGameCoalitionsNotInTournament: (args: { gameTournamentId: Scalars['ID']['input'] }) => GameCoalition[];
   getSchoolGameCoalitionsV2: (args: {
     nameSearch?: Maybe<Scalars['String']['input']>;
     pagingInput?: Maybe<PagingInput>;
     schoolId: Scalars['UUID']['input'];
-    sortingFields?: Maybe<Array<SortingField>>;
+    sortingFields?: Maybe<SortingField[]>;
     stageId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<GameCoalitionV2>;
+  }) => GameCoalitionV2[];
   getSchoolGameTournament: (args: { gameTournamentId: Scalars['Int']['input'] }) => GameTournament;
   getSchoolGameTournaments: (args: {
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
-    sortingFields?: Maybe<Array<SortingField>>;
-  }) => Array<GameTournament>;
+    sortingFields?: Maybe<SortingField[]>;
+  }) => GameTournament[];
   getSchoolGameTournamentsCount?: Scalars['Int']['output'];
   getSchoolGameTournamentsCountV2: (args: {
     search?: Maybe<Scalars['String']['input']>;
@@ -33667,44 +33624,44 @@ export interface BusinessAdminQueries {
     timeStatus: TimeStatus;
   }) => Scalars['Int']['output'];
   getSchoolGameTournamentsForTimes: (args: {
-    sortingFields?: Maybe<Array<SortingField>>;
+    sortingFields?: Maybe<SortingField[]>;
     timeEnd: Scalars['DateTime']['input'];
     timeStart: Scalars['DateTime']['input'];
-  }) => Array<GameTournament>;
+  }) => GameTournament[];
   getSchoolGameTournamentsV2: (args: {
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
     search?: Maybe<Scalars['String']['input']>;
-    sortingFields?: Maybe<Array<SortingField>>;
+    sortingFields?: Maybe<SortingField[]>;
     stageId?: Maybe<Scalars['ID']['input']>;
     timeStatus: TimeStatus;
-  }) => Array<GameTournament>;
+  }) => GameTournament[];
   /**
    * @deprecated использовать getStudentByLogin
    */
   getSchoolIdByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<Scalars['UUID']['output']>;
-  getSchoolLearningActivityWeights: (args: { schoolId: Scalars['UUID']['input'] }) => Array<LearningActivity>;
+  getSchoolLearningActivityWeights: (args: { schoolId: Scalars['UUID']['input'] }) => LearningActivity[];
   getSchoolMandatoryFilledData: (args: { schoolId: Scalars['UUID']['input'] }) => SchoolMandatoryData;
-  getSchoolMarkTypeGroupConfigurations: (args: { schoolId: Scalars['UUID']['input'] }) => Array<SchoolMarkTypeGroupConfiguration>;
-  getSchoolMarkTypeGroupsBySchool: (args: { schoolId: Scalars['UUID']['input'] }) => Array<SchoolMarkTypeGroup>;
+  getSchoolMarkTypeGroupConfigurations: (args: { schoolId: Scalars['UUID']['input'] }) => SchoolMarkTypeGroupConfiguration[];
+  getSchoolMarkTypeGroupsBySchool: (args: { schoolId: Scalars['UUID']['input'] }) => SchoolMarkTypeGroup[];
   /**
    * @deprecated No longer supported
    */
   getSchoolMarks: schoolMarkSet;
-  getSchoolMarksByGovernmentMarkType: (args: { governmentMarkTypeId: Scalars['ID']['input'] }) => Array<SchoolMark>;
+  getSchoolMarksByGovernmentMarkType: (args: { governmentMarkTypeId: Scalars['ID']['input'] }) => SchoolMark[];
   getSchoolMonitoring: (args?: {
     currentRole?: Maybe<Scalars['String']['input']>;
     schoolMonitoringInput?: Maybe<SchoolMonitoringInput>;
-  }) => Array<SchoolMonitoring>;
+  }) => SchoolMonitoring[];
   getSchools: (args?: {
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<School>;
+  }) => School[];
   getSchoolsCount?: Scalars['Int']['output'];
-  getSchoolsTags: Array<SchoolTag>;
-  getSchoolsTagsByCurrentRegion: Array<SchoolTag>;
-  getSchoolsTagsByRegions: (args?: { regionIds?: Maybe<Array<Scalars['UUID']['input']>> }) => Array<SchoolTag>;
+  getSchoolsTags: SchoolTag[];
+  getSchoolsTagsByCurrentRegion: SchoolTag[];
+  getSchoolsTagsByRegions: (args?: { regionIds?: Maybe<Scalars['UUID']['input'][]> }) => SchoolTag[];
   getShiftRequestsCount: (args?: {
     createdFrom?: Maybe<Scalars['DateTime']['input']>;
     createdTo?: Maybe<Scalars['DateTime']['input']>;
@@ -33712,27 +33669,27 @@ export interface BusinessAdminQueries {
     stageGroup?: Maybe<Scalars['ID']['input']>;
     status?: Maybe<DeadlineShiftRequestStatus>;
   }) => Scalars['Int']['output'];
-  getSoftSkillTypes: (args?: { isArchive?: Maybe<Scalars['Boolean']['input']>; sortingFields?: Maybe<Array<SortingField>> }) => Array<SoftSkillType>;
+  getSoftSkillTypes: (args?: { isArchive?: Maybe<Scalars['Boolean']['input']>; sortingFields?: Maybe<SortingField[]> }) => SoftSkillType[];
   /**
    * @deprecated use school21 query
    */
-  getSoftSkillsByStudentId: (args: { studentId: Scalars['UUID']['input'] }) => Array<SoftSkillPower>;
+  getSoftSkillsByStudentId: (args: { studentId: Scalars['UUID']['input'] }) => SoftSkillPower[];
   getStageById: (args: { stageId: Scalars['ID']['input'] }) => Stage;
-  getStageConfigurations: (args?: { isSchool21?: Maybe<Scalars['Boolean']['input']> }) => Array<StageConfiguration>;
+  getStageConfigurations: (args?: { isSchool21?: Maybe<Scalars['Boolean']['input']> }) => StageConfiguration[];
   getStageGroup: (args: {
-    filterStageSubjectGroupLearningTypes?: Maybe<Array<LearningTypeEnum>>;
+    filterStageSubjectGroupLearningTypes?: Maybe<LearningTypeEnum[]>;
     stageGroupId: Scalars['ID']['input'];
   }) => StageGroupExtended;
-  getStageGroupPsychologistEmails: Array<StageGroupPsychologistEmail>;
+  getStageGroupPsychologistEmails: StageGroupPsychologistEmail[];
   /**
    * @deprecated use school21 query
    */
   getStageGroupS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<StageGroupS21>;
   getStageGroups: (args: {
     academicYearId: Scalars['ID']['input'];
-    filterStageSubjectGroupLearningTypes?: Maybe<Array<LearningTypeEnum>>;
+    filterStageSubjectGroupLearningTypes?: Maybe<LearningTypeEnum[]>;
     isIntergroup?: Maybe<Scalars['Boolean']['input']>;
-  }) => Array<StageGroupAggregated>;
+  }) => StageGroupAggregated[];
   getStageGroupsByFilter: (args: {
     academicYearId: Scalars['ID']['input'];
     isIntergroup?: Maybe<Scalars['Boolean']['input']>;
@@ -33740,42 +33697,39 @@ export interface BusinessAdminQueries {
      * @deprecated Use parameter 'stageIds' instead
      */
     stageId?: Maybe<Scalars['ID']['input']>;
-    stageIds?: Maybe<Array<Scalars['ID']['input']>>;
-  }) => Array<StageGroup>;
+    stageIds?: Maybe<Scalars['ID']['input'][]>;
+  }) => StageGroup[];
   getStageGroupsBySchoolAndTeacher: (args?: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     stageId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<StageGroupInfo>;
-  getStageGroupsByTeacher: (args: { academicYearId: Scalars['ID']['input']; teacherId: Scalars['UUID']['input'] }) => Array<StageGroupAggregated>;
-  getStageGroupsByTrajectoryType: (args: { trajectoryTypeIds: Array<Scalars['ID']['input']> }) => Array<StageGroup>;
-  getStageGroupsByUserId: (args: { userId: Scalars['UUID']['input'] }) => Array<Scalars['ID']['output']>;
+  }) => StageGroupInfo[];
+  getStageGroupsByTeacher: (args: { academicYearId: Scalars['ID']['input']; teacherId: Scalars['UUID']['input'] }) => StageGroupAggregated[];
+  getStageGroupsByTrajectoryType: (args: { trajectoryTypeIds: Scalars['ID']['input'][] }) => StageGroup[];
+  getStageGroupsByUserId: (args: { userId: Scalars['UUID']['input'] }) => Scalars['ID']['output'][];
   /**
    * @deprecated use school21 query
    */
-  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Array<Maybe<StageGroupS21>>>;
-  getStageGroupsV2: (args: { academicYearId: Scalars['ID']['input']; isIntergroup?: Maybe<Scalars['Boolean']['input']> }) => Array<StageGroupV2>;
-  getStageGroupsWithTimeslotSetIds: (args: { academicYearId: Scalars['ID']['input'] }) => Array<StageGroupWithTimeslotSetId>;
-  getStagePlansByIds: (args: { stagePlansIds: Array<Scalars['ID']['input']> }) => Array<StagePlan>;
-  getStageSubjectGroupsBySchoolIdAndStageId: (args: {
-    schoolId: Scalars['UUID']['input'];
-    stageId: Scalars['ID']['input'];
-  }) => Array<StageSubjectGroup>;
+  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Maybe<StageGroupS21>[]>;
+  getStageGroupsV2: (args: { academicYearId: Scalars['ID']['input']; isIntergroup?: Maybe<Scalars['Boolean']['input']> }) => StageGroupV2[];
+  getStageGroupsWithTimeslotSetIds: (args: { academicYearId: Scalars['ID']['input'] }) => StageGroupWithTimeslotSetId[];
+  getStagePlansByIds: (args: { stagePlansIds: Scalars['ID']['input'][] }) => StagePlan[];
+  getStageSubjectGroupsBySchoolIdAndStageId: (args: { schoolId: Scalars['UUID']['input']; stageId: Scalars['ID']['input'] }) => StageSubjectGroup[];
   getStageSubjectGroupsByStageGroupAndStageSubjects: (args: {
     stageGroupId: Scalars['ID']['input'];
-    stageSubjectIds: Array<Scalars['ID']['input']>;
-  }) => Array<StageSubjectGroup>;
+    stageSubjectIds: Scalars['ID']['input'][];
+  }) => StageSubjectGroup[];
   getStageSubjectGroupsByStageGroupAndSubject: (args: {
     stageGroupId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<StageSubjectGroup>;
+  }) => StageSubjectGroup[];
   getStageSubjectGroupsByStageGroupIdAndFilter: (args: {
     pagingInput: PagingInput;
     searchString?: Maybe<Scalars['String']['input']>;
     stageGroupId: Scalars['ID']['input'];
-  }) => Array<StageSubjectGroupExtended>;
-  getStages: (args: { academicYearId: Scalars['ID']['input'] }) => Maybe<Array<Scalars['Int']['output']>>;
-  getStagesBySchoolMarkTypeGroup: (args: { schoolMarkTypeGroupId: Scalars['ID']['input'] }) => Array<Stage>;
-  getStagesWithNames: (args: { academicYearId: Scalars['ID']['input'] }) => Array<Stage>;
+  }) => StageSubjectGroupExtended[];
+  getStages: (args: { academicYearId: Scalars['ID']['input'] }) => Maybe<Scalars['Int']['output'][]>;
+  getStagesBySchoolMarkTypeGroup: (args: { schoolMarkTypeGroupId: Scalars['ID']['input'] }) => Stage[];
+  getStagesWithNames: (args: { academicYearId: Scalars['ID']['input'] }) => Stage[];
   getStudentAcademicPerformanceByAttestationPeriod: (args: {
     closeModuleDate: Scalars['Date']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
@@ -33783,7 +33737,7 @@ export interface BusinessAdminQueries {
     stageId: Scalars['Int']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformance>;
+  }) => StudentAcademicPerformance[];
   getStudentAcademicPerformanceByAttestationPeriodExpanded: (args: {
     closeModuleDate: Scalars['Date']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
@@ -33791,40 +33745,37 @@ export interface BusinessAdminQueries {
     stageId: Scalars['Int']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformanceExpandedV2>;
+  }) => StudentAcademicPerformanceExpandedV2[];
   getStudentAccounts: (args: {
     birthdayEnd?: Maybe<Scalars['Date']['input']>;
     birthdayStart?: Maybe<Scalars['Date']['input']>;
     creationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     creationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     filterRoleStatus?: Maybe<RoleStatus>;
-    filterStageGroups?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStudentStatus?: Maybe<Array<StudentStatus>>;
+    filterStageGroups?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStudentStatus?: Maybe<StudentStatus[]>;
     filterUserStatus?: Maybe<UserStatus>;
     graduationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     graduationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     paging: PagingInput;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => StudentAccountList;
   /**
    * @deprecated использовать getStudentByLogin
    */
   getStudentIdByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<Scalars['UUID']['output']>;
-  getStudentJournalPerformance: (args: {
-    stageId: Scalars['Int']['input'];
-    studyPeriodId: Scalars['Int']['input'];
-  }) => Array<StudentJournalPerformance>;
-  getStudentProjectsByStageGroup: (args: { stageGroupId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Array<Maybe<StudentItem>>;
-  getStudentStageGroupTransferHistory: (args: { studentId: Scalars['ID']['input'] }) => Array<StudentStageGroupTransferInfo>;
+  getStudentJournalPerformance: (args: { stageId: Scalars['Int']['input']; studyPeriodId: Scalars['Int']['input'] }) => StudentJournalPerformance[];
+  getStudentProjectsByStageGroup: (args: { stageGroupId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Maybe<StudentItem>[];
+  getStudentStageGroupTransferHistory: (args: { studentId: Scalars['ID']['input'] }) => StudentStageGroupTransferInfo[];
   getStudentTraffic: (args: {
     date: Scalars['Date']['input'];
     login: Scalars['String']['input'];
     schoolID: Scalars['UUID']['input'];
   }) => StudentTraffic;
-  getStudentUniversityEmails: (args: { universityEmailFilter: UniversityEmailFilterInputModel }) => Array<StudentUniversityEmailModelBTC>;
+  getStudentUniversityEmails: (args: { universityEmailFilter: UniversityEmailFilterInputModel }) => StudentUniversityEmailModelBTC[];
   getStudentUniversityEmailsCount: (args: { universityEmailFilter: UniversityEmailFilterInputModel }) => Scalars['ID']['output'];
-  getStudentWhitelistByFilter: (args: { filter: StudentWhitelistFilterInputModel }) => Array<StudentWhiteListModel>;
+  getStudentWhitelistByFilter: (args: { filter: StudentWhitelistFilterInputModel }) => StudentWhiteListModel[];
   getStudentWhitelistCountByFilter: (args: { filter: StudentWhitelistFilterInputModel }) => Scalars['Int']['output'];
   /**
    * @deprecated Использовать getStudentsAcademicPerformanceExpandedV2
@@ -33835,27 +33786,27 @@ export interface BusinessAdminQueries {
     stageId: Scalars['Int']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformance>;
+  }) => StudentAcademicPerformance[];
   getStudentsAcademicPerformanceExpanded: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
     stageId: Scalars['Int']['input'];
     startDate: Scalars['DateTime']['input'];
-  }) => Array<StudentAcademicPerformanceExpanded>;
+  }) => StudentAcademicPerformanceExpanded[];
   getStudentsAcademicPerformanceExpandedV2: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
     stageId: Scalars['Int']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformanceExpandedV2>;
+  }) => StudentAcademicPerformanceExpandedV2[];
   getStudentsByStageSubjectGroup: (args: {
     pagingInput: PagingInput;
     stageSubjectGroupId: Scalars['ID']['input'];
     studentFullNameSearchString?: Maybe<Scalars['String']['input']>;
-  }) => Array<StudentWithUser>;
-  getStudentsLevels: Array<ExperienceLevel>;
-  getStudentsLevelsByActivityId: (args: { activityEventId: Scalars['ID']['input'] }) => Array<ExperienceLevel>;
+  }) => StudentWithUser[];
+  getStudentsLevels: ExperienceLevel[];
+  getStudentsLevelsByActivityId: (args: { activityEventId: Scalars['ID']['input'] }) => ExperienceLevel[];
   /**
    * @deprecated Под удаление. EDU-48885
    */
@@ -33891,7 +33842,7 @@ export interface BusinessAdminQueries {
     stageGroupId: Scalars['ID']['input'];
     stageSubjectId: Scalars['ID']['input'];
     studentFullNameSearchString?: Maybe<Scalars['String']['input']>;
-  }) => Array<StudentWithStageSubjectGroup>;
+  }) => StudentWithStageSubjectGroup[];
   getStudyPeriod: (args: { studyPeriodId: Scalars['ID']['input'] }) => StudyPeriod;
   getStudyPeriodMarks: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
@@ -33899,26 +33850,26 @@ export interface BusinessAdminQueries {
     stageGroupId?: Maybe<Scalars['Int']['input']>;
     stageId: Scalars['Int']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudyPeriodMark>;
-  getStudyPeriodSets: (args: { academicYearId: Scalars['ID']['input'] }) => Array<StudyPeriodSet>;
-  getStudyPeriodsByStudyPeriodSet: (args: { studyPeriodSetId: Scalars['ID']['input'] }) => Array<StudyPeriod>;
+  }) => StudyPeriodMark[];
+  getStudyPeriodSets: (args: { academicYearId: Scalars['ID']['input'] }) => StudyPeriodSet[];
+  getStudyPeriodsByStudyPeriodSet: (args: { studyPeriodSetId: Scalars['ID']['input'] }) => StudyPeriod[];
   getStudyProgram: (args: { academicYearId: Scalars['ID']['input'] }) => Maybe<StudyProgram>;
-  getStudyStepSubjectLearningActivities: Array<StudyStepSubjectLearningActivities>;
+  getStudyStepSubjectLearningActivities: StudyStepSubjectLearningActivities[];
   /**
    * @deprecated Use getLearningActivitySets
    */
-  getSubjectLearningActivities: (args: { schoolId: Scalars['UUID']['input']; subjectId: Scalars['ID']['input'] }) => Array<LearningActivity>;
-  getSubjects: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => Array<Subject>;
-  getSubjectsByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => Array<Subject>;
-  getSubjectsByOrgUnitId: (args: { orgUnitId: Scalars['ID']['input'] }) => Array<Subject>;
-  getSubjectsByStageGroupAntSchoolAndTeacher: (args: { stageGroupId: Scalars['ID']['input'] }) => Array<Subject>;
-  getSuitableStageSubjectsForExam: (args: { academicYearId: Scalars['ID']['input']; goalId: Scalars['ID']['input'] }) => Array<ClassSubject>;
-  getSuitableStagesForExam: (args: { academicYearId: Scalars['ID']['input']; goalId: Scalars['ID']['input'] }) => Array<Stage>;
+  getSubjectLearningActivities: (args: { schoolId: Scalars['UUID']['input']; subjectId: Scalars['ID']['input'] }) => LearningActivity[];
+  getSubjects: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => Subject[];
+  getSubjectsByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => Subject[];
+  getSubjectsByOrgUnitId: (args: { orgUnitId: Scalars['ID']['input'] }) => Subject[];
+  getSubjectsByStageGroupAntSchoolAndTeacher: (args: { stageGroupId: Scalars['ID']['input'] }) => Subject[];
+  getSuitableStageSubjectsForExam: (args: { academicYearId: Scalars['ID']['input']; goalId: Scalars['ID']['input'] }) => ClassSubject[];
+  getSuitableStagesForExam: (args: { academicYearId: Scalars['ID']['input']; goalId: Scalars['ID']['input'] }) => Stage[];
   getSystemNotificationsWithoutCommon: (args?: {
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<SystemNotification>;
+  }) => SystemNotification[];
   getTaskAdditionalAttributes: (args: { taskId: Scalars['ID']['input'] }) => AdditionalAttributes;
   getTasksOnCheck: (args: {
     currentRole: Scalars['String']['input'];
@@ -33929,12 +33880,12 @@ export interface BusinessAdminQueries {
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
     tasksDate: Scalars['DateTime']['input'];
-  }) => Array<TasksOnCheck>;
-  getTasksOnCheckForMoreThan7DaysDetailed: (args?: { currentRole?: Maybe<Scalars['String']['input']> }) => Array<TaskOnCheckDetailed>;
+  }) => TasksOnCheck[];
+  getTasksOnCheckForMoreThan7DaysDetailed: (args?: { currentRole?: Maybe<Scalars['String']['input']> }) => TaskOnCheckDetailed[];
   getTeacherSchoolMetrics: (args: {
     currentRole: Scalars['String']['input'];
     teacherSchoolMetricsInput?: Maybe<SchoolMonitoringInput>;
-  }) => Array<TeacherSchoolMetrics>;
+  }) => TeacherSchoolMetrics[];
   getTeacherSchoolMetricsExcel: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     reportDateTime: Scalars['String']['input'];
@@ -33948,39 +33899,39 @@ export interface BusinessAdminQueries {
     showNullable: Scalars['Boolean']['input'];
     students?: Maybe<Scalars['String']['input']>;
     teacherSchoolMetricsInput: SchoolMonitoringInput;
-    trajectories?: Maybe<Array<Scalars['String']['input']>>;
+    trajectories?: Maybe<Scalars['String']['input'][]>;
   }) => ReportExcelFile;
   getTeacherStageGroups: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     userId: Scalars['UUID']['input'];
-  }) => Maybe<Array<Maybe<StageGroupInfo>>>;
+  }) => Maybe<Maybe<StageGroupInfo>[]>;
   getTeacherTimetable: (args: {
     academicYearId: Scalars['ID']['input'];
     dateFrom: Scalars['DateTime']['input'];
     dateTo: Scalars['DateTime']['input'];
     teacherId: Scalars['UUID']['input'];
   }) => TimetableGroupedByPeriods;
-  getTeachersBySchoolAndFilters: (args: { teacherSearchInput: TeacherSearchInput }) => Array<Teacher>;
+  getTeachersBySchoolAndFilters: (args: { teacherSearchInput: TeacherSearchInput }) => Teacher[];
   getTeamSettingsGroupFromLocalCourseGoal: (args: { localCourseGoalId: Scalars['ID']['input'] }) => TeamSettingsGroupWithEquivalentFlag;
-  getTimeSlotSets: Array<TimeSlotSet>;
+  getTimeSlotSets: TimeSlotSet[];
   getTimetableByDays: (args: {
     academicYearId: Scalars['ID']['input'];
     beginDate: Scalars['Date']['input'];
     endDate: Scalars['Date']['input'];
   }) => Timetable;
   getTimetableDraft: (args: { timetableDraftId: Scalars['ID']['input'] }) => TimetableDraft;
-  getTimetableDraftSummariesPerSchool: (args: { schoolId: Scalars['ID']['input'] }) => Array<TimetableDraftSummary>;
+  getTimetableDraftSummariesPerSchool: (args: { schoolId: Scalars['ID']['input'] }) => TimetableDraftSummary[];
   getTimetableDraftV2: (args: { timetableDraftId: Scalars['ID']['input'] }) => TimetableDraftV2;
   getTournamentResultReport: (args: { tournamentId: Scalars['ID']['input'] }) => ReportExcelFile;
-  getTrajectories?: Maybe<Array<Scalars['String']['output']>>;
-  getUnfinishedTournaments: (args: { stageGroupId: Scalars['Int']['input'] }) => Maybe<Array<GameTournament>>;
-  getUnfinishedTournamentsByStageSubjectGroup: (args: { stageSubjectGroupId: Scalars['Int']['input'] }) => Maybe<Array<GameTournament>>;
+  getTrajectories?: Maybe<Scalars['String']['output'][]>;
+  getUnfinishedTournaments: (args: { stageGroupId: Scalars['Int']['input'] }) => Maybe<GameTournament[]>;
+  getUnfinishedTournamentsByStageSubjectGroup: (args: { stageSubjectGroupId: Scalars['Int']['input'] }) => Maybe<GameTournament[]>;
   getUser: (args: { userId: Scalars['ID']['input'] }) => User;
   getUserAwardHistoryByAwardId: (args: {
     awardId: Scalars['ID']['input'];
     login?: Maybe<Scalars['String']['input']>;
     paging: PagingInput;
-  }) => Array<UserAwardHistory>;
+  }) => UserAwardHistory[];
   getUserAwardHistoryByAwardIdCount: (args: {
     awardId: Scalars['ID']['input'];
     login?: Maybe<Scalars['String']['input']>;
@@ -33989,8 +33940,8 @@ export interface BusinessAdminQueries {
     awardId: Scalars['ID']['input'];
     login?: Maybe<Scalars['String']['input']>;
     paging: PagingInput;
-    sortingFields: Array<SortingField>;
-  }) => Array<UserAwardHistory>;
+    sortingFields: SortingField[];
+  }) => UserAwardHistory[];
   getUserCoins: (args: {
     coalitionId?: Maybe<Scalars['ID']['input']>;
     experienceLevelId?: Maybe<Scalars['ID']['input']>;
@@ -33998,7 +33949,7 @@ export interface BusinessAdminQueries {
     paging: PagingInput;
     stageGroupId?: Maybe<Scalars['ID']['input']>;
     stageId?: Maybe<Scalars['ID']['input']>;
-  }) => Maybe<Array<UserCoins>>;
+  }) => Maybe<UserCoins[]>;
   getUserCoinsCount: (args?: {
     coalitionId?: Maybe<Scalars['ID']['input']>;
     experienceLevelId?: Maybe<Scalars['ID']['input']>;
@@ -34015,19 +33966,19 @@ export interface BusinessAdminQueries {
     creationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     creationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     paging: PagingInput;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => UserDraftList;
   getUserGivingsHistoryByUserId: (args: {
     pagingInput: PagingInput;
-    sortingFields: Array<SortingField>;
+    sortingFields: SortingField[];
     userId: Scalars['UUID']['input'];
   }) => UserGivingsHistoryModel;
   /**
    * @deprecated use school21 query
    */
   getUserIdByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<Scalars['UUID']['output']>;
-  getUserParentsInfo: (args: { childUserId: Scalars['ID']['input'] }) => Array<ParentUserInfo>;
+  getUserParentsInfo: (args: { childUserId: Scalars['ID']['input'] }) => ParentUserInfo[];
   getUsers: (args?: {
     birthdayEnd?: Maybe<Scalars['Date']['input']>;
     birthdayStart?: Maybe<Scalars['Date']['input']>;
@@ -34036,16 +33987,16 @@ export interface BusinessAdminQueries {
     dismissDateEnd?: Maybe<Scalars['DateTime']['input']>;
     dismissDateStart?: Maybe<Scalars['DateTime']['input']>;
     dismissTypeId?: Maybe<Scalars['Int']['input']>;
-    entityIds?: Maybe<Array<Scalars['String']['input']>>;
-    excludedUserIds?: Maybe<Array<Scalars['ID']['input']>>;
+    entityIds?: Maybe<Scalars['String']['input'][]>;
+    excludedUserIds?: Maybe<Scalars['ID']['input'][]>;
     filterConfiguredUsers?: Maybe<Scalars['Boolean']['input']>;
     filterRoleStatus?: Maybe<RoleStatus>;
-    filterRoles?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStageGroups?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterRoles?: Maybe<Maybe<Scalars['String']['input']>[]>;
+    filterSchools?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStageGroups?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterUserStatus?: Maybe<UserStatus>;
-    froleSetIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    froleSetIds?: Maybe<Scalars['UUID']['input'][]>;
     graduationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     graduationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     paging?: Maybe<PagingInput>;
@@ -34053,10 +34004,10 @@ export interface BusinessAdminQueries {
      * @defaultValue `false`
      */
     showRolesOnlyForFilteredSchools?: Maybe<Scalars['Boolean']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<User>>;
-  getUsersByFunctionalRole: (args: { functionalRoleId: Scalars['ID']['input'] }) => Array<Maybe<User>>;
+  }) => Maybe<User>[];
+  getUsersByFunctionalRole: (args: { functionalRoleId: Scalars['ID']['input'] }) => Maybe<User>[];
   getUsersCount: (args?: {
     birthdayEnd?: Maybe<Scalars['Date']['input']>;
     birthdayStart?: Maybe<Scalars['Date']['input']>;
@@ -34065,16 +34016,16 @@ export interface BusinessAdminQueries {
     dismissDateEnd?: Maybe<Scalars['DateTime']['input']>;
     dismissDateStart?: Maybe<Scalars['DateTime']['input']>;
     dismissTypeId?: Maybe<Scalars['Int']['input']>;
-    entityIds?: Maybe<Array<Scalars['String']['input']>>;
-    excludedUserIds?: Maybe<Array<Scalars['ID']['input']>>;
+    entityIds?: Maybe<Scalars['String']['input'][]>;
+    excludedUserIds?: Maybe<Scalars['ID']['input'][]>;
     filterConfiguredUsers?: Maybe<Scalars['Boolean']['input']>;
     filterRoleStatus?: Maybe<RoleStatus>;
-    filterRoles?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStageGroups?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterRoles?: Maybe<Maybe<Scalars['String']['input']>[]>;
+    filterSchools?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStageGroups?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterUserStatus?: Maybe<UserStatus>;
-    froleSetIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    froleSetIds?: Maybe<Scalars['UUID']['input'][]>;
     graduationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     graduationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
@@ -34091,16 +34042,16 @@ export interface BusinessAdminQueries {
     dismissDateEnd?: Maybe<Scalars['DateTime']['input']>;
     dismissDateStart?: Maybe<Scalars['DateTime']['input']>;
     dismissTypeId?: Maybe<Scalars['Int']['input']>;
-    entityIds?: Maybe<Array<Scalars['String']['input']>>;
+    entityIds?: Maybe<Scalars['String']['input'][]>;
     filterConfiguredUsers?: Maybe<Scalars['Boolean']['input']>;
     filterRoleStatus?: Maybe<RoleStatus>;
-    filterRoles?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStageGroups?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStudentStatus?: Maybe<Array<StudentStatus>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterRoles?: Maybe<Maybe<Scalars['String']['input']>[]>;
+    filterSchools?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStageGroups?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStudentStatus?: Maybe<StudentStatus[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterUserStatus?: Maybe<UserStatus>;
-    froleSetIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    froleSetIds?: Maybe<Scalars['UUID']['input'][]>;
     graduationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     graduationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
@@ -34113,7 +34064,7 @@ export interface BusinessAdminQueries {
     paging: PagingInput;
     stageGroupId?: Maybe<Scalars['ID']['input']>;
     stageId?: Maybe<Scalars['ID']['input']>;
-  }) => Maybe<Array<UsersToBadgeAward>>;
+  }) => Maybe<UsersToBadgeAward[]>;
   getUsersToBadgeAwardCount: (args: {
     awardId: Scalars['ID']['input'];
     coalitionId?: Maybe<Scalars['ID']['input']>;
@@ -34130,16 +34081,16 @@ export interface BusinessAdminQueries {
     dismissDateEnd?: Maybe<Scalars['DateTime']['input']>;
     dismissDateStart?: Maybe<Scalars['DateTime']['input']>;
     dismissTypeId?: Maybe<Scalars['Int']['input']>;
-    entityIds?: Maybe<Array<Scalars['String']['input']>>;
+    entityIds?: Maybe<Scalars['String']['input'][]>;
     filterConfiguredUsers?: Maybe<Scalars['Boolean']['input']>;
     filterRoleStatus?: Maybe<RoleStatus>;
-    filterRoles?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStageGroups?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStudentStatus?: Maybe<Array<StudentStatus>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterRoles?: Maybe<Maybe<Scalars['String']['input']>[]>;
+    filterSchools?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStageGroups?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStudentStatus?: Maybe<StudentStatus[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterUserStatus?: Maybe<UserStatus>;
-    froleSetIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    froleSetIds?: Maybe<Scalars['UUID']['input'][]>;
     graduationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     graduationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     paging: PagingInput;
@@ -34147,15 +34098,15 @@ export interface BusinessAdminQueries {
      * @defaultValue `false`
      */
     showRolesOnlyForFilteredSchools?: Maybe<Scalars['Boolean']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<User>>;
+  }) => Maybe<User>[];
   getUsersWithDeletedRoles: (args?: {
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<SortingField>>;
+    sortingFields?: Maybe<SortingField[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
     userId?: Maybe<Scalars['UUID']['input']>;
-  }) => Array<UserWithDeletedRole>;
+  }) => UserWithDeletedRole[];
   getUsersWithDeletedRolesCount: (args?: {
     textSearch?: Maybe<Scalars['String']['input']>;
     userId?: Maybe<Scalars['UUID']['input']>;
@@ -34214,16 +34165,16 @@ export interface BusinessAdminQueries {
     conditionType: ConditionType;
     localCourseGoalId: Scalars['ID']['input'];
   }) => EvaluationRuleGroupsWithEquivalentFlag;
-  loadTenantsWithReadAccess: Array<School>;
+  loadTenantsWithReadAccess: School[];
   /**
    * @deprecated Использовать запрос checkHowToDeleteClassroom
    */
-  loadTenantsWithWriteAccess: Array<School>;
+  loadTenantsWithWriteAccess: School[];
   loadWelcomePackReportFilterParams: WelcomePackFilterParamsModel;
-  loadWelcomePackReports: (args: { welcomePackFilter: WelcomePackFilterInputModel }) => Array<WelcomePackReportModel>;
-  preventSaveClassSubjectGroupStudents: (args: { classSubject: ClassSubjectInput }) => Array<SaveSubjectGroupStudentsMessage>;
-  validateLoginsForAwards: (args: { logins: Array<Scalars['String']['input']> }) => LoginValidationResponse;
-  validateLoginsForAwardsV2: (args: { logins: Array<Scalars['String']['input']> }) => LoginValidationResponseV2;
+  loadWelcomePackReports: (args: { welcomePackFilter: WelcomePackFilterInputModel }) => WelcomePackReportModel[];
+  preventSaveClassSubjectGroupStudents: (args: { classSubject: ClassSubjectInput }) => SaveSubjectGroupStudentsMessage[];
+  validateLoginsForAwards: (args: { logins: Scalars['String']['input'][] }) => LoginValidationResponse;
+  validateLoginsForAwardsV2: (args: { logins: Scalars['String']['input'][] }) => LoginValidationResponseV2;
   validateUserInviteEmail: (args: {
     checkUserDraft?: Maybe<Scalars['Boolean']['input']>;
     field: Scalars['String']['input'];
@@ -34283,7 +34234,7 @@ export interface BusyTimeInterval {
 export interface Calendar {
   __typename?: 'Calendar';
   id?: Scalars['ID']['output'];
-  subjects: Array<Maybe<CalendarSubject>>;
+  subjects: Maybe<CalendarSubject>[];
 }
 
 export interface CalendarBooking {
@@ -34314,7 +34265,7 @@ export interface CalendarEvent {
   __typename?: 'CalendarEvent';
   activity?: Maybe<ActivityEvent>;
   averageFeedbackRating?: Maybe<Scalars['Float']['output']>;
-  bookings: Array<CalendarBooking>;
+  bookings: CalendarBooking[];
   /**
    * @deprecated Use activity.currentStudentsCount or exam.currentStudentsCount
    */
@@ -34322,7 +34273,7 @@ export interface CalendarEvent {
   description?: Scalars['String']['output'];
   end?: Scalars['DateTime']['output'];
   eventCode?: Maybe<Scalars['String']['output']>;
-  eventSlots: Array<CalendarTimeSlot>;
+  eventSlots: CalendarTimeSlot[];
   eventType?: Maybe<Scalars['String']['output']>;
   eventUserRole?: CalendarEventUserRole;
   exam?: Maybe<Exam>;
@@ -34331,11 +34282,11 @@ export interface CalendarEvent {
   /**
    * @deprecated Use CalendarTimeSlot.goalCheck
    */
-  goals: Array<Goal>;
+  goals: Goal[];
   /**
    * @deprecated Not relevant. Moved to 'Goal' type
    */
-  goalsReviewInfo: Array<GoalReviewInfo>;
+  goalsReviewInfo: GoalReviewInfo[];
   id?: Scalars['ID']['output'];
   /**
    * @deprecated Use exam.ipRange
@@ -34367,19 +34318,16 @@ export interface CalendarEventCategory {
 export interface CalendarEventMutations {
   __typename?: 'CalendarEventMutations';
   createCalendarEventForSchoolAdministration: (args: { event: CalendarEventInput }) => OnlineCalendarEvent;
-  createCalendarEventWithParticipants: (args: {
-    event: CalendarEventInput;
-    participants: Array<CalendarEventParticipantInput>;
-  }) => OnlineCalendarEvent;
+  createCalendarEventWithParticipants: (args: { event: CalendarEventInput; participants: CalendarEventParticipantInput[] }) => OnlineCalendarEvent;
   createCalendarTask: (args: { calendarTask: CalendarTaskInput }) => CalendarTask;
   deleteCalendarTask: (args: { calendarTaskId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
   deleteEvent: (args: { eventId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
   deleteEventForSchoolAdministration: (args: { eventId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
-  rejectEvent: (args: { eventId: Scalars['UUID']['input']; participantGroupIds: Array<Scalars['UUID']['input']> }) => Scalars['Boolean']['output'];
+  rejectEvent: (args: { eventId: Scalars['UUID']['input']; participantGroupIds: Scalars['UUID']['input'][] }) => Scalars['Boolean']['output'];
   updateCalendarEvent: (args: {
     event: CalendarEventInput;
-    participantsToAdd?: Maybe<Array<CalendarEventParticipantInput>>;
-    participantsToDeleteByGroupId?: Maybe<Array<Scalars['UUID']['input']>>;
+    participantsToAdd?: Maybe<CalendarEventParticipantInput[]>;
+    participantsToDeleteByGroupId?: Maybe<Scalars['UUID']['input'][]>;
   }) => OnlineCalendarEvent;
   updateCalendarEventForSchoolAdministration: (args: { event: CalendarEventInput }) => OnlineCalendarEvent;
   updateCalendarTask: (args: { calendarTask: CalendarTaskInput }) => CalendarTask;
@@ -34398,24 +34346,21 @@ export interface CalendarEventParticipant {
 export interface CalendarEventQueries {
   __typename?: 'CalendarEventQueries';
   getAllUserEvents: (args: {
-    calendarEventCategoryIds?: Maybe<Array<Scalars['Int']['input']>>;
+    calendarEventCategoryIds?: Maybe<Scalars['Int']['input'][]>;
     childUserId?: Maybe<Scalars['ID']['input']>;
     eventsRangeEndDateTime: Scalars['DateTime']['input'];
     eventsRangeStartDateTime: Scalars['DateTime']['input'];
     userGroupId: Scalars['UUID']['input'];
-  }) => Array<OnlineCalendarEvent>;
+  }) => OnlineCalendarEvent[];
   getAllUserEventsForSchoolAdministration: (args: {
     eventsRangeEndDateTime: Scalars['DateTime']['input'];
     eventsRangeStartDateTime: Scalars['DateTime']['input'];
-  }) => Array<OnlineCalendarEvent>;
-  getCalendarEventCategories: (args?: { childUserId?: Maybe<Scalars['ID']['input']> }) => Array<CalendarEventCategory>;
-  getCalendarEventCategoriesByFrole: (args: { userFroleName: Scalars['String']['input'] }) => Array<CalendarEventCategory>;
-  getCalendarTasks: (args?: { childUserId?: Maybe<Scalars['UUID']['input']> }) => Array<CalendarTask>;
+  }) => OnlineCalendarEvent[];
+  getCalendarEventCategories: (args?: { childUserId?: Maybe<Scalars['ID']['input']> }) => CalendarEventCategory[];
+  getCalendarEventCategoriesByFrole: (args: { userFroleName: Scalars['String']['input'] }) => CalendarEventCategory[];
+  getCalendarTasks: (args?: { childUserId?: Maybe<Scalars['UUID']['input']> }) => CalendarTask[];
   getEventWithParticipants: (args: { eventId: Scalars['UUID']['input'] }) => OnlineCalendarEvent;
-  getParticipantGroupIds: (args: {
-    userGroupTypeId: Scalars['Int']['input'];
-    userIds: Array<Scalars['UUID']['input']>;
-  }) => Array<Scalars['UUID']['output']>;
+  getParticipantGroupIds: (args: { userGroupTypeId: Scalars['Int']['input']; userIds: Scalars['UUID']['input'][] }) => Scalars['UUID']['output'][];
 }
 
 export interface CalendarEventS21Mutations {
@@ -34433,17 +34378,13 @@ export interface CalendarEventS21Queries {
     from: Scalars['DateTime']['input'];
     limit: Scalars['Int']['input'];
     to: Scalars['DateTime']['input'];
-  }) => Array<AgendaEvent>;
-  getMyCalendarEvents: (args: {
-    from: Scalars['DateTime']['input'];
-    page?: Maybe<PagingInput>;
-    to: Scalars['DateTime']['input'];
-  }) => Array<CalendarEvent>;
+  }) => AgendaEvent[];
+  getMyCalendarEvents: (args: { from: Scalars['DateTime']['input']; page?: Maybe<PagingInput>; to: Scalars['DateTime']['input'] }) => CalendarEvent[];
   getUpcomingEventsForRegistration: (args: {
-    eventCodes: Array<Scalars['String']['input']>;
+    eventCodes: Scalars['String']['input'][];
     page?: Maybe<PagingInput>;
     registrationAccessStatusFilter?: Maybe<RegistartionStatusEnum>;
-  }) => Array<Maybe<CalendarEvent>>;
+  }) => Maybe<CalendarEvent>[];
 }
 
 export interface CalendarEventSchool {
@@ -34467,12 +34408,12 @@ export interface CalendarNamelessTimeSlot {
   end?: Scalars['DateTime']['output'];
   staffSlot?: Maybe<Scalars['Boolean']['output']>;
   start?: Scalars['DateTime']['output'];
-  validStartTimes?: Array<Scalars['DateTime']['output']>;
+  validStartTimes?: Scalars['DateTime']['output'][];
 }
 
 export interface CalendarNamelessTimeSlotResponse {
   __typename?: 'CalendarNamelessTimeSlotResponse';
-  bookings: Array<CalendarBooking>;
+  bookings: CalendarBooking[];
   checkDuration?: Scalars['Int']['output'];
   projectReviewsInfo: ProjectReviewsInfo;
   /**
@@ -34483,15 +34424,15 @@ export interface CalendarNamelessTimeSlotResponse {
    * @deprecated Use projectReviewsInfo
    */
   reviewUsersCount?: Scalars['Int']['output'];
-  timeSlots: Array<CalendarNamelessTimeSlot>;
+  timeSlots: CalendarNamelessTimeSlot[];
 }
 
 export interface CalendarSubject {
   __typename?: 'CalendarSubject';
-  events: Array<Event>;
-  goals: Array<PersonalGoal>;
+  events: Event[];
+  goals: PersonalGoal[];
   id?: Scalars['ID']['output'];
-  personalControlWorks: Array<PersonalControlWork>;
+  personalControlWorks: PersonalControlWork[];
   title?: Scalars['String']['output'];
 }
 
@@ -34520,7 +34461,7 @@ export interface CalendarThematicPlan {
   orgUnitId?: Scalars['UUID']['output'];
   plannedHours?: Maybe<Scalars['Int']['output']>;
   stageSubjectGroupId?: Scalars['ID']['output'];
-  topics?: Maybe<Array<Maybe<CalendarThematicPlanTopic>>>;
+  topics?: Maybe<Maybe<CalendarThematicPlanTopic>[]>;
   updatedTs?: Maybe<Scalars['DateTime']['output']>;
   updatedUser?: Maybe<PlanningUserInfo>;
 }
@@ -34538,7 +34479,7 @@ export interface CalendarThematicPlanTopic {
   calendarThematicPlanTopicId?: Scalars['ID']['output'];
   endTimetableDate?: Maybe<Scalars['Date']['output']>;
   endTopicDate?: Maybe<Scalars['Date']['output']>;
-  lessons: Array<CalendarThematicPlanTopicLesson>;
+  lessons: CalendarThematicPlanTopicLesson[];
   startTimetableDate?: Maybe<Scalars['Date']['output']>;
   startTopicDate?: Maybe<Scalars['Date']['output']>;
   topicHours?: Scalars['Int']['output'];
@@ -34578,12 +34519,12 @@ export interface CatalogErrorDescription {
 
 export interface CatalogFixResult {
   __typename?: 'CatalogFixResult';
-  errors: Array<CatalogErrorDescription>;
-  processed?: Array<Scalars['UUID']['output']>;
+  errors: CatalogErrorDescription[];
+  processed?: Scalars['UUID']['output'][];
   /**
    * @deprecated No longer supported
    */
-  skipped?: Array<Scalars['UUID']['output']>;
+  skipped?: Scalars['UUID']['output'][];
   totalErrors?: Scalars['Int']['output'];
   totalProcessed?: Scalars['Int']['output'];
   totalSkipped?: Scalars['Int']['output'];
@@ -34591,7 +34532,7 @@ export interface CatalogFixResult {
 
 export interface CategoryItemPage {
   __typename?: 'CategoryItemPage';
-  categoryItems: Array<ContentItem>;
+  categoryItems: ContentItem[];
   pageNumber?: Scalars['Int']['output'];
   pageSize?: Scalars['Int']['output'];
   totalCategoryItems?: Scalars['Int']['output'];
@@ -34632,10 +34573,10 @@ export interface ChallengeSubjectV2 {
 
 export interface ChangeCoalitionMemberPointsResponse {
   __typename?: 'ChangeCoalitionMemberPointsResponse';
-  notFound?: Array<Maybe<Scalars['String']['output']>>;
-  notInActiveTournament?: Array<Maybe<Scalars['String']['output']>>;
-  notInCoalition?: Array<Maybe<Scalars['String']['output']>>;
-  success?: Array<Maybe<Scalars['String']['output']>>;
+  notFound?: Maybe<Scalars['String']['output']>[];
+  notInActiveTournament?: Maybe<Scalars['String']['output']>[];
+  notInCoalition?: Maybe<Scalars['String']['output']>[];
+  success?: Maybe<Scalars['String']['output']>[];
 }
 
 export interface ChangeContentProductionStatusResponse {
@@ -34645,7 +34586,7 @@ export interface ChangeContentProductionStatusResponse {
 
 export interface ChangeLessonLearningActivityResult {
   __typename?: 'ChangeLessonLearningActivityResult';
-  changedFinalMarks: Array<JournalFinalStudentMark>;
+  changedFinalMarks: JournalFinalStudentMark[];
   isSuccess?: Scalars['Boolean']['output'];
 }
 
@@ -34663,15 +34604,15 @@ export interface ChangeStudentModuleLaboriousnessAndDatesResponse {
 
 export interface ChangeStudentTaskStatusesResponse {
   __typename?: 'ChangeStudentTaskStatusesResponse';
-  eJournalStudentMarks: Array<EJournalStudentMark>;
-  studentTasksInfos: Array<StudentTaskInfo>;
+  eJournalStudentMarks: EJournalStudentMark[];
+  studentTasksInfos: StudentTaskInfo[];
 }
 
 export interface ChangeTaskSetSlotResponse {
   __typename?: 'ChangeTaskSetSlotResponse';
   changedSlot: TaskSetSlot;
   isSuccess?: Scalars['Boolean']['output'];
-  studentTasks: Array<StudentTask>;
+  studentTasks: StudentTask[];
   taskSet: TaskSet;
 }
 
@@ -34696,7 +34637,7 @@ export interface CheckResult {
 
 export interface CheckSequenceSettings {
   __typename?: 'CheckSequenceSettings';
-  checks: Array<CheckWeight>;
+  checks: CheckWeight[];
   countingFormula?: CountingFormulaType;
   taskId?: Scalars['ID']['output'];
 }
@@ -34710,14 +34651,14 @@ export interface CheckWeight {
 
 export interface Checklist {
   __typename?: 'Checklist';
-  availableLanguages?: Maybe<Array<LanguageCodeType>>;
+  availableLanguages?: Maybe<LanguageCodeType[]>;
   createTime?: Scalars['DateTime']['output'];
   guidelines?: Scalars['String']['output'];
   id?: Scalars['ID']['output'];
   introduction?: Maybe<Scalars['String']['output']>;
   languageCode?: LanguageCodeType;
-  quickActions?: Array<QuickAction>;
-  sectionList: Array<ChecklistSection>;
+  quickActions?: QuickAction[];
+  sectionList: ChecklistSection[];
   taskId?: Scalars['ID']['output'];
 }
 
@@ -34728,7 +34669,7 @@ export interface ChecklistSection {
   description?: Maybe<Scalars['String']['output']>;
   kindQuestionId?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
-  questionList?: Maybe<Array<Maybe<SectionQuestion>>>;
+  questionList?: Maybe<Maybe<SectionQuestion>[]>;
 }
 
 export interface ChildUserInfo {
@@ -34738,7 +34679,7 @@ export interface ChildUserInfo {
   id?: Scalars['ID']['output'];
   lastName?: Scalars['String']['output'];
   middleName?: Maybe<Scalars['String']['output']>;
-  studentRoles: Array<StudentRole>;
+  studentRoles: StudentRole[];
 }
 
 export interface CityModel {
@@ -34757,7 +34698,7 @@ export interface ClassPlan {
   __typename?: 'ClassPlan';
   createTime?: Scalars['DateTime']['output'];
   endDate?: Maybe<Scalars['Date']['output']>;
-  frames: Array<ClassPlanFrame>;
+  frames: ClassPlanFrame[];
   id?: Scalars['ID']['output'];
   isChanged?: Scalars['Boolean']['output'];
   isPlaylistsChanged?: Scalars['Boolean']['output'];
@@ -34777,7 +34718,7 @@ export interface ClassPlanFrame {
   __typename?: 'ClassPlanFrame';
   achieveLevel?: Scalars['Float']['output'];
   basePlaylistId?: Maybe<Scalars['ID']['output']>;
-  conditions: Array<PlanFrameCondition>;
+  conditions: PlanFrameCondition[];
   endDate?: Scalars['DateTime']['output'];
   id?: Scalars['ID']['output'];
   isHardEndDate?: Scalars['Boolean']['output'];
@@ -34812,7 +34753,7 @@ export interface ClassPlanMediateka {
 
 export interface ClassPlanVersion {
   __typename?: 'ClassPlanVersion';
-  frames: Array<ClassPlanFrameVersion>;
+  frames: ClassPlanFrameVersion[];
   id?: Scalars['ID']['output'];
   versionCreateTime?: Scalars['DateTime']['output'];
   versionCreateUser: User;
@@ -34822,8 +34763,8 @@ export interface ClassProgressQuarter {
   __typename?: 'ClassProgressQuarter';
   id?: Scalars['ID']['output'];
   quarter: StudyPeriod;
-  students: Array<Student>;
-  weeks: Array<ClassProgressWeek>;
+  students: Student[];
+  weeks: ClassProgressWeek[];
 }
 
 export interface ClassProgressWeek {
@@ -34839,7 +34780,7 @@ export interface ClassRoom {
   building: Building;
   capacity?: Scalars['Int']['output'];
   classroomPlan?: Maybe<ClassroomPlan>;
-  classroomSpecializations: Array<ClassroomSpecialization>;
+  classroomSpecializations: ClassroomSpecialization[];
   floor?: Scalars['Int']['output'];
   id?: Scalars['ID']['output'];
   isActive?: Scalars['Boolean']['output'];
@@ -34852,7 +34793,7 @@ export interface ClassRoom {
   /**
    * @deprecated Use classroomSpecializations field
    */
-  specializations?: Array<Scalars['String']['output']>;
+  specializations?: Scalars['String']['output'][];
   teacher?: Maybe<Teacher>;
 }
 
@@ -34863,7 +34804,7 @@ export interface ClassSubject {
   className?: Scalars['String']['output'];
   classPlan?: Maybe<ClassPlan>;
   classProgress?: ClassProgressEnum;
-  controlWorks: Array<ClassSubjectControlWork>;
+  controlWorks: ClassSubjectControlWork[];
   currentModulePerformance?: Maybe<CurrentModulePerformance>;
   currentPeriodPerformance?: Maybe<CurrentPeriodPerformance>;
   hoursInYearForSubject?: Maybe<Scalars['Int']['output']>;
@@ -34883,9 +34824,9 @@ export interface ClassSubject {
   stageSubjectId?: Scalars['ID']['output'];
   startDate?: Maybe<Scalars['DateTime']['output']>;
   studentNumber?: Scalars['Int']['output'];
-  students: Array<Student>;
-  studyPeriods: Array<StudyPeriod>;
-  subgroups: Array<Subgroup>;
+  students: Student[];
+  studyPeriods: StudyPeriod[];
+  subgroups: Subgroup[];
   subject: Subject;
   subjectStageSubjectGroupsQuantity?: Maybe<Scalars['Int']['output']>;
   tasksNeedCheckCount?: Scalars['Int']['output'];
@@ -34912,7 +34853,7 @@ export interface ClassSubjectControlWork {
   status?: ControlWorkStatus;
   subject: Subject;
   totalNumberOfStudents?: Scalars['Int']['output'];
-  variants: Array<ClassSubjectControlWorkVariant>;
+  variants: ClassSubjectControlWorkVariant[];
   visible?: Scalars['Boolean']['output'];
 }
 
@@ -34920,14 +34861,14 @@ export interface ClassSubjectControlWorkInfo {
   __typename?: 'ClassSubjectControlWorkInfo';
   classSubject: ClassSubject;
   controlWork: ClassSubjectControlWork;
-  personalControlWorks: Array<PersonalControlWork>;
+  personalControlWorks: PersonalControlWork[];
 }
 
 export interface ClassSubjectControlWorkVariant {
   __typename?: 'ClassSubjectControlWorkVariant';
   id?: Scalars['ID']['output'];
   number?: Scalars['Int']['output'];
-  tasks: Array<Task>;
+  tasks: Task[];
 }
 
 export interface ClassSubjectIdToPermission {
@@ -34938,7 +34879,7 @@ export interface ClassSubjectIdToPermission {
 
 export interface ClassSubjectStudentsBySubgroupsPage {
   __typename?: 'ClassSubjectStudentsBySubgroupsPage';
-  subgroups: Array<Subgroup>;
+  subgroups: Subgroup[];
   total?: Scalars['Int']['output'];
 }
 
@@ -34957,7 +34898,7 @@ export interface ClassroomSpecialization {
 export interface ClusterPlanStudents {
   __typename?: 'ClusterPlanStudents';
   freePlaceCount?: Scalars['Int']['output'];
-  occupiedPlaces: Array<CurrentWorkstationUser>;
+  occupiedPlaces: CurrentWorkstationUser[];
 }
 
 export interface ClusterSummaryModel {
@@ -35073,7 +35014,7 @@ export interface CodeReviewChecksInfo {
 export interface CodeReviewInfo {
   __typename?: 'CodeReviewInfo';
   averageMark?: CodeReviewMark;
-  codeReviewInstances: Array<CodeReviewInstance>;
+  codeReviewInstances: CodeReviewInstance[];
   finalPercentageCodeReview?: Scalars['Int']['output'];
   httpUrl?: Maybe<Scalars['String']['output']>;
 }
@@ -35095,9 +35036,9 @@ export interface CodeReviewLimitInfo {
 
 export interface CodeReviewProjects {
   __typename?: 'CodeReviewProjects';
-  firstRound: Array<CodeReview>;
-  secondRound: Array<CodeReview>;
-  waitForReview: Array<CodeReview>;
+  firstRound: CodeReview[];
+  secondRound: CodeReview[];
+  waitForReview: CodeReview[];
 }
 
 export interface CodeReviewRound {
@@ -35115,7 +35056,7 @@ export interface CodeReviewRound {
 
 export interface CollapsedTaskCommentsInfo {
   __typename?: 'CollapsedTaskCommentsInfo';
-  collapsedLastUnreadTaskCommentNotificationIds?: Array<Scalars['ID']['output']>;
+  collapsedLastUnreadTaskCommentNotificationIds?: Scalars['ID']['output'][];
   lastUnreadTaskCommentNotificationId?: Scalars['ID']['output'];
   taskId?: Scalars['ID']['output'];
   unreadTaskCommentsCount?: Scalars['Int']['output'];
@@ -35148,7 +35089,7 @@ export interface Complaint {
   module?: Maybe<StudyModule>;
   schoolId?: Maybe<Scalars['UUID']['output']>;
   screenshot?: Scalars['String']['output'];
-  selectedReasons: Array<ComplaintReason>;
+  selectedReasons: ComplaintReason[];
   stageGroup?: Maybe<Scalars['String']['output']>;
   status?: ComplaintAndSystemErrorStatus;
   systemVersion?: Maybe<Scalars['String']['output']>;
@@ -35185,7 +35126,7 @@ export interface Configuration {
 
 export interface ConfigurationByTariff {
   __typename?: 'ConfigurationByTariff';
-  configuration: Array<Maybe<Configuration>>;
+  configuration: Maybe<Configuration>[];
   tariffs?: Maybe<Tariffs>;
 }
 
@@ -35207,7 +35148,7 @@ export interface ConfigurationMeta {
   groupDisplayableName?: Maybe<Scalars['String']['output']>;
   maxLength?: Maybe<Scalars['String']['output']>;
   minLength?: Maybe<Scalars['String']['output']>;
-  possibleValues?: Maybe<Array<EnumValue>>;
+  possibleValues?: Maybe<EnumValue[]>;
   regex?: Maybe<Scalars['String']['output']>;
   type?: ValueType;
 }
@@ -35222,7 +35163,7 @@ export interface ConstraintExplanation {
   __typename?: 'ConstraintExplanation';
   constraintScore: Score;
   matchCount?: Scalars['Int']['output'];
-  matches: Array<EduConstraintMatch>;
+  matches: EduConstraintMatch[];
   name?: Scalars['String']['output'];
 }
 
@@ -35243,7 +35184,7 @@ export interface ContentBodyPage {
   pageId?: Scalars['ID']['output'];
   pageNumber?: Scalars['Int']['output'];
   pageStyle?: Maybe<Scalars['String']['output']>;
-  sections: Array<ContentBodySection>;
+  sections: ContentBodySection[];
 }
 
 export interface ContentBodySection {
@@ -35252,8 +35193,8 @@ export interface ContentBodySection {
   sectionOrder?: Maybe<Scalars['Int']['output']>;
   sectionStyle?: Maybe<Scalars['String']['output']>;
   sectionType?: SectionType;
-  sectionWidgets?: Maybe<Array<Widget>>;
-  widgets: Array<ContentBodyWidget>;
+  sectionWidgets?: Maybe<Widget[]>;
+  widgets: ContentBodyWidget[];
 }
 
 export interface ContentBodyWidget {
@@ -35278,7 +35219,7 @@ export interface ContentExternalEntityCode {
 export interface ContentFilterData {
   __typename?: 'ContentFilterData';
   checked?: Maybe<Scalars['Boolean']['output']>;
-  children?: Maybe<Array<Maybe<ContentFilterData>>>;
+  children?: Maybe<Maybe<ContentFilterData>[]>;
   isAlwaysOnValue?: Maybe<Scalars['Boolean']['output']>;
   label?: Scalars['String']['output'];
   value?: Scalars['ID']['output'];
@@ -35290,8 +35231,8 @@ export interface ContentItem {
   bookmarkedForGroupId?: Maybe<Scalars['ID']['output']>;
   canCopy?: Maybe<Scalars['Boolean']['output']>;
   canEdit?: Maybe<Scalars['Boolean']['output']>;
-  categories: Array<ItemCategory>;
-  checkTypes?: Array<Maybe<TaskCheckEnum>>;
+  categories: ItemCategory[];
+  checkTypes?: Maybe<TaskCheckEnum>[];
   contentAuthor?: Maybe<Scalars['String']['output']>;
   contentName?: Scalars['String']['output'];
   contentPublisher?: Maybe<Scalars['String']['output']>;
@@ -35321,19 +35262,19 @@ export interface ContentItem {
   laboriousness?: Maybe<Scalars['String']['output']>;
   moduleState?: Maybe<StudentModuleState>;
   planTeacherFullName?: Maybe<Scalars['String']['output']>;
-  plans?: Maybe<Array<ClassPlanMediateka>>;
+  plans?: Maybe<ClassPlanMediateka[]>;
   preparative?: Maybe<Scalars['Boolean']['output']>;
   previewUrl?: Maybe<Scalars['String']['output']>;
   pricing: ContentItemPricing;
   productionStatus?: Maybe<ContentEntityProductionStatus>;
-  regions?: Maybe<Array<Scalars['UUID']['output']>>;
+  regions?: Maybe<Scalars['UUID']['output'][]>;
   scope?: Maybe<ScopeEnum>;
-  softSkills?: Maybe<Array<SoftSkill>>;
+  softSkills?: Maybe<SoftSkill[]>;
   /**
    * @deprecated Переход к Stage
    */
-  stageIds?: Array<AdditionalContentStage>;
-  stages: Array<Stage>;
+  stageIds?: AdditionalContentStage[];
+  stages: Stage[];
   startDate?: Maybe<Scalars['DateTime']['output']>;
   status?: Scalars['String']['output'];
   subjectContentBookmarked?: Maybe<Scalars['Boolean']['output']>;
@@ -35345,15 +35286,15 @@ export interface ContentItem {
    * @deprecated Будет удален, теперь используется subjectContentBookmarked
    */
   subjectContentId?: Maybe<Scalars['UUID']['output']>;
-  subjectIds?: Array<Scalars['ID']['output']>;
+  subjectIds?: Scalars['ID']['output'][];
   subtitleLink?: Maybe<Scalars['String']['output']>;
-  subtitleLinks?: Maybe<Array<SubtitleLinkForLanguage>>;
-  tagIds?: Array<Scalars['ID']['output']>;
+  subtitleLinks?: Maybe<SubtitleLinkForLanguage[]>;
+  tagIds?: Scalars['ID']['output'][];
   /**
    * @deprecated No longer supported
    */
-  tags?: Array<Scalars['String']['output']>;
-  tagsV2: Array<TagHierarchyElement>;
+  tags?: Scalars['String']['output'][];
+  tagsV2: TagHierarchyElement[];
   taskType?: Maybe<TaskTypeEnum>;
 }
 
@@ -35383,7 +35324,7 @@ export interface ContentMBSection {
   blocksCount?: Maybe<Scalars['Int']['output']>;
   entityId?: Scalars['ID']['output'];
   isLockedHeight?: Scalars['Boolean']['output'];
-  items: Array<ContentMBSectionItem>;
+  items: ContentMBSectionItem[];
   sectionType?: Scalars['String']['output'];
 }
 
@@ -35397,7 +35338,7 @@ export interface ContentMBSectionItem {
 export interface ContentMotivationView {
   __typename?: 'ContentMotivationView';
   entityId?: Scalars['String']['output'];
-  items: Array<ContentMotivationViewItem>;
+  items: ContentMotivationViewItem[];
 }
 
 export interface ContentMotivationViewItem {
@@ -35417,7 +35358,7 @@ export interface ContentMutations {
   changeScopeAndStatusForContentEntities: (args: { requests: ChangeScopeAndStatusForContentEntitiesRequest }) => ScopeAndStatusChangeResponse;
   changeScopeGoalAndTask: (args: { goalId: Scalars['ID']['input']; scope: ScopeEnum }) => StudyModule;
   copyModule: (args: { localTimestamp: Scalars['String']['input']; moduleId: Scalars['ID']['input'] }) => StudyModule;
-  copyModules: (args: { localTimestamp: Scalars['String']['input']; moduleId: Array<Scalars['ID']['input']> }) => Array<StudyModule>;
+  copyModules: (args: { localTimestamp: Scalars['String']['input']; moduleId: Scalars['ID']['input'][] }) => StudyModule[];
   createContent: (args?: { content?: Maybe<ContentInput> }) => TaskContent;
   createTask: (args?: { linkSlot?: Maybe<LinkSlotInput>; taskMeta?: Maybe<TaskMetaInput> }) => Task;
   linkContentToTask: (args: { contentId: Scalars['String']['input']; taskId: Scalars['ID']['input'] }) => Task;
@@ -35429,7 +35370,7 @@ export interface ContentMutations {
 export interface ContentProView {
   __typename?: 'ContentProView';
   entityId?: Scalars['String']['output'];
-  items: Array<ContentProViewItem>;
+  items: ContentProViewItem[];
 }
 
 export interface ContentProViewItem {
@@ -35461,26 +35402,26 @@ export interface ContentProvider {
 
 export interface ContentQueries {
   __typename?: 'ContentQueries';
-  getBooksByIds: (args: { bookIds: Array<Scalars['ID']['input']> }) => Array<Book>;
+  getBooksByIds: (args: { bookIds: Scalars['ID']['input'][] }) => Book[];
   getContent: (args: { contentId: Scalars['String']['input'] }) => TaskContent;
   getContentTags: (args: {
     entityId: Scalars['ID']['input'];
-    tagTypes: Array<ContentTagTypeEnum>;
+    tagTypes: ContentTagTypeEnum[];
     taggedEntityType: TaggedEntityTypeEnum;
-  }) => Array<ContentTag>;
-  getRandomVariantsByWidgetIds: (args: { count: Scalars['Int']['input']; widgetIds: Array<Scalars['ID']['input']> }) => Array<WidgetVariant>;
+  }) => ContentTag[];
+  getRandomVariantsByWidgetIds: (args: { count: Scalars['Int']['input']; widgetIds: Scalars['ID']['input'][] }) => WidgetVariant[];
   searchTags: (args: {
     filterTag: Scalars['String']['input'];
-    filterTagType: Array<ContentTagTypeEnum>;
+    filterTagType: ContentTagTypeEnum[];
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
-  }) => Array<ContentTag>;
+  }) => ContentTag[];
 }
 
 export interface ContentS21Page {
   __typename?: 'ContentS21Page';
   entityId?: Scalars['ID']['output'];
-  items: Array<ContentS21PageItem>;
+  items: ContentS21PageItem[];
 }
 
 export interface ContentS21PageItem {
@@ -35493,7 +35434,7 @@ export interface ContentS21PageItem {
 export interface ContentS21View {
   __typename?: 'ContentS21View';
   entityId?: Scalars['String']['output'];
-  items: Array<ContentS21ViewItem>;
+  items: ContentS21ViewItem[];
 }
 
 export interface ContentS21ViewItem {
@@ -35506,7 +35447,7 @@ export interface ContentS21ViewItem {
 export interface ContentSection {
   __typename?: 'ContentSection';
   entityId?: Scalars['ID']['output'];
-  items: Array<ContentSectionItem>;
+  items: ContentSectionItem[];
   options?: Maybe<ContentSectionOptions>;
 }
 
@@ -35533,7 +35474,7 @@ export interface ContentSectionOptions {
 
 export interface ContentSelection {
   __typename?: 'ContentSelection';
-  items: (args: { page: PagingInput }) => Array<ContentItem>;
+  items: (args: { page: PagingInput }) => ContentItem[];
   name?: Scalars['String']['output'];
   selectionId?: Scalars['UUID']['output'];
 }
@@ -35541,7 +35482,7 @@ export interface ContentSelection {
 export interface ContentSimpleView {
   __typename?: 'ContentSimpleView';
   entityId?: Scalars['String']['output'];
-  items: Array<ContentSimpleViewItem>;
+  items: ContentSimpleViewItem[];
 }
 
 export interface ContentSimpleViewItem {
@@ -35573,7 +35514,7 @@ export interface ContentTagsMutations {
   setTags: (args: {
     objectId: Scalars['ID']['input'];
     objectType: TaggedObjectsEnum;
-    tags: Array<Scalars['String']['input']>;
+    tags: Scalars['String']['input'][];
   }) => Maybe<Scalars['Boolean']['output']>;
 }
 
@@ -35582,7 +35523,7 @@ export interface ContentTagsQueries {
   /**
    * @deprecated No longer supported
    */
-  getTags: (args: { objectId: Scalars['ID']['input']; objectType: TaggedObjectsEnum }) => Array<Scalars['String']['output']>;
+  getTags: (args: { objectId: Scalars['ID']['input']; objectType: TaggedObjectsEnum }) => Scalars['String']['output'][];
   /**
    * @deprecated No longer supported
    */
@@ -35590,14 +35531,14 @@ export interface ContentTagsQueries {
     limit?: Maybe<Scalars['Int']['input']>;
     offset?: Maybe<Scalars['Int']['input']>;
     tag?: Maybe<Scalars['String']['input']>;
-  }) => Array<Scalars['String']['output']>;
+  }) => Scalars['String']['output'][];
 }
 
 export interface ContentWidget {
   __typename?: 'ContentWidget';
   body: WidgetBody;
   entityId?: Scalars['ID']['output'];
-  items: Array<ContentWidgetItem>;
+  items: ContentWidgetItem[];
   variationMeta?: Maybe<WidgetVariationMeta>;
   widgetGroupType?: WidgetGroupTypeEnum;
   widgetType?: WidgetTypeEnum;
@@ -35620,9 +35561,9 @@ export interface CountInfo {
   __typename?: 'CountInfo';
   percentageOfBonus?: Scalars['Int']['output'];
   points?: Scalars['Int']['output'];
-  questionSkills: Array<SkillWithNameInChecklist>;
+  questionSkills: SkillWithNameInChecklist[];
   sectionCategory?: Scalars['String']['output'];
-  taskSkills: Array<SkillWithNameInChecklist>;
+  taskSkills: SkillWithNameInChecklist[];
 }
 
 export interface CounterInfo {
@@ -35652,7 +35593,7 @@ export interface Country {
 
 export interface CourseAssignedEntitiesNamesByType {
   __typename?: 'CourseAssignedEntitiesNamesByType';
-  assignedEntitiesNames?: Array<Scalars['String']['output']>;
+  assignedEntitiesNames?: Scalars['String']['output'][];
   assignedEntityType?: LocalCourseAssignedEntityType;
   countEntities?: Scalars['Int']['output'];
 }
@@ -35665,7 +35606,7 @@ export interface CourseBaseParameters {
 export interface CourseConsistency {
   __typename?: 'CourseConsistency';
   courseId?: Scalars['ID']['output'];
-  goalConsistencyModels?: Maybe<Array<GoalConsistency>>;
+  goalConsistencyModels?: Maybe<GoalConsistency[]>;
   hasDeadlineFreeRandomTeam?: Maybe<Scalars['Boolean']['output']>;
   isAllGoalsConsistent?: Scalars['Boolean']['output'];
   isConsistent?: Scalars['Boolean']['output'];
@@ -35681,7 +35622,7 @@ export interface CourseCoverInformation {
    * @deprecated изменен на расширенный список отображаемых статусов (DisplayedCourseStatus)
    */
   courseStatus?: Maybe<CourseStatus>;
-  courseStatusesHistory?: Array<CourseStatus>;
+  courseStatusesHistory?: CourseStatus[];
   courseType?: CourseType;
   currentStudentCount?: Scalars['Int']['output'];
   displayedCourseStatus?: Maybe<DisplayedCourseStatus>;
@@ -35699,12 +35640,12 @@ export interface CourseCoverInformation {
   retriesOfCurrentStudents?: Scalars['Int']['output'];
   signUpEndDate?: Maybe<Scalars['DateTime']['output']>;
   signUpStartDate?: Maybe<Scalars['DateTime']['output']>;
-  softSkills: Array<SoftSkillPoint>;
+  softSkills: SoftSkillPoint[];
   /**
    * @deprecated убрано с фронта. Для курсов не имеет смысла
    */
   teamsWaitingEvaluationCount?: Scalars['Int']['output'];
-  timeline: Array<ProjectTimelineItem>;
+  timeline: ProjectTimelineItem[];
   workEndDate?: Maybe<Scalars['DateTime']['output']>;
   workStartDate?: Maybe<Scalars['DateTime']['output']>;
 }
@@ -35725,7 +35666,7 @@ export interface CourseGoalXpAndWeight {
 
 export interface CourseGoalsWeights {
   __typename?: 'CourseGoalsWeights';
-  projectsWeights: Array<CourseGoalXpAndWeight>;
+  projectsWeights: CourseGoalXpAndWeight[];
   sumWeight?: Scalars['Int']['output'];
   sumXp?: Scalars['Int']['output'];
 }
@@ -35734,14 +35675,14 @@ export interface CourseMeta {
   __typename?: 'CourseMeta';
   attemptCountingFormula?: Maybe<AttemptCountingFormulaEnum>;
   attemptsCount?: Maybe<Scalars['Int']['output']>;
-  contentTags: Array<ContentTag>;
+  contentTags: ContentTag[];
   courseId?: Scalars['ID']['output'];
   courseType?: CourseType;
   createTime?: Scalars['DateTime']['output'];
   createUser: User;
   description?: Scalars['String']['output'];
   experience?: Scalars['Int']['output'];
-  goalConsistencyModels?: Maybe<Array<GoalConsistency>>;
+  goalConsistencyModels?: Maybe<GoalConsistency[]>;
   goalCount?: Scalars['Int']['output'];
   hasGoals?: Scalars['Boolean']['output'];
   isAllGoalsConsistent?: Scalars['Boolean']['output'];
@@ -35757,9 +35698,9 @@ export interface CourseMeta {
   modifyUser?: Maybe<User>;
   name?: Scalars['String']['output'];
   percentageOfCompletion?: Scalars['Int']['output'];
-  planStages: Array<Stage>;
+  planStages: Stage[];
   subject: Subject;
-  tags?: Array<Scalars['String']['output']>;
+  tags?: Scalars['String']['output'][];
 }
 
 export interface CourseMutations {
@@ -35767,7 +35708,7 @@ export interface CourseMutations {
   changePublicationStatusForLocalCourses: (args: {
     criteria?: Maybe<LocalCourseSearchCriteriaInput>;
     isPublished: Scalars['Boolean']['input'];
-    localCourseIds?: Maybe<Array<Scalars['ID']['input']>>;
+    localCourseIds?: Maybe<Scalars['ID']['input'][]>;
   }) => Scalars['Boolean']['output'];
   completionOfPublishS21LocalCourses?: Scalars['Boolean']['output'];
   finishCourse: (args: { localCourseId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
@@ -35783,24 +35724,24 @@ export interface CourseMutations {
   rollbackS21LocalCoursesSaveProcessItem: (args: { s21LocalCoursesSavingPackageItemId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   saveCourseEvaluationRulesWithoutPlan: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     globalCourseId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveDatesLocalCoursesAndGoals: (args: {
-    localCoursesDates: Array<LocalCourseDatesInput>;
+    localCoursesDates: LocalCourseDatesInput[];
     updateCourseGoals: Scalars['Boolean']['input'];
   }) => Scalars['Boolean']['output'];
   saveEvaluationRulesForLocalCourseGoal: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     localCourseGoalId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveLocalCourse: (args: { localCourse: LocalCourseInput }) => LocalCourse;
   saveLocalCourseEvaluationRulesWithoutPlan: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     localCourseId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveTeamSettingsInLocalCourseGoal: (args: {
     isMulticampusEnabled?: Maybe<Scalars['Boolean']['input']>;
     localCourseGoalId: Scalars['ID']['input'];
@@ -35815,7 +35756,7 @@ export interface CourseQueries {
   checkPublicationStatusForLocalCourses: (args: {
     criteria?: Maybe<LocalCourseSearchCriteriaInput>;
     isPublished: Scalars['Boolean']['input'];
-    localCourseIds?: Maybe<Array<Scalars['ID']['input']>>;
+    localCourseIds?: Maybe<Scalars['ID']['input'][]>;
   }) => AvailablePublicationCourses;
   findLocalCoursesByCriteria: (args: { criteria: LocalCourseSearchCriteriaInput }) => LocalCourseSearchResult;
   getAttemptInfo: (args: { studentCourseAttemptId: Scalars['ID']['input'] }) => StudentCourseAttempt;
@@ -35823,13 +35764,13 @@ export interface CourseQueries {
     className?: Maybe<Scalars['String']['input']>;
     courseId?: Maybe<Scalars['ID']['input']>;
     stageId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<AvailableClassForAssignmentCourse>;
+  }) => AvailableClassForAssignmentCourse[];
   getAvailablePublicationActionsForLocalCoursesByCriteria: (args: { criteria: LocalCourseSearchCriteriaInput }) => AvailablePublicationActions;
-  getCourseAttemptStatistic: (args: { localCourseId: Scalars['ID']['input'] }) => Maybe<Array<Maybe<StudentCourseAttemptStatistic>>>;
+  getCourseAttemptStatistic: (args: { localCourseId: Scalars['ID']['input'] }) => Maybe<Maybe<StudentCourseAttemptStatistic>[]>;
   getCourseAttemptStatisticByStudent: (args: {
     localCourseId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
-  }) => Maybe<Array<Maybe<StudentCourseAttemptStatistic>>>;
+  }) => Maybe<Maybe<StudentCourseAttemptStatistic>[]>;
   getCourseCoverInformation: (args: { localCourseId: Scalars['ID']['input'] }) => CourseCoverInformation;
   getCourseCoverInformationByStudent: (args: {
     localCourseId: Scalars['ID']['input'];
@@ -35851,11 +35792,11 @@ export interface CourseQueries {
   getCourses: (args?: {
     coursePublishedStatus?: Maybe<CoursePublishedStatus>;
     courseType?: Maybe<CourseType>;
-    filterExceptCourses?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterExceptCourses?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     name?: Maybe<Scalars['String']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-    tags?: Maybe<Array<Scalars['String']['input']>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
+    tags?: Maybe<Scalars['String']['input'][]>;
   }) => GlobalCourseSearchResult;
   getLocalCourse: (args: { localCourseId: Scalars['ID']['input'] }) => LocalCourse;
   getLocalCourseByGlobalCourseId: (args: {
@@ -35867,43 +35808,37 @@ export interface CourseQueries {
   getLocalCourseGoals: (args: { localCourseId: Scalars['ID']['input'] }) => LocalCourseGoals;
   getLocalCourseGoalsByStudent: (args: {
     localCourseId: Scalars['ID']['input'];
-    sortingFields: Array<SortingField>;
+    sortingFields: SortingField[];
     studentId: Scalars['UUID']['input'];
   }) => LocalCourseGoals;
   getLocalCourseS21SavingProgress: (args: { localCourseId: Scalars['ID']['input'] }) => LocalCourseS21SavingProgress;
   getS21LocalCoursesSavingPackage?: Maybe<S21LocalCoursesSavingPackage>;
-  loadCourseEvaluationRules: (args: { localCourseId: Scalars['ID']['input'] }) => Array<StudentEvaluationRuleGroup>;
+  loadCourseEvaluationRules: (args: { localCourseId: Scalars['ID']['input'] }) => StudentEvaluationRuleGroup[];
   loadCourseEvaluationRulesByStudent: (args: {
     localCourseId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
-  }) => Array<StudentEvaluationRuleGroup>;
-  loadCourseEvaluationRulesWithoutPlan: (args: {
-    conditionType: ConditionType;
-    globalCourseId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => StudentEvaluationRuleGroup[];
+  loadCourseEvaluationRulesWithoutPlan: (args: { conditionType: ConditionType; globalCourseId: Scalars['ID']['input'] }) => EvaluationRuleGroup[];
   loadLocalCourseAttemptsSoftSkills: (args: { studentCourseId: Scalars['ID']['input'] }) => Maybe<LocalCourseAttemptsSoftSkills>;
   loadLocalCourseEvaluationRuleGroupsWithoutPlan: (args: {
     conditionType: ConditionType;
     localCourseId: Scalars['ID']['input'];
   }) => EvaluationRuleGroupsWithEquivalentFlag;
-  loadUnfinishedGoalsAndStudentCount: (args: {
-    goalIds: Array<Scalars['ID']['input']>;
-    localCourseId: Scalars['ID']['input'];
-  }) => Array<GoalStudentsCount>;
+  loadUnfinishedGoalsAndStudentCount: (args: { goalIds: Scalars['ID']['input'][]; localCourseId: Scalars['ID']['input'] }) => GoalStudentsCount[];
   validationLocalCourseBeforeSaving: (args: { localCourseInput: LocalCourseInput }) => Scalars['Boolean']['output'];
 }
 
 export interface CourseResultMeta {
   __typename?: 'CourseResultMeta';
   attemptCountingFormula?: Scalars['String']['output'];
-  courseSoftSkillForMeta: Array<CourseSoftSkillForMeta>;
+  courseSoftSkillForMeta: CourseSoftSkillForMeta[];
   studentCourseAttemptId?: Scalars['ID']['output'];
 }
 
 export interface CourseSearchResult {
   __typename?: 'CourseSearchResult';
   count?: Scalars['Int']['output'];
-  courses?: Maybe<Array<CourseMeta>>;
+  courses?: Maybe<CourseMeta[]>;
 }
 
 export interface CourseSoftSkillForMeta {
@@ -35916,14 +35851,14 @@ export interface CourseSoftSkillForMeta {
 export interface CoursesSearchResult {
   __typename?: 'CoursesSearchResult';
   count?: Maybe<Scalars['Int']['output']>;
-  courses: Array<Maybe<StudentItem>>;
+  courses: Maybe<StudentItem>[];
 }
 
 export interface CreateTaskSetSlotResponse {
   __typename?: 'CreateTaskSetSlotResponse';
   createdSlot?: Maybe<TaskSetSlot>;
   isSuccess?: Scalars['Boolean']['output'];
-  studentTasks: Array<StudentTask>;
+  studentTasks: StudentTask[];
 }
 
 export interface Criteria {
@@ -35939,7 +35874,7 @@ export interface CriteriaSet {
   __typename?: 'CriteriaSet';
   criteriaSetId?: Scalars['ID']['output'];
   criteriaThreshold?: Scalars['Int']['output'];
-  criterias: Array<Criteria>;
+  criterias: Criteria[];
   isActive?: Maybe<Scalars['Boolean']['output']>;
   taskId?: Scalars['ID']['output'];
 }
@@ -35963,7 +35898,7 @@ export interface CriterionScale {
   description?: Scalars['String']['output'];
   maxValue?: Maybe<Scalars['Int']['output']>;
   minValue?: Maybe<Scalars['Int']['output']>;
-  scaleWeights: Array<KeyValue>;
+  scaleWeights: KeyValue[];
   step?: Maybe<Scalars['Int']['output']>;
   type?: CriterionScaleType;
 }
@@ -35977,18 +35912,18 @@ export interface Currency {
 
 export interface CurrentAndAvailableScopeTypes {
   __typename?: 'CurrentAndAvailableScopeTypes';
-  available?: Array<ScopeEnum>;
+  available?: ScopeEnum[];
   /**
    * @deprecated Не используется в бизнес-логике
    */
-  availablePresets?: Array<ScopePresetEnum>;
+  availablePresets?: ScopePresetEnum[];
   scope?: Maybe<ScopeEnum>;
 }
 
 export interface CurrentMarksData {
   __typename?: 'CurrentMarksData';
   lessonsNumber?: Scalars['Int']['output'];
-  marks: Array<EJournalStudentMark>;
+  marks: EJournalStudentMark[];
   missedLessons?: Scalars['Int']['output'];
   /**
    * @deprecated используйте userAccountOfSubjectTeacher
@@ -36022,7 +35957,7 @@ export interface CurrentModuleInfo {
 export interface CurrentModulePerformance {
   __typename?: 'CurrentModulePerformance';
   currentModule?: Maybe<CurrentModuleInfo>;
-  taskStatusesWithQuantities: Array<TaskStatusWithQuantity>;
+  taskStatusesWithQuantities: TaskStatusWithQuantity[];
 }
 
 export interface CurrentPeriodPerformance {
@@ -36109,13 +36044,13 @@ export interface DashboardCourseGoalChecksItem {
 
 export interface DashboardCourseGoalConstructorItem {
   __typename?: 'DashboardCourseGoalConstructorItem';
-  checkedRules: Array<EvaluationRuleGroup>;
+  checkedRules: EvaluationRuleGroup[];
   goalExecutionType?: ModuleExecutionType;
   goalId?: Scalars['ID']['output'];
   isConsistent?: Scalars['Boolean']['output'];
   name?: Scalars['String']['output'];
   order?: Scalars['Int']['output'];
-  performingRules: Array<EvaluationRuleGroup>;
+  performingRules: EvaluationRuleGroup[];
   teamSettings?: Maybe<TeamSettings>;
 }
 
@@ -36131,7 +36066,7 @@ export interface DashboardCourseHeaderInfo {
 export interface DashboardCourseModules {
   __typename?: 'DashboardCourseModules';
   count?: Scalars['Int']['output'];
-  dashboardPlanItemModels: Array<Maybe<DashboardPlanItem>>;
+  dashboardPlanItemModels: Maybe<DashboardPlanItem>[];
   isAutoWeightsSetting?: Maybe<Scalars['Boolean']['output']>;
   isGradedCourse?: Scalars['Boolean']['output'];
   name?: Scalars['String']['output'];
@@ -36143,20 +36078,20 @@ export interface DashboardCourseModulesChecks {
   __typename?: 'DashboardCourseModulesChecks';
   count?: Scalars['Int']['output'];
   courseType?: CourseType;
-  dashboardCourseGoalChecksItems: Array<Maybe<DashboardCourseGoalChecksItem>>;
+  dashboardCourseGoalChecksItems: Maybe<DashboardCourseGoalChecksItem>[];
   globalCourseId?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
 }
 
 export interface DashboardCourseModulesConstructors {
   __typename?: 'DashboardCourseModulesConstructors';
-  checkedFieldOptions: Array<EvaluationRuleFieldOption>;
+  checkedFieldOptions: EvaluationRuleFieldOption[];
   count?: Scalars['Int']['output'];
   courseType?: CourseType;
-  dashboardCourseGoalConstructorsItems: Array<Maybe<DashboardCourseGoalConstructorItem>>;
+  dashboardCourseGoalConstructorsItems: Maybe<DashboardCourseGoalConstructorItem>[];
   globalCourseId?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
-  performingFieldOptions: Array<EvaluationRuleFieldOption>;
+  performingFieldOptions: EvaluationRuleFieldOption[];
 }
 
 export interface DashboardPlanItem {
@@ -36166,7 +36101,7 @@ export interface DashboardPlanItem {
   bonusXP?: Maybe<Scalars['Int']['output']>;
   countingFormulaType?: Maybe<CountingFormulaType>;
   courseType?: Maybe<CourseType>;
-  dashboardPlanItemModelList: Array<Maybe<DashboardPlanItem>>;
+  dashboardPlanItemModelList: Maybe<DashboardPlanItem>[];
   globalCourseId?: Maybe<Scalars['Int']['output']>;
   globalPlanModuleId?: Maybe<Scalars['Int']['output']>;
   goalExecutionType?: Maybe<ModuleExecutionType>;
@@ -36187,7 +36122,7 @@ export interface DashboardPlanItem {
 export interface DashboardPlanModules {
   __typename?: 'DashboardPlanModules';
   count?: Maybe<Scalars['Int']['output']>;
-  dashboardPlanItemModels: Array<Maybe<DashboardPlanItem>>;
+  dashboardPlanItemModels: Maybe<DashboardPlanItem>[];
 }
 
 export interface DashboardUsersActivity {
@@ -36209,7 +36144,7 @@ export interface DateInterval {
 
 export interface DateIntervals {
   __typename?: 'DateIntervals';
-  dateIntervals: Array<DateInterval>;
+  dateIntervals: DateInterval[];
 }
 
 export interface Deadline {
@@ -36222,13 +36157,13 @@ export interface Deadline {
    * @deprecated No longer supported
    */
   deadlineToDays?: Scalars['Int']['output'];
-  deadlineToDaysArray?: Array<Maybe<Scalars['Int']['output']>>;
+  deadlineToDaysArray?: Maybe<Scalars['Int']['output']>[];
   deadlineTs?: Scalars['DateTime']['output'];
   description?: Scalars['String']['output'];
   isPersonal?: Scalars['Boolean']['output'];
-  rules: Array<Maybe<EvaluationRuleGroup>>;
+  rules: Maybe<EvaluationRuleGroup>[];
   shift?: Scalars['String']['output'];
-  stageGroups?: Maybe<Array<Maybe<StageGroup>>>;
+  stageGroups?: Maybe<Maybe<StageGroup>[]>;
   status?: DeadlineStatus;
   updateTs?: Maybe<Scalars['DateTime']['output']>;
 }
@@ -36266,13 +36201,13 @@ export interface DeadlineGameResult {
 
 export interface DeadlineGoal {
   __typename?: 'DeadlineGoal';
-  goalCourses?: Maybe<Array<Maybe<CourseCoverInformation>>>;
-  goalProjects?: Maybe<Array<Maybe<StudentProjectInfo>>>;
-  levels?: Maybe<Array<Maybe<ExperienceLevelRange>>>;
+  goalCourses?: Maybe<Maybe<CourseCoverInformation>[]>;
+  goalProjects?: Maybe<Maybe<StudentProjectInfo>[]>;
+  levels?: Maybe<Maybe<ExperienceLevelRange>[]>;
   /**
    * @deprecated use goalProjects
    */
-  projects?: Maybe<Array<Maybe<StudentModule>>>;
+  projects?: Maybe<Maybe<StudentModule>[]>;
 }
 
 export interface DeadlineShiftRequest {
@@ -36300,7 +36235,7 @@ export interface DeadlineStudentInfo {
   deadline: Deadline;
   deadlineGoal?: Maybe<DeadlineGoal>;
   shiftCount?: Scalars['Int']['output'];
-  shiftRequests: Array<Maybe<DeadlineShiftRequest>>;
+  shiftRequests: Maybe<DeadlineShiftRequest>[];
   studentId?: Scalars['UUID']['output'];
   studentLogin?: Maybe<Scalars['String']['output']>;
   studentUser: User;
@@ -36360,13 +36295,13 @@ export interface DeleteGitlabProjectsResponse {
 export interface DeletePlatfProjectSolutionsResponse {
   __typename?: 'DeletePlatfProjectSolutionsResponse';
   deletedCount?: Scalars['Int']['output'];
-  studentAnswerIds?: Array<Scalars['Int']['output']>;
+  studentAnswerIds?: Scalars['Int']['output'][];
   totalCount?: Scalars['Int']['output'];
 }
 
 export interface DirectionValidation {
   __typename?: 'DirectionValidation';
-  errors?: Array<Scalars['String']['output']>;
+  errors?: Scalars['String']['output'][];
   info?: Maybe<Scalars['String']['output']>;
 }
 
@@ -36404,7 +36339,7 @@ export interface EDiaryComment {
 
 export interface EDiaryData {
   __typename?: 'EDiaryData';
-  lessonsByDate: Array<EDiaryLessonsByDate>;
+  lessonsByDate: EDiaryLessonsByDate[];
 }
 
 export interface EDiaryDataResponse {
@@ -36431,7 +36366,7 @@ export interface EDiaryLessonData {
   lessonId?: Scalars['ID']['output'];
   lessonStartTime?: Scalars['Time']['output'];
   linkOnlineLesson?: Maybe<Scalars['String']['output']>;
-  marks?: Maybe<Array<EDiaryMark>>;
+  marks?: Maybe<EDiaryMark[]>;
   studentComment?: Maybe<EDiaryComment>;
   studentVisitStatus?: Maybe<StudentVisitStatus>;
   subjectName?: Scalars['String']['output'];
@@ -36441,7 +36376,7 @@ export interface EDiaryLessonsByDate {
   __typename?: 'EDiaryLessonsByDate';
   date?: Scalars['Date']['output'];
   isHoliday?: Scalars['Boolean']['output'];
-  lessons: Array<EDiaryLessonData>;
+  lessons: EDiaryLessonData[];
 }
 
 export interface EDiaryMark {
@@ -36458,7 +36393,7 @@ export interface EDiaryMark {
 
 export interface EDiaryQueries {
   __typename?: 'EDiaryQueries';
-  getAcademicYears: Array<AcademicYear>;
+  getAcademicYears: AcademicYear[];
   getEDiaryData: (args: { eDiaryRequestInput: EDiaryRequestInput }) => EDiaryDataResponse;
 }
 
@@ -36474,8 +36409,8 @@ export interface EJournalCell {
   __typename?: 'EJournalCell';
   lessonId?: Scalars['ID']['output'];
   studentId?: Scalars['ID']['output'];
-  studentLessonComments?: Maybe<Array<EJournalStudentLessonComment>>;
-  studentLessonMarks: Array<EJournalStudentMark>;
+  studentLessonComments?: Maybe<EJournalStudentLessonComment[]>;
+  studentLessonMarks: EJournalStudentMark[];
   studentLessonVisitInfo?: Maybe<EJournalStudentVisit>;
   wasInGroup?: Scalars['Boolean']['output'];
 }
@@ -36483,7 +36418,7 @@ export interface EJournalCell {
 export interface EJournalConfiguredFinalPeriodsForStageSubjectGroup {
   __typename?: 'EJournalConfiguredFinalPeriodsForStageSubjectGroup';
   academicYearId?: Scalars['Int']['output'];
-  finalPeriods: Array<EJournalFinalPeriod>;
+  finalPeriods: EJournalFinalPeriod[];
   stageSubjectGroupId?: Scalars['ID']['output'];
 }
 
@@ -36496,7 +36431,7 @@ export interface EJournalConfiguredFinalPeriodsForStageSubjectGroupResponse {
 
 export interface EJournalConfiguredFinalStudentMarkTypesForStageSubjectGroup {
   __typename?: 'EJournalConfiguredFinalStudentMarkTypesForStageSubjectGroup';
-  configuredFinalStudentMarkTypes: Array<EJournalFinalStudentMarkType>;
+  configuredFinalStudentMarkTypes: EJournalFinalStudentMarkType[];
   stageSubjectGroupId?: Scalars['ID']['output'];
 }
 
@@ -36509,7 +36444,7 @@ export interface EJournalConfiguredFinalStudentMarkTypesForStageSubjectGroupResp
 
 export interface EJournalConfiguredGovernmentMarkTypesForSchool {
   __typename?: 'EJournalConfiguredGovernmentMarkTypesForSchool';
-  configuredGovernmentMarkTypes: Array<EJournalGovernmentMarkType>;
+  configuredGovernmentMarkTypes: EJournalGovernmentMarkType[];
   schoolId?: Scalars['ID']['output'];
 }
 
@@ -36522,7 +36457,7 @@ export interface EJournalConfiguredGovernmentMarkTypesForSchoolResponse {
 
 export interface EJournalConfiguredGovernmentMarkTypesForStageSubjectGroup {
   __typename?: 'EJournalConfiguredGovernmentMarkTypesForStageSubjectGroup';
-  configuredGovernmentMarkTypes: Array<EJournalGovernmentMarkType>;
+  configuredGovernmentMarkTypes: EJournalGovernmentMarkType[];
   stageSubjectGroupId?: Scalars['ID']['output'];
 }
 
@@ -36535,7 +36470,7 @@ export interface EJournalConfiguredGovernmentMarkTypesForStageSubjectGroupRespon
 
 export interface EJournalConfiguredLearningActivitiesForStageSubjectGroup {
   __typename?: 'EJournalConfiguredLearningActivitiesForStageSubjectGroup';
-  configuredLearningActivities: Array<LearningActivity>;
+  configuredLearningActivities: LearningActivity[];
   stageSubjectGroupId?: Scalars['ID']['output'];
 }
 
@@ -36548,10 +36483,10 @@ export interface EJournalConfiguredLearningActivitiesForStageSubjectGroupRespons
 
 export interface EJournalData {
   __typename?: 'EJournalData';
-  journalCells?: Maybe<Array<EJournalCell>>;
-  lessons?: Maybe<Array<EJournalLesson>>;
+  journalCells?: Maybe<EJournalCell[]>;
+  lessons?: Maybe<EJournalLesson[]>;
   stageSubjectGroupPlan?: Maybe<ClassPlan>;
-  students?: Maybe<Array<EJournalStudent>>;
+  students?: Maybe<EJournalStudent[]>;
 }
 
 export interface EJournalDataResponse {
@@ -36618,10 +36553,10 @@ export interface EJournalFinalStudentMarkType {
 
 export interface EJournalFinalStudentMarks {
   __typename?: 'EJournalFinalStudentMarks';
-  studentAverageWeightedMarks: Array<EJournalAverageWeightedStudentMark>;
-  studentFinalMarks: Array<EJournalFinalStudentMark>;
-  studentPredictedFinalMarks: Array<EJournalPredictedFinalStudentMark>;
-  usersInfo?: Maybe<Array<EJournalUserInfo>>;
+  studentAverageWeightedMarks: EJournalAverageWeightedStudentMark[];
+  studentFinalMarks: EJournalFinalStudentMark[];
+  studentPredictedFinalMarks: EJournalPredictedFinalStudentMark[];
+  usersInfo?: Maybe<EJournalUserInfo[]>;
 }
 
 export interface EJournalFinalStudentMarksResponse {
@@ -36640,7 +36575,7 @@ export interface EJournalGetLessonDetailsResponse {
 
 export interface EJournalGovernmentMarkType {
   __typename?: 'EJournalGovernmentMarkType';
-  availableMarks: Array<SchoolMark>;
+  availableMarks: SchoolMark[];
   governmentMarkType: GovernmentMarkType;
   governmentMarkTypeId?: Scalars['ID']['output'];
   governmentMarkTypePosition?: Scalars['Int']['output'];
@@ -36661,7 +36596,7 @@ export interface EJournalLesson {
   lessonStartDate?: Scalars['DateTime']['output'];
   lessonTopicAssigned?: Scalars['Boolean']['output'];
   lessonTopicName?: Maybe<Scalars['String']['output']>;
-  lessonsFromWhichHomeworkWasAssigned: Array<EJournalLesson>;
+  lessonsFromWhichHomeworkWasAssigned: EJournalLesson[];
   publishedLessonPlan?: Maybe<LessonPlanV4>;
   stageSubjectGroupId?: Scalars['ID']['output'];
 }
@@ -36744,7 +36679,7 @@ export interface EJournalQueries {
   getAvailableFinalMarksByStageSubjectGroup: (args: {
     stageSubjectGroupId: Scalars['ID']['input'];
   }) => EJournalConfiguredGovernmentMarkTypesForStageSubjectGroupResponse;
-  getClassSubjectsByFilters: (args: { filter: EJournalAvailableEJournalsFilterInput }) => Array<ClassSubject>;
+  getClassSubjectsByFilters: (args: { filter: EJournalAvailableEJournalsFilterInput }) => ClassSubject[];
   getEJournalDataByFilters: (args: {
     aggregationPeriodFilter: FinalPeriodFilter;
     stageSubjectGroupId: Scalars['ID']['input'];
@@ -36875,7 +36810,7 @@ export interface EJournalUserInfo {
 
 export interface EJournalUserPermissions {
   __typename?: 'EJournalUserPermissions';
-  permissions?: Array<Scalars['String']['output']>;
+  permissions?: Scalars['String']['output'][];
   stageSubjectGroupId?: Scalars['ID']['output'];
 }
 
@@ -36895,7 +36830,7 @@ export interface EditMobileNumberVerifyResult {
 export interface EduConstraintMatch {
   __typename?: 'EduConstraintMatch';
   matchScore: Score;
-  parameters?: Array<Scalars['String']['output']>;
+  parameters?: Scalars['String']['output'][];
 }
 
 export interface EducationDocument {
@@ -36906,8 +36841,8 @@ export interface EducationDocument {
 
 export interface ElectonicJournalStudentTasks {
   __typename?: 'ElectonicJournalStudentTasks';
-  cells: Array<StudentTaskStatusesMap>;
-  lessonPlanTasks: Array<Maybe<ElectronicJournalLessonPlanTask>>;
+  cells: StudentTaskStatusesMap[];
+  lessonPlanTasks: Maybe<ElectronicJournalLessonPlanTask>[];
 }
 
 export interface ElectronicJournalLessonPlanTask {
@@ -36919,43 +36854,43 @@ export interface ElectronicJournalLessonPlanTask {
 
 export interface ElectronicJournalQueries {
   __typename?: 'ElectronicJournalQueries';
-  getLearningActivitiesBySchool: (args: { schoolId: Scalars['UUID']['input'] }) => Array<LearningActivity>;
-  getStudentJournalFinalMarks?: Maybe<Array<Maybe<JournalFinalStudentMarkByStageSubject>>>;
-  getStudentJournalFinalMarksForParent: (args: { childUserId: Scalars['ID']['input'] }) => Maybe<Array<Maybe<JournalFinalStudentMarkByStageSubject>>>;
-  getStudentJournalMarks: (args: { studyPeriodId: Scalars['ID']['input']; subjectId: Scalars['ID']['input'] }) => Array<Maybe<StudentStudyDate>>;
+  getLearningActivitiesBySchool: (args: { schoolId: Scalars['UUID']['input'] }) => LearningActivity[];
+  getStudentJournalFinalMarks?: Maybe<Maybe<JournalFinalStudentMarkByStageSubject>[]>;
+  getStudentJournalFinalMarksForParent: (args: { childUserId: Scalars['ID']['input'] }) => Maybe<Maybe<JournalFinalStudentMarkByStageSubject>[]>;
+  getStudentJournalMarks: (args: { studyPeriodId: Scalars['ID']['input']; subjectId: Scalars['ID']['input'] }) => Maybe<StudentStudyDate>[];
   getStudentJournalMarksForParent: (args: {
     childUserId: Scalars['ID']['input'];
     studyPeriodId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<Maybe<StudentStudyDate>>;
+  }) => Maybe<StudentStudyDate>[];
   getStudentJournalMarksInPeriods: (args: {
-    studyPeriodIds: Array<Scalars['ID']['input']>;
+    studyPeriodIds: Scalars['ID']['input'][];
     subjectId: Scalars['ID']['input'];
-  }) => Array<Maybe<StudentPeriodMarks>>;
+  }) => Maybe<StudentPeriodMarks>[];
   getStudentJournalMarksInPeriodsForParent: (args: {
     childUserId: Scalars['ID']['input'];
-    studyPeriodIds: Array<Scalars['ID']['input']>;
+    studyPeriodIds: Scalars['ID']['input'][];
     subjectId: Scalars['ID']['input'];
-  }) => Array<Maybe<StudentPeriodMarks>>;
+  }) => Maybe<StudentPeriodMarks>[];
 }
 
 export interface EnabledWidget {
   __typename?: 'EnabledWidget';
-  category?: Array<Scalars['String']['output']>;
+  category?: Scalars['String']['output'][];
   description?: Scalars['String']['output'];
-  group?: Array<Scalars['String']['output']>;
+  group?: Scalars['String']['output'][];
   id?: Scalars['String']['output'];
   preview?: Scalars['String']['output'];
   title?: Scalars['String']['output'];
-  visual?: Array<Scalars['String']['output']>;
+  visual?: Scalars['String']['output'][];
 }
 
 export interface EnabledWidgets {
   __typename?: 'EnabledWidgets';
-  categories?: Array<Scalars['String']['output']>;
-  groups?: Array<Scalars['String']['output']>;
-  visuals?: Array<Scalars['String']['output']>;
-  widgets: Array<EnabledWidget>;
+  categories?: Scalars['String']['output'][];
+  groups?: Scalars['String']['output'][];
+  visuals?: Scalars['String']['output'][];
+  widgets: EnabledWidget[];
 }
 
 export interface Entity {
@@ -36979,7 +36914,7 @@ export interface EnumValue {
 
 export interface Equipment {
   __typename?: 'Equipment';
-  abilities: Array<AbilityPower>;
+  abilities: AbilityPower[];
   dressedImageUrl?: Scalars['String']['output'];
   equipmentSlot?: EquipmentSlotEnum;
   id?: Scalars['ID']['output'];
@@ -37018,25 +36953,25 @@ export interface EvaluationRuleFieldOption {
   __typename?: 'EvaluationRuleFieldOption';
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
-  operators?: Array<Scalars['String']['output']>;
-  subFields?: Maybe<Array<KeyValue>>;
+  operators?: Scalars['String']['output'][];
+  subFields?: Maybe<KeyValue[]>;
   valueType?: ClauseValueTypeEnum;
-  values?: Maybe<Array<KeyValue>>;
+  values?: Maybe<KeyValue[]>;
 }
 
 export interface EvaluationRuleGroup {
   __typename?: 'EvaluationRuleGroup';
   logicalOperatorId?: Maybe<LogicalLinkTypeEnum>;
-  rulesInGroup: Array<EvaluationRule>;
+  rulesInGroup: EvaluationRule[];
 }
 
 export interface EvaluationRuleGroupsWithEquivalentFlag {
   __typename?: 'EvaluationRuleGroupsWithEquivalentFlag';
   equivalentRuleGroup?: Scalars['Boolean']['output'];
-  evaluationRuleGroup: Array<EvaluationRuleGroup>;
-  multiCampusEvaluationRuleGroup?: Maybe<Array<EvaluationRuleGroup>>;
+  evaluationRuleGroup: EvaluationRuleGroup[];
+  multiCampusEvaluationRuleGroup?: Maybe<EvaluationRuleGroup[]>;
   multiCampusIsEnabled?: Maybe<Scalars['Boolean']['output']>;
-  superiorEvaluationRuleGroup?: Maybe<Array<EvaluationRuleGroup>>;
+  superiorEvaluationRuleGroup?: Maybe<EvaluationRuleGroup[]>;
 }
 
 export interface EvaluationRuleValue {
@@ -37044,7 +36979,7 @@ export interface EvaluationRuleValue {
   fieldId?: Scalars['ID']['output'];
   operator?: Scalars['String']['output'];
   subFieldKey?: Maybe<Scalars['String']['output']>;
-  value?: Array<Scalars['String']['output']>;
+  value?: Scalars['String']['output'][];
 }
 
 export interface Event {
@@ -37101,14 +37036,14 @@ export interface EventDataMap {
 
 export interface EventGeneratorMutations {
   __typename?: 'EventGeneratorMutations';
-  sendEvents: (args: { events: Array<Maybe<EventData>>; shard?: Maybe<Scalars['String']['input']> }) => Array<EventDataMap>;
+  sendEvents: (args: { events: Maybe<EventData>[]; shard?: Maybe<Scalars['String']['input']> }) => EventDataMap[];
 }
 
 export interface EventGeneratorQueries {
   __typename?: 'EventGeneratorQueries';
   getEventStructure: (args: { eventClassName: Scalars['String']['input'] }) => EventStructureData;
-  getEventsMeta: Array<EventMeta>;
-  getShardSet?: Array<Scalars['String']['output']>;
+  getEventsMeta: EventMeta[];
+  getShardSet?: Scalars['String']['output'][];
 }
 
 export interface EventInfo {
@@ -37148,22 +37083,22 @@ export interface EventQueries {
   __typename?: 'EventQueries';
   getActivityEvent: (args: { activityEventId: Scalars['ID']['input'] }) => ActivityEvent;
   getActivityEventCount?: Scalars['Int']['output'];
-  getActivityEventFeedback: (args: { activityEventId: Scalars['ID']['input']; page: PagingInput }) => Array<Maybe<StudentEventFeedback>>;
+  getActivityEventFeedback: (args: { activityEventId: Scalars['ID']['input']; page: PagingInput }) => Maybe<StudentEventFeedback>[];
   getActivityEventFeedbackCount: (args: { activityEventId: Scalars['ID']['input'] }) => Scalars['Int']['output'];
-  getActivityEvents: (args: { page: PagingInput; sortingField?: Maybe<SortingField> }) => Array<ActivityEvent>;
+  getActivityEvents: (args: { page: PagingInput; sortingField?: Maybe<SortingField> }) => ActivityEvent[];
   getCalendarEventParticipantsReport: (args: { eventId: Scalars['ID']['input'] }) => ReportExcelFile;
-  getEventStudents: (args: { eventId: Scalars['ID']['input']; page: PagingInput; studentType: StudentEventTypeEnum }) => Array<StudentEvent>;
+  getEventStudents: (args: { eventId: Scalars['ID']['input']; page: PagingInput; studentType: StudentEventTypeEnum }) => StudentEvent[];
   getLaboriousnessByGoalId: (args: { goalId: Scalars['ID']['input'] }) => Scalars['Int']['output'];
-  getMySuggestedActivities: (args: { page: PagingInput; statuses?: Maybe<Array<Maybe<ParticipantEventStatus>>> }) => Maybe<Array<CalendarEvent>>;
-  getMySuggestedActivitiesCount: (args?: { statuses?: Maybe<Array<Maybe<ParticipantEventStatus>>> }) => Scalars['Int']['output'];
-  getStageSubjectGroupsByEventId: (args: { eventId: Scalars['ID']['input'] }) => Array<StageSubjectGroup>;
-  getStagesByEventId: (args: { eventId: Scalars['ID']['input'] }) => Array<Stage>;
+  getMySuggestedActivities: (args: { page: PagingInput; statuses?: Maybe<Maybe<ParticipantEventStatus>[]> }) => Maybe<CalendarEvent[]>;
+  getMySuggestedActivitiesCount: (args?: { statuses?: Maybe<Maybe<ParticipantEventStatus>[]> }) => Scalars['Int']['output'];
+  getStageSubjectGroupsByEventId: (args: { eventId: Scalars['ID']['input'] }) => StageSubjectGroup[];
+  getStagesByEventId: (args: { eventId: Scalars['ID']['input'] }) => Stage[];
 }
 
 export interface EventStructureData {
   __typename?: 'EventStructureData';
   eventClassName?: Scalars['String']['output'];
-  fields: Array<Maybe<FieldData>>;
+  fields: Maybe<FieldData>[];
 }
 
 export interface Exam {
@@ -37193,8 +37128,8 @@ export interface Exam {
   name?: Scalars['String']['output'];
   registrationAccessStatus?: ExamEventRegistrationAccessStatus;
   schoolId?: Scalars['ID']['output'];
-  stageSubjectGroups?: Maybe<Array<Maybe<StageSubjectGroup>>>;
-  stages?: Maybe<Array<Maybe<Stage>>>;
+  stageSubjectGroups?: Maybe<Maybe<StageSubjectGroup>[]>;
+  stages?: Maybe<Maybe<Stage>[]>;
   startRegisterDate?: Maybe<Scalars['DateTime']['output']>;
   stopRegisterDate?: Maybe<Scalars['DateTime']['output']>;
   updateDate?: Scalars['DateTime']['output'];
@@ -37232,7 +37167,7 @@ export interface ExamModuleLevelTaskGroup {
   levelId?: Scalars['ID']['output'];
   levelOrder?: Scalars['Int']['output'];
   note?: Maybe<Scalars['String']['output']>;
-  tasks?: Maybe<Array<ExamModuleTask>>;
+  tasks?: Maybe<ExamModuleTask[]>;
 }
 
 export interface ExamModuleSettings {
@@ -37267,7 +37202,7 @@ export interface ExamModuleTask {
 export interface ExamModuleTasks {
   __typename?: 'ExamModuleTasks';
   goalId?: Scalars['ID']['output'];
-  levelTaskGroups?: Maybe<Array<ExamModuleLevelTaskGroup>>;
+  levelTaskGroups?: Maybe<ExamModuleLevelTaskGroup[]>;
 }
 
 export interface ExamPassingUser {
@@ -37321,7 +37256,7 @@ export interface ExamTaskWithStatuses {
   levelId?: Scalars['Int']['output'];
   levelNote?: Scalars['String']['output'];
   levelOrder?: Scalars['Int']['output'];
-  levelsStatuses: Array<ExamTasksStatusesByLevel>;
+  levelsStatuses: ExamTasksStatusesByLevel[];
   nowDateTime?: Scalars['DateTime']['output'];
   studentAnswerId?: Maybe<Scalars['ID']['output']>;
   taskContent?: Maybe<Task>;
@@ -37338,7 +37273,7 @@ export interface ExamTaskWithStatuses {
 export interface ExamTasksStatusesByLevel {
   __typename?: 'ExamTasksStatusesByLevel';
   levelOrder?: Scalars['Int']['output'];
-  tasksStatuses?: Array<Maybe<TaskStatusEnum>>;
+  tasksStatuses?: Maybe<TaskStatusEnum>[];
 }
 
 export interface ExamTestResult {
@@ -37383,8 +37318,8 @@ export interface ExecuteDenyInfo {
 
 export interface ExpelResult {
   __typename?: 'ExpelResult';
-  studentsWithErrors?: Maybe<Array<Student>>;
-  successfullyExpelledStudents?: Maybe<Array<Student>>;
+  studentsWithErrors?: Maybe<Student[]>;
+  successfullyExpelledStudents?: Maybe<Student[]>;
 }
 
 export interface ExperienceHistoryDate {
@@ -37407,7 +37342,7 @@ export interface ExperienceLevel {
 export interface ExperienceLevelRange {
   __typename?: 'ExperienceLevelRange';
   avatar?: Maybe<Avatar>;
-  awards: Array<Award>;
+  awards: Award[];
   bgStickerPart?: Maybe<BgStickerPart>;
   id?: Scalars['ID']['output'];
   leftBorder?: Scalars['Int']['output'];
@@ -37426,7 +37361,7 @@ export interface ExperienceTaskType {
 
 export interface ExpiredStudentHomeworksInfo {
   __typename?: 'ExpiredStudentHomeworksInfo';
-  homeworksByDate: Array<StudentHomeworksByDate>;
+  homeworksByDate: StudentHomeworksByDate[];
   totalDatesWithExpiredHomeworksCount?: Scalars['Int']['output'];
 }
 
@@ -37437,7 +37372,7 @@ export interface ExportQueries {
     filterArchived?: Maybe<Scalars['Boolean']['input']>;
     filterCreateTimeFrom?: Maybe<Scalars['String']['input']>;
     filterCreateTimeTo?: Maybe<Scalars['String']['input']>;
-    filterExceptGoals?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterExceptGoals?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterExecutionType?: Maybe<Scalars['Int']['input']>;
     filterForCurrentUser?: Maybe<Scalars['Boolean']['input']>;
     filterImported?: Maybe<Scalars['Boolean']['input']>;
@@ -37446,12 +37381,12 @@ export interface ExportQueries {
     filterLaboriousnessTo?: Maybe<Scalars['Int']['input']>;
     filterReady?: Maybe<Scalars['Boolean']['input']>;
     filterScope?: Maybe<ScopeEnum>;
-    filterStages?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterStages?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     jsonModel: Scalars['String']['input'];
     nameOnlyTextSearch?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['String']['output'];
 }
@@ -37459,7 +37394,7 @@ export interface ExportQueries {
 export interface ExtendedContentType {
   __typename?: 'ExtendedContentType';
   contentType?: AdditionalContentType;
-  subtypes: Array<ContentSubtype>;
+  subtypes: ContentSubtype[];
 }
 
 export interface ExtendedLesson {
@@ -37477,11 +37412,11 @@ export interface ExtendedLesson {
   lessonNote?: Maybe<Scalars['String']['output']>;
   lessonNumber?: Scalars['Int']['output'];
   lessonPlanId?: Maybe<Scalars['ID']['output']>;
-  lessonPlanNotes?: Maybe<Array<Scalars['String']['output']>>;
+  lessonPlanNotes?: Maybe<Scalars['String']['output'][]>;
   lessonStartTime?: Scalars['Time']['output'];
   onlineLessonLink?: Maybe<Scalars['String']['output']>;
   stageGroupName?: Scalars['String']['output'];
-  stageGroups: Array<StageGroup>;
+  stageGroups: StageGroup[];
   stageId?: Scalars['ID']['output'];
   stageSubjectGroup?: Scalars['String']['output'];
   stageSubjectGroupId?: Scalars['ID']['output'];
@@ -37503,7 +37438,7 @@ export interface ExtendedLessonDraft {
   lessonTimeslotId?: Scalars['ID']['output'];
   stageGroupId?: Scalars['ID']['output'];
   stageGroupName?: Scalars['String']['output'];
-  stageGroups: Array<StageGroup>;
+  stageGroups: StageGroup[];
   stageId?: Scalars['ID']['output'];
   stageSubjectGroup?: Scalars['String']['output'];
   stageSubjectGroupId?: Scalars['ID']['output'];
@@ -37540,13 +37475,13 @@ export interface ExternalContentMutations {
 export interface ExternalContentQueries {
   __typename?: 'ExternalContentQueries';
   decodeShortcut: (args: { shortcut: Scalars['String']['input'] }) => DecodedContent;
-  getAllStages?: Array<Scalars['String']['output']>;
-  getAllSubjects?: Array<Scalars['String']['output']>;
-  getAllTaskTypes?: Array<Scalars['String']['output']>;
+  getAllStages?: Scalars['String']['output'][];
+  getAllSubjects?: Scalars['String']['output'][];
+  getAllTaskTypes?: Scalars['String']['output'][];
   /**
    * @deprecated No longer supported
    */
-  getExternalTasks: (args: { externalTaskFilter: FilterExternalTaskInput }) => Array<ExternalTask>;
+  getExternalTasks: (args: { externalTaskFilter: FilterExternalTaskInput }) => ExternalTask[];
   searchExternalTasks: (args: {
     archived?: Maybe<Scalars['Boolean']['input']>;
     /**
@@ -37558,8 +37493,8 @@ export interface ExternalContentQueries {
     myStages?: Maybe<Scalars['Boolean']['input']>;
     offset?: Maybe<Scalars['Int']['input']>;
     search: Scalars['String']['input'];
-    sortingFields?: Maybe<Array<SortingField>>;
-  }) => Array<ExternalTask>;
+    sortingFields?: Maybe<SortingField[]>;
+  }) => ExternalTask[];
   searchExternalTasksCount: (args: {
     archived?: Maybe<Scalars['Boolean']['input']>;
     /**
@@ -37578,7 +37513,7 @@ export interface ExternalLearningMutations {
     learningProgramId: Scalars['ID']['input'];
     schoolId: Scalars['UUID']['input'];
     subjectId: Scalars['ID']['input'];
-    userIdsAdd: Array<Scalars['UUID']['input']>;
+    userIdsAdd: Scalars['UUID']['input'][];
   }) => Scalars['Boolean']['output'];
   createLearningProgram: (args: {
     name: Scalars['String']['input'];
@@ -37588,22 +37523,22 @@ export interface ExternalLearningMutations {
   createLearningProgramDirection: (args: { directionInput: LearningProgramDirectionInput }) => LearningProgramDirection;
   createLearningProgramSchools: (args: {
     learningProgramId: Scalars['ID']['input'];
-    schoolIdsAdd: Array<Scalars['UUID']['input']>;
+    schoolIdsAdd: Scalars['UUID']['input'][];
   }) => Scalars['Boolean']['output'];
   createLearningProgramSchoolsWithFilterWithoutIds: (args: {
-    exceptSchoolIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    exceptSchoolIds?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     learningProgramSchoolInput: LearningProgramSchoolInput;
   }) => Scalars['Boolean']['output'];
   deleteLearningProgramSchool: (args: { learningProgramSchoolId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   deleteSchoolVerifierGroup: (args: { schoolVerifierGroupId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   editLearningProgramDirectionRoles: (args: {
     learningProgramDirectionId: Scalars['ID']['input'];
-    userRoles: Array<ROLES>;
+    userRoles: ROLES[];
   }) => Scalars['Boolean']['output'];
   editSchoolVerifierGroupUsers: (args: {
     schoolVerifierGroupId: Scalars['ID']['input'];
-    userIdsAdd: Array<Scalars['UUID']['input']>;
-    userIdsRemove: Array<Scalars['UUID']['input']>;
+    userIdsAdd: Scalars['UUID']['input'][];
+    userIdsRemove: Scalars['UUID']['input'][];
   }) => Scalars['Boolean']['output'];
   enableLearningProgramSchool: (args: { learningProgramSchoolId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   /**
@@ -37611,21 +37546,21 @@ export interface ExternalLearningMutations {
    */
   migrate: (args: { schoolTag: Scalars['String']['input'] }) => Scalars['String']['output'];
   publishLearningProgram: (args: { learningProgramId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  publishLearningProgramDirections: (args: { learningProgramDirectionIds: Array<Scalars['ID']['input']> }) => Scalars['Boolean']['output'];
+  publishLearningProgramDirections: (args: { learningProgramDirectionIds: Scalars['ID']['input'][] }) => Scalars['Boolean']['output'];
   removeLearningProgramDirection: (args: { learningProgramDirctionId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   saveAdministrators: (args: {
     learningProgramId: Scalars['ID']['input'];
-    userIdsAdd: Array<Scalars['UUID']['input']>;
-    userIdsRemove: Array<Scalars['UUID']['input']>;
+    userIdsAdd: Scalars['UUID']['input'][];
+    userIdsRemove: Scalars['UUID']['input'][];
   }) => Scalars['Boolean']['output'];
   saveRegionVerifierGroupUsers: (args: {
-    regionVerifierGroupIds: Array<Scalars['ID']['input']>;
-    userIdsAdd: Array<Scalars['UUID']['input']>;
-    userIdsRemove: Array<Scalars['UUID']['input']>;
+    regionVerifierGroupIds: Scalars['ID']['input'][];
+    userIdsAdd: Scalars['UUID']['input'][];
+    userIdsRemove: Scalars['UUID']['input'][];
   }) => Scalars['Boolean']['output'];
   updateLearningDirectionGlobalPlanPattern: (args: {
     globalPlanId: Scalars['ID']['input'];
-    planGoalInputModels: Array<GlobalPlanGoalInput>;
+    planGoalInputModels: GlobalPlanGoalInput[];
   }) => GlobalPlan;
   updateLearningProgram: (args: {
     learningProgramId: Scalars['ID']['input'];
@@ -37641,7 +37576,7 @@ export interface ExternalLearningMutations {
 
 export interface ExternalLearningQueries {
   __typename?: 'ExternalLearningQueries';
-  getAdministrators: (args: { learningProgramId: Scalars['ID']['input'] }) => Array<User>;
+  getAdministrators: (args: { learningProgramId: Scalars['ID']['input'] }) => User[];
   getLearningProgramById: (args: { learningProgramId: Scalars['ID']['input'] }) => LearningProgram;
   getLearningProgramSchoolsByParam: (args: {
     learningProgramId: Scalars['ID']['input'];
@@ -37651,18 +37586,18 @@ export interface ExternalLearningQueries {
     schoolName?: Maybe<Scalars['String']['input']>;
     showEditedOnly?: Maybe<Scalars['Boolean']['input']>;
   }) => LearningProgramSchoolsPage;
-  getLearningProgramsActiveAndPublishedByType: (args: { type: LearningTypeEnum }) => Array<LearningProgramSimply>;
-  getLearningProgramsByOrganizerSchoolId: Array<LearningProgram>;
-  getLearningTypes?: Array<LearningTypeEnum>;
-  getProgramVerifiers: (args: { learningProgramId: Scalars['ID']['input']; schoolId: Scalars['UUID']['input'] }) => Array<ProgramVerifierGroups>;
-  getSchoolVerifiers: (args: { subjectId: Scalars['ID']['input'] }) => Array<SchoolVerifier>;
+  getLearningProgramsActiveAndPublishedByType: (args: { type: LearningTypeEnum }) => LearningProgramSimply[];
+  getLearningProgramsByOrganizerSchoolId: LearningProgram[];
+  getLearningTypes?: LearningTypeEnum[];
+  getProgramVerifiers: (args: { learningProgramId: Scalars['ID']['input']; schoolId: Scalars['UUID']['input'] }) => ProgramVerifierGroups[];
+  getSchoolVerifiers: (args: { subjectId: Scalars['ID']['input'] }) => SchoolVerifier[];
   /**
    * @deprecated Use getSchoolsForLearningProgramWithFilter instead.
    */
   getSchoolsForLearningProgram: (args: {
     learningProgramId: Scalars['ID']['input'];
     tag?: Maybe<Scalars['String']['input']>;
-  }) => Array<SchoolForLearningProgram>;
+  }) => SchoolForLearningProgram[];
   getSchoolsForLearningProgramWithFilter: (args: {
     learningProgramSchoolInput: LearningProgramSchoolInput;
     paging?: Maybe<PagingInput>;
@@ -37704,7 +37639,7 @@ export interface ExternalTask {
 
 export interface ExternalWork {
   __typename?: 'ExternalWork';
-  files: Array<File>;
+  files: File[];
   id?: Scalars['ID']['output'];
   mark?: Maybe<SchoolMark>;
   name?: Scalars['String']['output'];
@@ -37727,7 +37662,7 @@ export interface Feedback {
   __typename?: 'Feedback';
   comment?: Maybe<Scalars['String']['output']>;
   createTime?: Maybe<Scalars['Date']['output']>;
-  feedbackSubjectsId?: Maybe<Array<Scalars['ID']['output']>>;
+  feedbackSubjectsId?: Maybe<Scalars['ID']['output'][]>;
   id?: Scalars['ID']['output'];
   module?: Maybe<StudyModule>;
   rating?: Scalars['Int']['output'];
@@ -37749,7 +37684,7 @@ export interface FeedbackAverageScore {
 export interface FeedbackForm {
   __typename?: 'FeedbackForm';
   feedbackFormEnum?: FeedbackFormEnum;
-  feedbackFormQuestions: Array<FeedbackFormQuestion>;
+  feedbackFormQuestions: FeedbackFormQuestion[];
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
 }
@@ -37769,7 +37704,7 @@ export interface FeedbackFromStaff {
   __typename?: 'FeedbackFromStaff';
   checkType?: FilledChecklistCheckType;
   executionType?: ModuleExecutionType;
-  feedbackOnParticipants: Array<FeedbackOnParticipant>;
+  feedbackOnParticipants: FeedbackOnParticipant[];
   filledChecklistStageEnum?: FilledChecklistStageEnum;
   goalName?: Scalars['String']['output'];
   reviewUserId?: Scalars['UUID']['output'];
@@ -37796,14 +37731,14 @@ export interface FeedbackReportBTC {
 export interface FeedbackStatistics {
   __typename?: 'FeedbackStatistics';
   available?: Scalars['Int']['output'];
-  details: Array<Maybe<FeedbackStatisticsDetail>>;
+  details: Maybe<FeedbackStatisticsDetail>[];
   limit?: Scalars['Int']['output'];
 }
 
 export interface FeedbackStatisticsAverageScore {
   __typename?: 'FeedbackStatisticsAverageScore';
   countFeedback?: Scalars['Int']['output'];
-  feedbackAverageScore?: Maybe<Array<Maybe<FeedbackAverageScore>>>;
+  feedbackAverageScore?: Maybe<Maybe<FeedbackAverageScore>[]>;
 }
 
 export interface FeedbackStatisticsDetail {
@@ -37866,7 +37801,7 @@ export interface FilledChecklist {
   reviewFeedback?: Maybe<ReviewFeedback>;
   reviewUserId?: Scalars['UUID']['output'];
   reviewer: User;
-  scoreQuestions: Array<Maybe<ScoreQuestion>>;
+  scoreQuestions: Maybe<ScoreQuestion>[];
   solutionInfo?: Maybe<SolutionInfo>;
   startTimeCheck?: Scalars['DateTime']['output'];
   studentAnswerId?: Scalars['ID']['output'];
@@ -37875,8 +37810,8 @@ export interface FilledChecklist {
 
 export interface FillingGapAnswerBody {
   __typename?: 'FillingGapAnswerBody';
-  answers: Array<FillingGapAnswerPair>;
-  cards?: Maybe<Array<FillingGapAnswerCard>>;
+  answers: FillingGapAnswerPair[];
+  cards?: Maybe<FillingGapAnswerCard[]>;
 }
 
 export interface FillingGapAnswerCard {
@@ -37910,9 +37845,9 @@ export interface FinalMarkStageSubject {
 
 export interface FinalMarksData {
   __typename?: 'FinalMarksData';
-  attestationPeriodSetMarks: Array<AttestationPeriodSetFinalMarks>;
-  markTypes: Array<EJournalFinalStudentMarkType>;
-  stageSubjects: Array<FinalMarkStageSubject>;
+  attestationPeriodSetMarks: AttestationPeriodSetFinalMarks[];
+  markTypes: EJournalFinalStudentMarkType[];
+  stageSubjects: FinalMarkStageSubject[];
 }
 
 export interface FinalMarksDataResponse {
@@ -37929,7 +37864,7 @@ export interface FinalMarksError {
 
 export interface FinalMarksQueries {
   __typename?: 'FinalMarksQueries';
-  getAcademicYears: Array<AcademicYear>;
+  getAcademicYears: AcademicYear[];
   getCurrentMarks: (args: { currentMarksRequest: CurrentMarksRequest }) => CurrentMarksResponse;
   getFinalMarks: (args: { finalMarksRequest: FinalMarksRequest }) => FinalMarksDataResponse;
   getLesson: (args: { lessonId: Scalars['ID']['input'] }) => FinalMarkLesson;
@@ -37937,13 +37872,13 @@ export interface FinalMarksQueries {
 
 export interface FindGitlabProjectsResponse {
   __typename?: 'FindGitlabProjectsResponse';
-  gitlabProjects: Array<GitlabProjectShort>;
+  gitlabProjects: GitlabProjectShort[];
   totalCount?: Scalars['Int']['output'];
 }
 
 export interface FindStudyProcessFilesResponse {
   __typename?: 'FindStudyProcessFilesResponse';
-  projects: Array<GitlabProjectShort>;
+  projects: GitlabProjectShort[];
   totalCount?: Scalars['Int']['output'];
 }
 
@@ -37977,7 +37912,7 @@ export interface FormMasterPublicData {
   id?: Scalars['ID']['output'];
   lastName?: Scalars['String']['output'];
   middleName?: Maybe<Scalars['String']['output']>;
-  subjects: Array<Subject>;
+  subjects: Subject[];
 }
 
 export interface FullAnswerBody {
@@ -38000,7 +37935,7 @@ export interface FunctionalRole {
   isScopeSchool?: Maybe<Scalars['Boolean']['output']>;
   name?: Scalars['String']['output'];
   orgUnitId?: Maybe<Scalars['UUID']['output']>;
-  permissions: Array<Permission>;
+  permissions: Permission[];
   schoolId?: Maybe<Scalars['UUID']['output']>;
   tenantId?: Maybe<Scalars['UUID']['output']>;
   userSchoolFunctionalRoleId?: Maybe<Scalars['ID']['output']>;
@@ -38016,7 +37951,7 @@ export interface FunctionalRoleSet {
   __typename?: 'FunctionalRoleSet';
   description?: Scalars['String']['output'];
   functionalRoleSetId?: Maybe<Scalars['ID']['output']>;
-  functionalRoles: Array<FunctionalRole>;
+  functionalRoles: FunctionalRole[];
   isScopeGlobal?: Maybe<Scalars['Boolean']['output']>;
   isScopeProduct?: Maybe<Scalars['Boolean']['output']>;
   isScopeSchool?: Maybe<Scalars['Boolean']['output']>;
@@ -38068,9 +38003,9 @@ export interface GameCoalitionV2 {
 
 export interface GameTournament {
   __typename?: 'GameTournament';
-  coalitionPoints: Array<CoalitionTournamentRank>;
+  coalitionPoints: CoalitionTournamentRank[];
   daysToEnd?: Maybe<Scalars['Int']['output']>;
-  gameCoalitions: Array<GameCoalition>;
+  gameCoalitions: GameCoalition[];
   id?: Scalars['ID']['output'];
   isActive?: Scalars['Boolean']['output'];
   name?: Scalars['String']['output'];
@@ -38081,7 +38016,7 @@ export interface GameTournament {
   timeEnd?: Scalars['DateTime']['output'];
   timeStart?: Scalars['DateTime']['output'];
   tournamentAwardDescription?: Maybe<Scalars['String']['output']>;
-  tournamentAwardSettings?: Maybe<Array<TournamentAwardSetting>>;
+  tournamentAwardSettings?: Maybe<TournamentAwardSetting[]>;
 }
 
 export interface GamificationMutations {
@@ -38095,7 +38030,7 @@ export interface GamificationMutations {
   setHistoryShowed: (args: { historyId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   setModuleAwards: (args: {
     isBootcamp?: Maybe<Scalars['Boolean']['input']>;
-    moduleAwards: Array<ModuleAwardInput>;
+    moduleAwards: ModuleAwardInput[];
     moduleId: Scalars['ID']['input'];
   }) => Scalars['Boolean']['output'];
   undressEquipment: (args: { equipmentId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
@@ -38104,24 +38039,24 @@ export interface GamificationMutations {
 
 export interface GamificationQueries {
   __typename?: 'GamificationQueries';
-  getAllAwardLevels: Array<AwardLevel>;
-  getAvailableAvatars: Array<Avatar>;
-  getAvatarGroups: Array<AvatarGroup>;
-  getAvatarKinds: Array<AvatarKind>;
-  getAwardAssignmentTypes: Array<AssignmentType>;
-  getAwardConditionTypes: Array<AwardCondition>;
-  getBadgeKinds: Array<BadgeKind>;
+  getAllAwardLevels: AwardLevel[];
+  getAvailableAvatars: Avatar[];
+  getAvatarGroups: AvatarGroup[];
+  getAvatarKinds: AvatarKind[];
+  getAwardAssignmentTypes: AssignmentType[];
+  getAwardConditionTypes: AwardCondition[];
+  getBadgeKinds: BadgeKind[];
   getDeadlineGameConfiguration: DeadlineGameConfiguration;
-  getDeadlineGameLevels: Array<DeadlineGameLevel>;
-  getExperienceLevelRanges: Array<ExperienceLevelRange>;
-  getExperienceTaskTypes: Array<ExperienceTaskType>;
+  getDeadlineGameLevels: DeadlineGameLevel[];
+  getExperienceLevelRanges: ExperienceLevelRange[];
+  getExperienceTaskTypes: ExperienceTaskType[];
   getLastUserHistoryForTask: (args: { taskId: Scalars['ID']['input'] }) => Maybe<History>;
   getLastUserTestAnswerContentByTestTypeName: (args: { testTypeName: Scalars['String']['input'] }) => Maybe<UserTestAnswerContent>;
   getMyBestDeadlineGameResult?: Maybe<DeadlineGameResult>;
   getMyLastDeadlineGameResult?: Maybe<DeadlineGameResult>;
-  getSoftSkillTypes: Array<SoftSkillType>;
+  getSoftSkillTypes: SoftSkillType[];
   getTaskIdForDeadlineGameTest?: Maybe<Scalars['ID']['output']>;
-  getUserHistoriesForTask: (args: { taskId: Scalars['ID']['input'] }) => Array<History>;
+  getUserHistoriesForTask: (args: { taskId: Scalars['ID']['input'] }) => History[];
   getUserTestContentByTypeName: (args: { testTypeName: Scalars['String']['input'] }) => Maybe<UserTestContent>;
   getUserTestTypeIdByName: (args: { testTypeName: Scalars['String']['input'] }) => Maybe<UserTestType>;
 }
@@ -38134,16 +38069,16 @@ export interface GetClassSubjectPerformanceResponse {
 
 export interface GetClassSubjectsByFiltersResponse {
   __typename?: 'GetClassSubjectsByFiltersResponse';
-  classSubjects: Array<ClassSubject>;
+  classSubjects: ClassSubject[];
   totalCount?: Scalars['Int']['output'];
 }
 
 export interface GetJournalCellsResponse {
   __typename?: 'GetJournalCellsResponse';
-  cellsMap: Array<JournalCellsMap>;
-  lessons: Array<LessonSet>;
-  students: Array<Student>;
-  studentsInGroup?: Maybe<Array<Maybe<StudentsInGroup>>>;
+  cellsMap: JournalCellsMap[];
+  lessons: LessonSet[];
+  students: Student[];
+  studentsInGroup?: Maybe<Maybe<StudentsInGroup>[]>;
 }
 
 export interface GetJournalNotificationsResponseModel {
@@ -38155,19 +38090,19 @@ export interface GetJournalNotificationsResponseModel {
 export interface GetModulesResponse {
   __typename?: 'GetModulesResponse';
   count?: Scalars['Int']['output'];
-  studyModuleModels: Array<StudyModule>;
+  studyModuleModels: StudyModule[];
 }
 
 export interface GetMyRegionsByTeacherTrainingResponse {
   __typename?: 'GetMyRegionsByTeacherTrainingResponse';
-  regions: Array<Region>;
+  regions: Region[];
   totalCount?: Scalars['Int']['output'];
 }
 
 export interface GetMySchoolsByTeacherTrainingResponse {
   __typename?: 'GetMySchoolsByTeacherTrainingResponse';
-  schoolAdditionalInformation: Array<SchoolAdditionalInformation>;
-  schools: Array<SafeSchool>;
+  schoolAdditionalInformation: SchoolAdditionalInformation[];
+  schools: SafeSchool[];
   totalCount?: Scalars['Int']['output'];
 }
 
@@ -38180,39 +38115,39 @@ export interface GetSchoolSelfConfigurationSectionResponse {
 
 export interface GetStageSubjectGroupStudentsByYearResponse {
   __typename?: 'GetStageSubjectGroupStudentsByYearResponse';
-  studentWasInGroupMap: Array<StringBooleanMapEntry>;
-  studentsInGroup: Array<Maybe<StudentsInGroup>>;
-  studyPeriods: Array<Maybe<StudyPeriod>>;
+  studentWasInGroupMap: StringBooleanMapEntry[];
+  studentsInGroup: Maybe<StudentsInGroup>[];
+  studyPeriods: Maybe<StudyPeriod>[];
 }
 
 export interface GetStudentRolesResponse {
   __typename?: 'GetStudentRolesResponse';
   count?: Scalars['Int']['output'];
-  studentRoles: Array<StudentRole>;
+  studentRoles: StudentRole[];
 }
 
 export interface GetStudentTasksDashboardResponse {
   __typename?: 'GetStudentTasksDashboardResponse';
-  studentTaskQuantity: Array<TaskCardsStatusesWithQuantity>;
-  studentTasks: Array<StudentTask>;
+  studentTaskQuantity: TaskCardsStatusesWithQuantity[];
+  studentTasks: StudentTask[];
 }
 
 export interface GetStudentTasksGroupedResponse {
   __typename?: 'GetStudentTasksGroupedResponse';
   count?: Scalars['Int']['output'];
-  studentTaskGroups: Array<StudentTaskGroup>;
+  studentTaskGroups: StudentTaskGroup[];
 }
 
 export interface GetStudentTasksResponse {
   __typename?: 'GetStudentTasksResponse';
   count?: Scalars['Int']['output'];
-  studentTasks: Array<StudentTask>;
+  studentTasks: StudentTask[];
 }
 
 export interface GetVisitJournalRulesResponse {
   __typename?: 'GetVisitJournalRulesResponse';
   student: Student;
-  visitJournalRules: Array<VisitJournalRule>;
+  visitJournalRules: VisitJournalRule[];
 }
 
 export interface GigaChatResponse {
@@ -38232,7 +38167,7 @@ export interface GitlabCommit {
   createAt?: Scalars['Date']['output'];
   id?: Scalars['String']['output'];
   message?: Scalars['String']['output'];
-  parentIds?: Maybe<Array<Scalars['String']['output']>>;
+  parentIds?: Maybe<Scalars['String']['output'][]>;
   shortId?: Scalars['String']['output'];
   title?: Maybe<Scalars['String']['output']>;
   webUrl?: Scalars['String']['output'];
@@ -38338,8 +38273,8 @@ export interface GitlabProject {
 
 export interface GitlabProjectIdsExistenceResponse {
   __typename?: 'GitlabProjectIdsExistenceResponse';
-  foundIds?: Array<Scalars['Int']['output']>;
-  notFoundIds?: Array<Scalars['Int']['output']>;
+  foundIds?: Scalars['Int']['output'][];
+  notFoundIds?: Scalars['Int']['output'][];
 }
 
 export interface GitlabProjectLink {
@@ -38420,12 +38355,12 @@ export interface GivingBadge {
   crp?: Maybe<Scalars['Int']['output']>;
   experience?: Maybe<Scalars['Int']['output']>;
   prp?: Maybe<Scalars['Int']['output']>;
-  softSkills?: Maybe<Array<AwardBountySoftSkillPower>>;
+  softSkills?: Maybe<AwardBountySoftSkillPower[]>;
 }
 
 export interface GlobalCourse {
   __typename?: 'GlobalCourse';
-  courseGoals: Array<GlobalCourseGoal>;
+  courseGoals: GlobalCourseGoal[];
   courseName?: Scalars['String']['output'];
   courseType?: CourseType;
   globalCourseId?: Scalars['ID']['output'];
@@ -38455,13 +38390,13 @@ export interface GlobalCourseGoal {
 export interface GlobalCourseSearchResult {
   __typename?: 'GlobalCourseSearchResult';
   count?: Scalars['Int']['output'];
-  courses?: Maybe<Array<GlobalCourseView>>;
+  courses?: Maybe<GlobalCourseView[]>;
 }
 
 export interface GlobalCourseView {
   __typename?: 'GlobalCourseView';
-  assignedEntitiesNamesGroupedByType: Array<CourseAssignedEntitiesNamesByType>;
-  contentTags: Array<ContentTag>;
+  assignedEntitiesNamesGroupedByType: CourseAssignedEntitiesNamesByType[];
+  contentTags: ContentTag[];
   courseType?: CourseType;
   experience?: Maybe<Scalars['Int']['output']>;
   globalCourseId?: Scalars['ID']['output'];
@@ -38476,7 +38411,7 @@ export interface GlobalPlan {
   __typename?: 'GlobalPlan';
   globalPlanId?: Scalars['ID']['output'];
   isPublished?: Maybe<Scalars['Boolean']['output']>;
-  planGoals: Array<GlobalPlanGoal>;
+  planGoals: GlobalPlanGoal[];
   projectCount?: Scalars['Int']['output'];
   stageId?: Scalars['ID']['output'];
   stageName?: Maybe<Scalars['String']['output']>;
@@ -38513,8 +38448,8 @@ export interface GlobalPlanGoal {
 
 export interface GlobalSearchQueries {
   __typename?: 'GlobalSearchQueries';
-  getSearchHistoryTooltips: Array<Maybe<SearchTooltip>>;
-  searchByText: (args: { items: Array<Maybe<SearchItem>>; page: PagingInput; searchString: Scalars['String']['input'] }) => GlobalSearchResult;
+  getSearchHistoryTooltips: Maybe<SearchTooltip>[];
+  searchByText: (args: { items: Maybe<SearchItem>[]; page: PagingInput; searchString: Scalars['String']['input'] }) => GlobalSearchResult;
 }
 
 export interface GlobalSearchResult {
@@ -38526,7 +38461,7 @@ export interface GlobalSearchResult {
 
 export interface GlobalSetting {
   __typename?: 'GlobalSetting';
-  channels: Array<Channel>;
+  channels: Channel[];
   notificationType: NotificationType;
 }
 
@@ -38536,12 +38471,12 @@ export interface GlobalStagePlan {
   authorFio?: Scalars['String']['output'];
   avatarUrl?: Maybe<Scalars['String']['output']>;
   creationDate?: Scalars['Date']['output'];
-  frames: Array<StagePlanFrame>;
+  frames: StagePlanFrame[];
   itemId?: Scalars['ID']['output'];
   planId?: Scalars['ID']['output'];
-  stages: Array<Stage>;
+  stages: Stage[];
   status?: PlanStatusEnum;
-  subjects: Array<Subject>;
+  subjects: Subject[];
   title?: Scalars['String']['output'];
 }
 
@@ -38562,7 +38497,7 @@ export interface GoalCheck {
 export interface GoalConsistency {
   __typename?: 'GoalConsistency';
   goalId?: Scalars['ID']['output'];
-  goalLevelToTasksConsistencies?: Maybe<Array<Maybe<GoalLevelToTasksConsistencies>>>;
+  goalLevelToTasksConsistencies?: Maybe<Maybe<GoalLevelToTasksConsistencies>[]>;
   hasExecutionCriterias?: Scalars['Boolean']['output'];
   hasOnlyIndividualTasks?: Scalars['Boolean']['output'];
   hasPointsCalculationParams?: Scalars['Boolean']['output'];
@@ -38573,14 +38508,14 @@ export interface GoalConsistency {
   isConstructorsValid?: Maybe<Scalars['Boolean']['output']>;
   isExamProject?: Scalars['Boolean']['output'];
   isGoalGlobalScoped?: Scalars['Boolean']['output'];
-  taskInModuleConsistencyModels?: Maybe<Array<Maybe<TaskInModuleConsistency>>>;
+  taskInModuleConsistencyModels?: Maybe<Maybe<TaskInModuleConsistency>[]>;
 }
 
 export interface GoalDTO {
   __typename?: 'GoalDTO';
   id?: Scalars['ID']['output'];
   subjectName?: Scalars['String']['output'];
-  tasks: Array<Task>;
+  tasks: Task[];
   title?: Scalars['String']['output'];
 }
 
@@ -38614,7 +38549,7 @@ export interface GoalElementInfoAndProgress {
   letter?: Scalars['String']['output'];
   number?: Scalars['String']['output'];
   orderInLevel?: Scalars['Int']['output'];
-  statusAndTaskCount: Array<StatusAndTaskCount>;
+  statusAndTaskCount: StatusAndTaskCount[];
 }
 
 export interface GoalElementInfoResponse {
@@ -38622,7 +38557,7 @@ export interface GoalElementInfoResponse {
   assistantDisplayType3D?: Maybe<AssistantDisplayType3D>;
   goalElementInfo?: Maybe<GoalElementInfo>;
   isPlaylistHasOnlyMandatoryTasks?: Scalars['Boolean']['output'];
-  responseCodes?: Array<PersonalTrajectoryResponseCode>;
+  responseCodes?: PersonalTrajectoryResponseCode[];
 }
 
 export interface GoalElementTask {
@@ -38635,9 +38570,9 @@ export interface GoalElementTask {
   laboriousness?: Scalars['Int']['output'];
   order?: Scalars['ID']['output'];
   startDate?: Maybe<Scalars['DateTime']['output']>;
-  taskCheckTypes?: Array<TaskCheckEnum>;
+  taskCheckTypes?: TaskCheckEnum[];
   taskId?: Scalars['ID']['output'];
-  taskSoftSkills: Array<SoftSkill>;
+  taskSoftSkills: SoftSkill[];
   taskStatus?: Maybe<TaskStatusEnum>;
   taskType?: TaskTypeEnum;
   title?: Scalars['String']['output'];
@@ -38645,16 +38580,16 @@ export interface GoalElementTask {
 
 export interface GoalElementTasksResponse {
   __typename?: 'GoalElementTasksResponse';
-  goalElementTasks: Array<GoalElementTask>;
+  goalElementTasks: GoalElementTask[];
   requiredTaskCount?: Scalars['Int']['output'];
-  requiredTaskCountByTaskType: Array<RequiredTaskCountByTaskType>;
-  responseCodes?: Array<PersonalTrajectoryResponseCode>;
+  requiredTaskCountByTaskType: RequiredTaskCountByTaskType[];
+  responseCodes?: PersonalTrajectoryResponseCode[];
 }
 
 export interface GoalElementWithTasks {
   __typename?: 'GoalElementWithTasks';
   goalElement: StudyModuleGoalElement;
-  taskWithCompletedByStudentsInGroupAttributes: Array<TaskWithCompletedByStudentsInGroupAttribute>;
+  taskWithCompletedByStudentsInGroupAttributes: TaskWithCompletedByStudentsInGroupAttribute[];
 }
 
 export interface GoalFinished {
@@ -38668,12 +38603,12 @@ export interface GoalIdToErrorMapModel {
   __typename?: 'GoalIdToErrorMapModel';
   errorMessage?: Scalars['String']['output'];
   goalId?: Scalars['ID']['output'];
-  taskIdToErrorMapModels?: Maybe<Array<TaskIdToErrorMapModel>>;
+  taskIdToErrorMapModels?: Maybe<TaskIdToErrorMapModel[]>;
 }
 
 export interface GoalInfo {
   __typename?: 'GoalInfo';
-  availableProductionStatuses?: Maybe<Array<Maybe<ContentEntityProductionStatus>>>;
+  availableProductionStatuses?: Maybe<Maybe<ContentEntityProductionStatus>[]>;
   canEdit?: Scalars['Boolean']['output'];
   canExecute?: Scalars['Boolean']['output'];
   canRead?: Scalars['Boolean']['output'];
@@ -38684,7 +38619,7 @@ export interface GoalInfo {
 
 export interface GoalLevelInfo {
   __typename?: 'GoalLevelInfo';
-  goalElements: Array<GoalElementInfo>;
+  goalElements: GoalElementInfo[];
   goalLevel?: Scalars['Int']['output'];
   goalLevelId?: Scalars['ID']['output'];
   goalLevelValueName?: Scalars['String']['output'];
@@ -38697,7 +38632,7 @@ export interface GoalLevelInfo {
 export interface GoalLevelInfoAndProgress {
   __typename?: 'GoalLevelInfoAndProgress';
   completedTaskCount?: Scalars['Int']['output'];
-  goalElements: Array<GoalElementInfoAndProgress>;
+  goalElements: GoalElementInfoAndProgress[];
   goalLevel?: Scalars['Int']['output'];
   goalLevelId?: Scalars['ID']['output'];
   goalLevelValueName?: Scalars['String']['output'];
@@ -38722,15 +38657,15 @@ export interface GoalLevelPerformance {
 
 export interface GoalLevelProgressResponse {
   __typename?: 'GoalLevelProgressResponse';
-  goalLevels: Array<GoalLevelInfoAndProgress>;
-  responseCodes?: Array<PersonalTrajectoryResponseCode>;
+  goalLevels: GoalLevelInfoAndProgress[];
+  responseCodes?: PersonalTrajectoryResponseCode[];
 }
 
 export interface GoalLevelResponse {
   __typename?: 'GoalLevelResponse';
   assistantDisplayType3D?: Maybe<AssistantDisplayType3D>;
-  goalLevels: Array<GoalLevelInfo>;
-  responseCodes?: Array<PersonalTrajectoryResponseCode>;
+  goalLevels: GoalLevelInfo[];
+  responseCodes?: PersonalTrajectoryResponseCode[];
 }
 
 export interface GoalLevelTest {
@@ -38750,7 +38685,7 @@ export interface GoalLevelTest {
 
 export interface GoalLevelTestAttemptOldTask {
   __typename?: 'GoalLevelTestAttemptOldTask';
-  answers?: Maybe<Array<StudentAnswer>>;
+  answers?: Maybe<StudentAnswer[]>;
   status?: TaskStatusEnum;
   taskId?: Scalars['ID']['output'];
 }
@@ -38761,7 +38696,7 @@ export interface GoalLevelTestAttemptTaskWidget {
    * @deprecated Для совместимостью с тренажерами, использовать список с ответами по виджету
    */
   answer?: Maybe<GoalLevelTestAttemptTaskWidgetAnswer>;
-  answers?: Maybe<Array<Maybe<GoalLevelTestAttemptTaskWidgetAnswer>>>;
+  answers?: Maybe<Maybe<GoalLevelTestAttemptTaskWidgetAnswer>[]>;
   contentWidget?: Maybe<Widget>;
   widgetId?: Scalars['ID']['output'];
   widgetStatus?: TaskWidgetStatusEnum;
@@ -38777,12 +38712,12 @@ export interface GoalLevelTestAttemptTaskWidgetAnswer {
 export interface GoalLevelToTasksConsistencies {
   __typename?: 'GoalLevelToTasksConsistencies';
   goalLevel?: Scalars['Int']['output'];
-  taskIdToTaskConsistencies?: Maybe<Array<Maybe<TaskIdToTaskConsistency>>>;
+  taskIdToTaskConsistencies?: Maybe<Maybe<TaskIdToTaskConsistency>[]>;
 }
 
 export interface GoalLevelWithElements {
   __typename?: 'GoalLevelWithElements';
-  goalElements: Array<GoalElementWithTasks>;
+  goalElements: GoalElementWithTasks[];
   goalId?: Scalars['ID']['output'];
   level: StudyModuleLevel;
 }
@@ -38861,10 +38796,10 @@ export interface Group {
 
 export interface GroupCheckInfo {
   __typename?: 'GroupCheckInfo';
-  moduleIds?: Array<Scalars['ID']['output']>;
-  stageSubjectGroupIds?: Array<Scalars['ID']['output']>;
-  studentIds?: Array<Scalars['UUID']['output']>;
-  subjectIds?: Array<Scalars['ID']['output']>;
+  moduleIds?: Scalars['ID']['output'][];
+  stageSubjectGroupIds?: Scalars['ID']['output'][];
+  studentIds?: Scalars['UUID']['output'][];
+  subjectIds?: Scalars['ID']['output'][];
 }
 
 export interface GroupCoinsTransactionResponseModel {
@@ -38876,7 +38811,7 @@ export interface GroupCoinsTransactionResponseModel {
 export interface GroupProject {
   __typename?: 'GroupProject';
   currentTeam: TeamWithMembers;
-  invitingTeams: Array<TeamWithMembers>;
+  invitingTeams: TeamWithMembers[];
   module: StudentModule;
 }
 
@@ -38907,7 +38842,7 @@ export interface GroupType {
 
 export interface GroupedStudentTaskForTeacher {
   __typename?: 'GroupedStudentTaskForTeacher';
-  studentsToCheck: Array<StudentToCheck>;
+  studentsToCheck: StudentToCheck[];
   task: Task;
   taskMark?: Maybe<Scalars['Int']['output']>;
   taskStatus?: TaskStatusEnum;
@@ -38915,8 +38850,8 @@ export interface GroupedStudentTaskForTeacher {
 
 export interface History {
   __typename?: 'History';
-  awards: Array<Award>;
-  badges: Array<Badge>;
+  awards: Award[];
+  badges: Badge[];
   currentExperienceLevel?: Maybe<ExperienceLevel>;
   currentExperienceValue?: Maybe<Scalars['Int']['output']>;
   date?: Scalars['DateTime']['output'];
@@ -38930,7 +38865,7 @@ export interface History {
 export interface HolidayBanner {
   __typename?: 'HolidayBanner';
   actionText?: Maybe<Scalars['String']['output']>;
-  bannersImagesModels: Array<HolidayBannersImagesModel>;
+  bannersImagesModels: HolidayBannersImagesModel[];
   id?: Scalars['ID']['output'];
   imageUrl?: Scalars['String']['output'];
   redirectUrl?: Maybe<Scalars['String']['output']>;
@@ -38947,7 +38882,7 @@ export interface HolidayBannersImagesModel {
 export interface HolidayStickerPackGroup {
   __typename?: 'HolidayStickerPackGroup';
   id?: Scalars['ID']['output'];
-  imageUrls?: Array<Scalars['String']['output']>;
+  imageUrls?: Scalars['String']['output'][];
   name?: Scalars['String']['output'];
 }
 
@@ -38956,7 +38891,7 @@ export interface HolidayWelcomePage {
   content?: Scalars['String']['output'];
   id?: Scalars['ID']['output'];
   imageUrl?: Scalars['String']['output'];
-  imagesModels: Array<HolidayWelcomePageImages>;
+  imagesModels: HolidayWelcomePageImages[];
   isDefault?: Scalars['Boolean']['output'];
 }
 
@@ -38987,9 +38922,9 @@ export interface HolyGraph {
 
 export interface HolyGraphContentBunch {
   __typename?: 'HolyGraphContentBunch';
-  contentBunchIds?: Array<Scalars['Int']['output']>;
+  contentBunchIds?: Scalars['Int']['output'][];
   contentBunchType?: HolyGraphContentBunchTypeEnum;
-  items: Array<HolyGraphContentBunchItem>;
+  items: HolyGraphContentBunchItem[];
   linkEntityId?: Maybe<Scalars['Int']['output']>;
   linkEntityType?: Maybe<HolyGraphLinkEntityTypeEnum>;
 }
@@ -39000,7 +38935,7 @@ export interface HolyGraphContentBunchItem {
   entityId?: Maybe<Scalars['Int']['output']>;
   entityType?: Maybe<HolyGraphItemEntityType>;
   goal?: Maybe<HolyGraphItemGoalInfo>;
-  skills: Array<HolyGraphItemSkill>;
+  skills: HolyGraphItemSkill[];
 }
 
 export interface HolyGraphContentBunchSource {
@@ -39022,7 +38957,7 @@ export interface HolyGraphEdge {
 
 export interface HolyGraphEdgeData {
   __typename?: 'HolyGraphEdgeData';
-  points: Array<HolyGraphPointPosition>;
+  points: HolyGraphPointPosition[];
   sourceGap?: Scalars['Int']['output'];
   targetGap?: Scalars['Int']['output'];
 }
@@ -39064,14 +38999,14 @@ export interface HolyGraphItemSkill {
 
 export interface HolyGraphJSON {
   __typename?: 'HolyGraphJSON';
-  edges: Array<HolyGraphEdge>;
-  nodes: Array<HolyGraphNode>;
+  edges: HolyGraphEdge[];
+  nodes: HolyGraphNode[];
 }
 
 export interface HolyGraphLinkEntity {
   __typename?: 'HolyGraphLinkEntity';
   comment?: Maybe<Scalars['String']['output']>;
-  contentBunchIds?: Maybe<Array<Maybe<Scalars['Int']['output']>>>;
+  contentBunchIds?: Maybe<Maybe<Scalars['Int']['output']>[]>;
   contentBunchType?: Maybe<HolyGraphContentBunchTypeEnum>;
   graphId?: Maybe<Scalars['Int']['output']>;
   linkEntityId?: Scalars['Int']['output'];
@@ -39094,7 +39029,7 @@ export interface HolyGraphMutations {
   deleteDraft: (args: { linkEntityId: Scalars['Int']['input']; linkEntityType: HolyGraphLinkEntityTypeEnum }) => Maybe<Scalars['Boolean']['output']>;
   publishGraph: (args: {
     comment?: Maybe<Scalars['String']['input']>;
-    contentBunchIds: Array<Scalars['Int']['input']>;
+    contentBunchIds: Scalars['Int']['input'][];
     contentBunchType: HolyGraphContentBunchTypeEnum;
     graph: Scalars['JsonNode']['input'];
     linkEntityId: Scalars['Int']['input'];
@@ -39106,7 +39041,7 @@ export interface HolyGraphMutations {
     version: Scalars['Int']['input'];
   }) => Maybe<HolyGraph>;
   saveDraft: (args: {
-    contentBunchIds?: Maybe<Array<Maybe<Scalars['Int']['input']>>>;
+    contentBunchIds?: Maybe<Maybe<Scalars['Int']['input']>[]>;
     contentBunchType?: Maybe<HolyGraphContentBunchTypeEnum>;
     graph: Scalars['JsonNode']['input'];
     linkEntityId: Scalars['Int']['input'];
@@ -39116,25 +39051,25 @@ export interface HolyGraphMutations {
 
 export interface HolyGraphNode {
   __typename?: 'HolyGraphNode';
-  handles?: Array<Scalars['String']['output']>;
+  handles?: Scalars['String']['output'][];
   id?: Scalars['String']['output'];
-  items: Array<HolyGraphNodeItem>;
+  items: HolyGraphNodeItem[];
   label?: Scalars['String']['output'];
   position: HolyGraphNodePosition;
 }
 
 export interface HolyGraphNodeItem {
   __typename?: 'HolyGraphNodeItem';
-  childrenNodeCodes?: Array<Scalars['String']['output']>;
+  childrenNodeCodes?: Scalars['String']['output'][];
   code?: Scalars['String']['output'];
   course?: Maybe<HolyGraphItemCourseInfo>;
   entityId?: Scalars['Int']['output'];
   entityType?: HolyGraphItemEntityType;
   goal?: Maybe<HolyGraphItemGoalInfo>;
-  handles?: Array<Scalars['String']['output']>;
+  handles?: Scalars['String']['output'][];
   id?: Scalars['String']['output'];
-  parentNodeCodes?: Array<Scalars['String']['output']>;
-  skills: Array<HolyGraphItemSkill>;
+  parentNodeCodes?: Scalars['String']['output'][];
+  skills: HolyGraphItemSkill[];
 }
 
 export interface HolyGraphNodePosition {
@@ -39156,9 +39091,9 @@ export interface HolyGraphQueries {
     linkEntityType: HolyGraphLinkEntityTypeEnum;
     version: Scalars['Int']['input'];
   }) => Maybe<HolyGraphJSON>;
-  getArchivedGraphVersions: (args: { linkEntityId: Scalars['Int']['input']; linkEntityType: HolyGraphLinkEntityTypeEnum }) => Array<HolyGraphVersion>;
+  getArchivedGraphVersions: (args: { linkEntityId: Scalars['Int']['input']; linkEntityType: HolyGraphLinkEntityTypeEnum }) => HolyGraphVersion[];
   getContentBunchGraph: (args: {
-    contentBunchIds: Array<Scalars['Int']['input']>;
+    contentBunchIds: Scalars['Int']['input'][];
     contentBunchType: HolyGraphContentBunchTypeEnum;
     linkEntityId: Scalars['Int']['input'];
     linkEntityType: HolyGraphLinkEntityTypeEnum;
@@ -39167,7 +39102,7 @@ export interface HolyGraphQueries {
     contentBunchType: HolyGraphContentBunchTypeEnum;
     linkEntityId: Scalars['Int']['input'];
     linkEntityType: HolyGraphLinkEntityTypeEnum;
-  }) => Array<HolyGraphContentBunchSource>;
+  }) => HolyGraphContentBunchSource[];
   getDraftGraph: (args: { linkEntityId: Scalars['Int']['input']; linkEntityType: HolyGraphLinkEntityTypeEnum }) => Maybe<HolyGraphJSON>;
   getGraph: (args: { graphId: Scalars['Int']['input'] }) => Maybe<HolyGraphJSON>;
   getPublishedGraph: (args: {
@@ -39175,7 +39110,7 @@ export interface HolyGraphQueries {
     linkEntityId: Scalars['Int']['input'];
     linkEntityType: HolyGraphLinkEntityTypeEnum;
   }) => Maybe<HolyGraphJSON>;
-  getPublishedGraphsWithLinkEntity: Array<HolyGraphLinkEntity>;
+  getPublishedGraphsWithLinkEntity: HolyGraphLinkEntity[];
   getStudentGraphTemplate: (args?: {
     stageGroupId?: Maybe<Scalars['Int']['input']>;
     studentId?: Maybe<Scalars['UUID']['input']>;
@@ -39210,9 +39145,9 @@ export interface Homework {
   __typename?: 'Homework';
   deadlineTs?: Scalars['DateTime']['output'];
   homeworkId?: Maybe<Scalars['ID']['output']>;
-  homeworkTasks: Array<HomeworkTaskWithGoalElementId>;
+  homeworkTasks: HomeworkTaskWithGoalElementId[];
   note?: Maybe<Scalars['String']['output']>;
-  selections: Array<Selection>;
+  selections: Selection[];
   stageSubjectGroupId?: Scalars['ID']['output'];
 }
 
@@ -39220,7 +39155,7 @@ export interface HomeworkInfo {
   __typename?: 'HomeworkInfo';
   deadlineTs?: Scalars['DateTime']['output'];
   homeworkId?: Scalars['ID']['output'];
-  homeworkTasks: Array<HomeworkStudentTaskInfo>;
+  homeworkTasks: HomeworkStudentTaskInfo[];
   homeworkTasksAdditionalInfo?: Maybe<HomeworkTasksAdditionalInfo>;
   lessonPlanId?: Maybe<Scalars['ID']['output']>;
   note?: Maybe<Scalars['String']['output']>;
@@ -39260,12 +39195,12 @@ export interface HomeworkTasksAdditionalInfo {
 
 export interface HonorRatingMutations {
   __typename?: 'HonorRatingMutations';
-  saveStudentHonorRatings: (args: { studentHonorRatings: Array<StudentHonorRatingInput> }) => Array<StudentHonorRatingModel>;
+  saveStudentHonorRatings: (args: { studentHonorRatings: StudentHonorRatingInput[] }) => StudentHonorRatingModel[];
 }
 
 export interface HonorRatingQueries {
   __typename?: 'HonorRatingQueries';
-  getClassmates: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => Array<User>;
+  getClassmates: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => User[];
   isHonorRatingNeeded?: Scalars['Boolean']['output'];
 }
 
@@ -39277,7 +39212,7 @@ export interface IProject {
   customer: Customer;
   customerOtherDesc?: Maybe<Scalars['String']['output']>;
   description?: Scalars['String']['output'];
-  files?: Maybe<Array<Maybe<ProjectFile>>>;
+  files?: Maybe<Maybe<ProjectFile>[]>;
   id?: Scalars['UUID']['output'];
   legalName?: Maybe<Scalars['String']['output']>;
   logotypeUrl?: Maybe<Scalars['String']['output']>;
@@ -39302,22 +39237,22 @@ export interface IndicatorsSettingExamTestPageModel {
 
 export interface InfoForCreateAward {
   __typename?: 'InfoForCreateAward';
-  assignmentTypes: Array<AssignmentType>;
-  awardConditions: Array<AwardCondition>;
+  assignmentTypes: AssignmentType[];
+  awardConditions: AwardCondition[];
   equipmentAward?: Maybe<InfoForCreateEquipment>;
 }
 
 export interface InfoForCreateEquipment {
   __typename?: 'InfoForCreateEquipment';
-  abilityTypes: Array<Ability>;
-  equipmentLevels: Array<EquipmentLevelInfo>;
-  equipmentSlots: Array<EquipmentSlotInfo>;
+  abilityTypes: Ability[];
+  equipmentLevels: EquipmentLevelInfo[];
+  equipmentSlots: EquipmentSlotInfo[];
 }
 
 export interface InfoWhereAwardIsUsed {
   __typename?: 'InfoWhereAwardIsUsed';
   award: Award;
-  usedInTrajectory?: Maybe<Array<TrajectoryWithUsedModels>>;
+  usedInTrajectory?: Maybe<TrajectoryWithUsedModels[]>;
 }
 
 export interface InnopolisDigitalContent {
@@ -39328,9 +39263,9 @@ export interface InnopolisDigitalContent {
   innopolisCourseTypeId?: Maybe<Scalars['Int']['output']>;
   innopolisExternalContentId?: Scalars['ID']['output'];
   innopolisExternalLink?: Maybe<Scalars['String']['output']>;
-  innopolisGrades?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  innopolisGrades?: Maybe<Maybe<Scalars['String']['output']>[]>;
   innopolisParentContentId?: Maybe<Scalars['ID']['output']>;
-  innopolisTags?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  innopolisTags?: Maybe<Maybe<Scalars['String']['output']>[]>;
   sberclassEntityId?: Maybe<Scalars['String']['output']>;
   sberclassEntityType?: Maybe<Scalars['String']['output']>;
   updateTs?: Scalars['DateTime']['output'];
@@ -39364,13 +39299,13 @@ export interface InternshipStudentReview {
 
 export interface InternshipStudentReviewInfo {
   __typename?: 'InternshipStudentReviewInfo';
-  internshipStudentReviewList?: Maybe<Array<Maybe<InternshipStudentReviewList>>>;
+  internshipStudentReviewList?: Maybe<Maybe<InternshipStudentReviewList>[]>;
 }
 
 export interface InternshipStudentReviewList {
   __typename?: 'InternshipStudentReviewList';
   numberReview?: Maybe<Scalars['Int']['output']>;
-  reviewModelList?: Maybe<Array<Maybe<InternshipStudentReview>>>;
+  reviewModelList?: Maybe<Maybe<InternshipStudentReview>[]>;
   studentProgressInternshipId?: Maybe<Scalars['Int']['output']>;
 }
 
@@ -39451,8 +39386,8 @@ export interface IssuedCertificatePdf {
 
 export interface ItemBatchResult {
   __typename?: 'ItemBatchResult';
-  errors: Array<ItemFailure>;
-  processed?: Maybe<Array<Scalars['UUID']['output']>>;
+  errors: ItemFailure[];
+  processed?: Maybe<Scalars['UUID']['output'][]>;
 }
 
 export interface ItemBookmarkStatus {
@@ -39469,19 +39404,19 @@ export interface ItemCategory {
    */
   categoryItems: (args: {
     contentFormat?: Maybe<AdditionalContentFormat>;
-    contentTypes: Array<MediatekaContentType>;
+    contentTypes: MediatekaContentType[];
     endDate?: Maybe<Scalars['Date']['input']>;
     isEducationalMaterial?: Maybe<Scalars['Boolean']['input']>;
     page: PagingInput;
-    regionIds: Array<Scalars['UUID']['input']>;
-    stages: Array<AdditionalContentStage>;
+    regionIds: Scalars['UUID']['input'][];
+    stages: AdditionalContentStage[];
     startDate?: Maybe<Scalars['Date']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
+    subjectIds: Scalars['ID']['input'][];
   }) => CategoryItemPage;
   categoryItemsV2: (args: { filter?: Maybe<MediatekaItemsFilter>; page: PagingInput }) => CategoryItemPage;
   categoryKey?: Scalars['String']['output'];
   categoryName?: Scalars['String']['output'];
-  childCategories: (args?: { childCategoryId?: Maybe<Scalars['ID']['input']> }) => Array<ItemCategory>;
+  childCategories: (args?: { childCategoryId?: Maybe<Scalars['ID']['input']> }) => ItemCategory[];
   itemCategoryId?: Scalars['ID']['output'];
 }
 
@@ -39503,7 +39438,7 @@ export interface ItemManagementProperties {
 
 export interface ItemPageModel {
   __typename?: 'ItemPageModel';
-  content: Array<ContentItem>;
+  content: ContentItem[];
   pageNumber?: Scalars['Int']['output'];
   pageSize?: Scalars['Int']['output'];
   /**
@@ -39543,7 +39478,7 @@ export interface JoinTeamRequestAdd {
 export interface JournalCell {
   __typename?: 'JournalCell';
   journalStudentComment?: Maybe<JournalStudentComment>;
-  marks: Array<JournalCellMark>;
+  marks: JournalCellMark[];
   visitJournalCellComment?: Maybe<Scalars['String']['output']>;
   visitJournalCellId?: Maybe<Scalars['UUID']['output']>;
   visitJournalCellValue?: Maybe<VisitJournalCellValueEnum>;
@@ -39583,7 +39518,7 @@ export interface JournalFinalStudentMark {
 
 export interface JournalFinalStudentMarkByStageSubject {
   __typename?: 'JournalFinalStudentMarkByStageSubject';
-  marks?: Maybe<Array<Maybe<JournalFinalStudentMark>>>;
+  marks?: Maybe<Maybe<JournalFinalStudentMark>[]>;
   studentStageSubject?: Maybe<StudentStageSubject>;
 }
 
@@ -39623,7 +39558,7 @@ export interface KandinskyQueries {
 
 export interface KandinskyResponse {
   __typename?: 'KandinskyResponse';
-  images?: Maybe<Array<Scalars['String']['output']>>;
+  images?: Maybe<Scalars['String']['output'][]>;
   isFinished?: Scalars['Boolean']['output'];
 }
 
@@ -39653,32 +39588,29 @@ export interface LeaderBoardInfo {
   createTime?: Scalars['DateTime']['output'];
   createUserId?: Scalars['ID']['output'];
   id?: Scalars['ID']['output'];
-  metrics?: Array<Metric>;
+  metrics?: Metric[];
   modifyTime?: Maybe<Scalars['DateTime']['output']>;
   modifyUserId?: Maybe<Scalars['ID']['output']>;
   periodFrom?: Scalars['Date']['output'];
   periodTo?: Scalars['Date']['output'];
-  userIds?: Array<Scalars['ID']['output']>;
+  userIds?: Scalars['ID']['output'][];
 }
 
 export interface LeaderBoardMutations {
   __typename?: 'LeaderBoardMutations';
-  addUsersToLeaderBoard: (args: { leaderBoardId: Scalars['ID']['input']; userIds: Array<Scalars['UUID']['input']> }) => Scalars['Boolean']['output'];
+  addUsersToLeaderBoard: (args: { leaderBoardId: Scalars['ID']['input']; userIds: Scalars['UUID']['input'][] }) => Scalars['Boolean']['output'];
   clearLeaderBoard: (args: { leaderBoardId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   createLeaderBoard: (args: {
     boardName: Scalars['String']['input'];
-    metrics: Array<Metric>;
+    metrics: Metric[];
     periodFrom: Scalars['Date']['input'];
     periodTo: Scalars['Date']['input'];
-    userIds: Array<Scalars['UUID']['input']>;
+    userIds: Scalars['UUID']['input'][];
   }) => LeaderBoardInfo;
-  removeUsersFromLeaderBoard: (args: {
-    leaderBoardId: Scalars['ID']['input'];
-    userIds: Array<Scalars['UUID']['input']>;
-  }) => Scalars['Boolean']['output'];
+  removeUsersFromLeaderBoard: (args: { leaderBoardId: Scalars['ID']['input']; userIds: Scalars['UUID']['input'][] }) => Scalars['Boolean']['output'];
   setActiveFlagForLeaderBoard: (args: { flag: Scalars['Boolean']['input']; leaderBoardId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  setMetricsForLeaderBoard: (args: { leaderBoardId: Scalars['ID']['input']; metrics: Array<Metric> }) => Scalars['Boolean']['output'];
-  setUsersForLeaderBoard: (args: { leaderBoardId: Scalars['ID']['input']; userIds: Array<Scalars['UUID']['input']> }) => Scalars['Boolean']['output'];
+  setMetricsForLeaderBoard: (args: { leaderBoardId: Scalars['ID']['input']; metrics: Metric[] }) => Scalars['Boolean']['output'];
+  setUsersForLeaderBoard: (args: { leaderBoardId: Scalars['ID']['input']; userIds: Scalars['UUID']['input'][] }) => Scalars['Boolean']['output'];
 }
 
 export interface LeaderBoardQueries {
@@ -39688,11 +39620,11 @@ export interface LeaderBoardQueries {
     leaderBoardId: Scalars['ID']['input'];
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
-  }) => Array<LeaderBoardRow>;
+  }) => LeaderBoardRow[];
   getLeaderBoardInfo: (args: { leaderBoardId: Scalars['ID']['input'] }) => LeaderBoardInfo;
-  getLeaderBoardsByFlag: (args: { isActive: Scalars['Boolean']['input'] }) => Array<Scalars['ID']['output']>;
-  getLeaderBoardsByUserId: (args: { isActive: Scalars['Boolean']['input']; userId: Scalars['UUID']['input'] }) => Array<LeaderBoardInfo>;
-  getMetricsInfo: (args: { metrics: Array<Metric> }) => Array<MetricInfo>;
+  getLeaderBoardsByFlag: (args: { isActive: Scalars['Boolean']['input'] }) => Scalars['ID']['output'][];
+  getLeaderBoardsByUserId: (args: { isActive: Scalars['Boolean']['input']; userId: Scalars['UUID']['input'] }) => LeaderBoardInfo[];
+  getMetricsInfo: (args: { metrics: Metric[] }) => MetricInfo[];
   getUserRankAndRow: (args: { leaderBoardId: Scalars['ID']['input']; userId: Scalars['UUID']['input'] }) => UserRankAndRow;
 }
 
@@ -39702,7 +39634,7 @@ export interface LeaderBoardRow {
   bestRank?: Scalars['Int']['output'];
   bestRankDateTime?: Scalars['DateTime']['output'];
   currentRank?: Scalars['Int']['output'];
-  metricValues: Array<MetricValue>;
+  metricValues: MetricValue[];
   scores?: Scalars['Int']['output'];
   studyProgram?: Scalars['String']['output'];
   userFirstName?: Scalars['String']['output'];
@@ -39731,7 +39663,7 @@ export interface LearningActivity {
 export interface LearningActivitySet {
   __typename?: 'LearningActivitySet';
   id?: Scalars['ID']['output'];
-  learningActivitySetElements: Array<LearningActivitySetElement>;
+  learningActivitySetElements: LearningActivitySetElement[];
   name?: Scalars['String']['output'];
 }
 
@@ -39746,9 +39678,9 @@ export interface LearningActivitySetElement {
 
 export interface LearningProgram {
   __typename?: 'LearningProgram';
-  administrators: Array<User>;
+  administrators: User[];
   createDateTime?: Scalars['DateTime']['output'];
-  learningDirections: Array<LearningProgramDirection>;
+  learningDirections: LearningProgramDirection[];
   learningProgramId?: Scalars['ID']['output'];
   learningProgramStatus?: LearningProgramStatus;
   modifyDateTime?: Scalars['DateTime']['output'];
@@ -39758,16 +39690,16 @@ export interface LearningProgram {
   /**
    * @deprecated не используется
    */
-  publicationReport?: Array<Scalars['String']['output']>;
+  publicationReport?: Scalars['String']['output'][];
   publicationStatus?: PublicationStatus;
-  regionVerifierGroups: Array<RegionVerifierGroup>;
+  regionVerifierGroups: RegionVerifierGroup[];
   shortName?: Scalars['String']['output'];
   type?: LearningTypeEnum;
-  unpublishedChanges?: Array<UnpublishedChangesType>;
+  unpublishedChanges?: UnpublishedChangesType[];
   /**
    * @deprecated не используется
    */
-  validationReport?: Array<Scalars['String']['output']>;
+  validationReport?: Scalars['String']['output'][];
 }
 
 export interface LearningProgramDirection {
@@ -39782,7 +39714,7 @@ export interface LearningProgramDirection {
   stageId?: Maybe<Scalars['Int']['output']>;
   status?: LearningProgramDirectionStatus;
   subjectId?: Scalars['ID']['output'];
-  userRoles?: Array<ROLES>;
+  userRoles?: ROLES[];
 }
 
 export interface LearningProgramDirectionViewForReport {
@@ -39823,7 +39755,7 @@ export interface LearningProgramSchool {
 
 export interface LearningProgramSchoolList {
   __typename?: 'LearningProgramSchoolList';
-  learningProgramSchools: Array<SchoolForLearningProgram>;
+  learningProgramSchools: SchoolForLearningProgram[];
   schoolsCount?: Scalars['Int']['output'];
 }
 
@@ -39832,7 +39764,7 @@ export interface LearningProgramSchoolsPage {
   addedSchoolsCount?: Scalars['Int']['output'];
   disabledSchoolsCount?: Scalars['Int']['output'];
   enabledSchoolsCount?: Scalars['Int']['output'];
-  schools: Array<LearningProgramSchool>;
+  schools: LearningProgramSchool[];
 }
 
 export interface LearningProgramSimply {
@@ -39866,7 +39798,7 @@ export interface Lesson {
   /**
    * @deprecated No longer supported
    */
-  methodics: Array<File>;
+  methodics: File[];
   noteToLessonPlan?: Maybe<LessonNoteToLessonPlan>;
   onlineLessonToLessonPlan?: Maybe<OnlineLessonToLessonPlan>;
   repeatEndDate?: Maybe<Scalars['Date']['output']>;
@@ -39900,19 +39832,19 @@ export interface LessonDraftV2 {
 
 export interface LessonDraftsByStageGroup {
   __typename?: 'LessonDraftsByStageGroup';
-  lessonDrafts: Array<LessonDraftV2>;
+  lessonDrafts: LessonDraftV2[];
   stageGroup: StageGroupCommonInfo;
 }
 
 export interface LessonDraftsBySubject {
   __typename?: 'LessonDraftsBySubject';
-  lessonDraftsByStageGroups: Array<LessonDraftsByStageGroup>;
+  lessonDraftsByStageGroups: LessonDraftsByStageGroup[];
   subject: SubjectCommonInfo;
 }
 
 export interface LessonDraftsByTeacher {
   __typename?: 'LessonDraftsByTeacher';
-  lessonDraftsBySubjects: Array<LessonDraftsBySubject>;
+  lessonDraftsBySubjects: LessonDraftsBySubject[];
   teacher: TeacherUserInfo;
 }
 
@@ -39966,11 +39898,11 @@ export interface LessonPlan {
   lessonId?: Maybe<Scalars['ID']['output']>;
   lessonNoteToLessonPlan?: Maybe<LessonNoteToLessonPlan>;
   lessonPlanId?: Scalars['ID']['output'];
-  lessonPlanTasks?: Maybe<Array<LessonPlanTaskWithGoalElementId>>;
+  lessonPlanTasks?: Maybe<LessonPlanTaskWithGoalElementId[]>;
   lessonTimeslotId?: Maybe<Scalars['ID']['output']>;
   lessonTopicToLessonPlan?: Maybe<LessonTopicToLessonPlan>;
   onlineLessonToLessonPlan?: Maybe<OnlineLessonToLessonPlan>;
-  selections: Array<Selection>;
+  selections: Selection[];
 }
 
 export interface LessonPlanError {
@@ -40024,14 +39956,14 @@ export interface LessonPlanPublishingResult {
 export interface LessonPlanRecommendation {
   __typename?: 'LessonPlanRecommendation';
   id?: Scalars['ID']['output'];
-  lessonRecommendations: Array<LessonRecommendation>;
+  lessonRecommendations: LessonRecommendation[];
   moduleId?: Scalars['ID']['output'];
 }
 
 export interface LessonPlanTask {
   __typename?: 'LessonPlanTask';
   assignmentType?: Maybe<TaskAssignmentEnum>;
-  checkTypes?: Maybe<Array<TaskCheckEnum>>;
+  checkTypes?: Maybe<TaskCheckEnum[]>;
   goalElementId?: Scalars['ID']['output'];
   goalId?: Maybe<Scalars['ID']['output']>;
   isHomeWork?: Scalars['Boolean']['output'];
@@ -40046,7 +39978,7 @@ export interface LessonPlanTask {
   taskDeadline?: Maybe<TaskDeadline>;
   taskId?: Scalars['ID']['output'];
   taskMark?: Maybe<SchoolMark>;
-  taskMessages?: Maybe<Array<Maybe<TaskMessage>>>;
+  taskMessages?: Maybe<Maybe<TaskMessage>[]>;
   title?: Maybe<Scalars['String']['output']>;
   type?: Maybe<TaskTypeEnum>;
 }
@@ -40063,7 +39995,7 @@ export interface LessonPlanV4 {
   __typename?: 'LessonPlanV4';
   authorName?: Scalars['String']['output'];
   authorUserId?: Scalars['UUID']['output'];
-  errors: Array<LessonPlanError>;
+  errors: LessonPlanError[];
   goalEndDate?: Maybe<Scalars['Date']['output']>;
   goalId?: Maybe<Scalars['ID']['output']>;
   goalName?: Maybe<Scalars['String']['output']>;
@@ -40076,9 +40008,9 @@ export interface LessonPlanV4 {
   lessonEnd?: Maybe<Scalars['DateTime']['output']>;
   lessonId?: Maybe<Scalars['ID']['output']>;
   lessonPlanId?: Scalars['ID']['output'];
-  lessonPlanMaterials: Array<LessonPlanMaterial>;
-  lessonPlanNotes: Array<LessonPlanNote>;
-  lessonPlanTasks: Array<LessonPlanTask>;
+  lessonPlanMaterials: LessonPlanMaterial[];
+  lessonPlanNotes: LessonPlanNote[];
+  lessonPlanTasks: LessonPlanTask[];
   lessonStart?: Maybe<Scalars['DateTime']['output']>;
   lessonTopic?: Maybe<Scalars['String']['output']>;
   stageSubjectGroupId?: Maybe<Scalars['ID']['output']>;
@@ -40101,7 +40033,7 @@ export interface LessonRecommendation {
   __typename?: 'LessonRecommendation';
   id?: Scalars['ID']['output'];
   lessonOrder?: Scalars['Int']['output'];
-  lessonRecommendationTasks: Array<LessonRecommendationTask>;
+  lessonRecommendationTasks: LessonRecommendationTask[];
 }
 
 export interface LessonRecommendationTask {
@@ -40142,22 +40074,22 @@ export interface LessonTopicToLessonPlan {
 
 export interface LessonTransferValidationResult {
   __typename?: 'LessonTransferValidationResult';
-  lessonCreateOnDate?: Maybe<Array<Scalars['Date']['output']>>;
-  lessonsToModify?: Maybe<Array<Lesson>>;
+  lessonCreateOnDate?: Maybe<Scalars['Date']['output'][]>;
+  lessonsToModify?: Maybe<Lesson[]>;
   validationCode?: LessonTransferOperationCode;
   validationMessage?: Scalars['String']['output'];
 }
 
 export interface LessonsByPeriod {
   __typename?: 'LessonsByPeriod';
-  lessons: Array<ExtendedLesson>;
+  lessons: ExtendedLesson[];
   period: Period;
 }
 
 export interface LessonsWithLearningActivities {
   __typename?: 'LessonsWithLearningActivities';
   lesson: Lesson;
-  lessonLearningActivities: Array<Maybe<LessonLearningActivity>>;
+  lessonLearningActivities: Maybe<LessonLearningActivity>[];
   lessonPlanId?: Maybe<Scalars['ID']['output']>;
 }
 
@@ -40167,21 +40099,21 @@ export interface LevelModule {
   level?: Scalars['String']['output'];
   levelStatus?: Scalars['Boolean']['output'];
   studentTargetGoalLevel?: Scalars['Boolean']['output'];
-  tasks: Array<TaskLevelModule>;
+  tasks: TaskLevelModule[];
 }
 
 export interface LevelPerformance {
   __typename?: 'LevelPerformance';
   level?: Scalars['Float']['output'];
   levelId?: Scalars['ID']['output'];
-  levelTasks: Array<LevelTask>;
-  studentLevelPerformance: Array<StudentLevelPerformance>;
+  levelTasks: LevelTask[];
+  studentLevelPerformance: StudentLevelPerformance[];
 }
 
 export interface LevelTask {
   __typename?: 'LevelTask';
   goalElementInfo?: Maybe<LinkedGoalElementInfo>;
-  studentStatuses: Array<StudentTaskStatus>;
+  studentStatuses: StudentTaskStatus[];
   task: Task;
 }
 
@@ -40194,7 +40126,7 @@ export interface License {
 
 export interface LineConnectorAnswerBody {
   __typename?: 'LineConnectorAnswerBody';
-  answer: Array<LineConnectorAnswerCardPair>;
+  answer: LineConnectorAnswerCardPair[];
 }
 
 export interface LineConnectorAnswerCardPair {
@@ -40238,7 +40170,7 @@ export interface LocalCourse {
   isDeadlineFree?: Maybe<Scalars['Boolean']['output']>;
   isGradedCourse?: Maybe<Scalars['Boolean']['output']>;
   isPublished?: Maybe<Scalars['Boolean']['output']>;
-  localCourseGoals?: Maybe<Array<LocalCourseGoal>>;
+  localCourseGoals?: Maybe<LocalCourseGoal[]>;
   localCourseId?: Maybe<Scalars['ID']['output']>;
   projectCount?: Maybe<Scalars['Int']['output']>;
   stageSubjectGroupPlanId?: Maybe<Scalars['ID']['output']>;
@@ -40248,7 +40180,7 @@ export interface LocalCourse {
 
 export interface LocalCourseAttemptsSoftSkills {
   __typename?: 'LocalCourseAttemptsSoftSkills';
-  attempts: Array<StudentCourseAttemptInfo>;
+  attempts: StudentCourseAttemptInfo[];
   courseResultMeta?: Maybe<CourseResultMeta>;
   finalPercentage?: Maybe<Scalars['Int']['output']>;
   finalPoint?: Maybe<Scalars['Int']['output']>;
@@ -40302,7 +40234,7 @@ export interface LocalCourseGoalInformation {
   signUpDate?: Maybe<Scalars['DateTime']['output']>;
   status?: DisplayedGoalStatus;
   statusUpdateDate?: Maybe<Scalars['DateTime']['output']>;
-  studentGoalAttempts?: Maybe<Array<StudentGoalAttemptShortInfo>>;
+  studentGoalAttempts?: Maybe<StudentGoalAttemptShortInfo[]>;
   studentGoalId?: Scalars['ID']['output'];
 }
 
@@ -40312,7 +40244,7 @@ export interface LocalCourseGoals {
   courseType?: CourseType;
   displayedCourseStatus?: Maybe<DisplayedCourseStatus>;
   globalCourseId?: Scalars['ID']['output'];
-  localCourseGoals?: Maybe<Array<LocalCourseGoalInformation>>;
+  localCourseGoals?: Maybe<LocalCourseGoalInformation[]>;
   localCourseId?: Scalars['ID']['output'];
 }
 
@@ -40337,14 +40269,14 @@ export interface LocalCourseS21SavingProgress {
 export interface LocalCourseSearchResult {
   __typename?: 'LocalCourseSearchResult';
   count?: Scalars['Int']['output'];
-  localCourses: Array<LocalCourse>;
+  localCourses: LocalCourse[];
 }
 
 export interface LocalMulticampusSettingAndAllStagesAndStageSubjectGroups {
   __typename?: 'LocalMulticampusSettingAndAllStagesAndStageSubjectGroups';
   multicampusSetting: MulticampusSetting;
-  stageSubjectGroups: Array<Maybe<StageSubjectGroup>>;
-  stages: Array<Stage>;
+  stageSubjectGroups: Maybe<StageSubjectGroup>[];
+  stages: Stage[];
 }
 
 export interface LocalizedTagType {
@@ -40363,21 +40295,21 @@ export interface LoggingMetrics {
 
 export interface LoginValidationResponse {
   __typename?: 'LoginValidationResponse';
-  errorLogins?: Array<Scalars['String']['output']>;
+  errorLogins?: Scalars['String']['output'][];
   hasDuplicates?: Scalars['Boolean']['output'];
   hasNotFound?: Scalars['Boolean']['output'];
-  validLogins?: Array<Scalars['String']['output']>;
+  validLogins?: Scalars['String']['output'][];
 }
 
 export interface LoginValidationResponseV2 {
   __typename?: 'LoginValidationResponseV2';
-  duplicateLogins?: Array<Scalars['String']['output']>;
-  notActiveTournamentLogins?: Array<Scalars['String']['output']>;
-  notFoundLogins?: Array<Scalars['String']['output']>;
-  notInCoalitionLogins?: Array<Scalars['String']['output']>;
-  otherCampusesLogins?: Array<Scalars['String']['output']>;
-  validLogins?: Array<Scalars['String']['output']>;
-  validLoginsForCoalitionsPoints?: Array<Scalars['String']['output']>;
+  duplicateLogins?: Scalars['String']['output'][];
+  notActiveTournamentLogins?: Scalars['String']['output'][];
+  notFoundLogins?: Scalars['String']['output'][];
+  notInCoalitionLogins?: Scalars['String']['output'][];
+  otherCampusesLogins?: Scalars['String']['output'][];
+  validLogins?: Scalars['String']['output'][];
+  validLoginsForCoalitionsPoints?: Scalars['String']['output'][];
 }
 
 export interface LogoPass {
@@ -40418,7 +40350,7 @@ export interface MarkHistory {
 export interface MassTransferTask {
   __typename?: 'MassTransferTask';
   asyncTask: AsyncTask;
-  result?: Maybe<Array<Scalars['String']['output']>>;
+  result?: Maybe<Scalars['String']['output'][]>;
 }
 
 export interface MatrixAnswerBody {
@@ -40449,15 +40381,15 @@ export interface MediatekaBookContent {
 
 export interface MediatekaFilteredTagsWithCount {
   __typename?: 'MediatekaFilteredTagsWithCount';
-  tags: Array<MediatekaTag>;
+  tags: MediatekaTag[];
   totalCount?: Scalars['Int']['output'];
 }
 
 export interface MediatekaLinkedTags {
   __typename?: 'MediatekaLinkedTags';
-  bidirectional: Array<MediatekaTag>;
-  children: Array<MediatekaTag>;
-  parents: Array<MediatekaTag>;
+  bidirectional: MediatekaTag[];
+  children: MediatekaTag[];
+  parents: MediatekaTag[];
   tag: MediatekaTag;
 }
 
@@ -40465,8 +40397,8 @@ export interface MediatekaMutations {
   __typename?: 'MediatekaMutations';
   addBookmark: (args: { itemId: Scalars['UUID']['input'] }) => ItemBookmarkStatus;
   archiveItem: (args: { catalogItemId: Scalars['UUID']['input'] }) => Scalars['UUID']['output'];
-  batchArchive: (args: { itemIds: Array<Scalars['UUID']['input']> }) => ItemBatchResult;
-  batchUnarchive: (args: { itemIds: Array<Scalars['UUID']['input']> }) => ItemBatchResult;
+  batchArchive: (args: { itemIds: Scalars['UUID']['input'][] }) => ItemBatchResult;
+  batchUnarchive: (args: { itemIds: Scalars['UUID']['input'][] }) => ItemBatchResult;
   createItem: (args: { itemSpec: SubjectContentInput; publishAfterCreate: Scalars['Boolean']['input'] }) => ContentItem;
   fixCreateTmp: FixDdlResult;
   fixDropTmp: FixDdlResult;
@@ -40506,34 +40438,31 @@ export interface MediatekaQueries {
   countItemsInnopolis: (args?: { filter?: Maybe<MediatekaItemsInnopolisFilter> }) => Scalars['Int']['output'];
   countRecommendedMaterials?: Scalars['Int']['output'];
   fixStatus: FixStatus;
-  getAvailableScopesForCreating?: Array<ScopeEnum>;
-  getAvailableScopesForUpdating?: Array<ScopeEnum>;
-  getBookContents: (args: { itemId: Scalars['ID']['input']; page?: Maybe<PagingInput> }) => Array<ContentItem>;
-  getBookTypes: Array<ContentSubtype>;
-  getCategoryForContentType: (args: { contentType: AdditionalContentType }) => Array<ItemCategory>;
-  getContentItemsByIds: (args: { isActive?: Maybe<Scalars['Boolean']['input']>; itemIds: Array<Scalars['ID']['input']> }) => Array<ContentItem>;
+  getAvailableScopesForCreating?: ScopeEnum[];
+  getAvailableScopesForUpdating?: ScopeEnum[];
+  getBookContents: (args: { itemId: Scalars['ID']['input']; page?: Maybe<PagingInput> }) => ContentItem[];
+  getBookTypes: ContentSubtype[];
+  getCategoryForContentType: (args: { contentType: AdditionalContentType }) => ItemCategory[];
+  getContentItemsByIds: (args: { isActive?: Maybe<Scalars['Boolean']['input']>; itemIds: Scalars['ID']['input'][] }) => ContentItem[];
   getContentSelection: (args: { selectionId: Scalars['UUID']['input'] }) => Maybe<ContentSelection>;
-  getContentSelectionSet: (args: { page: PagingInput; selectionType?: Maybe<SelectionType> }) => Array<ContentSelection>;
+  getContentSelectionSet: (args: { page: PagingInput; selectionType?: Maybe<SelectionType> }) => ContentSelection[];
   getCurrentTenant?: Maybe<Scalars['ID']['output']>;
-  getFlatItemCategories: Array<ItemCategory>;
-  getInnopolisDigitalContent: (args: { filter: InnopolisDigitalContentFilter }) => Array<InnopolisDigitalContent>;
-  getItemCategories: (args?: {
-    childCategoryId?: Maybe<Scalars['ID']['input']>;
-    parentCategory?: Maybe<Scalars['ID']['input']>;
-  }) => Array<ItemCategory>;
-  getLocalizedTagTypes: Array<LocalizedTagType>;
-  getMediatekaSoftSkills: Array<SoftSkill>;
-  getMediatekaSubjects: Array<Subject>;
-  getMediatekaTags: (args?: { filter?: Maybe<FilterTags> }) => Array<TagHierarchyElement>;
+  getFlatItemCategories: ItemCategory[];
+  getInnopolisDigitalContent: (args: { filter: InnopolisDigitalContentFilter }) => InnopolisDigitalContent[];
+  getItemCategories: (args?: { childCategoryId?: Maybe<Scalars['ID']['input']>; parentCategory?: Maybe<Scalars['ID']['input']> }) => ItemCategory[];
+  getLocalizedTagTypes: LocalizedTagType[];
+  getMediatekaSoftSkills: SoftSkill[];
+  getMediatekaSubjects: Subject[];
+  getMediatekaTags: (args?: { filter?: Maybe<FilterTags> }) => TagHierarchyElement[];
   getMediatekaTagsWithLinks: (args: { tenant: Scalars['UUID']['input'] }) => MediatekaTagsWithLinks;
   getPersonalBookmarkStatistics: BookmarkStatistics;
   getProperties: MediatekaProperties;
   getRecommendedMaterials: (args: { page: PagingInput }) => ItemPageModel;
   getTagRelativesWithFiltering: (args: { filter: MediatekaTagsWithLinksFilter }) => MediatekaLinkedTags;
   getTagsByFilter: (args: { filter: MediatekaTagsFilter; page: PagingInput }) => MediatekaFilteredTagsWithCount;
-  getTagsRelativesWithFiltering: (args: { filter: MediatekaTagsWithLinksFilter }) => Array<MediatekaLinkedTags>;
-  getTaskTypes: Array<TaskType>;
-  getVisibilityScopes?: Array<ScopeEnum>;
+  getTagsRelativesWithFiltering: (args: { filter: MediatekaTagsWithLinksFilter }) => MediatekaLinkedTags[];
+  getTaskTypes: TaskType[];
+  getVisibilityScopes?: ScopeEnum[];
   searchItems: (args: { filter?: Maybe<MediatekaItemsFilter>; page: PagingInput }) => ItemPageModel;
   searchItemsInnopolis: (args: { filter?: Maybe<MediatekaItemsInnopolisFilter>; page: PagingInput }) => ItemPageModel;
 }
@@ -40543,7 +40472,7 @@ export interface MediatekaTag {
   id?: Scalars['ID']['output'];
   localizedTagType: LocalizedTagType;
   name?: Scalars['String']['output'];
-  tenants?: Array<Scalars['UUID']['output']>;
+  tenants?: Scalars['UUID']['output'][];
   type?: MediatekaTagType;
 }
 
@@ -40557,8 +40486,8 @@ export interface MediatekaTagToTagLink {
 
 export interface MediatekaTagsWithLinks {
   __typename?: 'MediatekaTagsWithLinks';
-  links: Array<MediatekaTagToTagLink>;
-  tags: Array<MediatekaTag>;
+  links: MediatekaTagToTagLink[];
+  tags: MediatekaTag[];
 }
 
 export interface MentorFeedBacksPercentage {
@@ -40598,14 +40527,14 @@ export interface MetricValue {
 export interface MigrationToCatalogResult {
   __typename?: 'MigrationToCatalogResult';
   errors?: Scalars['Int']['output'];
-  processed?: Array<Scalars['UUID']['output']>;
+  processed?: Scalars['UUID']['output'][];
   total?: Scalars['Int']['output'];
 }
 
 export interface MigrationToCatalogResultV2 {
   __typename?: 'MigrationToCatalogResultV2';
   errors?: Scalars['Int']['output'];
-  processed?: Array<Scalars['ID']['output']>;
+  processed?: Scalars['ID']['output'][];
   total?: Scalars['Int']['output'];
 }
 
@@ -40613,10 +40542,10 @@ export interface MilestoneReport {
   __typename?: 'MilestoneReport';
   UTM?: Maybe<Scalars['String']['output']>;
   answerDateTime?: Maybe<Scalars['DateTime']['output']>;
-  answerFiles?: Maybe<Array<AnswerFile>>;
+  answerFiles?: Maybe<AnswerFile[]>;
   grade?: Maybe<AcceleratorProjectGrade>;
   legalName?: Maybe<Scalars['String']['output']>;
-  memberModelList?: Maybe<Array<Maybe<TeamMember>>>;
+  memberModelList?: Maybe<Maybe<TeamMember>[]>;
   milestone?: Maybe<Scalars['String']['output']>;
   modifiedTs?: Maybe<Scalars['DateTime']['output']>;
   modifiedUserId?: Maybe<Scalars['UUID']['output']>;
@@ -40640,7 +40569,7 @@ export interface MisprintReport {
   executorComment?: Maybe<Scalars['String']['output']>;
   id?: Scalars['ID']['output'];
   pageUrl?: Maybe<Scalars['String']['output']>;
-  reasonIds?: Array<Scalars['ID']['output']>;
+  reasonIds?: Scalars['ID']['output'][];
   screenshotUrl?: Maybe<Scalars['String']['output']>;
   selectionLength?: Scalars['Int']['output'];
   selectionStart?: Scalars['Int']['output'];
@@ -40660,7 +40589,7 @@ export interface MisprintReportBTC {
   id?: Scalars['ID']['output'];
   module?: Maybe<StudyModule>;
   pageUrl?: Maybe<Scalars['String']['output']>;
-  reasonIds?: Array<Scalars['ID']['output']>;
+  reasonIds?: Scalars['ID']['output'][];
   screenshotUrl?: Maybe<Scalars['String']['output']>;
   selectionLength?: Scalars['Int']['output'];
   selectionStart?: Scalars['Int']['output'];
@@ -40686,7 +40615,7 @@ export interface ModifiedUserData {
   firstName?: Maybe<Scalars['String']['output']>;
   lastName?: Maybe<Scalars['String']['output']>;
   middleName?: Maybe<Scalars['String']['output']>;
-  userFroleSets?: Maybe<Array<ModifiedUserFroleSet>>;
+  userFroleSets?: Maybe<ModifiedUserFroleSet[]>;
 }
 
 export interface ModifiedUserDataResult {
@@ -40708,8 +40637,8 @@ export interface ModularPlanningQueries {
   getClassSubjectsTaughtByTeacherBySubjectIdAndStageId: (args: {
     stageId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<ClassSubject>;
-  getModuleDetails: (args: { moduleIds: Array<Scalars['ID']['input']>; stageSubjectGroupId: Scalars['ID']['input'] }) => ModuleDetailsResponse;
+  }) => ClassSubject[];
+  getModuleDetails: (args: { moduleIds: Scalars['ID']['input'][]; stageSubjectGroupId: Scalars['ID']['input'] }) => ModuleDetailsResponse;
   getPlanModuleDetails: (args: {
     stageSubjectGroupId: Scalars['ID']['input'];
     studentInSubgroupId?: Maybe<Scalars['ID']['input']>;
@@ -40721,7 +40650,7 @@ export interface ModuleAchieveInfo {
   __typename?: 'ModuleAchieveInfo';
   date?: Maybe<Scalars['Date']['output']>;
   isAchieved?: Scalars['Boolean']['output'];
-  levelsAchieveInfo: Array<ModuleLevelAchieveInfo>;
+  levelsAchieveInfo: ModuleLevelAchieveInfo[];
   maxAchievedLevel?: Scalars['Float']['output'];
 }
 
@@ -40764,24 +40693,24 @@ export interface ModuleCoverInformation {
    * @deprecated Use projectStatistics
    */
   retriesOfCurrentStudents?: Scalars['Int']['output'];
-  softSkills: Array<SoftSkillPoint>;
+  softSkills: SoftSkillPoint[];
   solutionType?: Maybe<TaskSolutionTypeEnum>;
   teamsWaitingEvaluationCount?: Maybe<Scalars['Int']['output']>;
-  timeline: Array<ProjectTimelineItem>;
+  timeline: ProjectTimelineItem[];
   userExperience: UserExperience;
 }
 
 export interface ModuleDetails {
   __typename?: 'ModuleDetails';
   achieveLevel?: Scalars['Float']['output'];
-  availablePlaylists: Array<TaskSet>;
+  availablePlaylists: TaskSet[];
   countOfDays?: Scalars['Int']['output'];
   currentPlaylist: TaskSet;
   endDate?: Maybe<Scalars['DateTime']['output']>;
   id?: Maybe<Scalars['ID']['output']>;
   isHardEndDate?: Scalars['Boolean']['output'];
   laboriousness?: Scalars['Int']['output'];
-  levels: Array<StudyModuleLevel>;
+  levels: StudyModuleLevel[];
   mandatory?: Scalars['Boolean']['output'];
   moduleId?: Scalars['ID']['output'];
   moduleType?: ModuleType;
@@ -40795,7 +40724,7 @@ export interface ModuleDetails {
 export interface ModuleDetailsResponse {
   __typename?: 'ModuleDetailsResponse';
   isSuccess?: Scalars['Boolean']['output'];
-  modulesDetails: Array<ModuleDetails>;
+  modulesDetails: ModuleDetails[];
 }
 
 export interface ModuleElementAchieveInfo {
@@ -40824,7 +40753,7 @@ export interface ModuleInfoForPersonalTrajectory {
   avatarUrl?: Maybe<Scalars['String']['output']>;
   endDate?: Maybe<Scalars['Date']['output']>;
   goalId?: Scalars['ID']['output'];
-  goalLevels: Array<GoalLevelInfoAndProgress>;
+  goalLevels: GoalLevelInfoAndProgress[];
   goalStatus?: Maybe<GoalStatus>;
   idea?: Scalars['String']['output'];
   isAchievedLevelHigherThanTarget?: Scalars['Boolean']['output'];
@@ -40842,12 +40771,12 @@ export interface ModuleInfoForPersonalTrajectory {
   maxAchievedGoalLevel?: Maybe<Scalars['Float']['output']>;
   minutesLeft?: Maybe<Scalars['Int']['output']>;
   moduleType?: ModuleType;
-  motivationTasks: Array<GoalElementTask>;
+  motivationTasks: GoalElementTask[];
   nextTaskIdInTrajectory?: Maybe<Scalars['ID']['output']>;
   planId?: Maybe<Scalars['ID']['output']>;
   planModuleId?: Maybe<Scalars['ID']['output']>;
   planType?: PlanTypeEnum;
-  softSkillCounts: Array<SoftSkillCount>;
+  softSkillCounts: SoftSkillCount[];
   stageId?: Scalars['ID']['output'];
   stageName?: Scalars['String']['output'];
   startDate?: Maybe<Scalars['Date']['output']>;
@@ -40871,14 +40800,14 @@ export interface ModuleInfoResponse {
   __typename?: 'ModuleInfoResponse';
   assistantDisplayType3D?: Maybe<AssistantDisplayType3D>;
   moduleInfo?: Maybe<ModuleInfoForPersonalTrajectory>;
-  responseCodes?: Array<PersonalTrajectoryResponseCode>;
+  responseCodes?: PersonalTrajectoryResponseCode[];
 }
 
 export interface ModuleLevelAchieveInfo {
   __typename?: 'ModuleLevelAchieveInfo';
   achieveDateTime?: Maybe<Scalars['DateTime']['output']>;
   achieved?: Scalars['Boolean']['output'];
-  elementsAchieveInfo: Array<ModuleElementAchieveInfo>;
+  elementsAchieveInfo: ModuleElementAchieveInfo[];
   id?: Scalars['ID']['output'];
   level?: Scalars['Float']['output'];
   moduleLevelId?: Scalars['ID']['output'];
@@ -40921,7 +40850,7 @@ export interface ModuleStatistics {
 export interface ModuleTaskStatusWithQuantity {
   __typename?: 'ModuleTaskStatusWithQuantity';
   moduleId?: Scalars['ID']['output'];
-  statusQuantity: Array<TaskStatusWithQuantity>;
+  statusQuantity: TaskStatusWithQuantity[];
 }
 
 export interface ModulesProgressBySubjectAndStage {
@@ -40940,7 +40869,7 @@ export interface ModulesProgressBySubjectAndStage {
   stageSubjectGroupId?: Scalars['Int']['output'];
   stageSubjectGroupName?: Scalars['String']['output'];
   studentsCount?: Scalars['Int']['output'];
-  studentsDetails?: Maybe<Array<ModulesProgressStudentDetails>>;
+  studentsDetails?: Maybe<ModulesProgressStudentDetails[]>;
   subject?: Scalars['String']['output'];
   subjectId?: Scalars['Int']['output'];
   teacherId?: Scalars['UUID']['output'];
@@ -40963,15 +40892,15 @@ export interface MotivationBlock {
   baseIdea?: Maybe<Scalars['String']['output']>;
   goalId?: Scalars['ID']['output'];
   id?: Scalars['UUID']['output'];
-  motivationBlockSections: Array<MotivationBlockSection>;
-  motivationTasks: Array<Task>;
+  motivationBlockSections: MotivationBlockSection[];
+  motivationTasks: Task[];
   problematicIssue?: Scalars['String']['output'];
 }
 
 export interface MotivationBlockSection {
   __typename?: 'MotivationBlockSection';
   blocksCount?: Scalars['Int']['output'];
-  elements: Array<MotivationBlockSectionElement>;
+  elements: MotivationBlockSectionElement[];
   id?: Scalars['UUID']['output'];
   motivationBlockId?: Scalars['UUID']['output'];
   position?: Scalars['Int']['output'];
@@ -40992,7 +40921,7 @@ export interface MulticampusSetting {
   isActive?: Scalars['Boolean']['output'];
   schoolId?: Scalars['UUID']['output'];
   schoolName?: Scalars['String']['output'];
-  stageDependencies: Array<StageDependency>;
+  stageDependencies: StageDependency[];
 }
 
 export interface MultipleTextAnswerBody {
@@ -41003,7 +40932,7 @@ export interface MultipleTextAnswerBody {
 export interface NonExpiredStudentHomeworksInfo {
   __typename?: 'NonExpiredStudentHomeworksInfo';
   expiredHomeworksExist?: Scalars['Boolean']['output'];
-  homeworksByDate: Array<StudentHomeworksByDate>;
+  homeworksByDate: StudentHomeworksByDate[];
 }
 
 export interface Note {
@@ -41037,22 +40966,22 @@ export interface NotificationConfigurationMutations {
   __typename?: 'NotificationConfigurationMutations';
   activateNotificationChannel: (args: { channelId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   deactivateNotificationChannel: (args: { channelId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  editNotificationChannelsForSchools: (args: { schoolChannelsList: Array<Maybe<SchoolChannelsInput>> }) => Scalars['Boolean']['output'];
-  saveNotificationGlobalSettings: (args: { globalSettingModels: Array<GlobalSettingInput> }) => Scalars['Boolean']['output'];
-  saveNotificationUserSettings: (args: { settings: Array<NotificationUserSettingInput> }) => Scalars['Boolean']['output'];
+  editNotificationChannelsForSchools: (args: { schoolChannelsList: Maybe<SchoolChannelsInput>[] }) => Scalars['Boolean']['output'];
+  saveNotificationGlobalSettings: (args: { globalSettingModels: GlobalSettingInput[] }) => Scalars['Boolean']['output'];
+  saveNotificationUserSettings: (args: { settings: NotificationUserSettingInput[] }) => Scalars['Boolean']['output'];
 }
 
 export interface NotificationConfigurationQueries {
   __typename?: 'NotificationConfigurationQueries';
-  getChannelsByOrgUnitId: (args: { schoolId: Scalars['UUID']['input'] }) => Array<Channel>;
-  getChannelsBySchoolIds: (args: { schoolIds: Array<Scalars['UUID']['input']> }) => Array<SchoolChannels>;
+  getChannelsByOrgUnitId: (args: { schoolId: Scalars['UUID']['input'] }) => Channel[];
+  getChannelsBySchoolIds: (args: { schoolIds: Scalars['UUID']['input'][] }) => SchoolChannels[];
   getEmailNotificationStatusCount: (args: {
     relatedObjectId: Scalars['String']['input'];
     relatedObjectType: Scalars['String']['input'];
-  }) => Array<StatusCount>;
-  getGlobalSettings: Array<GlobalSetting>;
+  }) => StatusCount[];
+  getGlobalSettings: GlobalSetting[];
   getNotificationReadInterval?: Scalars['String']['output'];
-  getNotificationUserSettings: Array<NotificationUserSetting>;
+  getNotificationUserSettings: NotificationUserSetting[];
 }
 
 export interface NotificationType {
@@ -41109,14 +41038,14 @@ export interface NtoScoreResponse {
   __typename?: 'NtoScoreResponse';
   academicYear?: Scalars['String']['output'];
   countUserActivities?: Scalars['Int']['output'];
-  data: Array<Maybe<NtoScore>>;
+  data: Maybe<NtoScore>[];
   schoolName?: Scalars['String']['output'];
 }
 
 export interface NtoSendScoreResponse {
   __typename?: 'NtoSendScoreResponse';
   errorCount?: Scalars['Int']['output'];
-  errorEvents?: Array<Maybe<Scalars['UUID']['output']>>;
+  errorEvents?: Maybe<Scalars['UUID']['output']>[];
   total?: Scalars['Int']['output'];
 }
 
@@ -41161,7 +41090,7 @@ export interface OnlineCalendarEvent {
   name?: Scalars['String']['output'];
   parentCalendarEventId?: Maybe<Scalars['UUID']['output']>;
   participantGroupTypeId?: Maybe<Scalars['Int']['output']>;
-  participants: Array<CalendarEventParticipant>;
+  participants: CalendarEventParticipant[];
   recurrenceEndTs?: Maybe<Scalars['DateTime']['output']>;
   recurrenceRule?: Maybe<Scalars['String']['output']>;
   startTime?: Scalars['DateTime']['output'];
@@ -41178,7 +41107,7 @@ export interface OnlineLessonToLessonPlan {
 export interface OnlineReview {
   __typename?: 'OnlineReview';
   isOnline?: Scalars['Boolean']['output'];
-  videos?: Maybe<Array<OnlineReviewVideo>>;
+  videos?: Maybe<OnlineReviewVideo[]>;
 }
 
 export interface OnlineReviewVideo {
@@ -41234,7 +41163,7 @@ export interface P2PEvaluationInfo {
 
 export interface P2PLeaderBoardModel {
   __typename?: 'P2PLeaderBoardModel';
-  allRatings: Array<P2PLeaderBoardStudentModel>;
+  allRatings: P2PLeaderBoardStudentModel[];
   myPosition?: Maybe<P2PLeaderBoardStudentModel>;
 }
 
@@ -41260,7 +41189,7 @@ export interface P2pCheckDetailInfo {
 export interface P2pCheckInfo {
   __typename?: 'P2pCheckInfo';
   formula?: Maybe<P2pFormulasType>;
-  p2pInstances: Array<P2pInstance>;
+  p2pInstances: P2pInstance[];
   requiredCheckCount?: Maybe<Scalars['Int']['output']>;
 }
 
@@ -41283,13 +41212,13 @@ export interface P2pHeatCoeffByDayOfWeekByHour {
 
 export interface P2pHeatMapWithMean {
   __typename?: 'P2pHeatMapWithMean';
-  heatCoeffByDayOfWeekByHour: Array<P2pHeatCoeffByDayOfWeekByHour>;
+  heatCoeffByDayOfWeekByHour: P2pHeatCoeffByDayOfWeekByHour[];
   meanMinutes?: Scalars['Int']['output'];
 }
 
 export interface P2pHeatMapWithMedian {
   __typename?: 'P2pHeatMapWithMedian';
-  heatCoeffByDayOfWeekByHour: Array<P2pHeatCoeffByDayOfWeekByHour>;
+  heatCoeffByDayOfWeekByHour: P2pHeatCoeffByDayOfWeekByHour[];
   medianMinutes?: Scalars['Int']['output'];
 }
 
@@ -41330,7 +41259,7 @@ export interface ParamValue {
 
 export interface ParentMutation {
   __typename?: 'ParentMutation';
-  createTaskMessageReadFacts: (args: { messageIds: Array<Scalars['ID']['input']> }) => Array<TaskMessageReadFact>;
+  createTaskMessageReadFacts: (args: { messageIds: Scalars['ID']['input'][] }) => TaskMessageReadFact[];
 }
 
 export interface ParentPublicData {
@@ -41345,8 +41274,8 @@ export interface ParentPublicData {
 export interface ParentPublicProfile {
   __typename?: 'ParentPublicProfile';
   avatarUrl?: Maybe<Scalars['String']['output']>;
-  children: Array<StudentPublicProfile>;
-  contacts: Array<ContactData>;
+  children: StudentPublicProfile[];
+  contacts: ContactData[];
   firstName?: Scalars['String']['output'];
   id?: Scalars['ID']['output'];
   lastName?: Scalars['String']['output'];
@@ -41406,20 +41335,20 @@ export interface ParentQueries {
     periodStartDate: Scalars['Date']['input'];
     reportDateTime: Scalars['String']['input'];
   }) => ReportExcelFile;
-  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => Array<AcademicYear>;
+  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => AcademicYear[];
   getAggregatedStudentRadarChartData: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     childUserId: Scalars['UUID']['input'];
     studyPeriodId?: Maybe<Scalars['ID']['input']>;
   }) => AggregatedStudentRadarChart;
-  getAllPlannedModules: (args: { childUserId: Scalars['ID']['input'] }) => Array<StudentModule>;
-  getAvatarHistoryById: (args: { avatarId: Scalars['ID']['input']; childUserId: Scalars['ID']['input'] }) => Array<UserAvatarHistory>;
-  getAwardHistories: (args: { childUserId: Scalars['ID']['input'] }) => Array<UserAwardHistory>;
-  getAwardHistoryById: (args: { awardId: Scalars['ID']['input']; childUserId: Scalars['ID']['input'] }) => Array<UserAwardHistory>;
-  getBadgeHistories: (args: { childUserId: Scalars['ID']['input'] }) => Array<UserBadgeAwardHistory>;
-  getBadgeHistoryById: (args: { badgeId: Scalars['ID']['input']; childUserId: Scalars['ID']['input'] }) => Array<UserBadgeAwardHistory>;
-  getBadges: (args: { userId: Scalars['ID']['input'] }) => Maybe<Array<UserBadgeAward>>;
-  getBirthdayClassmates: (args: { filterBirthday: Scalars['Date']['input'] }) => Array<User>;
+  getAllPlannedModules: (args: { childUserId: Scalars['ID']['input'] }) => StudentModule[];
+  getAvatarHistoryById: (args: { avatarId: Scalars['ID']['input']; childUserId: Scalars['ID']['input'] }) => UserAvatarHistory[];
+  getAwardHistories: (args: { childUserId: Scalars['ID']['input'] }) => UserAwardHistory[];
+  getAwardHistoryById: (args: { awardId: Scalars['ID']['input']; childUserId: Scalars['ID']['input'] }) => UserAwardHistory[];
+  getBadgeHistories: (args: { childUserId: Scalars['ID']['input'] }) => UserBadgeAwardHistory[];
+  getBadgeHistoryById: (args: { badgeId: Scalars['ID']['input']; childUserId: Scalars['ID']['input'] }) => UserBadgeAwardHistory[];
+  getBadges: (args: { userId: Scalars['ID']['input'] }) => Maybe<UserBadgeAward[]>;
+  getBirthdayClassmates: (args: { filterBirthday: Scalars['Date']['input'] }) => User[];
   getCalendar: (args: {
     childUserId: Scalars['ID']['input'];
     weekEnd: Scalars['String']['input'];
@@ -41434,7 +41363,7 @@ export interface ParentQueries {
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformance>;
+  }) => StudentAcademicPerformance[];
   getChildAcademicPerformanceByAttestationPeriod: (args: {
     childUserId: Scalars['UUID']['input'];
     closeModuleDate: Scalars['Date']['input'];
@@ -41442,7 +41371,7 @@ export interface ParentQueries {
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformance>;
+  }) => StudentAcademicPerformance[];
   getChildAcademicPerformanceByAttestationPeriodExpanded: (args: {
     childUserId: Scalars['UUID']['input'];
     closeModuleDate: Scalars['Date']['input'];
@@ -41450,77 +41379,77 @@ export interface ParentQueries {
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformanceExpandedV2>;
+  }) => StudentAcademicPerformanceExpandedV2[];
   getChildAcademicPerformanceExpanded: (args: {
     childUserId: Scalars['UUID']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
-  }) => Array<StudentAcademicPerformanceExpanded>;
+  }) => StudentAcademicPerformanceExpanded[];
   getChildAcademicPerformanceExpandedV2: (args: {
     childUserId: Scalars['UUID']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformanceExpandedV2>;
+  }) => StudentAcademicPerformanceExpandedV2[];
   getChildJournalPerformance: (args: {
     childUserId: Scalars['UUID']['input'];
     stageId: Scalars['Int']['input'];
     studyPeriodId: Scalars['Int']['input'];
-  }) => Array<StudentJournalPerformance>;
+  }) => StudentJournalPerformance[];
   getChildPerformanceDetails: (args: { childUserId: Scalars['ID']['input'] }) => StudentPerformanceDetails;
   getChildProfile: (args: { userId: Scalars['ID']['input'] }) => Student;
-  getChildSoftSkillsAbout: (args: { childUserId: Scalars['ID']['input'] }) => Array<StudentSoftSkillAbout>;
+  getChildSoftSkillsAbout: (args: { childUserId: Scalars['ID']['input'] }) => StudentSoftSkillAbout[];
   getChildSubjectProgressState: (args: { childUserId: Scalars['ID']['input']; subjectId: Scalars['ID']['input'] }) => StudentSubjectProgressState;
   getChildSubjectProgressStateWithDetails: (args: {
     childUserId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
   }) => StudentSubjectProgressState;
-  getClassParent: (args: { childUserId: Scalars['UUID']['input'] }) => Array<Maybe<ParentPublicProfile>>;
+  getClassParent: (args: { childUserId: Scalars['UUID']['input'] }) => Maybe<ParentPublicProfile>[];
   getCountUnreadMessages: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => Scalars['Int']['output'];
-  getCurrentAcademicYearStudyPeriods: (args: { childUserId: Scalars['ID']['input'] }) => Array<StudyPeriod>;
+  getCurrentAcademicYearStudyPeriods: (args: { childUserId: Scalars['ID']['input'] }) => StudyPeriod[];
   getCurrentAcademicYearSubjects: (args: { childUserId: Scalars['ID']['input'] }) => AcademicYearSubjects;
   getCurrentStudentLesson: (args: { childUserId: Scalars['UUID']['input']; lessonId: Scalars['ID']['input'] }) => StudentLessonCompact;
-  getCurrentTasksForCalendar: (args: { childUserId: Scalars['ID']['input'] }) => Array<StudentTask>;
-  getDaySchedule: (args: { childUserId: Scalars['ID']['input']; date: Scalars['String']['input'] }) => Array<Event>;
+  getCurrentTasksForCalendar: (args: { childUserId: Scalars['ID']['input'] }) => StudentTask[];
+  getDaySchedule: (args: { childUserId: Scalars['ID']['input']; date: Scalars['String']['input'] }) => Event[];
   getDeckWidgetNotificationsByTypes: (args: {
     childUserId: Scalars['ID']['input'];
     paging?: Maybe<PagingInput>;
-    typeIds: Array<Scalars['ID']['input']>;
+    typeIds: Scalars['ID']['input'][];
     wasReadIncluded?: Maybe<Scalars['Boolean']['input']>;
-  }) => Array<DeckWidgetNotification>;
+  }) => DeckWidgetNotification[];
   getDeckWidgetNotificationsForCurrentAcademicYear: (args: {
     childUserId: Scalars['ID']['input'];
     paging?: Maybe<PagingInput>;
-    typeIds: Array<Scalars['ID']['input']>;
+    typeIds: Scalars['ID']['input'][];
     wasReadIncluded?: Maybe<Scalars['Boolean']['input']>;
-  }) => Array<DeckWidgetNotification>;
+  }) => DeckWidgetNotification[];
   getExperience: (args: { userId: Scalars['ID']['input'] }) => UserExperience;
-  getExperienceHistory: (args: { userId: Scalars['ID']['input'] }) => Array<Maybe<UserExperienceHistory>>;
+  getExperienceHistory: (args: { userId: Scalars['ID']['input'] }) => Maybe<UserExperienceHistory>[];
   getExpiredStudentHomeworks: (args: {
     childUserId: Scalars['ID']['input'];
     paging: PagingInput;
-    sorting: Array<SortingField>;
+    sorting: SortingField[];
     subjectId?: Maybe<Scalars['ID']['input']>;
   }) => ExpiredStudentHomeworksInfo;
-  getGridOfModulesBySubjectID: (args: { childUserId: Scalars['ID']['input']; subjectId: Scalars['ID']['input'] }) => Array<StudentModule>;
+  getGridOfModulesBySubjectID: (args: { childUserId: Scalars['ID']['input']; subjectId: Scalars['ID']['input'] }) => StudentModule[];
   getGridOfModulesBySubjectIDAndStudyPeriodIds: (args: {
     childUserId: Scalars['ID']['input'];
-    studyPeriodIds: Array<Scalars['Int']['input']>;
+    studyPeriodIds: Scalars['Int']['input'][];
     subjectId: Scalars['ID']['input'];
-  }) => Array<StudentModule>;
+  }) => StudentModule[];
   getHomeworkInfoById: (args: { childUserId: Scalars['ID']['input']; homeworkId?: Maybe<Scalars['ID']['input']> }) => Maybe<HomeworkInfo>;
-  getLastBadges: (args: { limit: Scalars['Int']['input']; userId: Scalars['ID']['input'] }) => Array<UserBadgeAward>;
-  getLastUserAwards: (args: { awardType?: Maybe<AwardTypeEnum>; limit: Scalars['Int']['input']; userId: Scalars['ID']['input'] }) => Array<UserAward>;
-  getLessonNotesForNextSchoolDay: (args: { childUserId: Scalars['ID']['input']; lessonsDate: Scalars['Date']['input'] }) => Array<LessonNoteExtended>;
+  getLastBadges: (args: { limit: Scalars['Int']['input']; userId: Scalars['ID']['input'] }) => UserBadgeAward[];
+  getLastUserAwards: (args: { awardType?: Maybe<AwardTypeEnum>; limit: Scalars['Int']['input']; userId: Scalars['ID']['input'] }) => UserAward[];
+  getLessonNotesForNextSchoolDay: (args: { childUserId: Scalars['ID']['input']; lessonsDate: Scalars['Date']['input'] }) => LessonNoteExtended[];
   getLightTaskStatistics: (args?: {
     atDate?: Maybe<Scalars['Date']['input']>;
     childUserId?: Maybe<Scalars['UUID']['input']>;
     schoolId?: Maybe<Scalars['UUID']['input']>;
   }) => Maybe<StudentTaskLightStatisticsModel>;
   getModuleById: (args: { childUserId: Scalars['ID']['input']; goalId: Scalars['ID']['input'] }) => StudentModule;
-  getModules: (args: { childUserId: Scalars['ID']['input'] }) => Array<StudentModulesInSubjectContext>;
+  getModules: (args: { childUserId: Scalars['ID']['input'] }) => StudentModulesInSubjectContext[];
   getNonExpiredStudentHomeworks: (args: {
     childUserId: Scalars['ID']['input'];
     deadlineFromDate: Scalars['Date']['input'];
@@ -41531,12 +41460,12 @@ export interface ParentQueries {
     childUserId: Scalars['ID']['input'];
     paging?: Maybe<PagingInput>;
     wasReadIncluded?: Maybe<Scalars['Boolean']['input']>;
-  }) => Array<Notification>;
+  }) => Notification[];
   getNotificationsCount: (args: {
     childUserId: Scalars['ID']['input'];
     wasReadIncluded?: Maybe<Scalars['Boolean']['input']>;
   }) => Scalars['Int']['output'];
-  getParentsByChildId: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => Array<User>;
+  getParentsByChildId: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => User[];
   getPersonalControlWorkById: (args: { childUserId: Scalars['ID']['input']; personalControlWorkId: Scalars['ID']['input'] }) => PersonalControlWork;
   getPersonalTrajectory: (args: {
     childUserId: Scalars['ID']['input'];
@@ -41546,7 +41475,7 @@ export interface ParentQueries {
   getPlaylist: (args: { childUserId: Scalars['ID']['input']; goalId: Scalars['ID']['input'] }) => Playlist;
   getRecentStudentTaskNotifications: (args: {
     childUserId: Scalars['ID']['input'];
-    notificationTypes: Array<NotificationEnum>;
+    notificationTypes: NotificationEnum[];
     paging: PagingInput;
   }) => RecentTaskNotifications;
   getSchedule: (args: {
@@ -41556,15 +41485,15 @@ export interface ParentQueries {
     personalControlWorksFromTime: Scalars['DateTime']['input'];
     personalControlWorksToTime: Scalars['DateTime']['input'];
   }) => Schedule;
-  getSchoolMarks: Array<SchoolMark>;
-  getSoftSkillTypeProgress: (args: { softSkillTypeId: Scalars['ID']['input']; userId: Scalars['ID']['input'] }) => Array<UserSoftSkillTypeProgress>;
+  getSchoolMarks: SchoolMark[];
+  getSoftSkillTypeProgress: (args: { softSkillTypeId: Scalars['ID']['input']; userId: Scalars['ID']['input'] }) => UserSoftSkillTypeProgress[];
   getStudentAssessmentsTestsResults: (args: { studentId: Scalars['ID']['input'] }) => SelfAssessmentAllTestsResults;
   getStudentAttendance: (args: {
     currentPeriodId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
-    subjectIds?: Maybe<Array<Scalars['ID']['input']>>;
-  }) => Array<Maybe<StudentAttendanceBySubject>>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
+    subjectIds?: Maybe<Scalars['ID']['input'][]>;
+  }) => Maybe<StudentAttendanceBySubject>[];
   getStudentCurrentLessonCWorkHWorkByLessonId: (args: {
     childUserId: Scalars['UUID']['input'];
     lessonId: Scalars['ID']['input'];
@@ -41595,28 +41524,28 @@ export interface ParentQueries {
   getStudentGoalReflection: (args: { childUserId: Scalars['UUID']['input']; goalId: Scalars['ID']['input'] }) => StudentGoalReflection;
   getStudentGoalSummary: (args: { childUserId: Scalars['ID']['input']; goalId: Scalars['ID']['input'] }) => StudentGoalSummary;
   getStudentLessonById: (args: { childUserId: Scalars['UUID']['input']; lessonId: Scalars['ID']['input'] }) => StudentLesson;
-  getStudentLightMarks: (args: { studentId: Scalars['ID']['input']; studyPeriodId: Scalars['ID']['input'] }) => Maybe<Array<StudentLightMarkModel>>;
+  getStudentLightMarks: (args: { studentId: Scalars['ID']['input']; studyPeriodId: Scalars['ID']['input'] }) => Maybe<StudentLightMarkModel[]>;
   getStudentPersonalObjectivesByStatuses: (args: {
     childUserId: Scalars['ID']['input'];
-    statuses: Array<PersonalObjectiveStatusEnum>;
-  }) => Array<PersonalObjective>;
+    statuses: PersonalObjectiveStatusEnum[];
+  }) => PersonalObjective[];
   getStudentPersonalObjectivesDetailedById: (args: { childUserId: Scalars['ID']['input']; id: Scalars['ID']['input'] }) => Maybe<PersonalObjective>;
   getStudentPersonalObjectivesDetailedByStatuses: (args: {
     childUserId: Scalars['ID']['input'];
-    statuses: Array<PersonalObjectiveStatusEnum>;
-  }) => Array<PersonalObjective>;
+    statuses: PersonalObjectiveStatusEnum[];
+  }) => PersonalObjective[];
   getStudentPmoStudyPeriodFinalMark: (args: {
     childUserId: Scalars['UUID']['input'];
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
     subjectId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Maybe<StudentStudyPeriodFinalMark>>;
-  getStudentRadarChartData: (args: { atDate?: Maybe<Scalars['Date']['input']>; childUserId: Scalars['UUID']['input'] }) => Array<StudentRadarChart>;
+  }) => Maybe<StudentStudyPeriodFinalMark>[];
+  getStudentRadarChartData: (args: { atDate?: Maybe<Scalars['Date']['input']>; childUserId: Scalars['UUID']['input'] }) => StudentRadarChart[];
   getStudentRating: (args: {
     childUserId?: Maybe<Scalars['UUID']['input']>;
     schoolId?: Maybe<Scalars['UUID']['input']>;
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
-    subjectIds: Array<Maybe<Scalars['ID']['input']>>;
-  }) => Array<Maybe<StudentRatingBySubjectModel>>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
+    subjectIds: Maybe<Scalars['ID']['input']>[];
+  }) => Maybe<StudentRatingBySubjectModel>[];
   getStudentSkillRadarChartData: (args: {
     childUserId: Scalars['ID']['input'];
     softSkillId?: Maybe<Scalars['ID']['input']>;
@@ -41627,58 +41556,58 @@ export interface ParentQueries {
     currentDate: Scalars['Date']['input'];
     subjectId: Scalars['ID']['input'];
   }) => StudentStageSubject;
-  getStudentStageSubjects: (args: { childUserId: Scalars['UUID']['input']; currentDate: Scalars['Date']['input'] }) => Array<StudentStageSubject>;
+  getStudentStageSubjects: (args: { childUserId: Scalars['UUID']['input']; currentDate: Scalars['Date']['input'] }) => StudentStageSubject[];
   getStudentStudyPeriodFinalMark: (args: {
     childUserId: Scalars['UUID']['input'];
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
     subjectId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Maybe<StudentStudyPeriodFinalMark>>;
+  }) => Maybe<StudentStudyPeriodFinalMark>[];
   getStudentStudyPeriodsPerformance: (args: {
-    attestationPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
+    attestationPeriodIds?: Maybe<Scalars['ID']['input'][]>;
     childUserId: Scalars['UUID']['input'];
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
-  }) => Array<StudentStudyPeriodsPerformanceResponse>;
-  getStudentSubjectInfo: (args: { childUserId: Scalars['UUID']['input']; currentDate: Scalars['Date']['input'] }) => Array<StudentStageSubject>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
+  }) => StudentStudyPeriodsPerformanceResponse[];
+  getStudentSubjectInfo: (args: { childUserId: Scalars['UUID']['input']; currentDate: Scalars['Date']['input'] }) => StudentStageSubject[];
   getStudentTasks: (args: {
     childUserId: Scalars['UUID']['input'];
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     paging: PagingInput;
-    sorting: Array<SortingField>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
-    statuses: Array<TaskStatusEnum>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
-    taskTypes: Array<TaskTypeEnum>;
+    sorting: SortingField[];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
+    statuses: TaskStatusEnum[];
+    studentIds: Scalars['UUID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
+    taskTypes: TaskTypeEnum[];
   }) => GetStudentTasksResponse;
   getStudentTasksByFilters: (args: {
-    checkTypes?: Maybe<Array<TaskCheckEnum>>;
+    checkTypes?: Maybe<TaskCheckEnum[]>;
     childUserId: Scalars['UUID']['input'];
     haveComments?: Maybe<Scalars['Boolean']['input']>;
     moduleDebt?: Maybe<Scalars['Boolean']['input']>;
     paging: PagingInput;
-    sorting?: Maybe<Array<SortingField>>;
-    statuses?: Maybe<Array<TaskStatusEnum>>;
-    subjectIds: Array<Scalars['ID']['input']>;
+    sorting?: Maybe<SortingField[]>;
+    statuses?: Maybe<TaskStatusEnum[]>;
+    subjectIds: Scalars['ID']['input'][];
     title?: Maybe<Scalars['String']['input']>;
   }) => GetStudentTasksDashboardResponse;
   getStudentTasksByIds: (args?: {
     childUserId?: Maybe<Scalars['ID']['input']>;
-    tasksIds?: Maybe<Array<Scalars['ID']['input']>>;
-  }) => Maybe<Array<Maybe<StudentTask>>>;
+    tasksIds?: Maybe<Scalars['ID']['input'][]>;
+  }) => Maybe<Maybe<StudentTask>[]>;
   getStudentTasksByTaskStatus: (args: {
     childUserId?: Maybe<Scalars['ID']['input']>;
     paging: PagingInput;
-    statuses: Array<TaskStatusEnum>;
+    statuses: TaskStatusEnum[];
   }) => GetStudentTasksResponse;
   getStudentTasksForCurrentModulePopup: (args: {
     childUserId: Scalars['UUID']['input'];
     currentDate: Scalars['Date']['input'];
-  }) => Array<StudentModuleWithTasksModel>;
+  }) => StudentModuleWithTasksModel[];
   getStudentThermometerPMO: (args: {
     childUserId: Scalars['UUID']['input'];
     schoolId?: Maybe<Scalars['UUID']['input']>;
   }) => Maybe<StudentThermometerPMO>;
-  getStudentsInfo: (args: { userId: Array<Scalars['UUID']['input']> }) => Array<Student>;
+  getStudentsInfo: (args: { userId: Scalars['UUID']['input'][] }) => Student[];
   getStudentsMarksSubjectsDetailed: (args: {
     childUserId: Scalars['UUID']['input'];
     studyPeriodId: Scalars['Int']['input'];
@@ -41694,30 +41623,30 @@ export interface ParentQueries {
     childUserId?: Maybe<Scalars['UUID']['input']>;
     schoolId?: Maybe<Scalars['UUID']['input']>;
     studyPeriodId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Maybe<SubjectFinalMarkModel>>;
-  getSubjectsForLesson: (args: { childUserId: Scalars['UUID']['input']; currentDate: Scalars['Date']['input'] }) => Array<StudentStageSubject>;
+  }) => Maybe<SubjectFinalMarkModel>[];
+  getSubjectsForLesson: (args: { childUserId: Scalars['UUID']['input']; currentDate: Scalars['Date']['input'] }) => StudentStageSubject[];
   getTargetGoalLevel: (args: { childUserId: Scalars['UUID']['input']; goalId: Scalars['ID']['input'] }) => Maybe<StudentTargetGoalLevel>;
-  getTaskAnswers: (args: { childUserId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => Array<StudentAnswer>;
-  getTaskCriteria: (args: { taskId: Scalars['ID']['input'] }) => Array<Criteria>;
+  getTaskAnswers: (args: { childUserId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => StudentAnswer[];
+  getTaskCriteria: (args: { taskId: Scalars['ID']['input'] }) => Criteria[];
   getTaskCriteriaValues: (args: {
     isConfirmed?: Maybe<Scalars['Boolean']['input']>;
     studentId: Scalars['ID']['input'];
     taskId: Scalars['ID']['input'];
-  }) => Array<StudentCriteriaValue>;
-  getTaskMessages: (args: { childUserId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => Array<TaskMessage>;
+  }) => StudentCriteriaValue[];
+  getTaskMessages: (args: { childUserId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => TaskMessage[];
   getTaskStatisticsIds: (args?: {
     childUserId?: Maybe<Scalars['UUID']['input']>;
     schoolId?: Maybe<Scalars['UUID']['input']>;
-    subjectIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    subjectIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
   }) => Maybe<StudentTaskPmoStatisticsLightweightModel>;
-  getTasksByIds: (args: { childUserId: Scalars['ID']['input']; ids: Array<Scalars['ID']['input']> }) => Maybe<Array<Maybe<StudentTask>>>;
-  getUserAwards: (args: { awardType?: Maybe<AwardTypeEnum>; userId: Scalars['ID']['input'] }) => Array<UserAward>;
+  getTasksByIds: (args: { childUserId: Scalars['ID']['input']; ids: Scalars['ID']['input'][] }) => Maybe<Maybe<StudentTask>[]>;
+  getUserAwards: (args: { awardType?: Maybe<AwardTypeEnum>; userId: Scalars['ID']['input'] }) => UserAward[];
 }
 
 export interface ParentRole {
   __typename?: 'ParentRole';
-  childUserInfo: Array<ChildUserInfo>;
-  children: Array<User>;
+  childUserInfo: ChildUserInfo[];
+  children: User[];
   dateEnd?: Maybe<Scalars['DateTime']['output']>;
   dateStart?: Maybe<Scalars['DateTime']['output']>;
   id?: Scalars['ID']['output'];
@@ -41736,13 +41665,13 @@ export interface ParentThemesQueries {
   getStudentStudyPeriodWithSubjectThemesBySubjectId: (args: {
     childUserId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<StudentStudyPeriodWithSubjectThemes>;
+  }) => StudentStudyPeriodWithSubjectThemes[];
   getStudentStudyPeriodWithSubjectThemesByTextSearch: (args: {
     childUserId: Scalars['ID']['input'];
     onlyCurrent?: Maybe<Scalars['Boolean']['input']>;
     subjectId?: Maybe<Scalars['ID']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<StudentStudyPeriodWithSubjectThemes>;
+  }) => StudentStudyPeriodWithSubjectThemes[];
 }
 
 export interface ParentUserInfo {
@@ -41768,7 +41697,7 @@ export interface PedagogicalTechnique {
   file?: Maybe<File>;
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
-  softSkillTypes?: Maybe<Array<SoftSkillType>>;
+  softSkillTypes?: Maybe<SoftSkillType[]>;
   studentHint?: Scalars['String']['output'];
   teacherHint?: Scalars['String']['output'];
 }
@@ -41790,7 +41719,7 @@ export interface Penalty {
 export interface PenaltyMutations {
   __typename?: 'PenaltyMutations';
   createPenalty: (args: { input: PenaltyInput }) => Penalty;
-  createPenaltySlots: (args: { slots: Array<PenaltySlotInput> }) => Scalars['Int']['output'];
+  createPenaltySlots: (args: { slots: PenaltySlotInput[] }) => Scalars['Int']['output'];
   deletePenalty: (args: { penaltyId: Scalars['ID']['input'] }) => Penalty;
   deletePenaltySlot: (args: { penaltySlotId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   donePenalty: (args: { penaltyId: Scalars['ID']['input'] }) => Penalty;
@@ -41804,12 +41733,12 @@ export interface PenaltyQueries {
   __typename?: 'PenaltyQueries';
   countMyPenalties: (args: {
     from?: Maybe<Scalars['DateTime']['input']>;
-    statuses: Array<Maybe<Scalars['String']['input']>>;
+    statuses: Maybe<Scalars['String']['input']>[];
     to?: Maybe<Scalars['DateTime']['input']>;
   }) => Scalars['Int']['output'];
   countPenalties: (args: {
     from?: Maybe<Scalars['DateTime']['input']>;
-    statuses: Array<Maybe<Scalars['String']['input']>>;
+    statuses: Maybe<Scalars['String']['input']>[];
     studentUserId?: Maybe<Scalars['UUID']['input']>;
     to?: Maybe<Scalars['DateTime']['input']>;
   }) => Scalars['Int']['output'];
@@ -41824,25 +41753,21 @@ export interface PenaltyQueries {
   getMyPenalties: (args: {
     from?: Maybe<Scalars['DateTime']['input']>;
     page: PagingInput;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
-    statuses: Array<Maybe<Scalars['String']['input']>>;
+    sorting?: Maybe<Maybe<SortingField>[]>;
+    statuses: Maybe<Scalars['String']['input']>[];
     to?: Maybe<Scalars['DateTime']['input']>;
-  }) => Array<Penalty>;
+  }) => Penalty[];
   getPenalties: (args: {
     from?: Maybe<Scalars['DateTime']['input']>;
     page: PagingInput;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
-    statuses: Array<Maybe<Scalars['String']['input']>>;
+    sorting?: Maybe<Maybe<SortingField>[]>;
+    statuses: Maybe<Scalars['String']['input']>[];
     studentUserId?: Maybe<Scalars['UUID']['input']>;
     to?: Maybe<Scalars['DateTime']['input']>;
-  }) => Array<Penalty>;
+  }) => Penalty[];
   getPenaltyById: (args: { penaltyId: Scalars['ID']['input'] }) => Penalty;
-  getPenaltyFreeSlots: (args: {
-    duration: Scalars['Int']['input'];
-    page: PagingInput;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<PenaltySlot>;
-  getPenaltyReasons: Array<Maybe<PenaltyReason>>;
+  getPenaltyFreeSlots: (args: { duration: Scalars['Int']['input']; page: PagingInput; sorting?: Maybe<Maybe<SortingField>[]> }) => PenaltySlot[];
+  getPenaltyReasons: Maybe<PenaltyReason>[];
   getPenaltySlotById: (args: { penaltySlotId: Scalars['ID']['input'] }) => PenaltySlot;
   getPenaltySlots: (args: {
     duration?: Maybe<Scalars['Int']['input']>;
@@ -41850,9 +41775,9 @@ export interface PenaltyQueries {
     onlyFree?: Maybe<Scalars['Boolean']['input']>;
     page: PagingInput;
     penaltyId?: Maybe<Scalars['Int']['input']>;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
+    sorting?: Maybe<Maybe<SortingField>[]>;
     userId?: Maybe<Scalars['UUID']['input']>;
-  }) => Array<PenaltySlot>;
+  }) => PenaltySlot[];
 }
 
 export interface PenaltyReason {
@@ -41869,7 +41794,7 @@ export interface PenaltySlot {
   endTime?: Maybe<Scalars['DateTime']['output']>;
   id?: Scalars['ID']['output'];
   maxStudentsCount?: Maybe<Scalars['Int']['output']>;
-  stages: Array<Stage>;
+  stages: Stage[];
   startTime?: Maybe<Scalars['DateTime']['output']>;
 }
 
@@ -41954,7 +41879,7 @@ export interface PersonalControlWorkVariant {
   classSubjectControlWorkVariantId?: Scalars['ID']['output'];
   id?: Scalars['ID']['output'];
   number?: Maybe<Scalars['Int']['output']>;
-  tasks: Array<StudentTask>;
+  tasks: StudentTask[];
 }
 
 export interface PersonalGoal {
@@ -41975,7 +41900,7 @@ export interface PersonalObjective {
   __typename?: 'PersonalObjective';
   chunkType?: PersonalObjectiveChunkTypeEnum;
   chunkWorkTimeLengthMin?: Maybe<Scalars['Int']['output']>;
-  chunks: Array<PersonalObjectiveChunk>;
+  chunks: PersonalObjectiveChunk[];
   completeTime?: Maybe<Scalars['DateTime']['output']>;
   endDate?: Maybe<Scalars['Date']['output']>;
   objectiveId?: Maybe<Scalars['ID']['output']>;
@@ -42000,7 +41925,7 @@ export interface PersonalObjectiveCandidates {
   __typename?: 'PersonalObjectiveCandidates';
   chunkType?: PersonalObjectiveChunkTypeEnum;
   objectiveChunksLimit?: Maybe<Scalars['Int']['output']>;
-  objectivePlanCandidates: Array<PersonalObjectiveCandidate>;
+  objectivePlanCandidates: PersonalObjectiveCandidate[];
   objectiveType?: PersonalObjectiveTypeEnum;
   studyPeriodId?: Maybe<Scalars['ID']['output']>;
   subjectId?: Maybe<Scalars['ID']['output']>;
@@ -42008,7 +41933,7 @@ export interface PersonalObjectiveCandidates {
 
 export interface PersonalObjectiveChunk {
   __typename?: 'PersonalObjectiveChunk';
-  chunkElements: Array<PersonalObjectiveChunkElement>;
+  chunkElements: PersonalObjectiveChunkElement[];
   chunkId?: Maybe<Scalars['ID']['output']>;
   endDate?: Scalars['Date']['output'];
   objectiveId?: Maybe<Scalars['ID']['output']>;
@@ -42051,7 +41976,7 @@ export interface PersonalPlan {
   __typename?: 'PersonalPlan';
   createTime?: Scalars['DateTime']['output'];
   endDate?: Maybe<Scalars['Date']['output']>;
-  frames: Array<PersonalPlanFrame>;
+  frames: PersonalPlanFrame[];
   id?: Scalars['ID']['output'];
   modifyTime?: Scalars['DateTime']['output'];
   startDate?: Maybe<Scalars['Date']['output']>;
@@ -42068,7 +41993,7 @@ export interface PersonalPlanFrame {
   __typename?: 'PersonalPlanFrame';
   achieveLevel?: Scalars['Float']['output'];
   basePlaylistId?: Maybe<Scalars['ID']['output']>;
-  conditions: Array<PlanFrameCondition>;
+  conditions: PlanFrameCondition[];
   endDate?: Scalars['DateTime']['output'];
   id?: Scalars['ID']['output'];
   isHardEndDate?: Scalars['Boolean']['output'];
@@ -42097,7 +42022,7 @@ export interface PersonalPlanFrameVersion {
 
 export interface PersonalPlanVersion {
   __typename?: 'PersonalPlanVersion';
-  frames: Array<PersonalPlanFrameVersion>;
+  frames: PersonalPlanFrameVersion[];
   id?: Scalars['ID']['output'];
   versionCreateTime?: Scalars['DateTime']['output'];
   versionCreateUser: User;
@@ -42108,12 +42033,12 @@ export interface PersonalTrajectory {
   id?: Scalars['ID']['output'];
   isEnoughForAchieve?: Scalars['Boolean']['output'];
   isPlaylistChanged?: Scalars['Boolean']['output'];
-  levels: Array<PersonalTrajectoryLevel>;
+  levels: PersonalTrajectoryLevel[];
   modifyTime?: Maybe<Scalars['DateTime']['output']>;
   /**
    * @deprecated No longer supported
    */
-  pointsOutOfTrajectory: Array<StudentTask>;
+  pointsOutOfTrajectory: StudentTask[];
   taskCount?: Scalars['Int']['output'];
 }
 
@@ -42123,13 +42048,13 @@ export interface PersonalTrajectoryGoalElement {
   goalELementName?: Scalars['String']['output'];
   id?: Scalars['ID']['output'];
   isEnoughForAchieve?: Scalars['Boolean']['output'];
-  points: Array<PersonalTrajectoryPoint>;
+  points: PersonalTrajectoryPoint[];
 }
 
 export interface PersonalTrajectoryLevel {
   __typename?: 'PersonalTrajectoryLevel';
   achieved?: Scalars['Boolean']['output'];
-  goalElements: Array<PersonalTrajectoryGoalElement>;
+  goalElements: PersonalTrajectoryGoalElement[];
   id?: Scalars['ID']['output'];
   isAvailableGoalLevelTest?: Scalars['Boolean']['output'];
   isEnoughForAchieve?: Scalars['Boolean']['output'];
@@ -42137,13 +42062,13 @@ export interface PersonalTrajectoryLevel {
   /**
    * @deprecated No longer supported
    */
-  points: Array<PersonalTrajectoryPoint>;
+  points: PersonalTrajectoryPoint[];
   studentGoalLevelTest?: Maybe<StudentGoalLevelTest>;
 }
 
 export interface PersonalTrajectoryMutations {
   __typename?: 'PersonalTrajectoryMutations';
-  changeTrajectoryPoints: (args: { goalId: Scalars['ID']['input']; pointsToSave: Array<PersonalTrajectoryPointInput> }) => GoalElementTasksResponse;
+  changeTrajectoryPoints: (args: { goalId: Scalars['ID']['input']; pointsToSave: PersonalTrajectoryPointInput[] }) => GoalElementTasksResponse;
   generateTrajectory: (args: { goalId: Scalars['ID']['input'] }) => PersonalTrajectoryResponse;
   saveTargetLevelAndGenerateTrajectory: (args: {
     goalId: Scalars['ID']['input'];
@@ -42187,14 +42112,14 @@ export interface PersonalTrajectoryQueries {
 
 export interface PersonalTrajectoryResponse {
   __typename?: 'PersonalTrajectoryResponse';
-  responseCodes?: Array<PersonalTrajectoryResponseCode>;
+  responseCodes?: PersonalTrajectoryResponseCode[];
 }
 
 export interface PersonalizeStudentModuleAndChangeTeacherTaskSetsResponse {
   __typename?: 'PersonalizeStudentModuleAndChangeTeacherTaskSetsResponse';
   isSuccess?: Scalars['Boolean']['output'];
   module?: Maybe<StudentModule>;
-  taskSets?: Maybe<Array<TaskSet>>;
+  taskSets?: Maybe<TaskSet[]>;
 }
 
 export interface PlanCompletingToMarkRelation {
@@ -42233,37 +42158,35 @@ export interface PlanningMutations {
 
 export interface PlanningQueries {
   __typename?: 'PlanningQueries';
-  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => Array<AcademicYear>;
-  getAccessLevels: Array<Maybe<ThematicPlanAccessLevel>>;
+  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => AcademicYear[];
+  getAccessLevels: Maybe<ThematicPlanAccessLevel>[];
   getCalendarThematicPlan: (args: { calendarThematicPlanId: Scalars['ID']['input'] }) => CalendarThematicPlan;
   getCalendarThematicPlanLessonStatus: (args: {
     lessonStartDateTime: Scalars['DateTime']['input'];
     stageSubjectGroupId: Scalars['ID']['input'];
   }) => CalendarThematicPlanLessonStatus;
-  getCalendarThematicPlansByFilter: (args: { filter: CalendarThematicPlanFilter }) => Array<CalendarThematicPlan>;
-  getCalendarThematicPlansByStageSubjectGroupIds: (args: {
-    stageSubjectGroupIds: Array<Maybe<Scalars['ID']['input']>>;
-  }) => Array<CalendarThematicPlan>;
+  getCalendarThematicPlansByFilter: (args: { filter: CalendarThematicPlanFilter }) => CalendarThematicPlan[];
+  getCalendarThematicPlansByStageSubjectGroupIds: (args: { stageSubjectGroupIds: Maybe<Scalars['ID']['input']>[] }) => CalendarThematicPlan[];
   getStageSubjectGroup: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => StageSubjectGroup;
-  getStageSubjectGroupsGroupedByStageByFilter: (args: { filter: StageSubjectGroupFilter }) => Array<PlanningStageInfo>;
-  getStages: Array<Stage>;
-  getStagesForCalendarThematicPlanning: (args: { academicYearId: Scalars['ID']['input'] }) => Array<Stage>;
-  getSubjects: Array<Subject>;
-  getSubjectsForCalendarThematicPlanning: (args: { academicYearId: Scalars['ID']['input'] }) => Array<Subject>;
+  getStageSubjectGroupsGroupedByStageByFilter: (args: { filter: StageSubjectGroupFilter }) => PlanningStageInfo[];
+  getStages: Stage[];
+  getStagesForCalendarThematicPlanning: (args: { academicYearId: Scalars['ID']['input'] }) => Stage[];
+  getSubjects: Subject[];
+  getSubjectsForCalendarThematicPlanning: (args: { academicYearId: Scalars['ID']['input'] }) => Subject[];
   getThematicPlan: (args: { thematicPlanId: Scalars['ID']['input'] }) => ThematicPlan;
-  getThematicPlansByFilter: (args?: { filter?: Maybe<ThematicPlanFilter> }) => Array<ThematicPlan>;
+  getThematicPlansByFilter: (args?: { filter?: Maybe<ThematicPlanFilter> }) => ThematicPlan[];
 }
 
 export interface PlanningStageGroupInfo {
   __typename?: 'PlanningStageGroupInfo';
   stageGroup: StageGroup;
-  stageSubjectGroups: Array<PlanningStageSubjectGroupInfo>;
+  stageSubjectGroups: PlanningStageSubjectGroupInfo[];
 }
 
 export interface PlanningStageInfo {
   __typename?: 'PlanningStageInfo';
   stage: Stage;
-  stageGroups: Array<PlanningStageGroupInfo>;
+  stageGroups: PlanningStageGroupInfo[];
 }
 
 export interface PlanningStageSubjectGroupInfo {
@@ -42291,14 +42214,14 @@ export interface PlatfProjectSolution {
 
 export interface PlatfProjectSolutions {
   __typename?: 'PlatfProjectSolutions';
-  platfProjectSolutions: Array<PlatfProjectSolution>;
+  platfProjectSolutions: PlatfProjectSolution[];
   totalCount?: Scalars['Int']['output'];
 }
 
 export interface PlatfSolutionInfo {
   __typename?: 'PlatfSolutionInfo';
   comment?: Maybe<Scalars['String']['output']>;
-  files: Array<Maybe<StudyProcessFile>>;
+  files: Maybe<StudyProcessFile>[];
 }
 
 export interface Playlist {
@@ -42308,7 +42231,7 @@ export interface Playlist {
    */
   id?: Scalars['ID']['output'];
   isDefault?: Scalars['Boolean']['output'];
-  levels: Array<PlaylistLevel>;
+  levels: PlaylistLevel[];
   minimumNumberOfTasksSum?: Scalars['Int']['output'];
   name?: Scalars['String']['output'];
   playlistId?: Scalars['ID']['output'];
@@ -42324,13 +42247,13 @@ export interface PlaylistGoalElement {
   id?: Scalars['ID']['output'];
   letter?: Scalars['String']['output'];
   number?: Scalars['String']['output'];
-  slots: Array<PlaylistSlot>;
+  slots: PlaylistSlot[];
   studentDescription?: Scalars['String']['output'];
 }
 
 export interface PlaylistLevel {
   __typename?: 'PlaylistLevel';
-  goalElements: Array<PlaylistGoalElement>;
+  goalElements: PlaylistGoalElement[];
   id?: Scalars['ID']['output'];
   level?: Scalars['Float']['output'];
 }
@@ -42344,12 +42267,12 @@ export interface PlaylistSlot {
   isCheck?: Scalars['Boolean']['output'];
   minimumNumberOfTasks?: Scalars['Int']['output'];
   slotId?: Scalars['ID']['output'];
-  slotTasks: Array<PlaylistSlotTask>;
+  slotTasks: PlaylistSlotTask[];
   slotType?: Maybe<PlaylistSlotTypeEnum>;
   /**
    * @deprecated No longer supported
    */
-  tasks: Array<StudentTask>;
+  tasks: StudentTask[];
 }
 
 export interface PlaylistSlotTask {
@@ -42383,8 +42306,8 @@ export interface PortfolioDocument {
   documentDate?: Maybe<Scalars['Date']['output']>;
   documentName?: Maybe<Scalars['String']['output']>;
   documentType?: Maybe<PortfolioDocumentsType>;
-  fields?: Maybe<Array<Maybe<PortfolioDocumentFields>>>;
-  files?: Maybe<Array<Maybe<PortfolioDocumentFile>>>;
+  fields?: Maybe<Maybe<PortfolioDocumentFields>[]>;
+  files?: Maybe<Maybe<PortfolioDocumentFile>[]>;
   portfolioDocumentId?: Maybe<Scalars['ID']['output']>;
   schoolId?: Maybe<Scalars['ID']['output']>;
   userId?: Maybe<Scalars['ID']['output']>;
@@ -42438,9 +42361,9 @@ export interface PortfolioDocumentReaction {
 
 export interface PortfolioDocumentReactionsComments {
   __typename?: 'PortfolioDocumentReactionsComments';
-  portfolioDocumentComments?: Maybe<Array<Maybe<PortfolioDocumentComment>>>;
+  portfolioDocumentComments?: Maybe<Maybe<PortfolioDocumentComment>[]>;
   portfolioDocumentId?: Maybe<Scalars['UUID']['output']>;
-  portfolioDocumentReactions?: Maybe<Array<Maybe<PortfolioDocumentReaction>>>;
+  portfolioDocumentReactions?: Maybe<Maybe<PortfolioDocumentReaction>[]>;
 }
 
 export interface PortfolioDocumentsType {
@@ -42452,7 +42375,7 @@ export interface PortfolioDocumentsType {
 
 export interface PortfolioFieldValueList {
   __typename?: 'PortfolioFieldValueList';
-  additionalFields?: Maybe<Array<Maybe<PortfolioListAdditionalField>>>;
+  additionalFields?: Maybe<Maybe<PortfolioListAdditionalField>[]>;
   documentCategory?: Maybe<PortfolioDocumentCategory>;
   portfolioFieldValueListId?: Maybe<Scalars['ID']['output']>;
   type?: Scalars['String']['output'];
@@ -42527,7 +42450,7 @@ export interface ProfileCoverUser {
 export interface ProfilesSearchResult {
   __typename?: 'ProfilesSearchResult';
   count?: Maybe<Scalars['Int']['output']>;
-  profiles: Array<Maybe<S21StudentPublicProfileBasicInfo>>;
+  profiles: Maybe<S21StudentPublicProfileBasicInfo>[];
 }
 
 export interface ProforientationConfigurationQueryV2 {
@@ -42535,7 +42458,7 @@ export interface ProforientationConfigurationQueryV2 {
   currentPeriodInfo: PeriodInfo;
   metaverseUrl?: Scalars['String']['output'];
   nextPeriodInfo: PeriodInfo;
-  proforientationPeriodsInfo: (args?: { bigChallengePeriods?: Maybe<Array<Maybe<BigChallengePeriod>>> }) => Maybe<Array<Maybe<PeriodInfo>>>;
+  proforientationPeriodsInfo: (args?: { bigChallengePeriods?: Maybe<Maybe<BigChallengePeriod>[]> }) => Maybe<Maybe<PeriodInfo>[]>;
 }
 
 export interface ProforntUIElement {
@@ -42565,11 +42488,11 @@ export interface ProgramValidation {
   addedSchoolCount?: Scalars['Int']['output'];
   changedSchoolCount?: Scalars['Int']['output'];
   directionCount?: Scalars['Int']['output'];
-  directions?: Array<Scalars['String']['output']>;
-  errors?: Array<Scalars['String']['output']>;
+  directions?: Scalars['String']['output'][];
+  errors?: Scalars['String']['output'][];
   removedSchoolCount?: Scalars['Int']['output'];
   schoolCount?: Scalars['Int']['output'];
-  warnings?: Array<Scalars['String']['output']>;
+  warnings?: Scalars['String']['output'][];
 }
 
 export interface ProgramVerifierGroups {
@@ -42577,7 +42500,7 @@ export interface ProgramVerifierGroups {
   isRegional?: Scalars['Boolean']['output'];
   subjectId?: Scalars['ID']['output'];
   subjectName?: Scalars['String']['output'];
-  users: Array<VerifierGroupUser>;
+  users: VerifierGroupUser[];
   verifierGroupId?: Scalars['ID']['output'];
 }
 
@@ -42588,7 +42511,7 @@ export interface ProgressBarDataV2 {
   overallProgress: OverallProgress;
   overallSubjectCategoryProgress?: Maybe<Scalars['Int']['output']>;
   questProgress: ProgressInfo;
-  subjectCategoryProgress: Array<SubjectCategoryProgressV2>;
+  subjectCategoryProgress: SubjectCategoryProgressV2[];
 }
 
 export interface ProgressCheckInfo {
@@ -42612,7 +42535,7 @@ export interface Project {
   customer: Customer;
   customerOtherDesc?: Maybe<Scalars['String']['output']>;
   description?: Scalars['String']['output'];
-  files?: Maybe<Array<Maybe<ProjectFile>>>;
+  files?: Maybe<Maybe<ProjectFile>[]>;
   id?: Scalars['UUID']['output'];
   legalName?: Maybe<Scalars['String']['output']>;
   logotypeUrl?: Maybe<Scalars['String']['output']>;
@@ -42648,7 +42571,7 @@ export interface ProjectAttemptEvaluationsInfo {
   attemptResult?: Maybe<StudentGoalAttempt>;
   auto: AutoEvaluationInfo;
   codeReview: StudentCodeReviewResult;
-  p2p: Array<P2PEvaluationInfo>;
+  p2p: P2PEvaluationInfo[];
   studentAnswerId?: Scalars['ID']['output'];
   team?: Maybe<TeamWithMembers>;
 }
@@ -42659,7 +42582,7 @@ export interface ProjectAttemptEvaluationsInfo_V1 {
   attemptStatus?: Maybe<StudentGoalAttemptStatus>;
   auto: AutoEvaluationInfo;
   codeReview: StudentCodeReviewResult;
-  p2p: Array<P2PEvaluationInfo>;
+  p2p: P2PEvaluationInfo[];
   studentAnswerId?: Maybe<Scalars['ID']['output']>;
   studentGoalAttemptId?: Maybe<Scalars['ID']['output']>;
   team?: Maybe<TeamWithMembers>;
@@ -42673,7 +42596,7 @@ export interface ProjectCard {
   customer: Customer;
   customerOtherDesc?: Maybe<Scalars['String']['output']>;
   description?: Scalars['String']['output'];
-  files?: Maybe<Array<Maybe<ProjectFile>>>;
+  files?: Maybe<Maybe<ProjectFile>[]>;
   id?: Scalars['UUID']['output'];
   legalName?: Maybe<Scalars['String']['output']>;
   logotypeUrl?: Maybe<Scalars['String']['output']>;
@@ -42724,12 +42647,12 @@ export interface ProjectFlowWithStageGroups {
   projectFlowId?: Scalars['UUID']['output'];
   projectFlowName?: Scalars['String']['output'];
   projectFlowStartDate?: Scalars['DateTime']['output'];
-  stageGroups: Array<Maybe<ProjectFlowStageGroup>>;
+  stageGroups: Maybe<ProjectFlowStageGroup>[];
 }
 
 export interface ProjectPage {
   __typename?: 'ProjectPage';
-  projects: Array<Maybe<ProjectViewedModel>>;
+  projects: Maybe<ProjectViewedModel>[];
   totalCount?: Scalars['Int']['output'];
 }
 
@@ -42789,9 +42712,9 @@ export interface ProjectTeamMembers {
   __typename?: 'ProjectTeamMembers';
   amountMember?: Scalars['Int']['output'];
   id?: Scalars['UUID']['output'];
-  invitedUsers: Array<User>;
+  invitedUsers: User[];
   maxTeamMemberCount?: Scalars['Int']['output'];
-  members: Array<User>;
+  members: User[];
   minTeamMemberCount?: Scalars['Int']['output'];
   teamLead: User;
   teamName?: Scalars['String']['output'];
@@ -42801,13 +42724,13 @@ export interface ProjectTeamMembers {
 export interface ProjectTeamWithMembers {
   __typename?: 'ProjectTeamWithMembers';
   goalId?: Maybe<Scalars['ID']['output']>;
-  invitedStudents: Array<StudentInvitationInfo>;
+  invitedStudents: StudentInvitationInfo[];
   teamWithMembers: TeamWithMembers;
 }
 
 export interface ProjectTimelineItem {
   __typename?: 'ProjectTimelineItem';
-  children?: Maybe<Array<Maybe<ProjectTimelineItem>>>;
+  children?: Maybe<Maybe<ProjectTimelineItem>[]>;
   elementType?: Maybe<TimelineElementEnum>;
   end?: Maybe<Scalars['DateTime']['output']>;
   order?: Maybe<Scalars['Int']['output']>;
@@ -42826,14 +42749,14 @@ export interface ProjectViewedModel {
 export interface ProjectsSearchResult {
   __typename?: 'ProjectsSearchResult';
   count?: Maybe<Scalars['Int']['output']>;
-  projects: Array<Maybe<StudentProjectInfo>>;
+  projects: Maybe<StudentProjectInfo>[];
 }
 
 export interface PublishContentResponse {
   __typename?: 'PublishContentResponse';
   checklistFile?: Maybe<GitlabFile>;
   contentFile?: Maybe<GitlabFile>;
-  report?: Array<Scalars['String']['output']>;
+  report?: Scalars['String']['output'][];
   result?: PublishContentResult;
 }
 
@@ -42850,10 +42773,10 @@ export interface PulseJobCode {
 
 export interface PulseJobCodeMapper {
   __typename?: 'PulseJobCodeMapper';
-  professions: Array<Maybe<PulseJobCode>>;
-  sbergiles: Array<Maybe<PulseJobCode>>;
+  professions: Maybe<PulseJobCode>[];
+  sbergiles: Maybe<PulseJobCode>[];
   trajectoryTemplate: TrajectoryTemplate;
-  units: Array<Maybe<PulseJobCode>>;
+  units: Maybe<PulseJobCode>[];
 }
 
 export interface PulsePersonSmallModel {
@@ -42900,17 +42823,17 @@ export interface RatingConfiguration {
   manualChangeAvailable?: Maybe<Scalars['Boolean']['output']>;
   markDependencyOfExternalWork?: Maybe<Scalars['Int']['output']>;
   markTypeId?: Scalars['ID']['output'];
-  planCompletingToMarkRelations: Array<PlanCompletingToMarkRelation>;
+  planCompletingToMarkRelations: PlanCompletingToMarkRelation[];
   ratingConfigurationId?: Scalars['ID']['output'];
 }
 
 export interface RecentTaskNotifications {
   __typename?: 'RecentTaskNotifications';
-  collapsedTaskCommentsInfo: Array<CollapsedTaskCommentsInfo>;
+  collapsedTaskCommentsInfo: CollapsedTaskCommentsInfo[];
   collapsedTaskNotificationsCount?: Scalars['Int']['output'];
   filteredCollapsedTaskNotificationsCount?: Scalars['Int']['output'];
-  taskNotifications: Array<TaskNotification>;
-  taskNotificationsCountByType: Array<NotificationsCountByTypeMap>;
+  taskNotifications: TaskNotification[];
+  taskNotificationsCountByType: NotificationsCountByTypeMap[];
 }
 
 export interface ReferralConfigurator {
@@ -42980,7 +42903,7 @@ export interface RegionVerifierGroup {
   status?: RegionVerifierGroupStatus;
   subjectId?: Scalars['ID']['output'];
   subjectName?: Scalars['String']['output'];
-  verifiers: Array<RegionVerifierGroupUser>;
+  verifiers: RegionVerifierGroupUser[];
 }
 
 export interface RegionVerifierGroupUser {
@@ -42992,8 +42915,8 @@ export interface RegionVerifierGroupUser {
 
 export interface RegionalDashboardMutations {
   __typename?: 'RegionalDashboardMutations';
-  resetWidgetsViewToDefault: (args: { categories: Array<Scalars['String']['input']> }) => Scalars['Boolean']['output'];
-  saveUserWidgetsView: (args: { widgetsView: Array<UserWidgetInput> }) => Scalars['Boolean']['output'];
+  resetWidgetsViewToDefault: (args: { categories: Scalars['String']['input'][] }) => Scalars['Boolean']['output'];
+  saveUserWidgetsView: (args: { widgetsView: UserWidgetInput[] }) => Scalars['Boolean']['output'];
 }
 
 export interface RegionalDashboardQueries {
@@ -43002,17 +42925,17 @@ export interface RegionalDashboardQueries {
   /**
    * @deprecated использовать getRegionAreasWithMetricsMap
    */
-  getRegionAreasMap: (args: { period: Scalars['String']['input'] }) => Array<AreaPolygon>;
-  getRegionAreasWithMetricsMap: (args: { period: Scalars['String']['input'] }) => Array<RegionAreaPolygon>;
+  getRegionAreasMap: (args: { period: Scalars['String']['input'] }) => AreaPolygon[];
+  getRegionAreasWithMetricsMap: (args: { period: Scalars['String']['input'] }) => RegionAreaPolygon[];
   getRegionalDashboardSchoolInfo: (args: { schoolId: Scalars['ID']['input'] }) => SchoolInfo;
-  getSchoolsOnPlatform: (args: { period: Scalars['String']['input'] }) => Array<EntityOnPlatform>;
+  getSchoolsOnPlatform: (args: { period: Scalars['String']['input'] }) => EntityOnPlatform[];
   getStudentsActivityBySchoolAndStages: (args: {
     groupBy: Scalars['String']['input'];
     period: Scalars['String']['input'];
     schoolId: Scalars['UUID']['input'];
-    stageIds?: Maybe<Array<Scalars['Int']['input']>>;
-  }) => Array<DashboardUsersActivity>;
-  getStudentsOnPlatform: (args: { period: Scalars['String']['input']; schoolId: Scalars['UUID']['input'] }) => Array<EntityOnPlatform>;
+    stageIds?: Maybe<Scalars['Int']['input'][]>;
+  }) => DashboardUsersActivity[];
+  getStudentsOnPlatform: (args: { period: Scalars['String']['input']; schoolId: Scalars['UUID']['input'] }) => EntityOnPlatform[];
   getStudentsWhoSentTasksForReviewMetric: (args: {
     period: Scalars['String']['input'];
     schoolId: Scalars['UUID']['input'];
@@ -43021,23 +42944,23 @@ export interface RegionalDashboardQueries {
     groupBy: Scalars['String']['input'];
     period: Scalars['String']['input'];
     schoolId: Scalars['UUID']['input'];
-  }) => Array<DashboardUsersActivity>;
-  getTeachersOnPlatform: (args: { period: Scalars['String']['input']; schoolId: Scalars['UUID']['input'] }) => Array<EntityOnPlatform>;
+  }) => DashboardUsersActivity[];
+  getTeachersOnPlatform: (args: { period: Scalars['String']['input']; schoolId: Scalars['UUID']['input'] }) => EntityOnPlatform[];
   getTeachersVerifiedTasksMetric: (args: {
     period: Scalars['String']['input'];
     schoolId: Scalars['UUID']['input'];
   }) => Maybe<Scalars['Int']['output']>;
-  getTeachersWorkload: (args: { period: Scalars['String']['input']; schoolId: Scalars['UUID']['input'] }) => Array<TeachersWorkload>;
+  getTeachersWorkload: (args: { period: Scalars['String']['input']; schoolId: Scalars['UUID']['input'] }) => TeachersWorkload[];
   getTeachersWorkloadBySubject: (args: {
     period: Scalars['String']['input'];
     schoolId: Scalars['UUID']['input'];
     subjectId: Scalars['Int']['input'];
-  }) => Array<Maybe<TeachersWorkloadBySubject>>;
+  }) => Maybe<TeachersWorkloadBySubject>[];
   getTeachersWorkloadBySubjectForPrincipal: (args: {
     period: Scalars['String']['input'];
     schoolId: Scalars['UUID']['input'];
     subjectId: Scalars['Int']['input'];
-  }) => Array<Maybe<TeachersWorkloadBySubjectForPrincipal>>;
+  }) => Maybe<TeachersWorkloadBySubjectForPrincipal>[];
   getWorkWithTasks: (args: {
     count: Scalars['Int']['input'];
     from: Scalars['Int']['input'];
@@ -43045,25 +42968,25 @@ export interface RegionalDashboardQueries {
     schoolId: Scalars['UUID']['input'];
     simpleCount: Scalars['Int']['input'];
     simpleFrom: Scalars['Int']['input'];
-    stageIds: Array<Scalars['Int']['input']>;
-    subjectIds: Array<Scalars['Int']['input']>;
+    stageIds: Scalars['Int']['input'][];
+    subjectIds: Scalars['Int']['input'][];
   }) => WorkWithTasks;
-  loadCheckedTasksByGoalLevels: (args: { period: Scalars['String']['input']; schoolId: Scalars['UUID']['input'] }) => Array<TasksCountByGoalLevel>;
+  loadCheckedTasksByGoalLevels: (args: { period: Scalars['String']['input']; schoolId: Scalars['UUID']['input'] }) => TasksCountByGoalLevel[];
   loadEnabledWidgets: EnabledWidgets;
   loadLoggingMetricsForCurrentRegion: (args: { period: Scalars['String']['input'] }) => Maybe<LoggingMetrics>;
   /**
    * @deprecated использовать loadLoggingMetricsForCurrentRegion
    */
   loadMapMetricsForCurrentRegion: (args: { period: Scalars['String']['input'] }) => Maybe<MapMetrics>;
-  loadMapMetricsForCurrentRegionByAdministrativeUnits: (args: { period: Scalars['String']['input'] }) => Array<MapMetricsByAdministrativeUnit>;
+  loadMapMetricsForCurrentRegionByAdministrativeUnits: (args: { period: Scalars['String']['input'] }) => MapMetricsByAdministrativeUnit[];
   loadPercOfActiveStudentsMetrics: (args: {
     period: Scalars['String']['input'];
     schoolId: Scalars['UUID']['input'];
-  }) => Array<PercOfActiveStudentsMetrics>;
-  loadRegionSchoolMetrics: (args: { period: Scalars['String']['input']; tagIds: Array<Scalars['ID']['input']> }) => Array<RegionSchoolMetrics>;
+  }) => PercOfActiveStudentsMetrics[];
+  loadRegionSchoolMetrics: (args: { period: Scalars['String']['input']; tagIds: Scalars['ID']['input'][] }) => RegionSchoolMetrics[];
   loadSberClassUsage: (args: { period: Scalars['String']['input'] }) => Maybe<SberClassUsage>;
   loadTasksSubmittedForReview: (args: { period: Scalars['String']['input']; schoolId: Scalars['UUID']['input'] }) => TasksCountInfo;
-  loadUserWidgetsView: Array<UserWidget>;
+  loadUserWidgetsView: UserWidget[];
   loadVillageAndCitySchools: (args: { period: Scalars['String']['input'] }) => Maybe<VillageAndCitySchools>;
 }
 
@@ -43074,7 +42997,7 @@ export interface RejectAnswerResponse {
 
 export interface RemoveLessonLearningActivityRespose {
   __typename?: 'RemoveLessonLearningActivityRespose';
-  changedFinalMarks?: Maybe<Array<Maybe<JournalFinalStudentMark>>>;
+  changedFinalMarks?: Maybe<Maybe<JournalFinalStudentMark>[]>;
   success?: Scalars['Boolean']['output'];
 }
 
@@ -43102,7 +43025,7 @@ export interface ReportGroup {
   __typename?: 'ReportGroup';
   reportGroupCode?: Scalars['Int']['output'];
   reportGroupName?: Scalars['String']['output'];
-  reports: Array<Maybe<Report>>;
+  reports: Maybe<Report>[];
 }
 
 export interface ReportPeriod {
@@ -43116,7 +43039,7 @@ export interface ReportPeriod {
 export interface RequestDataModel {
   __typename?: 'RequestDataModel';
   pagingCount?: Scalars['Int']['output'];
-  requests: Array<Maybe<RequestModel>>;
+  requests: Maybe<RequestModel>[];
 }
 
 export interface RequestModel {
@@ -43146,7 +43069,7 @@ export interface ResumeForCapitan {
   __typename?: 'ResumeForCapitan';
   aboutMe?: Scalars['String']['output'];
   avatarURL?: Scalars['String']['output'];
-  eduDocs: Array<Maybe<EducationDocument>>;
+  eduDocs: Maybe<EducationDocument>[];
   educationOrgName?: Scalars['String']['output'];
   email?: Maybe<Scalars['String']['output']>;
   inviteDate?: Maybe<Scalars['Date']['output']>;
@@ -43155,7 +43078,7 @@ export interface ResumeForCapitan {
   isFavoriteByCurrentTeam?: Scalars['Boolean']['output'];
   projectId?: Maybe<Scalars['UUID']['output']>;
   projectName?: Maybe<Scalars['String']['output']>;
-  projectRoleNames?: Array<Maybe<Scalars['String']['output']>>;
+  projectRoleNames?: Maybe<Scalars['String']['output']>[];
   regionName?: Scalars['String']['output'];
   resumeFileName?: Scalars['String']['output'];
   resumeId?: Scalars['UUID']['output'];
@@ -43171,12 +43094,12 @@ export interface ResumeForStudent {
   __typename?: 'ResumeForStudent';
   aboutMe?: Scalars['String']['output'];
   avatarURL?: Scalars['String']['output'];
-  eduDocs: Array<Maybe<EducationDocument>>;
+  eduDocs: Maybe<EducationDocument>[];
   educationOrgName?: Scalars['String']['output'];
   email?: Maybe<Scalars['String']['output']>;
   projectId?: Maybe<Scalars['UUID']['output']>;
   projectName?: Maybe<Scalars['String']['output']>;
-  projectRoleNames?: Array<Maybe<Scalars['String']['output']>>;
+  projectRoleNames?: Maybe<Scalars['String']['output']>[];
   regionName?: Scalars['String']['output'];
   resumeFileName?: Scalars['String']['output'];
   resumeId?: Scalars['UUID']['output'];
@@ -43192,9 +43115,9 @@ export interface ResumeModel {
   __typename?: 'ResumeModel';
   aboutMe?: Scalars['String']['output'];
   avatarURL?: Scalars['String']['output'];
-  counterInvited: Array<Maybe<CounterInvite>>;
-  counterViewed: Array<Maybe<CounterView>>;
-  eduDocs: Array<Maybe<EducationDocument>>;
+  counterInvited: Maybe<CounterInvite>[];
+  counterViewed: Maybe<CounterView>[];
+  eduDocs: Maybe<EducationDocument>[];
   educationOrgId?: Scalars['UUID']['output'];
   educationOrgName?: Scalars['String']['output'];
   email?: Maybe<Scalars['String']['output']>;
@@ -43203,7 +43126,7 @@ export interface ResumeModel {
   isInvitedByCurrentTeam?: Scalars['Boolean']['output'];
   projectId?: Maybe<Scalars['UUID']['output']>;
   projectName?: Maybe<Scalars['String']['output']>;
-  projectRoles: Array<Maybe<ProjectRoleFromDirectory>>;
+  projectRoles: Maybe<ProjectRoleFromDirectory>[];
   regionId?: Scalars['UUID']['output'];
   regionName?: Scalars['String']['output'];
   resumeFileName?: Scalars['String']['output'];
@@ -43227,7 +43150,7 @@ export interface ResumeShortModel {
   inviteId?: Maybe<Scalars['UUID']['output']>;
   inviteReasonDesc?: Maybe<Scalars['String']['output']>;
   isFavoriteByCurrentTeam?: Scalars['Boolean']['output'];
-  projectRoleNames?: Array<Maybe<Scalars['String']['output']>>;
+  projectRoleNames?: Maybe<Scalars['String']['output']>[];
   regionName?: Scalars['String']['output'];
   resumeId?: Scalars['UUID']['output'];
   resumeURL?: Scalars['String']['output'];
@@ -43237,7 +43160,7 @@ export interface ResumeShortModel {
 
 export interface ResumesData {
   __typename?: 'ResumesData';
-  resumes: Array<Maybe<ResumeShortModel>>;
+  resumes: Maybe<ResumeShortModel>[];
   totalCount?: Scalars['Int']['output'];
 }
 
@@ -43246,7 +43169,7 @@ export interface ReviewFeedback {
   comment?: Scalars['String']['output'];
   filledChecklist: FilledChecklist;
   id?: Scalars['ID']['output'];
-  reviewFeedbackCategoryValues: Array<Maybe<ReviewFeedbackCategoryValue>>;
+  reviewFeedbackCategoryValues: Maybe<ReviewFeedbackCategoryValue>[];
 }
 
 export interface ReviewFeedbackCategoryValue {
@@ -43276,7 +43199,7 @@ export interface ReviewPointTransaction {
 export interface ReviewPointTransactionsSummary {
   __typename?: 'ReviewPointTransactionsSummary';
   lastBalanceBeforePeriod?: Scalars['Int']['output'];
-  reviewPointTransactions: Array<ReviewPointTransaction>;
+  reviewPointTransactions: ReviewPointTransaction[];
 }
 
 export interface RouteInfoQueries {
@@ -43302,7 +43225,7 @@ export interface RpSaleSetting {
 
 export interface S21BaTaskFilesQueries {
   __typename?: 'S21BaTaskFilesQueries';
-  getTaskContentFiles: (args: { taskId: Scalars['ID']['input'] }) => Array<TaskFile>;
+  getTaskContentFiles: (args: { taskId: Scalars['ID']['input'] }) => TaskFile[];
 }
 
 export interface S21ClassPlan {
@@ -43312,7 +43235,7 @@ export interface S21ClassPlan {
   classSubjectId?: Maybe<Scalars['ID']['output']>;
   isMigrated?: Maybe<Scalars['Boolean']['output']>;
   isPublished?: Scalars['Boolean']['output'];
-  planGoals: Array<S21ClassPlanGoal>;
+  planGoals: S21ClassPlanGoal[];
   projectCount?: Maybe<Scalars['Int']['output']>;
   stageId?: Maybe<Scalars['ID']['output']>;
   stagePlanId?: Maybe<Scalars['ID']['output']>;
@@ -43322,7 +43245,7 @@ export interface S21ClassPlan {
 
 export interface S21ClassPlanByStagesSubjects {
   __typename?: 'S21ClassPlanByStagesSubjects';
-  stageClassPlans?: Maybe<Array<Maybe<StageS21ClassPlans>>>;
+  stageClassPlans?: Maybe<Maybe<StageS21ClassPlans>[]>;
   subjectName?: Scalars['String']['output'];
 }
 
@@ -43366,9 +43289,9 @@ export interface S21ExamMutations {
   __typename?: 'S21ExamMutations';
   finishExam: (args: { examId: Scalars['ID']['input'] }) => ExamResult;
   finishExamTest: (args: {
-    answersToWidgets?: Maybe<Array<AnswerToWidgetInput>>;
+    answersToWidgets?: Maybe<AnswerToWidgetInput[]>;
     examId: Scalars['ID']['input'];
-    files: Array<FileInput>;
+    files: FileInput[];
     reviewUserId?: Maybe<Scalars['ID']['input']>;
     taskId: Scalars['ID']['input'];
   }) => ExamTestResult;
@@ -43379,9 +43302,9 @@ export interface S21ExamMutations {
   }) => ExamTaskWithStatuses;
   saveExamSSHKey: (args: { fakeExternalSystemUserId: Scalars['String']['input']; key: Scalars['String']['input'] }) => Scalars['String']['output'];
   saveExamTestAnswers: (args: {
-    answers: Array<AnswerToWidgetInput>;
+    answers: AnswerToWidgetInput[];
     examId: Scalars['ID']['input'];
-    files: Array<FileInput>;
+    files: FileInput[];
     nextPageNumber: Scalars['Int']['input'];
     reviewUserId?: Maybe<Scalars['ID']['input']>;
     taskId: Scalars['ID']['input'];
@@ -43402,7 +43325,7 @@ export interface S21ExamMutations {
 export interface S21ExamQueries {
   __typename?: 'S21ExamQueries';
   checkExamAccess: (args: { token: Scalars['String']['input'] }) => Scalars['Boolean']['output'];
-  getAvailableEventsForToday: Array<EventInfo>;
+  getAvailableEventsForToday: EventInfo[];
   getCurrentExamTask: (args: {
     examId: Scalars['ID']['input'];
     goalId: Scalars['ID']['input'];
@@ -43439,7 +43362,7 @@ export interface S21Goal {
 export interface S21LocalCoursesSavingPackage {
   __typename?: 'S21LocalCoursesSavingPackage';
   s21LocalCoursesSavingPackageId?: Scalars['ID']['output'];
-  s21LocalCoursesSavingPackageItems: Array<S21LocalCoursesSavingPackageItem>;
+  s21LocalCoursesSavingPackageItems: S21LocalCoursesSavingPackageItem[];
 }
 
 export interface S21LocalCoursesSavingPackageItem {
@@ -43487,8 +43410,8 @@ export interface S21NotificationQueries {
 
 export interface S21NotificationReport {
   __typename?: 'S21NotificationReport';
-  groupNames?: Array<Scalars['String']['output']>;
-  notifications: Array<S21Notification>;
+  groupNames?: Scalars['String']['output'][];
+  notifications: S21Notification[];
   totalCount?: Scalars['Int']['output'];
   unreadCount?: Scalars['Int']['output'];
 }
@@ -43500,22 +43423,22 @@ export interface S21PlanMutations {
     migrationEntityId?: Maybe<Scalars['String']['input']>;
     migrationEntityType: S21MigrationFromPlanToCourseEntityType;
   }) => S21MigrationFromPlanToCourseResult;
-  publishS21StagePlanByGlobalPlanIds: (args: { globaPlanIds: Array<Scalars['ID']['input']> }) => Array<S21StagePlan>;
+  publishS21StagePlanByGlobalPlanIds: (args: { globaPlanIds: Scalars['ID']['input'][] }) => S21StagePlan[];
   resetS21StagePlan: (args: { stagePlanId: Scalars['ID']['input'] }) => S21StagePlan;
   saveCourseEvaluationRulesForStageSubjectGroupPlan: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     stageSubjectGroupPlanCourseId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveEvaluationRulesForStageSubjectGroupPlan: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     stageSubjectGroupPlanGoalId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveS21ClassPlan: (args: { classPlan: S21ClassPlanInput }) => S21ClassPlan;
   saveS21StagePlan: (args: {
     globalPlanId?: Maybe<Scalars['ID']['input']>;
-    planGoalInputModels: Array<S21StagePlanGoalInput>;
+    planGoalInputModels: S21StagePlanGoalInput[];
     stagePlanId?: Maybe<Scalars['ID']['input']>;
   }) => S21StagePlan;
   saveTeamSettingsInStageSubjectGroupPlanGoal: (args: {
@@ -43535,10 +43458,10 @@ export interface S21PlanQueries {
   getS21ClassPlan: (args: { classPlanId: Scalars['ID']['input'] }) => S21ClassPlan;
   getS21ClassPlanByStagePlanId: (args: { classSubjectId: Scalars['ID']['input']; stagePlanId: Scalars['ID']['input'] }) => S21ClassPlan;
   getS21ClassPlanSavingProgress: (args: { stageSubjectGroupPlanId: Scalars['Int']['input'] }) => S21ClassPlanSavingProgress;
-  getS21ClassPlans: Array<S21ClassPlanByStagesSubjects>;
+  getS21ClassPlans: S21ClassPlanByStagesSubjects[];
   getS21StagePlan: (args: { stagePlanId: Scalars['ID']['input'] }) => S21StagePlan;
   getS21StagePlanByGlobalPlanId: (args: { globalPlanId: Scalars['ID']['input'] }) => S21StagePlan;
-  getS21StagePlans: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => Array<S21StagePlan>;
+  getS21StagePlans: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => S21StagePlan[];
   getTeamSettingsFromStageSubjectGroupPlanGoal: (args: { stageSubjectGroupPlanGoalId: Scalars['ID']['input'] }) => Maybe<TeamSettings>;
   getTeamSettingsFromStageSubjectPlanGoal: (args: { stageSubjectPlanGoalId: Scalars['ID']['input'] }) => Maybe<TeamSettings>;
   getTeamSettingsGroupFromStageSubjectGroupPlanGoal: (args: {
@@ -43569,7 +43492,7 @@ export interface S21StagePlan {
   __typename?: 'S21StagePlan';
   globalPlan: GlobalPlan;
   isPublished?: Maybe<Scalars['Boolean']['output']>;
-  planGoals: Array<S21StagePlanGoal>;
+  planGoals: S21StagePlanGoal[];
   projectCount?: Scalars['Int']['output'];
   stageId?: Scalars['ID']['output'];
   stageName?: Maybe<Scalars['String']['output']>;
@@ -43620,14 +43543,14 @@ export interface S21StudentPublicProfileBasicInfo {
 
 export interface S21StudentTaskFiles {
   __typename?: 'S21StudentTaskFiles';
-  getTaskContentFiles: (args: { studentAnswerId: Scalars['ID']['input'] }) => Array<TaskFile>;
+  getTaskContentFiles: (args: { studentAnswerId: Scalars['ID']['input'] }) => TaskFile[];
 }
 
 export interface S21StudyProgram {
   __typename?: 'S21StudyProgram';
   isPublic?: Scalars['Boolean']['output'];
   itemsCount?: Scalars['Int']['output'];
-  studyProgramCourses: Array<S21StudyProgramCourse>;
+  studyProgramCourses: S21StudyProgramCourse[];
   studyProgramId?: Scalars['ID']['output'];
   studyProgramName?: Scalars['String']['output'];
 }
@@ -43649,8 +43572,8 @@ export interface S21StudyProgramCourseAssignment {
 
 export interface S21StudyProgramCoursesAssignment {
   __typename?: 'S21StudyProgramCoursesAssignment';
-  assignedCourses: Array<S21StudyProgramCourseAssignment>;
-  nonAssignedCourses: Array<S21StudyProgramCourseAssignment>;
+  assignedCourses: S21StudyProgramCourseAssignment[];
+  nonAssignedCourses: S21StudyProgramCourseAssignment[];
   studyProgramId?: Scalars['ID']['output'];
   studyProgramName?: Scalars['String']['output'];
 }
@@ -43666,9 +43589,9 @@ export interface S21StudyProgramMutations {
   saveLocalCourses: (args: {
     assignedEntityId: Scalars['String']['input'];
     assignedEntityType: LocalCourseAssignedEntityType;
-    localCourses: Array<MassiveLocalCourseAssignInput>;
+    localCourses: MassiveLocalCourseAssignInput[];
     studyProgramId: Scalars['ID']['input'];
-  }) => Array<LocalCourse>;
+  }) => LocalCourse[];
   saveStudyProgram: (args: { studyProgram: S21StudyProgramInput }) => S21StudyProgram;
 }
 
@@ -43679,12 +43602,12 @@ export interface S21StudyProgramQueries {
     studyProgramId: Scalars['ID']['input'];
   }) => S21StudyProgramCoursesAssignment;
   getStudyProgram: (args: { studyProgramId: Scalars['ID']['input'] }) => S21StudyProgram;
-  getStudyProgramCourseGoals: (args: { studyProgramId: Scalars['ID']['input'] }) => Array<ModuleInfo>;
+  getStudyProgramCourseGoals: (args: { studyProgramId: Scalars['ID']['input'] }) => ModuleInfo[];
   getStudyPrograms: (args?: {
-    filterExceptStudyPrograms?: Maybe<Array<Scalars['ID']['input']>>;
+    filterExceptStudyPrograms?: Maybe<Scalars['ID']['input'][]>;
     name?: Maybe<Scalars['String']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     studyProgramPublishedStatus?: Maybe<S21StudyProgramPublishedStatus>;
   }) => S21StudyProgramsSearchResult;
 }
@@ -43700,7 +43623,7 @@ export interface S21StudyProgramView {
 export interface S21StudyProgramsSearchResult {
   __typename?: 'S21StudyProgramsSearchResult';
   count?: Scalars['Int']['output'];
-  studyPrograms?: Maybe<Array<S21StudyProgramView>>;
+  studyPrograms?: Maybe<S21StudyProgramView[]>;
 }
 
 export interface SC21BaCalendarMutations {
@@ -43710,14 +43633,14 @@ export interface SC21BaCalendarMutations {
     goalId: Scalars['ID']['input'];
     isMultiVisible: Scalars['Boolean']['input'];
     start: Scalars['DateTime']['input'];
-  }) => Array<CalendarEvent>;
+  }) => CalendarEvent[];
   changeEventSlot: (args: {
     end: Scalars['DateTime']['input'];
     eventSlotId: Scalars['ID']['input'];
     goalId?: Maybe<Scalars['ID']['input']>;
     start: Scalars['DateTime']['input'];
-  }) => Array<CalendarEvent>;
-  createBookingsForInspectionStaff: Array<CalendarBooking>;
+  }) => CalendarEvent[];
+  createBookingsForInspectionStaff: CalendarBooking[];
   deleteEvent: (args: { eventId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   deleteEventSlot: (args: { eventSlotId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   removeBookingFromEventSlot: (args: { bookingId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
@@ -43730,28 +43653,28 @@ export interface SC21BaCalendarQueries {
     before?: Maybe<Scalars['DateTime']['input']>;
     endDateAfter?: Maybe<Scalars['DateTime']['input']>;
     endDateBefore?: Maybe<Scalars['DateTime']['input']>;
-    eventCodes: Array<Scalars['String']['input']>;
+    eventCodes: Scalars['String']['input'][];
     nameFilter?: Maybe<Scalars['String']['input']>;
     page: PagingInput;
     sortingField?: Maybe<SortingField>;
-    statuses?: Maybe<Array<Maybe<ParticipantEventStatus>>>;
-  }) => Array<CalendarEvent>;
-  getModulesForFreeSlot: Array<Goal>;
-  getMyCalendarEvents: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => Array<CalendarEvent>;
+    statuses?: Maybe<Maybe<ParticipantEventStatus>[]>;
+  }) => CalendarEvent[];
+  getModulesForFreeSlot: Goal[];
+  getMyCalendarEvents: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => CalendarEvent[];
   getMyUpcomingBookingsByDate: (args: {
     endDateTime: Scalars['DateTime']['input'];
     startDateTime: Scalars['DateTime']['input'];
-  }) => Array<CalendarBooking>;
+  }) => CalendarBooking[];
 }
 
 export interface SC21BaTaskCheckMutations {
   __typename?: 'SC21BaTaskCheckMutations';
-  batchUpdateRpSaleSetting: (args: { rpSaleSettings: Array<RpSaleSettingInput> }) => Array<RpSaleSetting>;
+  batchUpdateRpSaleSetting: (args: { rpSaleSettings: RpSaleSettingInput[] }) => RpSaleSetting[];
   completeP2pCheck: (args: { checklistFilledInput: ChecklistFilledInput }) => Scalars['Float']['output'];
   handleProjectDeadlines: (args: { stageSubjectGroupPlanGoalId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   initiateAdditionalCheck: (args: { additionalCheckInitiationInputModel: AdditionalCheckInitiationInputModel }) => Scalars['Boolean']['output'];
   markAbsenceInProtocol: (args: { bookingId: Scalars['ID']['input'] }) => BookingStatusEnum;
-  savePrivateFeedback: (args: { feedbacks: Array<PrivateFeedbackInput>; filledChecklistId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
+  savePrivateFeedback: (args: { feedbacks: PrivateFeedbackInput[]; filledChecklistId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   startP2pCheck: (args: { actualStartTime: Scalars['DateTime']['input']; filledChecklistId: Scalars['ID']['input'] }) => FilledChecklist;
 }
 
@@ -43766,7 +43689,7 @@ export interface SC21BaTaskCheckQueries {
     studentAnswerId: Scalars['ID']['input'];
     verifierLogin: Scalars['String']['input'];
     verifierSchoolId: Scalars['UUID']['input'];
-  }) => Array<BusyTimeInterval>;
+  }) => BusyTimeInterval[];
   getCountPointsInfo: (args: { sectionId: Scalars['Int']['input']; taskId: Scalars['ID']['input'] }) => CountInfo;
   getFeedbackFromStaff: (args: { filledChecklistId: Scalars['ID']['input'] }) => FeedbackFromStaff;
   getLatestChecklistForTask: (args: { languageCodeType?: Maybe<LanguageCodeType>; taskId: Scalars['ID']['input'] }) => Maybe<Checklist>;
@@ -43810,34 +43733,28 @@ export interface SC21StudentTaskCheckMutations {
     studyProcessFileId: Scalars['ID']['input'];
     taskId: Scalars['ID']['input'];
   }) => StudyProcessFile;
-  markFileSolutionPending: (args: {
-    initialFileEvents: Array<StudyProcessFileInitialInput>;
-    taskId: Scalars['ID']['input'];
-  }) => Array<StudyProcessFile>;
+  markFileSolutionPending: (args: { initialFileEvents: StudyProcessFileInitialInput[]; taskId: Scalars['ID']['input'] }) => StudyProcessFile[];
   markFileSolutionUploadCancelled: (args: { studyProcessFileId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => StudyProcessFile;
   /**
    * @deprecated No longer supported
    */
-  markFileSolutionUploaded: (args: {
-    fileUploadEvents: Array<StudyProcessFileUploadInput>;
-    taskId: Scalars['ID']['input'];
-  }) => Array<StudyProcessFile>;
+  markFileSolutionUploaded: (args: { fileUploadEvents: StudyProcessFileUploadInput[]; taskId: Scalars['ID']['input'] }) => StudyProcessFile[];
   markFileSolutionUploadedStatus: (args: { studyProcessFileIds: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => StudyProcessFile;
   saveSolutionComment: (args: { comment: Scalars['String']['input']; taskId: Scalars['ID']['input'] }) => StudentAnswerComment;
   saveStudentFeedbackResults: (args: {
     studentFeedbackId: Scalars['ID']['input'];
-    studentFeedbackResults: Array<StudentFeedbackResultInput>;
+    studentFeedbackResults: StudentFeedbackResultInput[];
   }) => Scalars['Boolean']['output'];
 }
 
 export interface SC21StudentTaskCheckQueries {
   __typename?: 'SC21StudentTaskCheckQueries';
-  getAllInCompletedStudentFeedbackPopup: Array<StudentFeedbackPopup>;
+  getAllInCompletedStudentFeedbackPopup: StudentFeedbackPopup[];
   getPlatfSolutionInfo: (args: { studentGoalAttemptId: Scalars['ID']['input'] }) => Maybe<PlatfSolutionInfo>;
   getProjectAccessGroupIdByStudentAnswerId: (args: { answerId: Scalars['ID']['input'] }) => Scalars['ID']['output'];
   getStudentFeedbackById: (args: { studentFeedbackId: Scalars['ID']['input'] }) => StudentFeedback;
   getTaskSolutionType: (args: { taskId: Scalars['ID']['input'] }) => TaskSolutionTypeEnum;
-  getUploadedAndNotConfirmedVideos: (args: { filledChecklistId: Scalars['ID']['input'] }) => Array<OnlineReviewVideo>;
+  getUploadedAndNotConfirmedVideos: (args: { filledChecklistId: Scalars['ID']['input'] }) => OnlineReviewVideo[];
   isOpenApiAllowed?: Scalars['Boolean']['output'];
 }
 
@@ -43879,7 +43796,7 @@ export interface SaveAnswerResponse {
   __typename?: 'SaveAnswerResponse';
   goalLevelTestProgressInfo?: Maybe<AnswerRelatedGoalLevelTestProgressInfo>;
   homeworkProgressInfo?: Maybe<AnswerRelatedHomeworkProgressInfo>;
-  lessonProgressInfos?: Maybe<Array<Maybe<StudentLessonProgressInfo>>>;
+  lessonProgressInfos?: Maybe<Maybe<StudentLessonProgressInfo>[]>;
   personalObjectiveProgressInfo?: Maybe<PersonalObjectiveProgressInfo>;
   studentTaskInfo: StudentTaskInfo;
 }
@@ -43907,7 +43824,7 @@ export interface SaveStudentAnswerResponse {
   __typename?: 'SaveStudentAnswerResponse';
   goalLevelTestProgressInfo?: Maybe<AnswerRelatedGoalLevelTestProgressInfo>;
   homeworkProgressInfo?: Maybe<AnswerRelatedHomeworkProgressInfo>;
-  lessonProgressInfos?: Maybe<Array<Maybe<StudentLessonProgressInfo>>>;
+  lessonProgressInfos?: Maybe<Maybe<StudentLessonProgressInfo>[]>;
   personalObjectiveProgressInfo?: Maybe<PersonalObjectiveProgressInfo>;
   studentTaskInfo: StudentTaskInfo;
 }
@@ -43918,7 +43835,7 @@ export interface SaveStudentGoalLevelTestAnswerResponse {
   attemptStatus?: StudentGoalLevelTestAttemptStatus;
   taskStatus?: TaskStatusEnum;
   testStatus?: StudentGoalLevelTestStatus;
-  widgets?: Maybe<Array<GoalLevelTestAttemptTaskWidget>>;
+  widgets?: Maybe<GoalLevelTestAttemptTaskWidget[]>;
 }
 
 export interface SaveSubjectGroupStudentsMessage {
@@ -43947,12 +43864,12 @@ export interface SberClassUsage {
 
 export interface Schedule {
   __typename?: 'Schedule';
-  classSubjectControlWorks: Array<ClassSubjectControlWork>;
-  events: Array<Event>;
+  classSubjectControlWorks: ClassSubjectControlWork[];
+  events: Event[];
   eventsUploaded?: Scalars['Boolean']['output'];
   from?: Scalars['DateTime']['output'];
   id?: Scalars['ID']['output'];
-  personalControlWorks: Array<PersonalControlWork>;
+  personalControlWorks: PersonalControlWork[];
   to?: Scalars['DateTime']['output'];
   total?: Scalars['Float']['output'];
 }
@@ -43976,7 +43893,7 @@ export interface ScheduleEventsVisitJournalInfo {
 
 export interface ScheduleEventsVisitJournalInfoResponse {
   __typename?: 'ScheduleEventsVisitJournalInfoResponse';
-  eventInfo: Array<ScheduleEventsVisitJournalInfo>;
+  eventInfo: ScheduleEventsVisitJournalInfo[];
 }
 
 export interface ScheduledStudentTask {
@@ -43993,12 +43910,12 @@ export interface School {
   __typename?: 'School';
   active?: Scalars['Boolean']['output'];
   address?: Scalars['String']['output'];
-  businessAdminUserDrafts: Array<UserDraft>;
+  businessAdminUserDrafts: UserDraft[];
   /**
    * @deprecated use businessAdminsV2 field
    */
-  businessAdmins?: Maybe<Array<UserNameView>>;
-  businessAdminsV2?: Maybe<Array<BusinessAdminView>>;
+  businessAdmins?: Maybe<UserNameView[]>;
+  businessAdminsV2?: Maybe<BusinessAdminView[]>;
   email?: Maybe<Scalars['String']['output']>;
   examUrl?: Maybe<Scalars['String']['output']>;
   fullName?: Scalars['String']['output'];
@@ -44011,9 +43928,9 @@ export interface School {
   organizationType?: Scalars['String']['output'];
   region: Region;
   shortName?: Scalars['String']['output'];
-  studentUserDrafts?: Maybe<Array<UserDraft>>;
-  studyStepSubjects: Array<StudyStepSubject>;
-  tags?: Array<Scalars['String']['output']>;
+  studentUserDrafts?: Maybe<UserDraft[]>;
+  studyStepSubjects: StudyStepSubject[];
+  tags?: Scalars['String']['output'][];
   tenantConfiguration: TenantConfiguration;
   timeZoneId?: Scalars['String']['output'];
 }
@@ -44033,7 +43950,7 @@ export interface School21Mutations {
   clearMulticampusSchoolStageDependenciesAndActivate: (args: { schoolId: Scalars['UUID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   deleteEvent: (args: { eventId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   expelStudent: (args: { student: Scalars['UUID']['input'] }) => ExpelResult;
-  expelStudents: (args: { students: Array<Scalars['UUID']['input']> }) => Maybe<ExpelResult>;
+  expelStudents: (args: { students: Scalars['UUID']['input'][] }) => Maybe<ExpelResult>;
   forcedCreateExamPrivateGitlabProject: (args: {
     examEventId: Scalars['ID']['input'];
     gitlabUserAccessLevel: GitlabUserAccessLevel;
@@ -44042,17 +43959,14 @@ export interface School21Mutations {
   }) => Scalars['Boolean']['output'];
   forcedTeamSettingsSynchronization: (args?: { learningEntityGroupType?: Maybe<LearningEntityGroupType> }) => Scalars['Boolean']['output'];
   freezeStudent: (args: { student: Scalars['UUID']['input'] }) => ExpelResult;
-  freezeStudents: (args: { students: Array<Scalars['UUID']['input']> }) => Maybe<ExpelResult>;
+  freezeStudents: (args: { students: Scalars['UUID']['input'][] }) => Maybe<ExpelResult>;
   logCentrifugoError: (args: { jsonMessage: Scalars['String']['input'] }) => Scalars['Boolean']['output'];
   manualChangeExamResult: (args: {
     finalPercentage: Scalars['Int']['input'];
     studentGoalAttemptId?: Maybe<Scalars['ID']['input']>;
     studentGoalId: Scalars['ID']['input'];
   }) => Scalars['Boolean']['output'];
-  markFilesPending: (args: {
-    filledChecklistId: Scalars['ID']['input'];
-    pendingFiles: Array<StudyProcessFileInitialInput>;
-  }) => Array<OnlineReviewVideo>;
+  markFilesPending: (args: { filledChecklistId: Scalars['ID']['input']; pendingFiles: StudyProcessFileInitialInput[] }) => OnlineReviewVideo[];
   markP2pCheckVideoFailedToUpload: (args: {
     errorMessage: Scalars['String']['input'];
     filledChecklistId: Scalars['ID']['input'];
@@ -44063,14 +43977,14 @@ export interface School21Mutations {
     onlineReviewId: Scalars['ID']['input'];
   }) => OnlineReviewVideo;
   markP2pCheckVideoUploaded: (args: { filledChecklistId: Scalars['ID']['input']; onlineReviewId: Scalars['ID']['input'] }) => OnlineReviewVideo;
-  markingReadTeamDisbandRequests: (args: { teamDisbandRequestIds: Array<Scalars['Int']['input']> }) => Scalars['Boolean']['output'];
+  markingReadTeamDisbandRequests: (args: { teamDisbandRequestIds: Scalars['Int']['input'][] }) => Scalars['Boolean']['output'];
   reinstateStudent: (args: { reinstateStudent: ReinstateStudentInput }) => ExpelResult;
-  reinstateStudents: (args: { reinstateStudents: Array<ReinstateStudentInput> }) => Maybe<ExpelResult>;
+  reinstateStudents: (args: { reinstateStudents: ReinstateStudentInput[] }) => Maybe<ExpelResult>;
   rejectTeamDisbandRequest: (args: { teamDisbandRequestId: Scalars['ID']['input'] }) => DisbandRequestStatus;
   rollbackExamAttempt: (args: { studentGoalId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   saveMulticampusSchoolStageDependencies: (args: {
     schoolId: Scalars['UUID']['input'];
-    schoolIds: Array<Scalars['UUID']['input']>;
+    schoolIds: Scalars['UUID']['input'][];
     stageId: Scalars['ID']['input'];
   }) => Maybe<Scalars['Boolean']['output']>;
   saveMulticampusSchoolStatus: (args: {
@@ -44079,7 +43993,7 @@ export interface School21Mutations {
   }) => Maybe<Scalars['Boolean']['output']>;
   saveS21User: (args: { user: UserInput }) => User;
   saveSchool: (args: { school: S21SchoolInput; schoolId?: Maybe<Scalars['ID']['input']> }) => ValidatedSchool;
-  saveSettingsExamTestPages: (args: { settingsExamTestPages: SettingsExamTestPagesInput }) => Array<SettingsExamTestPageModel>;
+  saveSettingsExamTestPages: (args: { settingsExamTestPages: SettingsExamTestPagesInput }) => SettingsExamTestPageModel[];
   saveStageGroupFinishDate: (args: {
     finishDate?: Maybe<Scalars['DateTime']['input']>;
     stageGroupId: Scalars['ID']['input'];
@@ -44095,30 +44009,30 @@ export interface School21Mutations {
   transferStudentsToNewStageGroup: (args: {
     newStageGroupId: Scalars['ID']['input'];
     oldStageGroupId: Scalars['ID']['input'];
-    stageSubjectGroupIds?: Maybe<Array<Scalars['ID']['input']>>;
-    studentIds: Array<Scalars['UUID']['input']>;
+    stageSubjectGroupIds?: Maybe<Scalars['ID']['input'][]>;
+    studentIds: Scalars['UUID']['input'][];
   }) => TransferResult;
   unblockUser: (args: { userId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
-  unfreezeStudents: (args: { students: Array<Scalars['UUID']['input']> }) => Maybe<ExpelResult>;
-  updateP2pReviewModeSettings: (args: { settings: Array<P2pReviewModeSettingsInput> }) => Scalars['Boolean']['output'];
+  unfreezeStudents: (args: { students: Scalars['UUID']['input'][] }) => Maybe<ExpelResult>;
+  updateP2pReviewModeSettings: (args: { settings: P2pReviewModeSettingsInput[] }) => Scalars['Boolean']['output'];
 }
 
 export interface School21Queries {
   __typename?: 'School21Queries';
-  calcIndicatorsSettingExamTestPage: (args: { settingsExamTestPages: SettingsExamTestPagesInput }) => Array<IndicatorsSettingExamTestPageModel>;
+  calcIndicatorsSettingExamTestPage: (args: { settingsExamTestPages: SettingsExamTestPagesInput }) => IndicatorsSettingExamTestPageModel[];
   checkIfLegalTaskNameToCreateGitlabProject: (args: { taskName: Scalars['String']['input'] }) => Scalars['Boolean']['output'];
   compareClassPlanAndStagePlan: (args: { classPlanId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   compareLocalCourseAndGlobalCourse: (args: { localCourseId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   compareLocalCourseAndGlobalCourseAndConstructors: (args: { localCourseId: Scalars['ID']['input'] }) => LocalCourseCompareGlobalCourseResult;
   compareStagePlanAndGlobalPlan: (args: { stagePlanId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   generateJwtTokenForCentrifugo?: Scalars['String']['output'];
-  getActiveS21Campuses: Array<SafeSchool>;
-  getActivityTypes: Array<ActivityType>;
-  getAllSaleSettings: Array<RpSaleSetting>;
-  getAvailableFroleSetsWithRole: (args: { appicableRole: ROLES }) => Array<FunctionalRoleSet>;
+  getActiveS21Campuses: SafeSchool[];
+  getActivityTypes: ActivityType[];
+  getAllSaleSettings: RpSaleSetting[];
+  getAvailableFroleSetsWithRole: (args: { appicableRole: ROLES }) => FunctionalRoleSet[];
   getAvatarByUserId: (args: { userId: Scalars['UUID']['input'] }) => Maybe<Scalars['String']['output']>;
-  getBadgesPublicProfile: (args: { userId: Scalars['UUID']['input'] }) => Array<UserBadgeAward>;
-  getBadgesWithFakePublicProfile: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => Array<UserBadgeAward>;
+  getBadgesPublicProfile: (args: { userId: Scalars['UUID']['input'] }) => UserBadgeAward[];
+  getBadgesWithFakePublicProfile: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => UserBadgeAward[];
   getBasePublicProfile: (args: { userId: Scalars['UUID']['input'] }) => BasePublicProfile;
   getBookingAttemptVerifiableByStage: (args: {
     end: Scalars['DateTime']['input'];
@@ -44126,20 +44040,20 @@ export interface School21Queries {
     stageEnum: SelectionStageEnum;
     start: Scalars['DateTime']['input'];
     userId: Scalars['UUID']['input'];
-  }) => Array<BookingAttemptVerifiable>;
-  getBookingAttemptsVerifier: (args: { bookingId: Scalars['Int']['input'] }) => Array<BookingAttemptVerifier>;
+  }) => BookingAttemptVerifiable[];
+  getBookingAttemptsVerifier: (args: { bookingId: Scalars['Int']['input'] }) => BookingAttemptVerifier[];
   getBreadCrumbs: (args: {
     itemId: Scalars['ID']['input'];
     planItemType: PlanItemType;
     planType: PlanTypeForCondition;
   }) => Maybe<BreadCrumbsPlanItem>;
-  getBuildingsBySchoolId: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => Array<Building>;
+  getBuildingsBySchoolId: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => Building[];
   getClassRoomByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<ClassRoom>;
   getClassSubjectsBySubjectIdAndStageId: (args: {
     schoolId?: Maybe<Scalars['UUID']['input']>;
     stageId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<ClassSubject>;
+  }) => ClassSubject[];
   getCoalitionPublicProfile: (args: { userId: Scalars['UUID']['input'] }) => Maybe<CoalitionMember>;
   getCodeReviewPointChargedOff: (args: { goalId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
   getCommonP2pStatistic: (args: {
@@ -44147,70 +44061,67 @@ export interface School21Queries {
     startDate: Scalars['Date']['input'];
     userId: Scalars['UUID']['input'];
   }) => P2pCommonStatistic;
-  getCourseGoalsExperience: (args: {
-    courseGoalWeights: Array<CourseGoalWeightInput>;
-    courseId: Scalars['ID']['input'];
-  }) => Array<CourseGoalExperience>;
+  getCourseGoalsExperience: (args: { courseGoalWeights: CourseGoalWeightInput[]; courseId: Scalars['ID']['input'] }) => CourseGoalExperience[];
   getDeadlinesForStudents: (args: {
     createdFrom?: Maybe<Scalars['DateTime']['input']>;
     createdTo?: Maybe<Scalars['DateTime']['input']>;
     deadlineFrom?: Maybe<Scalars['DateTime']['input']>;
-    deadlineStatuses: Array<DeadlineStatus>;
+    deadlineStatuses: DeadlineStatus[];
     deadlineTo?: Maybe<Scalars['DateTime']['input']>;
     isClosest: Scalars['Boolean']['input'];
     page: PagingInput;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
-    stageGroupIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    sorting?: Maybe<Maybe<SortingField>[]>;
+    stageGroupIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<DeadlineStudentInfo>>;
+  }) => Maybe<DeadlineStudentInfo>[];
   getDeadlinesForStudentsCount: (args: {
     createdFrom?: Maybe<Scalars['DateTime']['input']>;
     createdTo?: Maybe<Scalars['DateTime']['input']>;
     deadlineFrom?: Maybe<Scalars['DateTime']['input']>;
-    deadlineStatuses: Array<DeadlineStatus>;
+    deadlineStatuses: DeadlineStatus[];
     deadlineTo?: Maybe<Scalars['DateTime']['input']>;
     isClosest: Scalars['Boolean']['input'];
-    stageGroupIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    stageGroupIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   getDismissInfoByStudentId: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<StudentDismissInfo>;
   getDismissedStudentsFromStage: (args: {
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     stageId: Scalars['ID']['input'];
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<User>>;
+  }) => Maybe<User>[];
   getDismissedStudentsFromStageCount: (args: {
     stageId: Scalars['ID']['input'];
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   getEmailbyUserId: (args: { userId: Scalars['UUID']['input'] }) => Maybe<Scalars['String']['output']>;
   getEventsReport: (args: {
-    eventCodes: Array<Scalars['String']['input']>;
+    eventCodes: Scalars['String']['input'][];
     from: Scalars['DateTime']['input'];
     schoolId?: Maybe<Scalars['UUID']['input']>;
     timeZone?: Maybe<Scalars['String']['input']>;
     to: Scalars['DateTime']['input'];
   }) => ReportExcelFile;
   getExperiencePublicProfile: (args: { userId: Scalars['UUID']['input'] }) => Maybe<UserExperience>;
-  getFinishedGoalsPublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Array<GoalFinished>;
+  getFinishedGoalsPublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => GoalFinished[];
   getGoalAttemptStatisticByStudent: (args: {
     goalId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
-  }) => Maybe<Array<Maybe<StudentGoalAttemptStatistic>>>;
+  }) => Maybe<Maybe<StudentGoalAttemptStatistic>[]>;
   getGoalRetryInfo: (args: { goalId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => StudentGoalRetryInfo;
   getGoalSources: (args: {
     goalSourceType: GoalSourceTypeEnum;
     schoolId: Scalars['UUID']['input'];
     stageSubjectGroupId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<GoalSourceShortInfo>;
+  }) => GoalSourceShortInfo[];
   getGoalTitleById: (args: { goalId: Scalars['ID']['input'] }) => Scalars['String']['output'];
   getGoalsByGoalSourceId: (args: {
     goalSourceId: Scalars['ID']['input'];
     goalSourceType: GoalSourceTypeEnum;
     schoolId: Scalars['UUID']['input'];
     stageSubjectGroupId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<GoalShortInfo>;
+  }) => GoalShortInfo[];
   getHeatMapCampusCalendarTimeSlot: (args: {
     endDate: Scalars['Date']['input'];
     schoolId?: Maybe<Scalars['UUID']['input']>;
@@ -44222,37 +44133,32 @@ export interface School21Queries {
     startDate: Scalars['Date']['input'];
     userId: Scalars['UUID']['input'];
   }) => P2pHeatMapWithMedian;
-  getImportedLanguagesForCurrentVersion: (args: { taskId: Scalars['ID']['input'] }) => Array<Maybe<Scalars['String']['output']>>;
-  getImportedLanguagesForCurrentVersionByStudentGoalId: (args: {
-    studentGoalId: Scalars['ID']['input'];
-  }) => Array<Maybe<Scalars['String']['output']>>;
+  getImportedLanguagesForCurrentVersion: (args: { taskId: Scalars['ID']['input'] }) => Maybe<Scalars['String']['output']>[];
+  getImportedLanguagesForCurrentVersionByStudentGoalId: (args: { studentGoalId: Scalars['ID']['input'] }) => Maybe<Scalars['String']['output']>[];
   getLinkToPrivateStudentGitlabProjectByStudentLoginAndTaskId: (args: {
     login: Scalars['String']['input'];
     taskId: Scalars['ID']['input'];
   }) => GitlabLink;
   getModuleById: (args: { goalId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => StudentModule;
   getModuleCoverInformation: (args: { goalId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Maybe<ModuleCoverInformation>;
-  getMulticampusSettings: (args?: { stageId?: Maybe<Scalars['ID']['input']> }) => Array<MulticampusSetting>;
-  getMulticampusSettingsForRecovery: (args: { schoolId: Scalars['UUID']['input'] }) => Array<StageMulticampusSettingForRecovery>;
+  getMulticampusSettings: (args?: { stageId?: Maybe<Scalars['ID']['input']> }) => MulticampusSetting[];
+  getMulticampusSettingsForRecovery: (args: { schoolId: Scalars['UUID']['input'] }) => StageMulticampusSettingForRecovery[];
   getP2PChecksInfo: (args: { goalId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Maybe<P2PChecksInfo>;
-  getP2pReviewModeSettings: (args?: {
-    mode?: Maybe<P2pReviewMode>;
-    searchStageName?: Maybe<Scalars['String']['input']>;
-  }) => Array<P2pReviewModeSettings>;
+  getP2pReviewModeSettings: (args?: { mode?: Maybe<P2pReviewMode>; searchStageName?: Maybe<Scalars['String']['input']> }) => P2pReviewModeSettings[];
   getP2pReviewModeSettingsByStudentId: (args: { studentId: Scalars['UUID']['input'] }) => P2pReviewModeSettings;
   getParticipantsStatus: (args: {
-    dismissTypeId: Array<Maybe<Scalars['ID']['input']>>;
-    filterStageGroups: Array<Maybe<Scalars['ID']['input']>>;
+    dismissTypeId: Maybe<Scalars['ID']['input']>[];
+    filterStageGroups: Maybe<Scalars['ID']['input']>[];
   }) => UsersStatusCount;
   getProjectAttemptEvaluationsInfo: (args: {
     goalId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
-  }) => Array<ProjectAttemptEvaluationsInfo>;
+  }) => ProjectAttemptEvaluationsInfo[];
   getProjectAttemptEvaluationsInfo_V1: (args: {
     goalId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
-  }) => Array<ProjectAttemptEvaluationsInfo_V1>;
-  getProjectStatuses?: Array<StudentProjectStatus>;
+  }) => ProjectAttemptEvaluationsInfo_V1[];
+  getProjectStatuses?: StudentProjectStatus[];
   getProjectTeamWithMembers: (args: { goalId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Maybe<ProjectTeamWithMembers>;
   getReviewPointTransactions: (args: {
     from: Scalars['DateTime']['input'];
@@ -44265,47 +44171,44 @@ export interface School21Queries {
    * @deprecated use getS21ClassHasDeadline
    */
   getS21ClassPlanHasDeadline: (args: { classPlanId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  getS21CurrentTeamDisbandRequests: Array<CurrentTeamDisbandRequestInfo>;
-  getS21ProcessedTeamDisbandRequests: Array<ProcessedTeamDisbandRequestInfo>;
+  getS21CurrentTeamDisbandRequests: CurrentTeamDisbandRequestInfo[];
+  getS21ProcessedTeamDisbandRequests: ProcessedTeamDisbandRequestInfo[];
   getS21RequestsCountForTeamModerator?: Scalars['Int']['output'];
   getS21StageGroupPlan: (args: { schoolId?: Maybe<Scalars['UUID']['input']>; stagePlanId: Scalars['ID']['input'] }) => S21StagePlan;
   getS21StagePlan: (args: { stagePlanId: Scalars['ID']['input'] }) => S21StagePlan;
-  getS21StagePlans: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => Array<S21StagePlan>;
-  getS21TeamMembersByTeam: (args: { teamId: Scalars['UUID']['input'] }) => Array<TeamMember>;
-  getSaleProgressPercentages: Array<Maybe<RpSaleProgress>>;
-  getSaleSettingsBySchoolId: (args: { schoolId: Scalars['ID']['input'] }) => Array<RpSaleSetting>;
+  getS21StagePlans: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => S21StagePlan[];
+  getS21TeamMembersByTeam: (args: { teamId: Scalars['UUID']['input'] }) => TeamMember[];
+  getSaleProgressPercentages: Maybe<RpSaleProgress>[];
+  getSaleSettingsBySchoolId: (args: { schoolId: Scalars['ID']['input'] }) => RpSaleSetting[];
   /**
    * @deprecated использовать getStudentByLogin
    */
   getSchoolIdByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<Scalars['UUID']['output']>;
-  getSchoolStudents: Array<StudentWithLoginModel>;
-  getSettingsExamTestPages: (args: { taskId: Scalars['ID']['input'] }) => Array<SettingsExamTestPageModel>;
+  getSchoolStudents: StudentWithLoginModel[];
+  getSettingsExamTestPages: (args: { taskId: Scalars['ID']['input'] }) => SettingsExamTestPageModel[];
   getSoftSkillLimitByStudentId: (args: { studentId: Scalars['UUID']['input'] }) => SoftSkillLimit;
-  getSoftSkillTypes: (args?: {
-    isArchive?: Maybe<Scalars['Boolean']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<SoftSkillType>;
-  getSoftSkillsByStudentId: (args: { studentId: Scalars['UUID']['input'] }) => Array<SoftSkillPower>;
-  getStageClassmates: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => Array<User>;
+  getSoftSkillTypes: (args?: { isArchive?: Maybe<Scalars['Boolean']['input']>; sortingFields?: Maybe<Maybe<SortingField>[]> }) => SoftSkillType[];
+  getSoftSkillsByStudentId: (args: { studentId: Scalars['UUID']['input'] }) => SoftSkillPower[];
+  getStageClassmates: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => User[];
   getStageGroupS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<StageGroupS21>;
   getStageGroups: (args?: {
     ignoreStageGroupsWithoutSubject?: Maybe<Scalars['Boolean']['input']>;
-    schoolIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
-    stageIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    schoolIds?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
+    stageIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Maybe<Array<Maybe<StageGroup>>>;
+  }) => Maybe<Maybe<StageGroup>[]>;
   getStageGroupsRestricted: (args?: {
     isIntergroup?: Maybe<Scalars['Boolean']['input']>;
-    schoolIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
-    stageIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    schoolIds?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
+    stageIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Maybe<Array<Maybe<StageGroup>>>;
-  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Array<Maybe<StageGroupS21>>>;
+  }) => Maybe<Maybe<StageGroup>[]>;
+  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Maybe<StageGroupS21>[]>;
   getStatisticBookingAttempt: (args: {
     end: Scalars['DateTime']['input'];
     start: Scalars['DateTime']['input'];
     userId: Scalars['UUID']['input'];
-  }) => Array<BookingAttemptStatistic>;
+  }) => BookingAttemptStatistic[];
   getStudentByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<StudentAttributes>;
   getStudentCodeReviewByGoalId: (args: { goalId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => StudentCodeReviewsWithCountRound;
   getStudentCourseFinalScoreByLoginAndGoalId: (args: {
@@ -44318,35 +44221,32 @@ export interface School21Queries {
    */
   getStudentIdByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<Scalars['UUID']['output']>;
   getStudentProjectStatusesForPublicProfileV2: (args: {
-    projects: Array<StudentItemEntityInput>;
+    projects: StudentItemEntityInput[];
     studentId: Scalars['UUID']['input'];
-  }) => Array<Maybe<StudentItem>>;
-  getStudentProjects: (args: { studentId: Scalars['UUID']['input'] }) => Array<StudentProjectForBA>;
+  }) => Maybe<StudentItem>[];
+  getStudentProjects: (args: { studentId: Scalars['UUID']['input'] }) => StudentProjectForBA[];
   getStudentProjectsForPublicProfileByStageGroup: (args: {
     stageGroupId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
-  }) => Array<Maybe<StudentItem>>;
-  getStudentProjectsForPublicProfileV2: (args: {
-    stageGroupId: Scalars['ID']['input'];
-    studentId: Scalars['UUID']['input'];
-  }) => Array<Maybe<StudentItem>>;
+  }) => Maybe<StudentItem>[];
+  getStudentProjectsForPublicProfileV2: (args: { stageGroupId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Maybe<StudentItem>[];
   getTasksById: (args: {
     goalId: Scalars['ID']['input'];
     language?: Maybe<Scalars['String']['input']>;
     localCourseId?: Maybe<Scalars['ID']['input']>;
     taskId: Scalars['ID']['input'];
-  }) => Array<StudentTask>;
+  }) => StudentTask[];
   getUser: (args: { userId: Scalars['ID']['input'] }) => User;
-  getUserDisbandRequestComments: (args: { teamDisbandRequestId: Scalars['ID']['input'] }) => Array<UserDisbandRequestComment>;
+  getUserDisbandRequestComments: (args: { teamDisbandRequestId: Scalars['ID']['input'] }) => UserDisbandRequestComment[];
   getUserIdByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<Scalars['UUID']['output']>;
-  getUserRestrictions: Array<Maybe<UserRestriction>>;
+  getUserRestrictions: Maybe<UserRestriction>[];
   getUserRestrictionsByUserIdAndSchoolId: (args: {
     schoolId: Scalars['UUID']['input'];
     userId: Scalars['UUID']['input'];
-  }) => Array<Maybe<UserRestriction>>;
-  getUsers: (args: { userIds: Array<Scalars['UUID']['input']> }) => Maybe<Array<S21StudentPublicProfileBasicInfo>>;
+  }) => Maybe<UserRestriction>[];
+  getUsers: (args: { userIds: Scalars['UUID']['input'][] }) => Maybe<S21StudentPublicProfileBasicInfo[]>;
   getWorkstationByUserId: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => Maybe<WorkstationModel>;
-  loadAllGlobalCoursesConsistencyInfos: (args: { courseIds: Array<Scalars['ID']['input']> }) => Array<CourseConsistency>;
+  loadAllGlobalCoursesConsistencyInfos: (args: { courseIds: Scalars['ID']['input'][] }) => CourseConsistency[];
   loadAverageLogtime: (args: {
     date: Scalars['Date']['input'];
     login: Scalars['String']['input'];
@@ -44387,12 +44287,12 @@ export interface School21Queries {
   loadStudentProjectExecutionConditions: (args: {
     goalId: Scalars['ID']['input'];
     login: Scalars['String']['input'];
-  }) => Array<StudentEvaluationRuleGroup>;
-  loadStudentStageGroups: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Array<Maybe<StageGroupS21Student>>>;
+  }) => StudentEvaluationRuleGroup[];
+  loadStudentStageGroups: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Maybe<StageGroupS21Student>[]>;
   loadStudentStageGroupsS21PublicProfile: (args: {
     schoolId: Scalars['UUID']['input'];
     userId: Scalars['UUID']['input'];
-  }) => Maybe<Array<Maybe<StageGroupS21Student>>>;
+  }) => Maybe<Maybe<StageGroupS21Student>[]>;
   loadStudentsAcademicPerformanceS21Report: (args: {
     endDate: Scalars['Date']['input'];
     schoolId?: Maybe<Scalars['UUID']['input']>;
@@ -44431,7 +44331,7 @@ export interface SchoolAdditionalInformation {
 
 export interface SchoolChannels {
   __typename?: 'SchoolChannels';
-  channels: Array<Channel>;
+  channels: Channel[];
   schoolId?: Scalars['ID']['output'];
 }
 
@@ -44460,7 +44360,7 @@ export interface SchoolInfo {
   schoolFullName?: Scalars['String']['output'];
   schoolId?: Scalars['UUID']['output'];
   schoolName?: Scalars['String']['output'];
-  tags?: Array<Scalars['Int']['output']>;
+  tags?: Scalars['Int']['output'][];
 }
 
 export interface SchoolMandatoryData {
@@ -44493,7 +44393,7 @@ export interface SchoolMarkTypeGroup {
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
   schoolId?: Scalars['UUID']['output'];
-  stages: Array<Stage>;
+  stages: Stage[];
   startAcademicYear: AcademicYear;
 }
 
@@ -44505,8 +44405,8 @@ export interface SchoolMarkTypeGroupConfiguration {
   isManualChangeAvailable?: Scalars['Boolean']['output'];
   markDependencyOfExternalWork?: Maybe<Scalars['Float']['output']>;
   schoolMarkTypeGroup: SchoolMarkTypeGroup;
-  schoolMarkTypeGroupConfigurationRelation: Array<SchoolMarkTypeGroupConfigurationRelation>;
-  stages: Array<Stage>;
+  schoolMarkTypeGroupConfigurationRelation: SchoolMarkTypeGroupConfigurationRelation[];
+  stages: Stage[];
   updateTime?: Maybe<Scalars['DateTime']['output']>;
 }
 
@@ -44521,7 +44421,7 @@ export interface SchoolMarkTypeGroupConfigurationRelation {
 
 export interface SchoolMonitoring {
   __typename?: 'SchoolMonitoring';
-  entries?: Maybe<Array<SchoolMonitoringEntry>>;
+  entries?: Maybe<SchoolMonitoringEntry[]>;
   isHeader?: Scalars['Boolean']['output'];
   metricName?: Scalars['String']['output'];
   orderNumber?: Scalars['Int']['output'];
@@ -44536,8 +44436,8 @@ export interface SchoolMonitoringEntry {
 export interface SchoolReportPeriods {
   __typename?: 'SchoolReportPeriods';
   reportPeriodSetId?: Scalars['UUID']['output'];
-  reportPeriods: Array<ReportPeriod>;
-  stageIds?: Array<Scalars['ID']['output']>;
+  reportPeriods: ReportPeriod[];
+  stageIds?: Scalars['ID']['output'][];
 }
 
 export interface SchoolSelfConfigurationError {
@@ -44566,7 +44466,7 @@ export interface SchoolSelfConfigurationProperty {
 export interface SchoolSelfConfigurationQueries {
   __typename?: 'SchoolSelfConfigurationQueries';
   getSchoolConfigurationSection: (args: { configurationSectionId: Scalars['ID']['input'] }) => GetSchoolSelfConfigurationSectionResponse;
-  getSchoolConfigurationSections: Array<SchoolSelfConfigurationSection>;
+  getSchoolConfigurationSections: SchoolSelfConfigurationSection[];
 }
 
 export interface SchoolSelfConfigurationSection {
@@ -44574,13 +44474,13 @@ export interface SchoolSelfConfigurationSection {
   configurationSectionId?: Scalars['ID']['output'];
   sectionName?: Scalars['String']['output'];
   sequenceNumber?: Scalars['Int']['output'];
-  subsections: Array<SchoolSelfConfigurationSubsection>;
+  subsections: SchoolSelfConfigurationSubsection[];
 }
 
 export interface SchoolSelfConfigurationSubsection {
   __typename?: 'SchoolSelfConfigurationSubsection';
   configurationSubsectionId?: Scalars['ID']['output'];
-  properties: Array<SchoolSelfConfigurationProperty>;
+  properties: SchoolSelfConfigurationProperty[];
   sequenceNumber?: Scalars['Int']['output'];
   subsectionName?: Scalars['String']['output'];
 }
@@ -44608,17 +44508,17 @@ export interface SchoolVerifierGroupUser {
 
 export interface ScopeAndStatusChangeResponse {
   __typename?: 'ScopeAndStatusChangeResponse';
-  goalIdToErrorMapModel?: Maybe<Array<GoalIdToErrorMapModel>>;
+  goalIdToErrorMapModel?: Maybe<GoalIdToErrorMapModel[]>;
   isSuccess?: Scalars['Boolean']['output'];
-  taskIdToErrorMapModel?: Maybe<Array<TaskIdToErrorMapModel>>;
+  taskIdToErrorMapModel?: Maybe<TaskIdToErrorMapModel[]>;
 }
 
 export interface ScopeInfo {
   __typename?: 'ScopeInfo';
-  schoolIds?: Array<Scalars['ID']['output']>;
-  schoolShortNames?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  schoolIds?: Scalars['ID']['output'][];
+  schoolShortNames?: Maybe<Maybe<Scalars['String']['output']>[]>;
   scope?: ScopeEnum;
-  userIds?: Array<Scalars['ID']['output']>;
+  userIds?: Scalars['ID']['output'][];
 }
 
 export interface Score {
@@ -44629,8 +44529,8 @@ export interface Score {
 
 export interface ScoreExplanation {
   __typename?: 'ScoreExplanation';
-  constraintExplanations: Array<ConstraintExplanation>;
-  constraintResults: Array<ConstraintResult>;
+  constraintExplanations: ConstraintExplanation[];
+  constraintResults: ConstraintResult[];
   solutionScore: Score;
   stepsCount: ConstraintResult;
   unprocessedLessonsCount: ConstraintResult;
@@ -44677,8 +44577,8 @@ export interface Selection {
   /**
    * @deprecated Произвели переход к идентификаторам параллелей, использовать metaV2
    */
-  meta: Array<SelectionMetaValue>;
-  metaV2: Array<SelectionMetaValue>;
+  meta: SelectionMetaValue[];
+  metaV2: SelectionMetaValue[];
   modifierUser?: Maybe<UserInfo>;
   name?: Scalars['String']['output'];
   selectionId?: Scalars['ID']['output'];
@@ -44693,36 +44593,36 @@ export interface SelectionMetaValue {
 
 export interface SelectionMutations {
   __typename?: 'SelectionMutations';
-  addItems: (args: { itemIds: Array<Scalars['ID']['input']>; selectionId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
+  addItems: (args: { itemIds: Scalars['ID']['input'][]; selectionId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   bindEntity: (args: {
     entityId: Scalars['ID']['input'];
     entityType: EntityType;
-    meta: Array<SelectionMetaInput>;
+    meta: SelectionMetaInput[];
     selectionId: Scalars['ID']['input'];
   }) => Scalars['Boolean']['output'];
   createSelection: (args: { selection: SelectionCreateInput }) => Selection;
   createSelectionAndBindToAndAddItems: (args: {
     entityId: Scalars['ID']['input'];
     entityType: EntityType;
-    itemIds: Array<Scalars['ID']['input']>;
-    meta: Array<SelectionMetaInput>;
+    itemIds: Scalars['ID']['input'][];
+    meta: SelectionMetaInput[];
     selection: SelectionCreateInput;
   }) => Selection;
-  deleteItems: (args: { itemIds: Array<Scalars['ID']['input']>; selectionId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
+  deleteItems: (args: { itemIds: Scalars['ID']['input'][]; selectionId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   deleteItemsAndUnbindFromAndDeleteSelection: (args: {
     entityId: Scalars['ID']['input'];
     entityType: EntityType;
-    itemIds: Array<Scalars['ID']['input']>;
+    itemIds: Scalars['ID']['input'][];
     selectionId: Scalars['ID']['input'];
   }) => Scalars['Boolean']['output'];
   deleteSelection: (args: { selectionId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   /**
    * @deprecated Перечисление всех подборок может привести к нежелательному удалению материала из поборок коллег.. А также использование этого запроса может привести к потере изменений при одновременном использовании коллегами.
    */
-  setSelectionsForItem: (args: { itemId: Scalars['ID']['input']; selectionIds: Array<Scalars['ID']['input']> }) => Scalars['Boolean']['output'];
+  setSelectionsForItem: (args: { itemId: Scalars['ID']['input']; selectionIds: Scalars['ID']['input'][] }) => Scalars['Boolean']['output'];
   setSelectionsForItemV2: (args: {
-    addedSelectionIds?: Maybe<Array<Scalars['ID']['input']>>;
-    deletedSelectionIds?: Maybe<Array<Scalars['ID']['input']>>;
+    addedSelectionIds?: Maybe<Scalars['ID']['input'][]>;
+    deletedSelectionIds?: Maybe<Scalars['ID']['input'][]>;
     itemId: Scalars['ID']['input'];
   }) => Scalars['Boolean']['output'];
   unbindEntity: (args: {
@@ -44735,29 +44635,29 @@ export interface SelectionMutations {
 
 export interface SelectionQueries {
   __typename?: 'SelectionQueries';
-  getAllCreators: (args?: { limit?: Maybe<Scalars['Int']['input']>; offset?: Maybe<Scalars['Int']['input']> }) => Array<Maybe<UserInfo>>;
+  getAllCreators: (args?: { limit?: Maybe<Scalars['Int']['input']>; offset?: Maybe<Scalars['Int']['input']> }) => Maybe<UserInfo>[];
   /**
    * @deprecated Использовать getAvailableStagesByEntityV2
    */
-  getAvailableStagesByEntity: (args: { entityId: Scalars['ID']['input']; entityType: EntityType }) => Array<AdditionalContentStage>;
-  getAvailableStagesByEntityV2: (args: { entityId: Scalars['ID']['input']; entityType: EntityType }) => Array<Stage>;
+  getAvailableStagesByEntity: (args: { entityId: Scalars['ID']['input']; entityType: EntityType }) => AdditionalContentStage[];
+  getAvailableStagesByEntityV2: (args: { entityId: Scalars['ID']['input']; entityType: EntityType }) => Stage[];
   getCounters: CounterInfo;
-  getEntityBySelection: (args: { selectionId: Scalars['ID']['input'] }) => Array<Entity>;
+  getEntityBySelection: (args: { selectionId: Scalars['ID']['input'] }) => Entity[];
   getItems: (args: {
     limit?: Maybe<Scalars['Int']['input']>;
     offset?: Maybe<Scalars['Int']['input']>;
     selectionId: Scalars['ID']['input'];
-  }) => Array<ContentItem>;
-  getMetaValues: (args: { metaId: SelectionMeta }) => Array<Scalars['String']['output']>;
+  }) => ContentItem[];
+  getMetaValues: (args: { metaId: SelectionMeta }) => Scalars['String']['output'][];
   getModuleById: (args: { moduleId: Scalars['ID']['input'] }) => ModuleInfo;
   /**
    * @deprecated Использовать getModulesV2
    */
-  getModules: (args: { stage: AdditionalContentStage; subjectId: Scalars['ID']['input'] }) => Array<ModuleInfo>;
-  getModulesV2: (args: { stage?: Maybe<Scalars['ID']['input']>; subjectId: Scalars['ID']['input'] }) => Array<ModuleInfo>;
+  getModules: (args: { stage: AdditionalContentStage; subjectId: Scalars['ID']['input'] }) => ModuleInfo[];
+  getModulesV2: (args: { stage?: Maybe<Scalars['ID']['input']>; subjectId: Scalars['ID']['input'] }) => ModuleInfo[];
   getSelection: (args: { selectionId: Scalars['ID']['input'] }) => Selection;
-  getSelectionByEntity: (args: { entityId: Scalars['ID']['input']; entityType: EntityType }) => Array<Scalars['ID']['output']>;
-  getSelectionByItem: (args: { itemId: Scalars['ID']['input'] }) => Array<Scalars['ID']['output']>;
+  getSelectionByEntity: (args: { entityId: Scalars['ID']['input']; entityType: EntityType }) => Scalars['ID']['output'][];
+  getSelectionByItem: (args: { itemId: Scalars['ID']['input'] }) => Scalars['ID']['output'][];
   getSelections: (args?: {
     bound?: Maybe<Scalars['Boolean']['input']>;
     creatorId?: Maybe<Scalars['ID']['input']>;
@@ -44765,25 +44665,25 @@ export interface SelectionQueries {
      * @deprecated Устарело. Использовать entityTypes.
      */
     entityType?: Maybe<EntityType>;
-    entityTypes?: Maybe<Array<EntityType>>;
+    entityTypes?: Maybe<EntityType[]>;
     kind?: Maybe<SelectionKind>;
     limit?: Maybe<Scalars['Int']['input']>;
     offset?: Maybe<Scalars['Int']['input']>;
     selectionType?: Maybe<SelectionType>;
-    stageIds?: Maybe<Array<Scalars['ID']['input']>>;
+    stageIds?: Maybe<Scalars['ID']['input'][]>;
     /**
      * @deprecated Использовать stageIds
      */
-    stages?: Maybe<Array<AdditionalContentStage>>;
-    subjectIds?: Maybe<Array<Scalars['ID']['input']>>;
-    tagIds?: Maybe<Array<Scalars['ID']['input']>>;
+    stages?: Maybe<AdditionalContentStage[]>;
+    subjectIds?: Maybe<Scalars['ID']['input'][]>;
+    tagIds?: Maybe<Scalars['ID']['input'][]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Selection>;
+  }) => Selection[];
   getSelectionsByCreatorIds: (args: {
-    creatorIds: Array<Scalars['ID']['input']>;
+    creatorIds: Scalars['ID']['input'][];
     limit?: Maybe<Scalars['Int']['input']>;
     offset?: Maybe<Scalars['Int']['input']>;
-  }) => Array<Selection>;
+  }) => Selection[];
 }
 
 export interface SelectionsManagementProperties {
@@ -44811,7 +44711,7 @@ export interface SelectorByAttestationPeriod {
 
 export interface SelfAssessmentAllTestsResults {
   __typename?: 'SelfAssessmentAllTestsResults';
-  softSkillResults: Array<Maybe<SelfAssessmentSoftSkillResults>>;
+  softSkillResults: Maybe<SelfAssessmentSoftSkillResults>[];
   studentId?: Scalars['ID']['output'];
 }
 
@@ -44834,7 +44734,7 @@ export interface SelfAssessmentAverage {
 
 export interface SelfAssessmentQuestion {
   __typename?: 'SelfAssessmentQuestion';
-  assessmentAnswerModels: Array<SelfAssessmentAnswer>;
+  assessmentAnswerModels: SelfAssessmentAnswer[];
   mixAnswer?: Scalars['Boolean']['output'];
   questionId?: Scalars['ID']['output'];
   questionText?: Scalars['String']['output'];
@@ -44851,21 +44751,21 @@ export interface SelfAssessmentSoftSkillResults {
 
 export interface SelfAssessmentTest {
   __typename?: 'SelfAssessmentTest';
-  questions: Array<SelfAssessmentQuestion>;
+  questions: SelfAssessmentQuestion[];
   stageId?: Scalars['ID']['output'];
   testId?: Scalars['ID']['output'];
 }
 
 export interface SelfCheckInfo {
   __typename?: 'SelfCheckInfo';
-  files: Array<TaskInfoFile>;
+  files: TaskInfoFile[];
   jsonKey?: Scalars['String']['output'];
   questionKey?: Scalars['String']['output'];
 }
 
 export interface SetTaskCriteriaConformityForStudentTasksResponse {
   __typename?: 'SetTaskCriteriaConformityForStudentTasksResponse';
-  studentCriteriaValueModels: Array<StudentCriteriaValue>;
+  studentCriteriaValueModels: StudentCriteriaValue[];
   studentId?: Scalars['ID']['output'];
 }
 
@@ -44877,7 +44777,7 @@ export interface SettingsExamTestPageModel {
   pageId?: Scalars['UUID']['output'];
   pageOrder?: Maybe<Scalars['Int']['output']>;
   pageWeight?: Maybe<Scalars['Float']['output']>;
-  softSkillsInPageSettings: Array<SoftSkillInExamTestPageSettings>;
+  softSkillsInPageSettings: SoftSkillInExamTestPageSettings[];
 }
 
 export interface ShortOrganizationModel {
@@ -44930,7 +44830,7 @@ export interface SkillWithNameInChecklist {
 export interface SkillsTaskCriteriaValue {
   __typename?: 'SkillsTaskCriteriaValue';
   averageCriteria?: Scalars['Int']['output'];
-  criteriaValues: Array<TaskCriteriaValue>;
+  criteriaValues: TaskCriteriaValue[];
   skillId?: Scalars['ID']['output'];
 }
 
@@ -45030,7 +44930,7 @@ export interface SolutionInfo {
 
 export interface SortableAnswerBody {
   __typename?: 'SortableAnswerBody';
-  answers: Array<SortableAnswerBodyPair>;
+  answers: SortableAnswerBodyPair[];
 }
 
 export interface SortableAnswerBodyPair {
@@ -45050,7 +44950,7 @@ export interface Stage {
 export interface StageBySubjectResponse {
   __typename?: 'StageBySubjectResponse';
   stageId?: Scalars['ID']['output'];
-  stageSubjectGroupsTaskCount: Array<StageSubjectGroupsTaskCountBySubjectTeacherResponse>;
+  stageSubjectGroupsTaskCount: StageSubjectGroupsTaskCountBySubjectTeacherResponse[];
 }
 
 export interface StageConfiguration {
@@ -45061,8 +44961,8 @@ export interface StageConfiguration {
 
 export interface StageDependency {
   __typename?: 'StageDependency';
-  classes?: Maybe<Array<ClassInStage>>;
-  schools: Array<SchoolDependency>;
+  classes?: Maybe<ClassInStage[]>;
+  schools: SchoolDependency[];
   stageId?: Scalars['ID']['output'];
   stageName?: Scalars['String']['output'];
 }
@@ -45070,13 +44970,13 @@ export interface StageDependency {
 export interface StageGroup {
   __typename?: 'StageGroup';
   academicYear: AcademicYear;
-  classSubjects?: Maybe<Array<ClassSubject>>;
+  classSubjects?: Maybe<ClassSubject[]>;
   classSubjectsCount?: Scalars['Int']['output'];
-  classSubjectsWithTeacher?: Maybe<Array<ClassSubject>>;
+  classSubjectsWithTeacher?: Maybe<ClassSubject[]>;
   formMaster?: Maybe<User>;
   formMasterUserId?: Maybe<Scalars['ID']['output']>;
   id?: Scalars['ID']['output'];
-  inactiveStudents?: Maybe<Array<Student>>;
+  inactiveStudents?: Maybe<Student[]>;
   isActive?: Scalars['Boolean']['output'];
   isIntergroup?: Scalars['Boolean']['output'];
   learningCompleteTs?: Maybe<Scalars['DateTime']['output']>;
@@ -45089,18 +44989,18 @@ export interface StageGroup {
   name?: Scalars['String']['output'];
   stage?: Scalars['Int']['output'];
   studentNumber?: Scalars['Int']['output'];
-  students?: Maybe<Array<Student>>;
+  students?: Maybe<Student[]>;
 }
 
 export interface StageGroupAggregated {
   __typename?: 'StageGroupAggregated';
   academicYear: AcademicYear;
-  classSubjects?: Maybe<Array<ClassSubject>>;
+  classSubjects?: Maybe<ClassSubject[]>;
   classSubjectsCount?: Scalars['Int']['output'];
   formMaster?: Maybe<User>;
   formMasterUserId?: Maybe<Scalars['ID']['output']>;
   id?: Scalars['ID']['output'];
-  inactiveStudents?: Maybe<Array<Student>>;
+  inactiveStudents?: Maybe<Student[]>;
   isActive?: Scalars['Boolean']['output'];
   isIntergroup?: Scalars['Boolean']['output'];
   learningCompleteTs?: Maybe<Scalars['DateTime']['output']>;
@@ -45109,7 +45009,7 @@ export interface StageGroupAggregated {
   name?: Scalars['String']['output'];
   stage?: Scalars['Int']['output'];
   studentNumber?: Scalars['Int']['output'];
-  students?: Maybe<Array<Student>>;
+  students?: Maybe<Student[]>;
 }
 
 export interface StageGroupCommonInfo {
@@ -45133,13 +45033,13 @@ export interface StageGroupDraft {
 export interface StageGroupExtended {
   __typename?: 'StageGroupExtended';
   academicYear: AcademicYear;
-  classSubjects?: Maybe<Array<ClassSubject>>;
+  classSubjects?: Maybe<ClassSubject[]>;
   classSubjectsCount?: Scalars['Int']['output'];
   finishDate?: Maybe<Scalars['DateTime']['output']>;
   formMaster?: Maybe<User>;
   formMasterUserId?: Maybe<Scalars['ID']['output']>;
   id?: Scalars['ID']['output'];
-  inactiveStudents?: Maybe<Array<Student>>;
+  inactiveStudents?: Maybe<Student[]>;
   isIntergroup?: Scalars['Boolean']['output'];
   isItIntensiveStage?: Maybe<Scalars['Boolean']['output']>;
   learningCompleteTs?: Maybe<Scalars['DateTime']['output']>;
@@ -45148,7 +45048,7 @@ export interface StageGroupExtended {
   name?: Scalars['String']['output'];
   stage?: Scalars['Int']['output'];
   studentNumber?: Scalars['Int']['output'];
-  students?: Maybe<Array<Student>>;
+  students?: Maybe<Student[]>;
 }
 
 export interface StageGroupFinishDate {
@@ -45190,8 +45090,8 @@ export interface StageGroupMassCreationMutations {
   createFromDrafts: (args: { academicYearId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   createStageGroupDraftsOnFirstStage: (args: {
     academicYearId: Scalars['ID']['input'];
-    stageGroupMassCreationFirstStepInputs: Array<StageGroupMassCreationFirstStepInput>;
-  }) => Array<StageGroupDraft>;
+    stageGroupMassCreationFirstStepInputs: StageGroupMassCreationFirstStepInput[];
+  }) => StageGroupDraft[];
   createStageSubjectGroupDraft: (args: { stageSubjectGroupDraftInput: StageSubjectGroupDraftInput }) => StageSubjectGroupDraft;
   deleteStageGroupDraft: (args: { stageGroupDraftId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   deleteStageSubjectGroupDraft: (args: { stageSubjectGroupDraftId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
@@ -45207,8 +45107,8 @@ export interface StageGroupMassCreationMutations {
 export interface StageGroupMassCreationQueries {
   __typename?: 'StageGroupMassCreationQueries';
   findStageGroupMassCreationStatus?: Maybe<StageGroupMassCreationStatus>;
-  getStageGroupDraftsByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => Array<StageGroupDraft>;
-  getStageSubjectGroupDraftsBy: (args: { academicYearId: Scalars['ID']['input']; stageId: Scalars['ID']['input'] }) => Array<StageSubjectGroupDraft>;
+  getStageGroupDraftsByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => StageGroupDraft[];
+  getStageSubjectGroupDraftsBy: (args: { academicYearId: Scalars['ID']['input']; stageId: Scalars['ID']['input'] }) => StageSubjectGroupDraft[];
   ifSchoolHasStageGroups?: Scalars['Boolean']['output'];
   ifStageGroupDraftHasRelatedEntities: (args: { stageGroupDraftId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
 }
@@ -45231,7 +45131,7 @@ export interface StageGroupMassCreationStatus {
 export interface StageGroupPsychologistEmail {
   __typename?: 'StageGroupPsychologistEmail';
   email?: Scalars['String']['output'];
-  stageGroupIds?: Array<Scalars['ID']['output']>;
+  stageGroupIds?: Scalars['ID']['output'][];
 }
 
 export interface StageGroupS21 {
@@ -45262,13 +45162,13 @@ export interface StageGroupStudentRequest {
 
 export interface StageGroupTimetable {
   __typename?: 'StageGroupTimetable';
-  lessons: Array<ExtendedLesson>;
+  lessons: ExtendedLesson[];
   stageGroupName?: Scalars['String']['output'];
 }
 
 export interface StageGroupTimetableDraft {
   __typename?: 'StageGroupTimetableDraft';
-  lessonDrafts: Array<ExtendedLessonDraft>;
+  lessonDrafts: ExtendedLessonDraft[];
   stageGroupName?: Scalars['String']['output'];
 }
 
@@ -45290,10 +45190,10 @@ export interface StageGroupV2 {
   __typename?: 'StageGroupV2';
   academicYear: AcademicYear;
   academicYearId?: Scalars['ID']['output'];
-  allStudents?: Maybe<Array<Student>>;
+  allStudents?: Maybe<Student[]>;
   formMaster?: Maybe<User>;
   formMasterUserId?: Maybe<Scalars['UUID']['output']>;
-  inactiveStudents?: Maybe<Array<Student>>;
+  inactiveStudents?: Maybe<Student[]>;
   isActive?: Scalars['Boolean']['output'];
   isIntergroup?: Scalars['Boolean']['output'];
   stageGroupId?: Scalars['ID']['output'];
@@ -45302,10 +45202,10 @@ export interface StageGroupV2 {
   stageId?: Scalars['Int']['output'];
   stageInfo: Stage;
   stageSubjectGroupCount?: Scalars['Int']['output'];
-  stageSubjectGroupLearningTypes?: Maybe<Array<LearningTypeEnum>>;
-  stageSubjectGroups?: Maybe<Array<ClassSubject>>;
+  stageSubjectGroupLearningTypes?: Maybe<LearningTypeEnum[]>;
+  stageSubjectGroups?: Maybe<ClassSubject[]>;
   studentCount?: Scalars['Int']['output'];
-  students?: Maybe<Array<Student>>;
+  students?: Maybe<Student[]>;
   studyPeriodSetId?: Maybe<Scalars['Int']['output']>;
 }
 
@@ -45317,16 +45217,16 @@ export interface StageGroupWithTimeslotSetId {
 
 export interface StageMulticampusSettingForRecovery {
   __typename?: 'StageMulticampusSettingForRecovery';
-  availableSchoolDependency?: Maybe<Array<SchoolDependency>>;
+  availableSchoolDependency?: Maybe<SchoolDependency[]>;
   stageId?: Scalars['ID']['output'];
   stageName?: Scalars['String']['output'];
-  unavailableSchoolDependency?: Maybe<Array<SchoolDependency>>;
+  unavailableSchoolDependency?: Maybe<SchoolDependency[]>;
 }
 
 export interface StagePlan {
   __typename?: 'StagePlan';
   endDate?: Maybe<Scalars['Date']['output']>;
-  frames: Array<StagePlanFrame>;
+  frames: StagePlanFrame[];
   globalStagePlanId?: Maybe<Scalars['ID']['output']>;
   id?: Scalars['ID']['output'];
   laboriousness?: Maybe<Scalars['Int']['output']>;
@@ -45339,7 +45239,7 @@ export interface StagePlan {
 export interface StagePlanFrame {
   __typename?: 'StagePlanFrame';
   achieveLevel?: Scalars['Float']['output'];
-  conditions: Array<PlanFrameCondition>;
+  conditions: PlanFrameCondition[];
   countOfDays?: Scalars['Int']['output'];
   id?: Scalars['ID']['output'];
   laboriousness?: Scalars['Int']['output'];
@@ -45359,7 +45259,7 @@ export interface StagePlanRules {
 
 export interface StageS21ClassPlans {
   __typename?: 'StageS21ClassPlans';
-  classPlans: Array<S21ClassPlan>;
+  classPlans: S21ClassPlan[];
   stageId?: Scalars['ID']['output'];
   stageName?: Maybe<Scalars['String']['output']>;
 }
@@ -45368,7 +45268,7 @@ export interface StageStudyPeriods {
   __typename?: 'StageStudyPeriods';
   stageId?: Scalars['Int']['output'];
   stageName?: Scalars['String']['output'];
-  studyPeriods: Array<Maybe<StudyPeriod>>;
+  studyPeriods: Maybe<StudyPeriod>[];
   userPeriodId?: Maybe<Scalars['Int']['output']>;
 }
 
@@ -45383,11 +45283,11 @@ export interface StageSubject {
 
 export interface StageSubjectFinalMarks {
   __typename?: 'StageSubjectFinalMarks';
-  marks: Array<AttestationPeriodFinalMark>;
+  marks: AttestationPeriodFinalMark[];
   stageSubjectId?: Scalars['ID']['output'];
   subjectName?: Scalars['String']['output'];
   tenantShortName?: Maybe<Scalars['String']['output']>;
-  yearMarks: Array<YearFinalMark>;
+  yearMarks: YearFinalMark[];
 }
 
 export interface StageSubjectGroup {
@@ -45442,17 +45342,17 @@ export interface StageSubjectGroupInfo {
   __typename?: 'StageSubjectGroupInfo';
   isStageSubjectGroupTeacher?: Scalars['Boolean']['output'];
   stageGroup: StageGroup;
-  stageSubjectGroups: Array<StageSubjectGroup>;
+  stageSubjectGroups: StageSubjectGroup[];
   subject: Subject;
 }
 
 export interface StageSubjectGroupInfoForMarks {
   __typename?: 'StageSubjectGroupInfoForMarks';
-  attestationPeriods: Array<AttestationPeriod>;
+  attestationPeriods: AttestationPeriod[];
   ratingConfiguration: RatingConfiguration;
   stage: Stage;
   stageSubjectGroup: StageSubjectGroup;
-  stageSubjectSubgroups: Array<StageSubjectSubgroupForMarks>;
+  stageSubjectSubgroups: StageSubjectSubgroupForMarks[];
   subject: Subject;
 }
 
@@ -45467,7 +45367,7 @@ export interface StageSubjectGroupTaskCount {
   __typename?: 'StageSubjectGroupTaskCount';
   stageGroup: StageGroup;
   stageSubjectGroup: StageSubjectGroup;
-  studentTaskIds?: Maybe<Array<Scalars['ID']['output']>>;
+  studentTaskIds?: Maybe<Scalars['ID']['output'][]>;
   subject: Subject;
   taskCount?: Scalars['Int']['output'];
 }
@@ -45475,23 +45375,23 @@ export interface StageSubjectGroupTaskCount {
 export interface StageSubjectGroupVisitJournal {
   __typename?: 'StageSubjectGroupVisitJournal';
   groupTeacherId?: Scalars['ID']['output'];
-  lessons: Array<VisitJournalLesson>;
-  rows: Array<VisitJournalRow>;
+  lessons: VisitJournalLesson[];
+  rows: VisitJournalRow[];
   stageSubjectGroupId?: Scalars['ID']['output'];
   subject: Subject;
 }
 
 export interface StageSubjectGroupsBySubjectTeacherResponse {
   __typename?: 'StageSubjectGroupsBySubjectTeacherResponse';
-  stageGroupTeacher: Array<StageGroup>;
-  subjectGroupsTeacher: Array<SubjectGroupsTeacherResponse>;
-  subjectTeacher: Array<Subject>;
+  stageGroupTeacher: StageGroup[];
+  subjectGroupsTeacher: SubjectGroupsTeacherResponse[];
+  subjectTeacher: Subject[];
 }
 
 export interface StageSubjectGroupsByTeacherResponse {
   __typename?: 'StageSubjectGroupsByTeacherResponse';
   stageSubjectGroupCount?: Scalars['Int']['output'];
-  stageSubjectGroups: Array<StageSubjectGroupTaskCount>;
+  stageSubjectGroups: StageSubjectGroupTaskCount[];
 }
 
 export interface StageSubjectGroupsTaskCountBySubjectTeacherResponse {
@@ -45504,16 +45404,16 @@ export interface StageSubjectGroupsTaskCountBySubjectTeacherResponse {
   stageGroupName?: Scalars['String']['output'];
   stageSubjectGroup: StageSubjectGroup;
   stageSubjectGroupId?: Scalars['ID']['output'];
-  studentTaskIds?: Maybe<Array<Scalars['ID']['output']>>;
+  studentTaskIds?: Maybe<Scalars['ID']['output'][]>;
 }
 
 export interface StageSubjectStatisticsMarks {
   __typename?: 'StageSubjectStatisticsMarks';
-  marks: Array<AttestationPeriodStatisticsMark>;
+  marks: AttestationPeriodStatisticsMark[];
   stageSubjectId?: Scalars['ID']['output'];
   subjectName?: Scalars['String']['output'];
   tenantShortName?: Maybe<Scalars['String']['output']>;
-  yearMarks: Array<YearStatisticsMark>;
+  yearMarks: YearStatisticsMark[];
 }
 
 export interface StageSubjectSubgroup {
@@ -45527,18 +45427,18 @@ export interface StageSubjectSubgroup {
 export interface StageSubjectSubgroupForMarks {
   __typename?: 'StageSubjectSubgroupForMarks';
   stageSubjectSubgroup: StageSubjectSubgroup;
-  subgroupStudents: Array<SubgroupStudent>;
+  subgroupStudents: SubgroupStudent[];
 }
 
 export interface StatisticReportMutations {
   __typename?: 'StatisticReportMutations';
   deleteReportPeriodSetById: (args: { reportPeriodSetId: Scalars['UUID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
-  saveReportPeriods: (args: { dateIntervals: Array<DateIntervalInput> }) => Maybe<Scalars['Boolean']['output']>;
+  saveReportPeriods: (args: { dateIntervals: DateIntervalInput[] }) => Maybe<Scalars['Boolean']['output']>;
   saveReportPeriodsByStagesFlag: (args?: { enabled?: Maybe<Scalars['Boolean']['input']> }) => Maybe<Scalars['Boolean']['output']>;
   saveReportUserSettings: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     reportName: Scalars['String']['input'];
-    reportUserSettingsInput: Array<ReportUserSettingInput>;
+    reportUserSettingsInput: ReportUserSettingInput[];
   }) => Maybe<Scalars['Boolean']['output']>;
   saveSchoolReportPeriods: (args: { schoolReportPeriodsInput: SchoolReportPeriodsInput }) => Maybe<Scalars['Boolean']['output']>;
   sendStudentDiligenceReportToParent: (args: { studentId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
@@ -45561,11 +45461,11 @@ export interface StatisticReportQueries {
   }) => ReportExcelFile;
   downloadStudentsCompletedGoalsReport: (args: {
     modeLevel4?: Maybe<Scalars['Boolean']['input']>;
-    stageGroupIds: Array<Scalars['ID']['input']>;
-    stageIds: Array<Scalars['ID']['input']>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
-    teacherIds: Array<Scalars['UUID']['input']>;
+    stageGroupIds: Scalars['ID']['input'][];
+    stageIds: Scalars['ID']['input'][];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
+    teacherIds: Scalars['UUID']['input'][];
   }) => ReportExcelFile;
   downloadStudentsFinalMarksForFormMaster: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
@@ -45605,7 +45505,7 @@ export interface StatisticReportQueries {
     currentRole?: Maybe<Scalars['String']['input']>;
     reportDateTime: Scalars['String']['input'];
     reportName: Scalars['String']['input'];
-    subjectIds?: Maybe<Array<Scalars['ID']['input']>>;
+    subjectIds?: Maybe<Scalars['ID']['input'][]>;
     transparent: Scalars['Boolean']['input'];
   }) => ReportExcelFile;
   /**
@@ -45662,22 +45562,22 @@ export interface StatisticReportQueries {
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getAcademicPerformanceAllPlansFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getAcademicPerformanceAllPlansFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getAcademicPerformanceForStudentFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getAcademicPerformanceForStudentFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getAcademicPerformanceForTeacherFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getAcademicPerformanceForTeacherFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
   getAttestationPeriodsForSelectorByStage: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     stageId: Scalars['ID']['input'];
-  }) => Array<Maybe<SelectorByAttestationPeriod>>;
+  }) => Maybe<SelectorByAttestationPeriod>[];
   getDateIntervalForReport: DateInterval;
   /**
    * @deprecated Под удаление. EDU-77019
@@ -45694,24 +45594,24 @@ export interface StatisticReportQueries {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     userId: Scalars['UUID']['input'];
   }) => Maybe<DateInterval>;
-  getLearningProgramDirectionsForReport: Array<LearningProgramDirectionViewForReport>;
+  getLearningProgramDirectionsForReport: LearningProgramDirectionViewForReport[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getMarkDetailsForStudentFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getMarkDetailsForStudentFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getMarkDetailsForTeacherFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getMarkDetailsForTeacherFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getMarksGroupFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getMarksGroupFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getModuleProgressBySubjectsFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
-  getModuleStatisticsReport: (args: { currentRole?: Maybe<Scalars['String']['input']>; goalId: Scalars['Int']['input'] }) => Array<ModuleStatistics>;
+  getModuleProgressBySubjectsFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
+  getModuleStatisticsReport: (args: { currentRole?: Maybe<Scalars['String']['input']>; goalId: Scalars['Int']['input'] }) => ModuleStatistics[];
   getModuleStudentsTaskStatus: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     goalId: Scalars['Int']['input'];
@@ -45722,17 +45622,14 @@ export interface StatisticReportQueries {
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getOverviewAdminFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getOverviewAdminFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getOverviewFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
-  getPeriodsForSelectorByStage: (args: { academicYearId?: Maybe<Scalars['ID']['input']>; stageId: Scalars['ID']['input'] }) => Array<Maybe<Selector>>;
-  getPeriodsForSelectorByUserId: (args: {
-    academicYearId?: Maybe<Scalars['ID']['input']>;
-    userId: Scalars['UUID']['input'];
-  }) => Array<Maybe<Selector>>;
-  getReportList: (args: { currentRole: Scalars['String']['input'] }) => Array<Maybe<ReportGroup>>;
+  getOverviewFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
+  getPeriodsForSelectorByStage: (args: { academicYearId?: Maybe<Scalars['ID']['input']>; stageId: Scalars['ID']['input'] }) => Maybe<Selector>[];
+  getPeriodsForSelectorByUserId: (args: { academicYearId?: Maybe<Scalars['ID']['input']>; userId: Scalars['UUID']['input'] }) => Maybe<Selector>[];
+  getReportList: (args: { currentRole: Scalars['String']['input'] }) => Maybe<ReportGroup>[];
   getReportPeriods?: Maybe<DateIntervals>;
   getReportPeriodsByStageId: (args: { stageId: Scalars['ID']['input'] }) => Maybe<DateIntervals>;
   getReportPeriodsByStagesFlag?: Scalars['Boolean']['output'];
@@ -45741,37 +45638,37 @@ export interface StatisticReportQueries {
     date: Scalars['Date']['input'];
     isTeacher: Scalars['Boolean']['input'];
     schoolId: Scalars['UUID']['input'];
-  }) => Array<Scalars['String']['output']>;
-  getSchoolReportPeriods: Array<SchoolReportPeriods>;
+  }) => Scalars['String']['output'][];
+  getSchoolReportPeriods: SchoolReportPeriods[];
   getStageGroupsBySchoolAndFormMasterOrConsultingTeacher: (args?: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     currentRole?: Maybe<Scalars['String']['input']>;
-  }) => Array<StageGroupInfo>;
+  }) => StageGroupInfo[];
   getStagesWithStudyPeriods: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     reportName: Scalars['String']['input'];
-  }) => Array<Maybe<StageStudyPeriods>>;
+  }) => Maybe<StageStudyPeriods>[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getStatisticModuleTabFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getStatisticModuleTabFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getStatisticTaskTabFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getStatisticTaskTabFlagsPerSchool: FeatureFlagsPerSchool[];
   getStudentAchievedGoals: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     goalId: Scalars['Int']['input'];
     studentId: Scalars['UUID']['input'];
-  }) => Array<StudentGoalAchievement>;
-  getStudentSchoolMetrics: (args?: { studentSchoolMetricsInput?: Maybe<SchoolMonitoringInput> }) => Array<StudentSchoolMetrics>;
+  }) => StudentGoalAchievement[];
+  getStudentSchoolMetrics: (args?: { studentSchoolMetricsInput?: Maybe<SchoolMonitoringInput> }) => StudentSchoolMetrics[];
   getStudentsDiligence: (args: {
-    stageGroupIds: Array<Scalars['ID']['input']>;
-    stageIds: Array<Scalars['ID']['input']>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
-    teacherIds: Array<Scalars['UUID']['input']>;
-  }) => Array<StudentDiligence>;
+    stageGroupIds: Scalars['ID']['input'][];
+    stageIds: Scalars['ID']['input'][];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
+    teacherIds: Scalars['UUID']['input'][];
+  }) => StudentDiligence[];
   getStudentsFinalMarksForFormMaster: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     currentRole?: Maybe<Scalars['String']['input']>;
@@ -45782,34 +45679,34 @@ export interface StatisticReportQueries {
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getStudentsFinalMarksForFormMasterFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getStudentsFinalMarksForFormMasterFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   getStudentsGoalLevels: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     goalId: Scalars['Int']['input'];
     stageSubjectGroupId: Scalars['Int']['input'];
     studyPeriodId?: Maybe<Scalars['Int']['input']>;
   }) => StudentsGoalsResults;
-  getStudentsPlanExecutionPerSchool: Array<FeatureFlagsPerSchool>;
+  getStudentsPlanExecutionPerSchool: FeatureFlagsPerSchool[];
   getStudyPeriodDailyStudentSubjects: (args: {
     endDate: Scalars['DateTime']['input'];
     stageGroupId?: Maybe<Scalars['Int']['input']>;
     stageId?: Maybe<Scalars['Int']['input']>;
     startDate: Scalars['DateTime']['input'];
     studentId?: Maybe<Scalars['UUID']['input']>;
-  }) => Array<StudyPeriodDailyStudentSubject>;
+  }) => StudyPeriodDailyStudentSubject[];
   getStudyPeriodMarksByStudent: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     currentRole?: Maybe<Scalars['String']['input']>;
     studentId: Scalars['UUID']['input'];
-  }) => Array<StudyPeriodMark>;
+  }) => StudyPeriodMark[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getStudyPeriodMarksForStudentFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getStudyPeriodMarksForStudentFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getStudyPeriodMarksForTeacherFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getStudyPeriodMarksForTeacherFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   getStudyPeriodsSubjectMarks: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     currentRole?: Maybe<Scalars['String']['input']>;
@@ -45823,28 +45720,28 @@ export interface StatisticReportQueries {
   getStudyPeriodsSubjects: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     reportName: Scalars['String']['input'];
-  }) => Array<StudyPeriodDailyStudentSubject>;
+  }) => StudyPeriodDailyStudentSubject[];
   getStudyPeriodsTeacherMarks: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     currentRole?: Maybe<Scalars['String']['input']>;
     reportName: Scalars['String']['input'];
-    subjectIds?: Maybe<Array<Scalars['ID']['input']>>;
+    subjectIds?: Maybe<Scalars['ID']['input'][]>;
   }) => StudyPeriodTeacherMarks;
   getTaskCompletedMetrics: (args: { schoolId: Scalars['UUID']['input']; taskId: Scalars['Int']['input'] }) => TaskCompletedMetrics;
   getTaskPublicMetrics: (args: { schoolId: Scalars['UUID']['input']; taskId: Scalars['Int']['input'] }) => TaskPublicMetrics;
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getTasksMonitoringFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getTasksMonitoringFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getTasksOnCheckFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getTasksOnCheckFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getTasksOnCheckForMoreThan7DaysDetailedFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
-  getTeacherMetricsFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getTasksOnCheckForMoreThan7DaysDetailedFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
+  getTeacherMetricsFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   getTeacherPersonalTrainings: (args?: { currentRole?: Maybe<Scalars['String']['input']> }) => TeacherPersonalTraining;
   getTeacherSchoolMetricsExcelFiltered: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
@@ -45855,15 +45752,15 @@ export interface StatisticReportQueries {
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['Date']['input'];
     startDate: Scalars['Date']['input'];
-  }) => Array<TeacherSchoolMetricsFilter>;
+  }) => TeacherSchoolMetricsFilter[];
   getTeacherSchoolMetricsFiltered: (args?: {
     currentRole?: Maybe<Scalars['String']['input']>;
     teacherSchoolMetricsInput?: Maybe<TeacherSchoolMetricsInput>;
-  }) => Array<TeacherSchoolMetrics>;
+  }) => TeacherSchoolMetrics[];
   getTeacherTasksReviewedMetrics: (args: {
     currentRole: Scalars['String']['input'];
     teacherTasksReviewedMetricsInput?: Maybe<SchoolMonitoringInput>;
-  }) => Array<TeacherSchoolMetrics>;
+  }) => TeacherSchoolMetrics[];
   getTeacherTrainings: (args?: { currentRole?: Maybe<Scalars['String']['input']> }) => TeacherTraining;
   /**
    * @deprecated Использовать getTeacherTrainings3rdWaveDetailedV2
@@ -45883,26 +45780,26 @@ export interface StatisticReportQueries {
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getTeacherTrainingsDetailedReportFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getTeacherTrainingsDetailedReportFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   getTeacherTrainingsPersonalDetailed: (args?: { currentRole?: Maybe<Scalars['String']['input']> }) => TeacherPersonalTrainingDetailed;
   /**
    * @deprecated Под удаление. EDU-44903
    */
-  getTeacherTrainingsReportFeatureFlagsPerSchool: Array<FeatureFlagsPerSchool>;
+  getTeacherTrainingsReportFeatureFlagsPerSchool: FeatureFlagsPerSchool[];
   loadStudentsCompletedGoalsReport: (args: {
-    stageGroupIds: Array<Scalars['ID']['input']>;
-    stageIds: Array<Scalars['ID']['input']>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
-    studentIds?: Maybe<Array<Scalars['ID']['input']>>;
-    subjectIds: Array<Scalars['ID']['input']>;
-    teacherIds: Array<Scalars['UUID']['input']>;
-  }) => Array<StudentCompletedGoalsInfo>;
+    stageGroupIds: Scalars['ID']['input'][];
+    stageIds: Scalars['ID']['input'][];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
+    studentIds?: Maybe<Scalars['ID']['input'][]>;
+    subjectIds: Scalars['ID']['input'][];
+    teacherIds: Scalars['UUID']['input'][];
+  }) => StudentCompletedGoalsInfo[];
 }
 
 export interface StatisticsCurrentMarksData {
   __typename?: 'StatisticsCurrentMarksData';
   lessonsNumber?: Scalars['Int']['output'];
-  marks: Array<EJournalStudentMark>;
+  marks: EJournalStudentMark[];
   missedLessons?: Scalars['Int']['output'];
   userAccountOfSubjectTeacher: UserAccount;
 }
@@ -45930,9 +45827,9 @@ export interface StatisticsMarkStageSubject {
 
 export interface StatisticsMarksData {
   __typename?: 'StatisticsMarksData';
-  attestationPeriodSetMarks: Array<AttestationPeriodSetStatisticsMarks>;
-  markTypes: Array<EJournalFinalStudentMarkType>;
-  stageSubjects: Array<StatisticsMarkStageSubject>;
+  attestationPeriodSetMarks: AttestationPeriodSetStatisticsMarks[];
+  markTypes: EJournalFinalStudentMarkType[];
+  stageSubjects: StatisticsMarkStageSubject[];
 }
 
 export interface StatisticsMarksDataResponse {
@@ -45949,9 +45846,9 @@ export interface StatisticsMarksError {
 
 export interface StatisticsMarksQueries {
   __typename?: 'StatisticsMarksQueries';
-  getAcademicYears: Array<AcademicYear>;
+  getAcademicYears: AcademicYear[];
   getLesson: (args: { lessonId: Scalars['ID']['input'] }) => StatisticsMarkLesson;
-  getStageGroupsV2ForStatisticsMarks: (args: { academicYearId: Scalars['ID']['input'] }) => Array<StageGroupV2>;
+  getStageGroupsV2ForStatisticsMarks: (args: { academicYearId: Scalars['ID']['input'] }) => StageGroupV2[];
   getStatisticsCurrentMarks: (args: { statisticsCurrentMarksRequest: StatisticsCurrentMarksRequest }) => StatisticsCurrentMarksDataResponse;
   getStatisticsMarks: (args: { statisticsMarksRequest: StatisticsMarksRequest }) => StatisticsMarksDataResponse;
   isStatisticsEnabledForUser?: Scalars['Boolean']['output'];
@@ -45984,18 +45881,18 @@ export interface StringBooleanMapEntry {
 export interface Student {
   __typename?: 'Student';
   class: StageGroup;
-  digitalSkills: Array<SoftSkillPower>;
+  digitalSkills: SoftSkillPower[];
   /**
    * @deprecated No longer supported
    */
-  goals: Array<PersonalGoal>;
+  goals: PersonalGoal[];
   id?: Scalars['ID']['output'];
   /**
    * @deprecated No longer supported
    */
   personalPerformance?: Scalars['String']['output'];
   school: SafeSchool;
-  softSkills: Array<SoftSkillPower>;
+  softSkills: SoftSkillPower[];
   user: User;
   userProfile: UserProfile;
 }
@@ -46004,7 +45901,7 @@ export interface StudentAcademicPerformance {
   __typename?: 'StudentAcademicPerformance';
   finalMark?: Scalars['Int']['output'];
   goalLevelPercent?: Scalars['Int']['output'];
-  levelPercentDetails?: Maybe<Array<StudentGoalLevelPercentDetail>>;
+  levelPercentDetails?: Maybe<StudentGoalLevelPercentDetail[]>;
   markValue?: Scalars['Int']['output'];
   percent?: Scalars['Int']['output'];
   stageGroupName?: Scalars['String']['output'];
@@ -46012,7 +45909,7 @@ export interface StudentAcademicPerformance {
   stageSubjectGroupId?: Scalars['Int']['output'];
   stageSubjectSubgroupStudentId?: Scalars['Int']['output'];
   studentId?: Scalars['UUID']['output'];
-  studentModuleInfoList: Array<StudentModuleStatus>;
+  studentModuleInfoList: StudentModuleStatus[];
   studentName?: Scalars['String']['output'];
   studentUserId?: Scalars['UUID']['output'];
   studyPeriodId?: Scalars['Int']['output'];
@@ -46023,7 +45920,7 @@ export interface StudentAcademicPerformance {
   teacherId?: Scalars['UUID']['output'];
   teacherName?: Scalars['String']['output'];
   testPercent?: Scalars['Int']['output'];
-  testPercentDetails?: Maybe<Array<StudentTestPercentDetail>>;
+  testPercentDetails?: Maybe<StudentTestPercentDetail[]>;
 }
 
 export interface StudentAcademicPerformanceExpanded {
@@ -46128,7 +46025,7 @@ export interface StudentAccount {
 export interface StudentAccountList {
   __typename?: 'StudentAccountList';
   count?: Scalars['Int']['output'];
-  studentAccounts: Array<StudentAccount>;
+  studentAccounts: StudentAccount[];
 }
 
 export interface StudentAnswer {
@@ -46138,7 +46035,7 @@ export interface StudentAnswer {
   attempt?: Maybe<StudentGoalAttempt>;
   author: User;
   created?: Scalars['DateTime']['output'];
-  files: Array<File>;
+  files: File[];
   id?: Scalars['ID']['output'];
   plannedGoal?: Maybe<Scalars['Boolean']['output']>;
   reviewUser?: Maybe<User>;
@@ -46160,14 +46057,14 @@ export interface StudentAnswerComment {
 export interface StudentAssignedTrajectoryModel {
   __typename?: 'StudentAssignedTrajectoryModel';
   studentId?: Scalars['UUID']['output'];
-  trajectories: Array<AssignedTrajectoryModel>;
+  trajectories: AssignedTrajectoryModel[];
   trajectorySlugs?: Scalars['String']['output'];
 }
 
 export interface StudentAttendanceBySubject {
   __typename?: 'StudentAttendanceBySubject';
-  currentPeriodAttendance: Array<Maybe<StudentLessonAttendance>>;
-  pastPeriodAttendance: Array<Maybe<StudentPastPeriodAttendance>>;
+  currentPeriodAttendance: Maybe<StudentLessonAttendance>[];
+  pastPeriodAttendance: Maybe<StudentPastPeriodAttendance>[];
   subjectId?: Scalars['ID']['output'];
 }
 
@@ -46175,7 +46072,7 @@ export interface StudentAttendanceStatistic {
   __typename?: 'StudentAttendanceStatistic';
   numberOfAttendedLessons?: Scalars['Int']['output'];
   numberOfLessons?: Scalars['Int']['output'];
-  stateStatistics: Array<AttendanceStateStatistics>;
+  stateStatistics: AttendanceStateStatistics[];
 }
 
 export interface StudentAttributes {
@@ -46202,8 +46099,8 @@ export interface StudentAttributes {
 
 export interface StudentBtcInfoAccess {
   __typename?: 'StudentBtcInfoAccess';
-  allowedModuleIds?: Array<Maybe<Scalars['ID']['output']>>;
-  allowedTaskIds?: Array<Maybe<Scalars['ID']['output']>>;
+  allowedModuleIds?: Maybe<Scalars['ID']['output']>[];
+  allowedTaskIds?: Maybe<Scalars['ID']['output']>[];
   info?: Maybe<Scalars['String']['output']>;
   studentId?: Maybe<Scalars['UUID']['output']>;
   useAccessRestriction?: Scalars['Boolean']['output'];
@@ -46231,7 +46128,7 @@ export interface StudentCheckedTaskInfo {
   __typename?: 'StudentCheckedTaskInfo';
   stageGroup: StageGroup;
   stageSubjectGroupName?: Scalars['String']['output'];
-  studentTaskAndTasks: Array<Maybe<StudentTaskAndTask>>;
+  studentTaskAndTasks: Maybe<StudentTaskAndTask>[];
   studentsCount?: Scalars['Int']['output'];
   subject: Subject;
   tasksCount?: Scalars['Int']['output'];
@@ -46240,13 +46137,13 @@ export interface StudentCheckedTaskInfo {
 
 export interface StudentCheckedTasksWithGoalsFilter {
   __typename?: 'StudentCheckedTasksWithGoalsFilter';
-  goalsFilter: Array<Maybe<GoalsFilter>>;
-  studentCheckedTaskInfoModels: Array<Maybe<StudentCheckedTaskInfo>>;
+  goalsFilter: Maybe<GoalsFilter>[];
+  studentCheckedTaskInfoModels: Maybe<StudentCheckedTaskInfo>[];
 }
 
 export interface StudentCodeReview {
   __typename?: 'StudentCodeReview';
-  codeReviewRounds: Array<CodeReviewRound>;
+  codeReviewRounds: CodeReviewRound[];
   finalMark?: Maybe<Scalars['Boolean']['output']>;
   markTime?: Maybe<Scalars['DateTime']['output']>;
   reviewerCommentsCount?: Maybe<Scalars['Int']['output']>;
@@ -46259,7 +46156,7 @@ export interface StudentCodeReview {
 export interface StudentCodeReviewResult {
   __typename?: 'StudentCodeReviewResult';
   averageMark?: Maybe<CodeReviewMark>;
-  studentCodeReviews: Array<StudentCodeReview>;
+  studentCodeReviews: StudentCodeReview[];
 }
 
 export interface StudentCodeReviewsWithCountRound {
@@ -46267,13 +46164,13 @@ export interface StudentCodeReviewsWithCountRound {
   codeReviewsInfo?: Maybe<CodeReviewChecksInfo>;
   countRound1?: Scalars['Int']['output'];
   countRound2?: Scalars['Int']['output'];
-  studentCodeReviews: Array<StudentCodeReview>;
+  studentCodeReviews: StudentCodeReview[];
 }
 
 export interface StudentCodeReviewsWithPlaneSecondRound {
   __typename?: 'StudentCodeReviewsWithPlaneSecondRound';
   secondRoundStartDate?: Scalars['Date']['output'];
-  studentCodeReviews: Array<StudentCodeReview>;
+  studentCodeReviews: StudentCodeReview[];
 }
 
 export interface StudentCompletedGoalsInfo {
@@ -46313,7 +46210,7 @@ export interface StudentCourseAttemptInfo {
   __typename?: 'StudentCourseAttemptInfo';
   finalPercentage?: Maybe<Scalars['Int']['output']>;
   finalPoint?: Maybe<Scalars['Int']['output']>;
-  softSkills: Array<StudentCourseAttemptSoftSkill>;
+  softSkills: StudentCourseAttemptSoftSkill[];
   studentCourseAttemptId?: Scalars['ID']['output'];
 }
 
@@ -46341,7 +46238,7 @@ export interface StudentCourseFinalScore {
   finalPoint?: Maybe<Scalars['Int']['output']>;
   percentageOfCompletion?: Scalars['Int']['output'];
   resultDate?: Maybe<Scalars['DateTime']['output']>;
-  studentAttemptList: Array<StudentCourseAttemptHeader>;
+  studentAttemptList: StudentCourseAttemptHeader[];
   studentCourseId?: Scalars['ID']['output'];
 }
 
@@ -46385,15 +46282,15 @@ export interface StudentDashboard {
   __typename?: 'StudentDashboard';
   activeLearningDayLessonsInfo: ActiveLearningDayLessonsInfo;
   eventsUploaded?: Scalars['Boolean']['output'];
-  modulesWithPlanedTasks: Array<StudentModule>;
-  personalControlWorks: Array<PersonalControlWork>;
-  softSkillDayProgress: Array<SoftSkillPower>;
+  modulesWithPlanedTasks: StudentModule[];
+  personalControlWorks: PersonalControlWork[];
+  softSkillDayProgress: SoftSkillPower[];
 }
 
 export interface StudentDiary {
   __typename?: 'StudentDiary';
-  events: Array<StudentDiaryEvent>;
-  lessons: Array<StudentDiaryItem>;
+  events: StudentDiaryEvent[];
+  lessons: StudentDiaryItem[];
 }
 
 export interface StudentDiaryEvent {
@@ -46427,20 +46324,20 @@ export interface StudentDiaryHomework {
    * @deprecated Превращен в массив в V4
    */
   note?: Maybe<Scalars['String']['output']>;
-  notes: Array<LessonPlanNote>;
+  notes: LessonPlanNote[];
   numberOfTasks?: Scalars['Int']['output'];
 }
 
 export interface StudentDiaryItem {
   __typename?: 'StudentDiaryItem';
   classRoomName?: Scalars['String']['output'];
-  comments: Array<Maybe<StudentDiaryLessonComment>>;
+  comments: Maybe<StudentDiaryLessonComment>[];
   end?: Scalars['DateTime']['output'];
   hasControlWork?: Scalars['Boolean']['output'];
-  homeworks: Array<StudentDiaryHomework>;
+  homeworks: StudentDiaryHomework[];
   lessonId?: Scalars['ID']['output'];
   lessonPlan: StudentDiaryLessonPlan;
-  marks: Array<StudentDiaryMark>;
+  marks: StudentDiaryMark[];
   module?: Maybe<StudentDiaryModule>;
   number?: Scalars['String']['output'];
   onlineLesson?: Scalars['Boolean']['output'];
@@ -46482,7 +46379,7 @@ export interface StudentDiaryLessonPlan {
    * @deprecated Превращен в массив в V4
    */
   note?: Maybe<Scalars['String']['output']>;
-  notes: Array<LessonPlanNote>;
+  notes: LessonPlanNote[];
   numberOfTasks?: Scalars['Int']['output'];
 }
 
@@ -46504,7 +46401,7 @@ export interface StudentDiligence {
   __typename?: 'StudentDiligence';
   diligence?: Scalars['Float']['output'];
   stageGroupId?: Scalars['ID']['output'];
-  studentGoalDiligenceList: Array<StudentGoalDiligence>;
+  studentGoalDiligenceList: StudentGoalDiligence[];
   studentId?: Scalars['UUID']['output'];
   studentName?: Scalars['String']['output'];
 }
@@ -46541,7 +46438,7 @@ export interface StudentEvaluationRule {
 export interface StudentEvaluationRuleGroup {
   __typename?: 'StudentEvaluationRuleGroup';
   logicalOperatorId?: Maybe<LogicalLinkTypeEnum>;
-  rulesInGroup: Array<StudentEvaluationRule>;
+  rulesInGroup: StudentEvaluationRule[];
 }
 
 export interface StudentEvaluationRuleValue {
@@ -46550,11 +46447,11 @@ export interface StudentEvaluationRuleValue {
   fieldName?: Maybe<Scalars['String']['output']>;
   fieldType?: EvaluationRuleValueFieldType;
   operator?: Scalars['String']['output'];
-  projectRoutingInfo: Array<KeyValue>;
+  projectRoutingInfo: KeyValue[];
   subFieldKey?: Maybe<Scalars['String']['output']>;
   subFieldName?: Maybe<Scalars['String']['output']>;
-  value?: Array<Scalars['String']['output']>;
-  valueWithDescription: Array<KeyValue>;
+  value?: Scalars['String']['output'][];
+  valueWithDescription: KeyValue[];
 }
 
 export interface StudentEvent {
@@ -46631,7 +46528,7 @@ export interface StudentFinalMark {
   __typename?: 'StudentFinalMark';
   finalMark?: Maybe<Scalars['Int']['output']>;
   goalLevelPercent?: Maybe<Scalars['Int']['output']>;
-  levelPercentDetails?: Maybe<Array<StudentGoalLevelPercentDetail>>;
+  levelPercentDetails?: Maybe<StudentGoalLevelPercentDetail[]>;
   markValue?: Maybe<Scalars['Int']['output']>;
   recomendedMark?: Maybe<Scalars['Int']['output']>;
   studentId?: Scalars['UUID']['output'];
@@ -46639,7 +46536,7 @@ export interface StudentFinalMark {
   teacherId?: Scalars['UUID']['output'];
   teacherName?: Scalars['String']['output'];
   testPercent?: Maybe<Scalars['Int']['output']>;
-  testPercentDetails?: Maybe<Array<StudentTestPercentDetail>>;
+  testPercentDetails?: Maybe<StudentTestPercentDetail[]>;
 }
 
 export interface StudentFinalMarkForFormMaster {
@@ -46660,13 +46557,13 @@ export interface StudentFinalMarkModel {
   footer?: Scalars['String']['output'];
   markDependencyOfExternalWork?: Scalars['String']['output'];
   recommendedMarkDescription?: Scalars['String']['output'];
-  studentFinalMark?: Maybe<Array<StudentFinalMark>>;
+  studentFinalMark?: Maybe<StudentFinalMark[]>;
   viewStudentSubjects?: Scalars['Boolean']['output'];
 }
 
 export interface StudentFinalMarkSubjectForFormMaster {
   __typename?: 'StudentFinalMarkSubjectForFormMaster';
-  studentFinalMarks?: Maybe<Array<StudentFinalMarkForFormMaster>>;
+  studentFinalMarks?: Maybe<StudentFinalMarkForFormMaster[]>;
   subject2MarkCount?: Scalars['Int']['output'];
   subjectId?: Scalars['Int']['output'];
   subjectName?: Scalars['String']['output'];
@@ -46676,27 +46573,27 @@ export interface StudentFinalMarkSubjects {
   __typename?: 'StudentFinalMarkSubjects';
   finalMark?: Maybe<Scalars['Int']['output']>;
   goalLevelPercent?: Maybe<Scalars['Int']['output']>;
-  levelPercentDetails?: Maybe<Array<StudentGoalLevelPercentDetail>>;
+  levelPercentDetails?: Maybe<StudentGoalLevelPercentDetail[]>;
   markValue?: Maybe<Scalars['Int']['output']>;
   recomendedMark?: Maybe<Scalars['Int']['output']>;
   subjecName?: Scalars['String']['output'];
   teacherId?: Scalars['UUID']['output'];
   teacherName?: Scalars['String']['output'];
   testPercent?: Maybe<Scalars['Int']['output']>;
-  testPercentDetails?: Maybe<Array<StudentTestPercentDetail>>;
+  testPercentDetails?: Maybe<StudentTestPercentDetail[]>;
 }
 
 export interface StudentFinalMarkSubjectsModel {
   __typename?: 'StudentFinalMarkSubjectsModel';
   markDependencyOfExternalWork?: Scalars['String']['output'];
   recommendedMarkDescription?: Maybe<Scalars['String']['output']>;
-  studentFinalMarkSubjects?: Maybe<Array<StudentFinalMarkSubjects>>;
+  studentFinalMarkSubjects?: Maybe<StudentFinalMarkSubjects[]>;
 }
 
 export interface StudentFinalMarksForFormMasterModel {
   __typename?: 'StudentFinalMarksForFormMasterModel';
   footer?: Scalars['String']['output'];
-  studentFinalMarkSubjects?: Maybe<Array<StudentFinalMarkSubjectForFormMaster>>;
+  studentFinalMarkSubjects?: Maybe<StudentFinalMarkSubjectForFormMaster[]>;
 }
 
 export interface StudentForProgress {
@@ -46711,7 +46608,7 @@ export interface StudentForProgress {
 export interface StudentGoalAchievement {
   __typename?: 'StudentGoalAchievement';
   goalLevelValueName?: Scalars['String']['output'];
-  skillDescriptions: Array<SkillDescription>;
+  skillDescriptions: SkillDescription[];
 }
 
 export interface StudentGoalAttempt {
@@ -46759,7 +46656,7 @@ export interface StudentGoalDiligence {
   diligence?: Scalars['Float']['output'];
   endDate?: Scalars['Date']['output'];
   goalId?: Scalars['ID']['output'];
-  goalLevelPerformanceList: Array<GoalLevelPerformance>;
+  goalLevelPerformanceList: GoalLevelPerformance[];
   goalName?: Scalars['String']['output'];
   goalTargetLevel?: Maybe<Scalars['String']['output']>;
   progress?: Scalars['Float']['output'];
@@ -46776,8 +46673,8 @@ export interface StudentGoalFinalScore {
   goalStatus?: Maybe<GoalStatus>;
   percentageOfCompletion?: Scalars['Int']['output'];
   resultDate?: Maybe<Scalars['DateTime']['output']>;
-  studentAttemptList: Array<StudentGoalAttemptHeader>;
-  studentAttempts: Array<StudentGoalAttemptStatistic>;
+  studentAttemptList: StudentGoalAttemptHeader[];
+  studentAttempts: StudentGoalAttemptStatistic[];
   studentGoalId?: Scalars['ID']['output'];
 }
 
@@ -46800,7 +46697,7 @@ export interface StudentGoalLevelPercentDetail {
 
 export interface StudentGoalLevelTest {
   __typename?: 'StudentGoalLevelTest';
-  attempts: Array<StudentGoalLevelTestAttempt>;
+  attempts: StudentGoalLevelTestAttempt[];
   currentAttempt?: Maybe<StudentGoalLevelTestAttempt>;
   goalLevelTest: GoalLevelTest;
   goalLevelTestId?: Scalars['ID']['output'];
@@ -46814,7 +46711,7 @@ export interface StudentGoalLevelTestAttempt {
   attemptNumber?: Scalars['Int']['output'];
   id?: Scalars['ID']['output'];
   status?: StudentGoalLevelTestAttemptStatus;
-  tasks: Array<StudentGoalLevelTestAttemptTask>;
+  tasks: StudentGoalLevelTestAttemptTask[];
 }
 
 export interface StudentGoalLevelTestAttemptTask {
@@ -46827,7 +46724,7 @@ export interface StudentGoalLevelTestAttemptTask {
 export interface StudentGoalLevelTestTaskAttemptAnswers {
   __typename?: 'StudentGoalLevelTestTaskAttemptAnswers';
   oldAnswer?: Maybe<GoalLevelTestAttemptOldTask>;
-  widgetAnswer?: Maybe<Array<Maybe<GoalLevelTestAttemptTaskWidget>>>;
+  widgetAnswer?: Maybe<Maybe<GoalLevelTestAttemptTaskWidget>[]>;
 }
 
 export interface StudentGoalLevelTestWidget {
@@ -46861,15 +46758,15 @@ export interface StudentGoalRetryInfo {
 
 export interface StudentGoalSummary {
   __typename?: 'StudentGoalSummary';
-  achievedGoals?: Maybe<Array<Maybe<GoalWithLevel>>>;
+  achievedGoals?: Maybe<Maybe<GoalWithLevel>[]>;
   basicIdea?: Scalars['String']['output'];
   completedTasks?: Maybe<Scalars['Int']['output']>;
-  goalsToGo?: Maybe<Array<Maybe<GoalWithLevel>>>;
+  goalsToGo?: Maybe<Maybe<GoalWithLevel>[]>;
   mostDiscussedCommentsNumber?: Maybe<Scalars['Int']['output']>;
-  mostDiscussedTasks?: Maybe<Array<Maybe<Task>>>;
-  taskWithLongestSpentTime?: Maybe<Array<Maybe<Task>>>;
-  taskWithMinimalSpentTime?: Maybe<Array<Maybe<Task>>>;
-  tasksMadeInGroup?: Maybe<Array<Maybe<Task>>>;
+  mostDiscussedTasks?: Maybe<Maybe<Task>[]>;
+  taskWithLongestSpentTime?: Maybe<Maybe<Task>[]>;
+  taskWithMinimalSpentTime?: Maybe<Maybe<Task>[]>;
+  tasksMadeInGroup?: Maybe<Maybe<Task>[]>;
   tasksNumber?: Maybe<Scalars['Int']['output']>;
   totalTimeSpent?: Maybe<Scalars['Int']['output']>;
   trajectoryId?: Maybe<Scalars['ID']['output']>;
@@ -46878,7 +46775,7 @@ export interface StudentGoalSummary {
 export interface StudentHomeworksByDate {
   __typename?: 'StudentHomeworksByDate';
   date?: Scalars['Date']['output'];
-  homeworks: Array<HomeworkInfo>;
+  homeworks: HomeworkInfo[];
 }
 
 export interface StudentHonorRatingModel {
@@ -46902,14 +46799,14 @@ export interface StudentInSubgroup {
   defaultControlWorkVariantNumber?: Maybe<Scalars['Int']['output']>;
   id?: Scalars['ID']['output'];
   lastViewedPersonalPlanVersion?: Maybe<PersonalPlanVersion>;
-  modules: Array<StudentModule>;
+  modules: StudentModule[];
   performance?: Maybe<PersonalPerformance>;
-  personalControlWorks: Array<PersonalControlWork>;
+  personalControlWorks: PersonalControlWork[];
   personalPlan?: Maybe<PersonalPlan>;
   shortSubjectName?: Maybe<Scalars['String']['output']>;
   student: Student;
-  studentStageSubjectStudyPeriods: Array<StudentStageSubjectStudyPeriod>;
-  studentSubjectAcademicPerformances?: Maybe<Array<StudentSubjectAcademicPerformance>>;
+  studentStageSubjectStudyPeriods: StudentStageSubjectStudyPeriod[];
+  studentSubjectAcademicPerformances?: Maybe<StudentSubjectAcademicPerformance[]>;
   subgroupId?: Scalars['ID']['output'];
   subgroupName?: Scalars['String']['output'];
   subjectId?: Maybe<Scalars['ID']['output']>;
@@ -46969,7 +46866,7 @@ export interface StudentJournalPerformance {
   avgWeightedMark?: Maybe<Scalars['String']['output']>;
   finalMarkValue?: Maybe<Scalars['String']['output']>;
   finalStageSubjectGroupStudentsAvgMark?: Maybe<Scalars['String']['output']>;
-  marks: Array<StudentJournalMark>;
+  marks: StudentJournalMark[];
   sgAvgMark?: Maybe<Scalars['String']['output']>;
   stageGroupId?: Scalars['ID']['output'];
   stageGroupName?: Scalars['String']['output'];
@@ -47020,9 +46917,9 @@ export interface StudentLessonCompact {
   end?: Scalars['DateTime']['output'];
   id?: Scalars['ID']['output'];
   lessonNumber?: Scalars['Int']['output'];
-  lessonWithoutPlanMaterials?: Maybe<Array<Maybe<LessonPlanMaterial>>>;
-  lessonWithoutPlanNotes?: Maybe<Array<Maybe<LessonPlanNote>>>;
-  lessonWithoutPlanTasks?: Maybe<Array<Maybe<LessonPlanTask>>>;
+  lessonWithoutPlanMaterials?: Maybe<Maybe<LessonPlanMaterial>[]>;
+  lessonWithoutPlanNotes?: Maybe<Maybe<LessonPlanNote>[]>;
+  lessonWithoutPlanTasks?: Maybe<Maybe<LessonPlanTask>[]>;
   nextLessonOnSubject?: Maybe<LessonShort>;
   plan?: Maybe<LessonPlanV4>;
   previousLessonOnSubject?: Maybe<LessonShort>;
@@ -47061,14 +46958,14 @@ export interface StudentLightMarkModel {
 
 export interface StudentMark {
   __typename?: 'StudentMark';
-  studentLessons?: Maybe<Array<Maybe<StudentLessonData>>>;
-  studyActivities?: Maybe<Array<Maybe<StudyActivity>>>;
+  studentLessons?: Maybe<Maybe<StudentLessonData>[]>;
+  studyActivities?: Maybe<Maybe<StudyActivity>[]>;
 }
 
 export interface StudentMaterialsForLessonModel {
   __typename?: 'StudentMaterialsForLessonModel';
-  homeworkContentItem?: Maybe<Array<ContentItem>>;
-  lessonContentItem?: Maybe<Array<ContentItem>>;
+  homeworkContentItem?: Maybe<ContentItem[]>;
+  lessonContentItem?: Maybe<ContentItem[]>;
 }
 
 export interface StudentModule {
@@ -47078,7 +46975,7 @@ export interface StudentModule {
   achievedLevel?: Scalars['Float']['output'];
   attemptCountingFormula?: Maybe<AttemptCountingFormulaEnum>;
   avatarUrl?: Maybe<Scalars['String']['output']>;
-  awards: Array<UserModuleAward>;
+  awards: UserModuleAward[];
   canRegister?: Scalars['Boolean']['output'];
   checkFinish?: Maybe<Scalars['DateTime']['output']>;
   comment?: Maybe<Scalars['String']['output']>;
@@ -47128,18 +47025,18 @@ export interface StudentModule {
   motivationBlockProblematicAnswer?: Maybe<Scalars['String']['output']>;
   motivationBlockProblematicQuestion?: Maybe<Scalars['String']['output']>;
   openRegistration?: Maybe<Scalars['DateTime']['output']>;
-  personalControlWorks: Array<PersonalControlWork>;
+  personalControlWorks: PersonalControlWork[];
   personalObjective?: Maybe<PersonalObjective>;
   planType?: PlanTypeEnum;
-  planedTasks: Array<StudentTask>;
+  planedTasks: StudentTask[];
   plannedGoalLevel?: Scalars['String']['output'];
   plannedLaboriousness?: Scalars['Int']['output'];
   plannedLevel?: Maybe<Scalars['Float']['output']>;
   playlist?: Maybe<Playlist>;
-  pointsOutOfTrajectory: Array<StudentTask>;
+  pointsOutOfTrajectory: StudentTask[];
   probability?: Maybe<Scalars['Boolean']['output']>;
   resultModuleCompletion?: Maybe<ResultModuleCompletion>;
-  softSkills: Array<SoftSkillPoint>;
+  softSkills: SoftSkillPoint[];
   startDate?: Maybe<Scalars['Date']['output']>;
   startProgress?: Maybe<Scalars['DateTime']['output']>;
   studentId?: Scalars['ID']['output'];
@@ -47155,7 +47052,7 @@ export interface StudentModule {
   taskCount?: Scalars['Int']['output'];
   teamSettings?: Maybe<TeamSettings>;
   tempo: StudentModuleTempo;
-  threeNextTasks?: Maybe<Array<StudentTask>>;
+  threeNextTasks?: Maybe<StudentTask[]>;
   trajectory?: Maybe<PersonalTrajectory>;
   validTrajectoryExists?: Scalars['Boolean']['output'];
 }
@@ -47167,7 +47064,7 @@ export interface StudentModuleDesignVersion {
 
 export interface StudentModuleInfo {
   __typename?: 'StudentModuleInfo';
-  availableModulePlaylists: Array<Playlist>;
+  availableModulePlaylists: Playlist[];
   currentClassSubject?: Maybe<ClassSubject>;
   studentModule?: Maybe<StudentModule>;
   subgroupStudent?: Maybe<StudentInSubgroup>;
@@ -47186,7 +47083,7 @@ export interface StudentModuleLight {
   moduleShortDesc?: Scalars['String']['output'];
   moduleTitle?: Scalars['String']['output'];
   planType?: Maybe<PlanTypeEnum>;
-  plannedTasks: Array<StudentTask>;
+  plannedTasks: StudentTask[];
   /**
    * @deprecated We need nullable field due to out of plan modules
    */
@@ -47230,14 +47127,14 @@ export interface StudentModuleWidget {
 
 export interface StudentModuleWidgetData {
   __typename?: 'StudentModuleWidgetData';
-  modules: Array<Maybe<StudentModuleWidget>>;
+  modules: Maybe<StudentModuleWidget>[];
   progressValue?: Scalars['Int']['output'];
 }
 
 export interface StudentModuleWithTasksModel {
   __typename?: 'StudentModuleWithTasksModel';
   module: StudentModule;
-  tasks: Array<TaskWithLevel>;
+  tasks: TaskWithLevel[];
 }
 
 export interface StudentModulesInSubjectContext {
@@ -47248,7 +47145,7 @@ export interface StudentModulesInSubjectContext {
 
 export interface StudentModulesTaskStatusWithQuantity {
   __typename?: 'StudentModulesTaskStatusWithQuantity';
-  moduleTaskStatusQuantity: Array<ModuleTaskStatusWithQuantity>;
+  moduleTaskStatusQuantity: ModuleTaskStatusWithQuantity[];
   studentInSubgroupId?: Scalars['ID']['output'];
 }
 
@@ -47276,7 +47173,7 @@ export interface StudentMutations {
    * @deprecated S21-12171. Заменено на addBookingP2PToEventSlot. Добавлено обязательное поле wasStaffSlotChosen.
    */
   addBookingToEventSlot: (args: { answerId: Scalars['ID']['input']; startTime: Scalars['DateTime']['input'] }) => CalendarBooking;
-  addEventToTimetable: (args: { end: Scalars['DateTime']['input']; start: Scalars['DateTime']['input'] }) => Array<CalendarEvent>;
+  addEventToTimetable: (args: { end: Scalars['DateTime']['input']; start: Scalars['DateTime']['input'] }) => CalendarEvent[];
   addTrajectoryPoint: (args: { point: PersonalTrajectoryPointInput; trajectoryId: Scalars['ID']['input'] }) => PersonalTrajectory;
   attachTaskMessageFile: (args: { file?: Maybe<FileInput>; messageId: Scalars['ID']['input'] }) => File;
   cancelInvitation: (args: { teamId: Scalars['UUID']['input']; userId: Scalars['ID']['input'] }) => StudentInvitationInfo;
@@ -47291,7 +47188,7 @@ export interface StudentMutations {
     end: Scalars['DateTime']['input'];
     eventSlotId: Scalars['ID']['input'];
     start: Scalars['DateTime']['input'];
-  }) => Array<CalendarEvent>;
+  }) => CalendarEvent[];
   changeGroupName: (args: { newName: Scalars['String']['input']; teamId: Scalars['UUID']['input'] }) => Scalars['String']['output'];
   changeStudentTaskStatus: (args: {
     governmentMarkId?: Maybe<Scalars['Int']['input']>;
@@ -47303,7 +47200,7 @@ export interface StudentMutations {
     taskId: Scalars['ID']['input'];
     taskStatus: TaskStatusEnum;
   }) => StudentTaskInfo;
-  completeFirstCodeReviewRound: (args: { studentGoalId: Scalars['ID']['input'] }) => Array<CodeReviewRound>;
+  completeFirstCodeReviewRound: (args: { studentGoalId: Scalars['ID']['input'] }) => CodeReviewRound[];
   completeP2pCheck: (args: { checklistFilledInput: ChecklistFilledInput }) => Scalars['Float']['output'];
   createCalendarEventFeedback: (args: { studentFeedback: StudentEventFeedbackInput }) => StudentEventFeedback;
   createDeadlineShiftRequest: (args: { deadlineRequest: DeadlineShiftRequestInput }) => Maybe<DeadlineShiftRequest>;
@@ -47331,12 +47228,12 @@ export interface StudentMutations {
   createReviewFeedback: (args: { reviewFeedbackInput: ReviewFeedbackInput }) => ReviewFeedback;
   createStageGroupStudentRequest: (args: { stageGroupId: Scalars['ID']['input'] }) => StageGroupStudentRequest;
   createTaskMessage: (args: {
-    files: Array<FileInput>;
+    files: FileInput[];
     studentId?: Maybe<Scalars['ID']['input']>;
     taskId: Scalars['ID']['input'];
     text: Scalars['String']['input'];
   }) => TaskMessage;
-  createTaskMessageReadFacts: (args: { messageIds: Array<Scalars['ID']['input']> }) => Array<TaskMessageReadFact>;
+  createTaskMessageReadFacts: (args: { messageIds: Scalars['ID']['input'][] }) => TaskMessageReadFact[];
   createTeam: (args: { taskId: Scalars['ID']['input'] }) => ProjectTeamMembers;
   deattachTaskMessageFile: (args: { messageFileId: Scalars['ID']['input'] }) => Scalars['ID']['output'];
   deleteEvent: (args: { eventId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
@@ -47350,27 +47247,24 @@ export interface StudentMutations {
     portfolioDocumentId: Scalars['UUID']['input'];
     portfolioDocumentReactionId: Scalars['UUID']['input'];
   }) => Scalars['Boolean']['output'];
-  deletePortfolioDocuments: (args: { portfolioDocumentIds: Array<Maybe<Scalars['UUID']['input']>> }) => Scalars['Boolean']['output'];
+  deletePortfolioDocuments: (args: { portfolioDocumentIds: Maybe<Scalars['UUID']['input']>[] }) => Scalars['Boolean']['output'];
   disbandTeam: (args: { teamId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
   /**
    * @deprecated Will be deleted in 0.13.0
    */
   editAnswer: (args: { answer: Scalars['String']['input']; answerId: Scalars['ID']['input'] }) => StudentAnswer;
-  editTaskMessage: (args: { files: Array<FileInput>; messageId: Scalars['ID']['input']; text: Scalars['String']['input'] }) => TaskMessage;
+  editTaskMessage: (args: { files: FileInput[]; messageId: Scalars['ID']['input']; text: Scalars['String']['input'] }) => TaskMessage;
   evaluateCodeReviewProjectAndReviewers: (args: {
     finalMark: Scalars['Boolean']['input'];
     studentGoalId: Scalars['ID']['input'];
-    studentMarks: Array<CodeReviewersMarksInput>;
+    studentMarks: CodeReviewersMarksInput[];
   }) => Maybe<StudentCodeReview>;
   /**
    * @deprecated Changed return type to StudentTask. Use evaluateInfoTaskAnswers.
    */
-  evaluateInfoTaskAnswer: (args: {
-    answers: Array<AnswerToWidgetInput>;
-    studentTaskId: Scalars['ID']['input'];
-  }) => Array<TaskPreviewEvaluationWidgetResult>;
-  evaluateInfoTaskAnswers: (args: { answers: Array<AnswerToWidgetInput>; taskId: Scalars['ID']['input'] }) => StudentTask;
-  evaluateTaskPreviewStudentAnswer: (args: { answers: Array<TaskPreviewEvaluationWidgetInput> }) => Array<TaskPreviewEvaluationWidgetResult>;
+  evaluateInfoTaskAnswer: (args: { answers: AnswerToWidgetInput[]; studentTaskId: Scalars['ID']['input'] }) => TaskPreviewEvaluationWidgetResult[];
+  evaluateInfoTaskAnswers: (args: { answers: AnswerToWidgetInput[]; taskId: Scalars['ID']['input'] }) => StudentTask;
+  evaluateTaskPreviewStudentAnswer: (args: { answers: TaskPreviewEvaluationWidgetInput[] }) => TaskPreviewEvaluationWidgetResult[];
   exitStudentFromTeam: (args: {
     exitReasonDescription?: Maybe<Scalars['String']['input']>;
     exitReasonId?: Maybe<Scalars['Int']['input']>;
@@ -47379,13 +47273,13 @@ export interface StudentMutations {
   failGoalLevelTestAttempt: (args: { studentGoalLevelTestAttemptId: Scalars['ID']['input'] }) => StudentGoalLevelTestAttempt;
   generateTrajectory: (args: { goalId: Scalars['ID']['input'] }) => StudentModule;
   markAbsenceInProtocol: (args: { bookingId: Scalars['ID']['input'] }) => BookingStatusEnum;
-  markNotificationsAsRead: (args: { taskId: Scalars['ID']['input'] }) => Array<Notification>;
+  markNotificationsAsRead: (args: { taskId: Scalars['ID']['input'] }) => Notification[];
   markTaskMessageAsRemoved: (args: { messageId: Scalars['ID']['input'] }) => TaskMessage;
-  markTournamentResultAsShown: (args: { userTournamentResultIds: Array<Scalars['UUID']['input']> }) => Array<UserTournamentResult>;
+  markTournamentResultAsShown: (args: { userTournamentResultIds: Scalars['UUID']['input'][] }) => UserTournamentResult[];
   postPythonTranslation: (args: { sourceCode: Scalars['String']['input'] }) => Scalars['String']['output'];
   readAllNotifications?: Scalars['Boolean']['output'];
   readNotification: (args: { notificationId: Scalars['ID']['input'] }) => Scalars['ID']['output'];
-  readNotifications: (args: { notificationIds: Array<Scalars['ID']['input']> }) => Array<Scalars['ID']['output']>;
+  readNotifications: (args: { notificationIds: Scalars['ID']['input'][] }) => Scalars['ID']['output'][];
   rejectInvitation: (args: { teamId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
   rejectStudentAnswer: (args: {
     answerId: Scalars['ID']['input'];
@@ -47409,7 +47303,7 @@ export interface StudentMutations {
      * @deprecated Unusable. Will be deleted in 25.0.0
      */
     externalSurvey?: Maybe<ExternalSurveyAnswerInput>;
-    files?: Maybe<Array<FileInput>>;
+    files?: Maybe<FileInput[]>;
     incomingAnswerContext?: Maybe<IncomingAnswerContextInput>;
     lessonId?: Maybe<Scalars['ID']['input']>;
     lessonPlanId?: Maybe<Scalars['ID']['input']>;
@@ -47429,13 +47323,13 @@ export interface StudentMutations {
     categoryCode: Scalars['String']['input'];
     documentDate: Scalars['Date']['input'];
     documentName: Scalars['String']['input'];
-    fields: Array<PortfolioDocumentFieldsInput>;
-    files?: Maybe<Array<PortfolioDocumentFileInput>>;
+    fields: PortfolioDocumentFieldsInput[];
+    files?: Maybe<PortfolioDocumentFileInput[]>;
     portfolioDocumentId?: Maybe<Scalars['UUID']['input']>;
     typeCode: Scalars['String']['input'];
   }) => Maybe<PortfolioDocument>;
-  saveP2PAnswers: (args: { taskIds: Array<Scalars['ID']['input']> }) => Array<SaveAnswerResponse>;
-  saveSelfAssessmentAverageValue: (args: { selfAssessmentAverageInputList: Array<SelfAssessmentAverageInput> }) => Array<SelfAssessmentAverage>;
+  saveP2PAnswers: (args: { taskIds: Scalars['ID']['input'][] }) => SaveAnswerResponse[];
+  saveSelfAssessmentAverageValue: (args: { selfAssessmentAverageInputList: SelfAssessmentAverageInput[] }) => SelfAssessmentAverage[];
   saveSelfCheckInStudInfoBTC: (args: {
     studentsInfo: BTCStudentsInfoInputModel;
     trajectoryTemplateId: Scalars['ID']['input'];
@@ -47445,29 +47339,29 @@ export interface StudentMutations {
      * @deprecated Заменено на 'answersToWidgets: [AnswerToWidgetInput!]'
      */
     answerBody?: Maybe<Scalars['String']['input']>;
-    answersToWidgets?: Maybe<Array<AnswerToWidgetInput>>;
-    files: Array<FileInput>;
+    answersToWidgets?: Maybe<AnswerToWidgetInput[]>;
+    files: FileInput[];
     incomingAnswerContext?: Maybe<IncomingAnswerContextInput>;
     lessonId?: Maybe<Scalars['ID']['input']>;
     lessonPlanId?: Maybe<Scalars['ID']['input']>;
     pathToCheck?: Maybe<Scalars['String']['input']>;
     reviewUserId?: Maybe<Scalars['ID']['input']>;
     taskId: Scalars['ID']['input'];
-    widgetAnswers: Array<WidgetAnswerInput>;
+    widgetAnswers: WidgetAnswerInput[];
   }) => SaveStudentAnswerResponse;
   saveStudentBullyingComplaint: (args: { studentBullyingComplaintInput: StudentBullyingComplaintInput }) => Scalars['UUID']['output'];
   saveStudentEffortEstimation: (args: { studentEffortEstimationInput: StudentEffortEstimationInput }) => Scalars['ID']['output'];
   saveStudentGoalLevelTestAnswer: (args: {
     answer?: Maybe<Scalars['String']['input']>;
-    answersToWidgets?: Maybe<Array<AnswerToWidgetInput>>;
+    answersToWidgets?: Maybe<AnswerToWidgetInput[]>;
     taskId: Scalars['ID']['input'];
   }) => SaveStudentGoalLevelTestAnswerResponse;
   saveStudentGoalReflection: (args: { studentGoalReflectionInput: StudentGoalReflectionInput }) => Scalars['ID']['output'];
-  saveStudentSoftSkillGoals: (args: { studentSoftSkillGoalInputs: Array<StudentSoftSkillGoalInput> }) => Array<Maybe<StudentSoftSkillGoal>>;
+  saveStudentSoftSkillGoals: (args: { studentSoftSkillGoalInputs: StudentSoftSkillGoalInput[] }) => Maybe<StudentSoftSkillGoal>[];
   saveStudentTooltipStatus: (args: { studentTooltipStatus: StudentTooltipStatusInput }) => Scalars['ID']['output'];
   saveStudentUniversityEmail: (args: { studentUniversityEmailInputModel: StudentUniversityEmailInputModel }) => Scalars['ID']['output'];
   saveTargetGoalLevel: (args: { goalId: Scalars['ID']['input']; targetedGoalLevel: Scalars['Float']['input'] }) => StudentTargetGoalLevel;
-  saveTrajectory: (args: { points: Array<PersonalTrajectoryPointInput>; trajectoryId: Scalars['ID']['input'] }) => StudentModule;
+  saveTrajectory: (args: { points: PersonalTrajectoryPointInput[]; trajectoryId: Scalars['ID']['input'] }) => StudentModule;
   sendInvitation: (args: { teamId: Scalars['UUID']['input']; userId: Scalars['ID']['input'] }) => StudentInvitationInfo;
   sendTeamDisbandRequest: (args: {
     comment: Scalars['String']['input'];
@@ -47494,7 +47388,7 @@ export interface StudentMutations {
     studentId: Scalars['ID']['input'];
     taskId: Scalars['ID']['input'];
   }) => Maybe<Scalars['Boolean']['output']>;
-  setTaskCriteriaConformity: (args?: { studentCriteriaValueWrappers?: Maybe<Array<StudentCriteriaValueInput>> }) => Array<StudentCriteriaValue>;
+  setTaskCriteriaConformity: (args?: { studentCriteriaValueWrappers?: Maybe<StudentCriteriaValueInput[]> }) => StudentCriteriaValue[];
   /**
    * @deprecated No longer supported
    */
@@ -47550,12 +47444,12 @@ export interface StudentPerformanceDetails {
   studentId?: Scalars['ID']['output'];
   studyPeriodId?: Maybe<Scalars['ID']['output']>;
   studyPeriodName?: Maybe<Scalars['String']['output']>;
-  subjectPerformanceInfoItems?: Maybe<Array<Maybe<SubjectPerformanceInfo>>>;
+  subjectPerformanceInfoItems?: Maybe<Maybe<SubjectPerformanceInfo>[]>;
 }
 
 export interface StudentPeriodMarks {
   __typename?: 'StudentPeriodMarks';
-  marks: Array<Maybe<JournalCellMark>>;
+  marks: Maybe<JournalCellMark>[];
   studyPeriodId?: Scalars['ID']['output'];
 }
 
@@ -47583,7 +47477,7 @@ export interface StudentPersonalProgress {
   realStartDate?: Maybe<Scalars['DateTime']['output']>;
   studentCity?: Maybe<Scalars['String']['output']>;
   studentId?: Scalars['ID']['output'];
-  studyModuleProgress: Array<StudentStudyModuleProgress>;
+  studyModuleProgress: StudentStudyModuleProgress[];
   trajectory?: Maybe<Scalars['String']['output']>;
   userId?: Scalars['ID']['output'];
 }
@@ -47611,7 +47505,7 @@ export interface StudentPersonalProgressByTrajectory {
   realStartDate?: Maybe<Scalars['DateTime']['output']>;
   studentCity?: Maybe<Scalars['String']['output']>;
   studentId?: Scalars['ID']['output'];
-  studyModuleProgress?: Maybe<Array<Maybe<StudentStudyModuleProgress>>>;
+  studyModuleProgress?: Maybe<Maybe<StudentStudyModuleProgress>[]>;
   trajectory?: Maybe<Scalars['String']['output']>;
   userId?: Scalars['ID']['output'];
 }
@@ -47625,7 +47519,7 @@ export interface StudentPersonalProgressReport {
 export interface StudentPlan {
   __typename?: 'StudentPlan';
   id?: Scalars['ID']['output'];
-  modules: Array<StudentModule>;
+  modules: StudentModule[];
 }
 
 export interface StudentPlanGoalWithTaskSet {
@@ -47664,7 +47558,7 @@ export interface StudentProgressForBTCModel {
   realStartDate?: Maybe<Scalars['DateTime']['output']>;
   studentCity?: Maybe<Scalars['String']['output']>;
   studentId?: Scalars['ID']['output'];
-  studyModuleProgress?: Maybe<Array<Maybe<StudentStudyModuleProgress>>>;
+  studyModuleProgress?: Maybe<Maybe<StudentStudyModuleProgress>[]>;
   trajectory?: Maybe<Scalars['String']['output']>;
   userId?: Scalars['ID']['output'];
 }
@@ -47681,7 +47575,7 @@ export interface StudentProjectForBA {
   stageGroup: StageGroup;
   statusCreationTime?: Maybe<Scalars['Date']['output']>;
   studentProjectStatus?: Maybe<StudentProjectStatus>;
-  studentProjectsInCourse: Array<StudentProjectInCourse>;
+  studentProjectsInCourse: StudentProjectInCourse[];
 }
 
 export interface StudentProjectInCourse {
@@ -47731,7 +47625,7 @@ export interface StudentProjectStatisticModel {
   studentsFinishedCount?: Scalars['Int']['output'];
   studentsPerformingCount?: Scalars['Int']['output'];
   studentsRegisteredCount?: Scalars['Int']['output'];
-  teamMembers: Array<Maybe<TeamMember>>;
+  teamMembers: Maybe<TeamMember>[];
   /**
    * @deprecated unused
    */
@@ -47747,9 +47641,9 @@ export interface StudentPublicProfile {
   id?: Scalars['ID']['output'];
   lastName?: Scalars['String']['output'];
   middleName?: Maybe<Scalars['String']['output']>;
-  parents: Array<ParentPublicData>;
+  parents: ParentPublicData[];
   stageGroupName?: Maybe<Scalars['String']['output']>;
-  teachers: Array<TeacherPublicData>;
+  teachers: TeacherPublicData[];
 }
 
 export interface StudentQueries {
@@ -47799,21 +47693,21 @@ export interface StudentQueries {
     reportDateTime: Scalars['String']['input'];
   }) => ReportExcelFile;
   exportCertificate: (args: { issuedId: Scalars['ID']['input'] }) => IssuedCertificatePdf;
-  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => Array<AcademicYear>;
+  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => AcademicYear[];
   getAggregatedStudentRadarChartData: (args?: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     studyPeriodId?: Maybe<Scalars['ID']['input']>;
     userId?: Maybe<Scalars['UUID']['input']>;
   }) => AggregatedStudentRadarChart;
-  getAllAccessTagsByUserId: Array<BtcAccessTagToUserModel>;
+  getAllAccessTagsByUserId: BtcAccessTagToUserModel[];
   /**
    * @deprecated Use getStudentStageSubjects. Will be deleted in 0.12.0
    */
-  getAllPlannedModules: Array<StudentModule>;
-  getAllPortfolioAvatarPromptDetails: Array<Maybe<PortfolioAvatarPromptDetailModel>>;
-  getAllPortfolioBadges: Array<Maybe<PortfolioBadge>>;
-  getAllUniversities: Array<UniversityModel>;
-  getAllWidgetNotificationsByTypes: (args: { paging?: Maybe<PagingInput>; typeIds: Array<Scalars['ID']['input']> }) => Array<DeckWidgetNotification>;
+  getAllPlannedModules: StudentModule[];
+  getAllPortfolioAvatarPromptDetails: Maybe<PortfolioAvatarPromptDetailModel>[];
+  getAllPortfolioBadges: Maybe<PortfolioBadge>[];
+  getAllUniversities: UniversityModel[];
+  getAllWidgetNotificationsByTypes: (args: { paging?: Maybe<PagingInput>; typeIds: Scalars['ID']['input'][] }) => DeckWidgetNotification[];
   getAnalyticsDataAcademicPerformance: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
@@ -47823,45 +47717,45 @@ export interface StudentQueries {
   /**
    * @deprecated getAvailableCodeReviewProjectsV2
    */
-  getAvailableCodeReviewProjects: (args?: { paging?: Maybe<PagingInput> }) => Array<CodeReview>;
+  getAvailableCodeReviewProjects: (args?: { paging?: Maybe<PagingInput> }) => CodeReview[];
   getAvailableCodeReviewProjectsV2: (args?: { paging?: Maybe<PagingInput> }) => AvailableCodeReviews;
-  getAvailableStudentsForTeam: (args: { goalId: Scalars['ID']['input'] }) => Array<StudentInvitationInfo>;
+  getAvailableStudentsForTeam: (args: { goalId: Scalars['ID']['input'] }) => StudentInvitationInfo[];
   /**
    * @deprecated use school21 query
    */
   getAvatarByUserId: (args: { userId: Scalars['UUID']['input'] }) => Maybe<Scalars['String']['output']>;
-  getAvatarHistories: Array<UserAvatarHistory>;
-  getAvatarHistoryById: (args: { avatarId: Scalars['ID']['input'] }) => Array<UserAvatarHistory>;
-  getAvatars: Array<UserAvatar>;
-  getAwardHistories: Array<UserAwardHistory>;
-  getAwardHistoryById: (args: { awardId: Scalars['ID']['input'] }) => Array<UserAwardHistory>;
-  getAwards: (args?: { awardType?: Maybe<AwardTypeEnum> }) => Array<UserAward>;
+  getAvatarHistories: UserAvatarHistory[];
+  getAvatarHistoryById: (args: { avatarId: Scalars['ID']['input'] }) => UserAvatarHistory[];
+  getAvatars: UserAvatar[];
+  getAwardHistories: UserAwardHistory[];
+  getAwardHistoryById: (args: { awardId: Scalars['ID']['input'] }) => UserAwardHistory[];
+  getAwards: (args?: { awardType?: Maybe<AwardTypeEnum> }) => UserAward[];
   getBTCStudentsInfoByStudentId: (args: { userId: Scalars['UUID']['input'] }) => Maybe<BTCStudentsInfoModel>;
-  getBadgeHistories: Array<UserBadgeAwardHistory>;
-  getBadgeHistoryById: (args: { badgeId: Scalars['ID']['input'] }) => Array<UserBadgeAwardHistory>;
-  getBadges: Array<UserBadgeAward>;
+  getBadgeHistories: UserBadgeAwardHistory[];
+  getBadgeHistoryById: (args: { badgeId: Scalars['ID']['input'] }) => UserBadgeAwardHistory[];
+  getBadges: UserBadgeAward[];
   /**
    * @deprecated use school21 query
    */
-  getBadgesPublicProfile: (args: { userId: Scalars['UUID']['input'] }) => Array<UserBadgeAward>;
+  getBadgesPublicProfile: (args: { userId: Scalars['UUID']['input'] }) => UserBadgeAward[];
   /**
    * @deprecated use school21 query
    */
-  getBadgesWithFakePublicProfile: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => Array<UserBadgeAward>;
-  getBirthdayClassmates: (args: { filterBirthday: Scalars['Date']['input'] }) => Array<User>;
-  getBuildings: Array<Building>;
+  getBadgesWithFakePublicProfile: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => UserBadgeAward[];
+  getBirthdayClassmates: (args: { filterBirthday: Scalars['Date']['input'] }) => User[];
+  getBuildings: Building[];
   /**
    * @deprecated использовать getStudentByLogin
    */
-  getBuildingsBySchoolId: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => Array<Building>;
+  getBuildingsBySchoolId: (args?: { schoolId?: Maybe<Scalars['UUID']['input']> }) => Building[];
   getCalendar: (args: { weekEnd: Scalars['String']['input']; weekStart: Scalars['String']['input'] }) => Calendar;
-  getCalendarEventsWithoutFeedback: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => Array<Maybe<CalendarEvent>>;
-  getCertificatesForStudent?: Maybe<Array<Maybe<IssuedCertificateModel>>>;
+  getCalendarEventsWithoutFeedback: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => Maybe<CalendarEvent>[];
+  getCertificatesForStudent?: Maybe<Maybe<IssuedCertificateModel>[]>;
   /**
    * @deprecated use school21 query
    */
   getClassRoomByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<ClassRoom>;
-  getClassmatesWithSameTask: (args: { goalId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => Array<StudentWithSameTask>;
+  getClassmatesWithSameTask: (args: { goalId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => StudentWithSameTask[];
   getClosestDeadlinePopup?: Maybe<DeadlineStudentInfo>;
   /**
    * @deprecated do not use. Will be deleted in 29.0
@@ -47880,55 +47774,51 @@ export interface StudentQueries {
   /**
    * @deprecated Use getMyStudentCodeReview. Will be deleted in 40.0.0
    */
-  getCodeReviewRoundsByStudentGoalId: (args: { studentGoalId: Scalars['ID']['input'] }) => Array<CodeReviewRound>;
+  getCodeReviewRoundsByStudentGoalId: (args: { studentGoalId: Scalars['ID']['input'] }) => CodeReviewRound[];
   getCountUnreadMessages: (args: { taskId: Scalars['ID']['input'] }) => Scalars['Int']['output'];
-  getCurrentAcademicYearStudyPeriods: Array<StudyPeriod>;
+  getCurrentAcademicYearStudyPeriods: StudyPeriod[];
   getCurrentAcademicYearSubjects: AcademicYearSubjects;
-  getCurrentGoals?: Maybe<Array<GoalDTO>>;
+  getCurrentGoals?: Maybe<GoalDTO[]>;
   getCurrentOrLastTournament?: Maybe<GameTournament>;
   getCurrentStudentBtcInfoAccess: StudentBtcInfoAccess;
   getCurrentStudentLesson: (args: { lessonId: Scalars['ID']['input'] }) => StudentLessonCompact;
-  getCurrentTasks?: Maybe<Array<StudentTask>>;
-  getCurrentTasksForCalendar: Array<StudentTask>;
+  getCurrentTasks?: Maybe<StudentTask[]>;
+  getCurrentTasksForCalendar: StudentTask[];
   getCurrentTournament: GameTournament;
-  getDaySchedule: (args: { date: Scalars['String']['input'] }) => Array<Event>;
+  getDaySchedule: (args: { date: Scalars['String']['input'] }) => Event[];
   getDeadlines: (args: {
     deadlineFrom?: Maybe<Scalars['DateTime']['input']>;
-    deadlineStatuses: Array<DeadlineStatus>;
+    deadlineStatuses: DeadlineStatus[];
     deadlineTo?: Maybe<Scalars['DateTime']['input']>;
     page: PagingInput;
-    sorting?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<Maybe<DeadlineStudentInfo>>;
+    sorting?: Maybe<Maybe<SortingField>[]>;
+  }) => Maybe<DeadlineStudentInfo>[];
   getDeadlinesCount: (args: {
     deadlineFrom?: Maybe<Scalars['DateTime']['input']>;
-    deadlineStatuses: Array<DeadlineStatus>;
+    deadlineStatuses: DeadlineStatus[];
     deadlineTo?: Maybe<Scalars['DateTime']['input']>;
   }) => Scalars['Int']['output'];
   getDeckWidgetNotificationsByTypes: (args: {
     paging?: Maybe<PagingInput>;
-    typeIds: Array<Scalars['ID']['input']>;
+    typeIds: Scalars['ID']['input'][];
     wasReadIncluded?: Maybe<Scalars['Boolean']['input']>;
-  }) => Array<DeckWidgetNotification>;
+  }) => DeckWidgetNotification[];
   getDeckWidgetNotificationsForCurrentAcademicYear: (args: {
     paging?: Maybe<PagingInput>;
-    typeIds: Array<Scalars['ID']['input']>;
+    typeIds: Scalars['ID']['input'][];
     wasReadIncluded?: Maybe<Scalars['Boolean']['input']>;
-  }) => Array<DeckWidgetNotification>;
+  }) => DeckWidgetNotification[];
   /**
    * @deprecated use school21 query
    */
   getEmailbyUserId: (args: { userId: Scalars['UUID']['input'] }) => Maybe<Scalars['String']['output']>;
   getEnrichedBooking: (args: { bookingId: Scalars['ID']['input'] }) => CalendarBooking;
   getEnrichedCalendar: (args: { eventId: Scalars['ID']['input'] }) => CalendarEvent;
-  getEquipments: Array<UserEquipmentAward>;
+  getEquipments: UserEquipmentAward[];
   getExamTestStudentAnswer: (args: { examEventId: Scalars['ID']['input']; id: Scalars['ID']['input'] }) => Maybe<StudentTaskWidgetAnswers>;
-  getExams: (args?: {
-    from?: Maybe<Scalars['DateTime']['input']>;
-    page?: Maybe<PagingInput>;
-    to?: Maybe<Scalars['DateTime']['input']>;
-  }) => Array<Exam>;
+  getExams: (args?: { from?: Maybe<Scalars['DateTime']['input']>; page?: Maybe<PagingInput>; to?: Maybe<Scalars['DateTime']['input']> }) => Exam[];
   getExperience: UserExperience;
-  getExperienceHistory: Array<Maybe<UserExperienceHistory>>;
+  getExperienceHistory: Maybe<UserExperienceHistory>[];
   getExperienceHistoryDate: (args: { schoolId?: Maybe<Scalars['ID']['input']>; userId: Scalars['UUID']['input'] }) => UserExperienceHistoryDate;
   /**
    * @deprecated use school21 query
@@ -47937,53 +47827,53 @@ export interface StudentQueries {
   getExperienceWithValueSomeDaysAgo: (args: { daysAgo: Scalars['Int']['input'] }) => UserExperience;
   getExpiredStudentHomeworks: (args: {
     paging: PagingInput;
-    sorting: Array<SortingField>;
+    sorting: SortingField[];
     subjectId?: Maybe<Scalars['ID']['input']>;
   }) => ExpiredStudentHomeworksInfo;
   getFeedbackStatisticsAverageScore: (args: { studentId: Scalars['UUID']['input'] }) => FeedbackStatisticsAverageScore;
   getFilledChecklistById: (args: { filledChecklistId: Scalars['ID']['input'] }) => Maybe<FilledChecklist>;
-  getFilledChecklistsByStudentAnswerId: (args: { studentAnswerId: Scalars['ID']['input'] }) => Array<FilledChecklist>;
+  getFilledChecklistsByStudentAnswerId: (args: { studentAnswerId: Scalars['ID']['input'] }) => FilledChecklist[];
   /**
    * @deprecated use school21 query
    */
-  getFinishedGoalsPublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Array<GoalFinished>;
-  getFirstRoundCodeReviewProjects: (args?: { paging?: Maybe<PagingInput> }) => Array<CodeReview>;
+  getFinishedGoalsPublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => GoalFinished[];
+  getFirstRoundCodeReviewProjects: (args?: { paging?: Maybe<PagingInput> }) => CodeReview[];
   getGenericTestTaskById: (args: { examEventId?: Maybe<Scalars['ID']['input']>; id: Scalars['ID']['input'] }) => StudentTask;
-  getGigaChatResponse: (args: { messages: Array<GigaChatMessageInput> }) => Array<GigaChatResponse>;
+  getGigaChatResponse: (args: { messages: GigaChatMessageInput[] }) => GigaChatResponse[];
   getGitlabLinksWithStatus: (args: { taskId: Scalars['ID']['input'] }) => GitlabLinkWithStatus;
   getGivenReviewAnswersHistory: (args: {
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
     searchString: Scalars['String']['input'];
-  }) => Array<StudentAnswer>;
-  getGivenReviewTasksHistory: (args?: { includeOnlyCurrentYear?: Maybe<Scalars['Boolean']['input']> }) => Array<StudentTask>;
+  }) => StudentAnswer[];
+  getGivenReviewTasksHistory: (args?: { includeOnlyCurrentYear?: Maybe<Scalars['Boolean']['input']> }) => StudentTask[];
   getGivenReviewTasksInV4History: (args: {
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
     searchString: Scalars['String']['input'];
-  }) => Array<StudentTask>;
-  getGoalAttemptStatistic: (args: { goalId: Scalars['ID']['input'] }) => Maybe<Array<Maybe<StudentGoalAttemptStatistic>>>;
+  }) => StudentTask[];
+  getGoalAttemptStatistic: (args: { goalId: Scalars['ID']['input'] }) => Maybe<Maybe<StudentGoalAttemptStatistic>[]>;
   getGoalRetryInfo: (args: { goalId: Scalars['ID']['input'] }) => StudentGoalRetryInfo;
   /**
    * @deprecated Use getStudentStageSubjects. Will be deleted in 0.12.0
    */
-  getGridOfModulesBySubjectID: (args: { subjectId: Scalars['ID']['input'] }) => Array<StudentModule>;
+  getGridOfModulesBySubjectID: (args: { subjectId: Scalars['ID']['input'] }) => StudentModule[];
   /**
    * @deprecated Use getStudentStageSubjects. Will be deleted in 0.12.0
    */
   getGridOfModulesBySubjectIDAndStudyPeriodIds: (args: {
-    studyPeriodIds: Array<Scalars['Int']['input']>;
+    studyPeriodIds: Scalars['Int']['input'][];
     subjectId: Scalars['ID']['input'];
-  }) => Array<StudentModule>;
+  }) => StudentModule[];
   getGroupCheckInfo: GroupCheckInfo;
-  getGroupProjectsWithOpenTeams: Array<GroupProject>;
+  getGroupProjectsWithOpenTeams: GroupProject[];
   getHomeworkInfoById: (args?: { homeworkId?: Maybe<Scalars['ID']['input']> }) => Maybe<HomeworkInfo>;
-  getInnopolisTeachers: Array<InnopolisTeacher>;
+  getInnopolisTeachers: InnopolisTeacher[];
   getIsFilledStudInfoFlagBTC: (args: { userId: Scalars['UUID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
-  getLastAwards: (args: { awardType?: Maybe<AwardTypeEnum>; limit: Scalars['Int']['input'] }) => Array<UserAward>;
-  getLastBadges: (args?: { limit?: Maybe<Scalars['Int']['input']> }) => Array<UserBadgeAward>;
-  getLastEquipments: (args?: { limit?: Maybe<Scalars['Int']['input']> }) => Array<UserEquipmentAward>;
-  getLessonNotesForNextSchoolDay: (args: { lessonsDate: Scalars['Date']['input'] }) => Array<LessonNoteExtended>;
+  getLastAwards: (args: { awardType?: Maybe<AwardTypeEnum>; limit: Scalars['Int']['input'] }) => UserAward[];
+  getLastBadges: (args?: { limit?: Maybe<Scalars['Int']['input']> }) => UserBadgeAward[];
+  getLastEquipments: (args?: { limit?: Maybe<Scalars['Int']['input']> }) => UserEquipmentAward[];
+  getLessonNotesForNextSchoolDay: (args: { lessonsDate: Scalars['Date']['input'] }) => LessonNoteExtended[];
   getLightTaskStatistics: (args?: {
     atDate?: Maybe<Scalars['Date']['input']>;
     userId?: Maybe<Scalars['UUID']['input']>;
@@ -48002,15 +47892,15 @@ export interface StudentQueries {
   /**
    * @deprecated Use getStudentStageSubjects. Will be deleted in 0.12.0
    */
-  getModules: Array<StudentModulesInSubjectContext>;
+  getModules: StudentModulesInSubjectContext[];
   getMotivationBlockByGoalId: (args: { id: Scalars['ID']['input'] }) => Maybe<MotivationBlock>;
-  getMotivationBlockSections: (args: { id: Scalars['ID']['input'] }) => Array<MotivationBlockSection>;
-  getMyActualP2pRequests: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => Array<P2pRequest>;
-  getMyCalendarBookings: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => Array<CalendarBooking>;
-  getMyCoalitionMembers: (args?: { page?: Maybe<PagingInput> }) => Array<CoalitionMember>;
-  getMyInvitations: Array<GroupProjectInfo>;
+  getMotivationBlockSections: (args: { id: Scalars['ID']['input'] }) => MotivationBlockSection[];
+  getMyActualP2pRequests: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => P2pRequest[];
+  getMyCalendarBookings: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => CalendarBooking[];
+  getMyCoalitionMembers: (args?: { page?: Maybe<PagingInput> }) => CoalitionMember[];
+  getMyInvitations: GroupProjectInfo[];
   getMyStudentCodeReview: (args: { studentGoalId: Scalars['ID']['input'] }) => Maybe<StudentCodeReview>;
-  getMyUpcomingBookings: (args?: { limit?: Maybe<Scalars['Int']['input']>; to?: Maybe<Scalars['DateTime']['input']> }) => Array<CalendarBooking>;
+  getMyUpcomingBookings: (args?: { limit?: Maybe<Scalars['Int']['input']>; to?: Maybe<Scalars['DateTime']['input']> }) => CalendarBooking[];
   getNameLessStudentTimeslotsForReview: (args: {
     from: Scalars['DateTime']['input'];
     taskId: Scalars['ID']['input'];
@@ -48021,70 +47911,70 @@ export interface StudentQueries {
     deadlineToDate: Scalars['Date']['input'];
     subjectId?: Maybe<Scalars['ID']['input']>;
   }) => NonExpiredStudentHomeworksInfo;
-  getNotReceivedCertificatesForStudent?: Maybe<Array<Maybe<CertificateOfParticipationInfoModel>>>;
-  getNotifications: (args?: { paging?: Maybe<PagingInput>; wasReadIncluded?: Maybe<Scalars['Boolean']['input']> }) => Array<Notification>;
+  getNotReceivedCertificatesForStudent?: Maybe<Maybe<CertificateOfParticipationInfoModel>[]>;
+  getNotifications: (args?: { paging?: Maybe<PagingInput>; wasReadIncluded?: Maybe<Scalars['Boolean']['input']> }) => Notification[];
   getNotificationsByTypes: (args: {
     includeOnlyCurrentYearNotifications?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    typeIds: Array<Scalars['ID']['input']>;
+    typeIds: Scalars['ID']['input'][];
     wasReadIncluded?: Maybe<Scalars['Boolean']['input']>;
-  }) => Array<Notification>;
+  }) => Notification[];
   getNotificationsCount: (args?: { wasReadIncluded?: Maybe<Scalars['Boolean']['input']> }) => Scalars['Int']['output'];
   getP2PChecksInfo: (args: { goalId: Scalars['ID']['input'] }) => Maybe<P2PChecksInfo>;
   getP2PLeaderBoard: (args: { filter: P2PLeaderBoardInput }) => P2PLeaderBoardModel;
   getP2pInfo: (args: { filledChecklistId: Scalars['ID']['input']; languageCodeType?: Maybe<LanguageCodeType> }) => FilledChecklist;
   getPersonalControlWorkById: (args: { personalControlWorkId: Scalars['ID']['input'] }) => PersonalControlWork;
-  getPersonalObjectivesByStatuses: (args: { statuses: Array<PersonalObjectiveStatusEnum> }) => Array<PersonalObjective>;
+  getPersonalObjectivesByStatuses: (args: { statuses: PersonalObjectiveStatusEnum[] }) => PersonalObjective[];
   getPersonalObjectivesDetailedById: (args: { id: Scalars['ID']['input'] }) => Maybe<PersonalObjective>;
-  getPersonalObjectivesDetailedByStatuses: (args: { statuses: Array<PersonalObjectiveStatusEnum> }) => Array<PersonalObjective>;
+  getPersonalObjectivesDetailedByStatuses: (args: { statuses: PersonalObjectiveStatusEnum[] }) => PersonalObjective[];
   getPersonalTrajectory: (args?: { goalId?: Maybe<Scalars['ID']['input']>; taskId?: Maybe<Scalars['ID']['input']> }) => Maybe<PersonalTrajectory>;
   getPlaylist: (args: { goalId: Scalars['ID']['input'] }) => Playlist;
-  getPortfolioCategories: Array<PortfolioDocumentCategory>;
+  getPortfolioCategories: PortfolioDocumentCategory[];
   getPortfolioDocumentReactionsComments: (args?: {
     documentCategory?: Maybe<Scalars['String']['input']>;
     documentType?: Maybe<Scalars['String']['input']>;
     portfolioDocumentId?: Maybe<Scalars['String']['input']>;
-  }) => Maybe<Array<Maybe<PortfolioDocumentReactionsComments>>>;
+  }) => Maybe<Maybe<PortfolioDocumentReactionsComments>[]>;
   getPortfolioDocumentReactionsCommentsAnotherUser: (args: {
     documentCategory?: Maybe<Scalars['String']['input']>;
     documentType?: Maybe<Scalars['String']['input']>;
     portfolioDocumentId?: Maybe<Scalars['String']['input']>;
     userId: Scalars['UUID']['input'];
-  }) => Maybe<Array<Maybe<PortfolioDocumentReactionsComments>>>;
+  }) => Maybe<Maybe<PortfolioDocumentReactionsComments>[]>;
   getPortfolioDocuments: (args?: {
     documentAmount?: Maybe<Scalars['String']['input']>;
     documentCategory?: Maybe<Scalars['String']['input']>;
     documentType?: Maybe<Scalars['String']['input']>;
-  }) => Maybe<Array<Maybe<PortfolioDocument>>>;
+  }) => Maybe<Maybe<PortfolioDocument>[]>;
   getPortfolioDocumentsAnotherUser: (args?: {
     documentAmount?: Maybe<Scalars['String']['input']>;
     documentCategory?: Maybe<Scalars['String']['input']>;
     documentType?: Maybe<Scalars['String']['input']>;
     userId?: Maybe<Scalars['UUID']['input']>;
-  }) => Maybe<Array<Maybe<PortfolioDocument>>>;
+  }) => Maybe<Maybe<PortfolioDocument>[]>;
   getPortfolioFieldValueListByDocumentCategoryId: (args: {
     documentCategoryId: Scalars['ID']['input'];
-    types?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-    values?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-  }) => Array<PortfolioFieldValueList>;
+    types?: Maybe<Maybe<Scalars['String']['input']>[]>;
+    values?: Maybe<Maybe<Scalars['String']['input']>[]>;
+  }) => PortfolioFieldValueList[];
   getPortfolioFieldValueLists: (args?: {
-    documentCategoryIds?: Maybe<Array<Scalars['UUID']['input']>>;
-    types?: Maybe<Array<Scalars['String']['input']>>;
-    values?: Maybe<Array<Scalars['String']['input']>>;
-  }) => Array<PortfolioFieldValueList>;
+    documentCategoryIds?: Maybe<Scalars['UUID']['input'][]>;
+    types?: Maybe<Scalars['String']['input'][]>;
+    values?: Maybe<Scalars['String']['input'][]>;
+  }) => PortfolioFieldValueList[];
   getPrivateGitlabProjectLinkInfoByAnswerId: (args: { answerId: Scalars['ID']['input'] }) => GitlabLinksWithReadinessStatus;
   getProctoringParameters: (args: { examId: Scalars['ID']['input']; sessionURL: Scalars['String']['input'] }) => ProctoringParameters;
-  getProjectAttemptEvaluationsInfo: (args: { goalId: Scalars['ID']['input'] }) => Array<ProjectAttemptEvaluationsInfo>;
+  getProjectAttemptEvaluationsInfo: (args: { goalId: Scalars['ID']['input'] }) => ProjectAttemptEvaluationsInfo[];
   getProjectStatistics: (args: { goalId: Scalars['ID']['input'] }) => Maybe<ProjectStatistics>;
   getProjectTeamMembers: (args: { studentTaskId: Scalars['ID']['input'] }) => Maybe<ProjectTeamMembers>;
   getProjectTeamWithMembers: (args: { goalId: Scalars['ID']['input'] }) => Maybe<ProjectTeamWithMembers>;
-  getPsychologistEmails?: Array<Scalars['String']['output']>;
+  getPsychologistEmails?: Scalars['String']['output'][];
   getPythonTranslation: (args: { sessionId: Scalars['String']['input'] }) => PythonTranslationResult;
   getRandomBadge?: Maybe<Badge>;
   getRandomEquipment?: Maybe<Equipment>;
-  getRecentTaskNotifications: (args: { notificationTypes: Array<NotificationEnum>; paging: PagingInput }) => RecentTaskNotifications;
-  getRecommendedProjects: (args: { userId: Scalars['ID']['input'] }) => Array<Maybe<StudentItem>>;
-  getReviewedStudentTasks: (args: { subjectIds: Array<Scalars['ID']['input']> }) => Array<StudentTask>;
+  getRecentTaskNotifications: (args: { notificationTypes: NotificationEnum[]; paging: PagingInput }) => RecentTaskNotifications;
+  getRecommendedProjects: (args: { userId: Scalars['ID']['input'] }) => Maybe<StudentItem>[];
+  getReviewedStudentTasks: (args: { subjectIds: Scalars['ID']['input'][] }) => StudentTask[];
   getSchedule: (args: {
     lessonsFromDate: Scalars['Date']['input'];
     lessonsToDate: Scalars['Date']['input'];
@@ -48096,29 +47986,29 @@ export interface StudentQueries {
    * @deprecated использовать getStudentByLogin
    */
   getSchoolIdByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<Scalars['UUID']['output']>;
-  getSecondRoundCodeReviewProjects: (args?: { paging?: Maybe<PagingInput> }) => Array<CodeReview>;
+  getSecondRoundCodeReviewProjects: (args?: { paging?: Maybe<PagingInput> }) => CodeReview[];
   getShortStudentProgress: ShortStudentProgress;
   getShortStudentProgressForBTC: ShortStudentProgress;
-  getSkillsTaskCriteriaValues: (args: { studentId: Scalars['ID']['input'] }) => Array<SkillsTaskCriteriaValue>;
-  getSoftSkillsAbout: Array<StudentSoftSkillAbout>;
+  getSkillsTaskCriteriaValues: (args: { studentId: Scalars['ID']['input'] }) => SkillsTaskCriteriaValue[];
+  getSoftSkillsAbout: StudentSoftSkillAbout[];
   /**
    * @deprecated use school21 query
    */
-  getSoftSkillsByStudentId: (args: { studentId: Scalars['UUID']['input'] }) => Array<SoftSkillPower>;
+  getSoftSkillsByStudentId: (args: { studentId: Scalars['UUID']['input'] }) => SoftSkillPower[];
   /**
    * @deprecated use school21 query
    */
-  getStageClassmates: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => Array<User>;
+  getStageClassmates: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => User[];
   getStageGroupHelpEmail: (args: { stageGroupId: Scalars['ID']['input'] }) => Maybe<StageGroupHelpEmailModel>;
   /**
    * @deprecated use school21 query
    */
   getStageGroupS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<StageGroupS21>;
-  getStageGroupStudentRequests: (args?: { stageGroupId?: Maybe<Scalars['ID']['input']> }) => Array<StageGroupStudentRequest>;
+  getStageGroupStudentRequests: (args?: { stageGroupId?: Maybe<Scalars['ID']['input']> }) => StageGroupStudentRequest[];
   /**
    * @deprecated use school21 query
    */
-  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Array<Maybe<StageGroupS21>>>;
+  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Maybe<StageGroupS21>[]>;
   /**
    * @deprecated Использовать getStudentAcademicPerformanceExpandedV2
    */
@@ -48127,50 +48017,50 @@ export interface StudentQueries {
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformance>;
+  }) => StudentAcademicPerformance[];
   getStudentAcademicPerformanceByAttestationPeriod: (args: {
     closeModuleDate: Scalars['Date']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformance>;
+  }) => StudentAcademicPerformance[];
   getStudentAcademicPerformanceByAttestationPeriodExpanded: (args: {
     closeModuleDate: Scalars['Date']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformanceExpandedV2>;
+  }) => StudentAcademicPerformanceExpandedV2[];
   getStudentAcademicPerformanceExpanded: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
-  }) => Array<StudentAcademicPerformanceExpanded>;
+  }) => StudentAcademicPerformanceExpanded[];
   getStudentAcademicPerformanceExpandedV2: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformanceExpandedV2>;
-  getStudentAssessmentsTest: (args: { stageId: Scalars['ID']['input']; studentId: Scalars['ID']['input'] }) => Array<SelfAssessmentTest>;
+  }) => StudentAcademicPerformanceExpandedV2[];
+  getStudentAssessmentsTest: (args: { stageId: Scalars['ID']['input']; studentId: Scalars['ID']['input'] }) => SelfAssessmentTest[];
   getStudentAssessmentsTestsResults: (args: { studentId: Scalars['ID']['input'] }) => SelfAssessmentAllTestsResults;
   getStudentAttendance: (args: {
     currentPeriodId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
-    subjectIds?: Maybe<Array<Scalars['ID']['input']>>;
-  }) => Array<Maybe<StudentAttendanceBySubject>>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
+    subjectIds?: Maybe<Scalars['ID']['input'][]>;
+  }) => Maybe<StudentAttendanceBySubject>[];
   getStudentBullyingTooltipViewStatus?: Scalars['Boolean']['output'];
   getStudentByProjectAndCampus: (args: { goalId: Scalars['ID']['input'] }) => StudentsInSameProjectByCampusModel;
   getStudentCodeReviewByGoalId: (args: { goalId: Scalars['ID']['input'] }) => StudentCodeReviewsWithCountRound;
-  getStudentCodeReviewByStudentGoalId: (args: { studentGoalId: Scalars['ID']['input'] }) => Array<StudentCodeReview>;
+  getStudentCodeReviewByStudentGoalId: (args: { studentGoalId: Scalars['ID']['input'] }) => StudentCodeReview[];
   getStudentCodeReviews: (args: { studentGoalId: Scalars['ID']['input'] }) => StudentCodeReviewsWithPlaneSecondRound;
   getStudentCurrentLessonCWorkHWorkByLessonId: (args: {
     lessonId: Scalars['ID']['input'];
     userId?: Maybe<Scalars['UUID']['input']>;
   }) => StudentCurrentLessonCWorkHWork;
-  getStudentCurrentProjects: (args: { userId: Scalars['ID']['input'] }) => Array<Maybe<StudentItem>>;
+  getStudentCurrentProjects: (args: { userId: Scalars['ID']['input'] }) => Maybe<StudentItem>[];
   getStudentCurrentStage: (args: { schoolId: Scalars['ID']['input']; userId: Scalars['ID']['input'] }) => Maybe<Stage>;
   /**
    * @deprecated Одному пользователю может соответствовать более одного студента, поэтому используем getStudentCurrentStage
@@ -48180,7 +48070,7 @@ export interface StudentQueries {
   getStudentDashboardParts: (args: { date: Scalars['DateTime']['input'] }) => StudentDashboard;
   getStudentDiary: (args: { fromDate: Scalars['Date']['input']; toDate: Scalars['Date']['input'] }) => StudentDiary;
   getStudentDiaryByPeriod: (args: {
-    calendarEventCategoryIds?: Maybe<Array<Scalars['Int']['input']>>;
+    calendarEventCategoryIds?: Maybe<Scalars['Int']['input'][]>;
     fromDateTime: Scalars['DateTime']['input'];
     toDateTime: Scalars['DateTime']['input'];
   }) => StudentDiary;
@@ -48189,97 +48079,91 @@ export interface StudentQueries {
     toDate: Scalars['Date']['input'];
   }) => Maybe<StudentDiaryLengthyHomework>;
   getStudentEffortEstimation: (args: { studentTaskId: Scalars['ID']['input'] }) => Maybe<StudentEffortEstimation>;
-  getStudentFinishedProjects: (args: { userId: Scalars['ID']['input'] }) => Array<Maybe<StudentItem>>;
+  getStudentFinishedProjects: (args: { userId: Scalars['ID']['input'] }) => Maybe<StudentItem>[];
   getStudentGoalLevelTest: (args: { goalLevelTestId: Scalars['ID']['input'] }) => Maybe<StudentGoalLevelTest>;
   getStudentGoalLevelTestAnswers: (args: {
     attemptId: Scalars['ID']['input'];
     taskId: Scalars['ID']['input'];
   }) => Maybe<StudentGoalLevelTestTaskAttemptAnswers>;
-  getStudentGoalLevelTestWidgets: (args: { goalId: Scalars['ID']['input'] }) => Array<StudentGoalLevelTestWidget>;
+  getStudentGoalLevelTestWidgets: (args: { goalId: Scalars['ID']['input'] }) => StudentGoalLevelTestWidget[];
   /**
    * @deprecated Рекомендуется getStudentGoalLevelTestAnswers, возвращает не только ответы виджет но и старого конструктора
    */
   getStudentGoalLevelTestWidgetsWithAnswers: (args: {
     attemptId: Scalars['ID']['input'];
     taskId: Scalars['ID']['input'];
-  }) => Maybe<Array<Maybe<GoalLevelTestAttemptTaskWidget>>>;
+  }) => Maybe<Maybe<GoalLevelTestAttemptTaskWidget>[]>;
   getStudentGoalReflection: (args: { goalId: Scalars['ID']['input'] }) => StudentGoalReflection;
   getStudentGoalSummary: (args: { goalId: Scalars['ID']['input'] }) => StudentGoalSummary;
   /**
    * @deprecated использовать getStudentByLogin
    */
   getStudentIdByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<Scalars['UUID']['output']>;
-  getStudentJournalPerformance: (args: {
-    stageId: Scalars['Int']['input'];
-    studyPeriodId: Scalars['Int']['input'];
-  }) => Array<StudentJournalPerformance>;
+  getStudentJournalPerformance: (args: { stageId: Scalars['Int']['input']; studyPeriodId: Scalars['Int']['input'] }) => StudentJournalPerformance[];
   getStudentLessonById: (args: { lessonId: Scalars['ID']['input'] }) => StudentLesson;
-  getStudentLightMarks: (args: { studentId: Scalars['ID']['input']; studyPeriodId: Scalars['ID']['input'] }) => Maybe<Array<StudentLightMarkModel>>;
+  getStudentLightMarks: (args: { studentId: Scalars['ID']['input']; studyPeriodId: Scalars['ID']['input'] }) => Maybe<StudentLightMarkModel[]>;
   getStudentModuleByStudentGoalId: (args: { language?: Maybe<Scalars['String']['input']>; studentGoalId: Scalars['ID']['input'] }) => StudentModule;
   getStudentPerformanceDetails: StudentPerformanceDetails;
   getStudentPmoStudyPeriodFinalMark: (args?: {
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
     subjectId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Maybe<StudentStudyPeriodFinalMark>>;
+  }) => Maybe<StudentStudyPeriodFinalMark>[];
   getStudentProfile: Student;
   getStudentProfileByUserId: (args: { userId: Scalars['UUID']['input'] }) => Student;
   getStudentProjectStatistic: (args: { goalId: Scalars['ID']['input'] }) => StudentProjectStatisticModel;
-  getStudentProjectsByStageGroup: (args: { stageGroupId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Array<Maybe<StudentItem>>;
-  getStudentRadarChartData: (args?: {
-    atDate?: Maybe<Scalars['Date']['input']>;
-    userId?: Maybe<Scalars['UUID']['input']>;
-  }) => Array<StudentRadarChart>;
+  getStudentProjectsByStageGroup: (args: { stageGroupId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Maybe<StudentItem>[];
+  getStudentRadarChartData: (args?: { atDate?: Maybe<Scalars['Date']['input']>; userId?: Maybe<Scalars['UUID']['input']> }) => StudentRadarChart[];
   getStudentRankInTournament: (args: { gameTournamentId: Scalars['Int']['input'] }) => Maybe<CoalitionMemberPowerRank>;
   getStudentRating: (args: {
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
-    subjectIds: Array<Maybe<Scalars['ID']['input']>>;
-  }) => Array<Maybe<StudentRatingBySubjectModel>>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
+    subjectIds: Maybe<Scalars['ID']['input']>[];
+  }) => Maybe<StudentRatingBySubjectModel>[];
   getStudentRoles: GetStudentRolesResponse;
   getStudentSkillRadarChartData: (args?: { softSkillId?: Maybe<Scalars['ID']['input']> }) => AggregatedSkillStudentRadarChart;
-  getStudentSoftSkillGoals: Array<StudentSoftSkillGoal>;
+  getStudentSoftSkillGoals: StudentSoftSkillGoal[];
   getStudentStageGroup?: Maybe<StageGroup>;
   getStudentStageSubjectBySubjectId: (args: { currentDate: Scalars['Date']['input']; subjectId: Scalars['ID']['input'] }) => StudentStageSubject;
-  getStudentStageSubjects: (args: { currentDate: Scalars['Date']['input'] }) => Array<StudentStageSubject>;
+  getStudentStageSubjects: (args: { currentDate: Scalars['Date']['input'] }) => StudentStageSubject[];
   getStudentStudyPeriodFinalMark: (args?: {
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
     subjectId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Maybe<StudentStudyPeriodFinalMark>>;
+  }) => Maybe<StudentStudyPeriodFinalMark>[];
   getStudentStudyPeriodsPerformance: (args?: {
-    attestationPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
-  }) => Array<StudentStudyPeriodsPerformanceResponse>;
-  getStudentSubjectInfo: (args: { currentDate: Scalars['Date']['input'] }) => Array<StudentStageSubject>;
+    attestationPeriodIds?: Maybe<Scalars['ID']['input'][]>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
+  }) => StudentStudyPeriodsPerformanceResponse[];
+  getStudentSubjectInfo: (args: { currentDate: Scalars['Date']['input'] }) => StudentStageSubject[];
   getStudentSubjectProgressState: (args: { subjectId: Scalars['ID']['input'] }) => StudentSubjectProgressState;
   getStudentSubjectProgressStateWithDetails: (args: { subjectId: Scalars['ID']['input'] }) => StudentSubjectProgressState;
-  getStudentSubjectsFromBigChallenge: Array<Subject>;
-  getStudentTaskByModulePlaylist: (args: { moduleIds: Array<Scalars['ID']['input']> }) => Array<StudentTaskByModulePlaylist>;
+  getStudentSubjectsFromBigChallenge: Subject[];
+  getStudentTaskByModulePlaylist: (args: { moduleIds: Scalars['ID']['input'][] }) => StudentTaskByModulePlaylist[];
   getStudentTasks: (args: {
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     onlyCurrentYear?: Maybe<Scalars['Boolean']['input']>;
     paging: PagingInput;
-    sorting: Array<SortingField>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
-    statuses: Array<TaskStatusEnum>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
-    taskTypes: Array<TaskTypeEnum>;
+    sorting: SortingField[];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
+    statuses: TaskStatusEnum[];
+    studentIds: Scalars['UUID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
+    taskTypes: TaskTypeEnum[];
   }) => GetStudentTasksResponse;
   getStudentTasksByFilters: (args: {
-    checkTypes?: Maybe<Array<TaskCheckEnum>>;
+    checkTypes?: Maybe<TaskCheckEnum[]>;
     haveComments?: Maybe<Scalars['Boolean']['input']>;
     moduleDebt?: Maybe<Scalars['Boolean']['input']>;
     paging: PagingInput;
-    sorting?: Maybe<Array<SortingField>>;
-    statuses?: Maybe<Array<TaskStatusEnum>>;
-    subjectIds: Array<Scalars['ID']['input']>;
+    sorting?: Maybe<SortingField[]>;
+    statuses?: Maybe<TaskStatusEnum[]>;
+    subjectIds: Scalars['ID']['input'][];
     title?: Maybe<Scalars['String']['input']>;
   }) => GetStudentTasksDashboardResponse;
-  getStudentTasksByIds: (args?: { tasksIds?: Maybe<Array<Scalars['ID']['input']>> }) => Maybe<Array<Maybe<StudentTask>>>;
-  getStudentTasksByTaskStatus: (args: { paging: PagingInput; statuses: Array<TaskStatusEnum> }) => GetStudentTasksResponse;
-  getStudentTasksForCurrentModulePopup: (args: { currentDate: Scalars['Date']['input'] }) => Array<StudentModuleWithTasksModel>;
-  getStudentTasksForOfflineTab: (args: { currentDate: Scalars['Date']['input'] }) => Array<SubjectWithModule>;
+  getStudentTasksByIds: (args?: { tasksIds?: Maybe<Scalars['ID']['input'][]> }) => Maybe<Maybe<StudentTask>[]>;
+  getStudentTasksByTaskStatus: (args: { paging: PagingInput; statuses: TaskStatusEnum[] }) => GetStudentTasksResponse;
+  getStudentTasksForCurrentModulePopup: (args: { currentDate: Scalars['Date']['input'] }) => StudentModuleWithTasksModel[];
+  getStudentTasksForOfflineTab: (args: { currentDate: Scalars['Date']['input'] }) => SubjectWithModule[];
   getStudentThermometerPMO: (args: { userId: Scalars['UUID']['input'] }) => Maybe<StudentThermometerPMO>;
-  getStudentTooltipStatuses: (args: { goalIds: Array<Scalars['ID']['input']> }) => Array<StudentTooltipStatus>;
+  getStudentTooltipStatuses: (args: { goalIds: Scalars['ID']['input'][] }) => StudentTooltipStatus[];
   getStudentTraffic: (args: {
     date: Scalars['Date']['input'];
     login: Scalars['String']['input'];
@@ -48290,13 +48174,10 @@ export interface StudentQueries {
    */
   getStudentUniversityEmailInfo: (args?: { studentId?: Maybe<Scalars['UUID']['input']> }) => StudentUniversityEmailModel;
   getStudentUniversityEmailInfoV2: (args?: { studentId?: Maybe<Scalars['UUID']['input']> }) => Maybe<StudentUniversityEmailModel>;
-  getStudentYearAttendance: Array<Maybe<StudentAttendanceBySubject>>;
-  getStudentsByParams: (args?: {
-    stageGroupId?: Maybe<Scalars['ID']['input']>;
-    userIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
-  }) => Array<Maybe<User>>;
-  getStudentsForReview: (args: { taskId: Scalars['ID']['input'] }) => Array<Student>;
-  getStudentsInfo: (args: { userId: Array<Scalars['UUID']['input']> }) => Array<Student>;
+  getStudentYearAttendance: Maybe<StudentAttendanceBySubject>[];
+  getStudentsByParams: (args?: { stageGroupId?: Maybe<Scalars['ID']['input']>; userIds?: Maybe<Maybe<Scalars['UUID']['input']>[]> }) => Maybe<User>[];
+  getStudentsForReview: (args: { taskId: Scalars['ID']['input'] }) => Student[];
+  getStudentsInfo: (args: { userId: Scalars['UUID']['input'][] }) => Student[];
   getStudentsMarksSubjectsDetailed: (args: { studyPeriodId: Scalars['Int']['input'] }) => StudentFinalMarkSubjectsModel;
   getStudentsMarksSubjectsDetailedByDates: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
@@ -48307,16 +48188,16 @@ export interface StudentQueries {
     atDate?: Maybe<Scalars['Date']['input']>;
     studyPeriodId?: Maybe<Scalars['ID']['input']>;
     userId?: Maybe<Scalars['UUID']['input']>;
-  }) => Array<Maybe<SubjectFinalMarkModel>>;
-  getSubjectsForLesson: (args: { currentDate: Scalars['Date']['input'] }) => Array<StudentStageSubject>;
+  }) => Maybe<SubjectFinalMarkModel>[];
+  getSubjectsForLesson: (args: { currentDate: Scalars['Date']['input'] }) => StudentStageSubject[];
   getTargetGoalLevel: (args: { goalId: Scalars['ID']['input'] }) => Maybe<StudentTargetGoalLevel>;
-  getTaskAnswers: (args: { taskId: Scalars['ID']['input'] }) => Array<StudentAnswer>;
+  getTaskAnswers: (args: { taskId: Scalars['ID']['input'] }) => StudentAnswer[];
   getTaskAnswersForReview: (args: {
     answerStatus?: Maybe<AnswerStatusEnum>;
     studentId: Scalars['UUID']['input'];
     taskId: Scalars['ID']['input'];
-  }) => Array<StudentAnswer>;
-  getTaskCriteria: (args: { taskId: Scalars['ID']['input'] }) => Array<Criteria>;
+  }) => StudentAnswer[];
+  getTaskCriteria: (args: { taskId: Scalars['ID']['input'] }) => Criteria[];
   /**
    * @deprecated No longer supported
    */
@@ -48325,7 +48206,7 @@ export interface StudentQueries {
     isConfirmed?: Maybe<Scalars['Boolean']['input']>;
     studentId?: Maybe<Scalars['ID']['input']>;
     taskId: Scalars['ID']['input'];
-  }) => Array<StudentCriteriaValue>;
+  }) => StudentCriteriaValue[];
   getTaskExternalLink: (args: {
     externalSystemCode: Scalars['String']['input'];
     externalTaskPath: Scalars['String']['input'];
@@ -48333,44 +48214,41 @@ export interface StudentQueries {
     taskId: Scalars['ID']['input'];
   }) => Maybe<Scalars['String']['output']>;
   getTaskForReview: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => Maybe<StudentTask>;
-  getTaskMessages: (args: { taskId: Scalars['ID']['input'] }) => Array<TaskMessage>;
-  getTaskMessagesForReview: (args: { studentId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => Array<TaskMessage>;
+  getTaskMessages: (args: { taskId: Scalars['ID']['input'] }) => TaskMessage[];
+  getTaskMessagesForReview: (args: { studentId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => TaskMessage[];
   getTaskReviewCountInfo: (args: { taskId: Scalars['ID']['input'] }) => TaskReviewCountInfo;
   getTaskStatisticsIds: (args?: {
-    subjectIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    subjectIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     userId?: Maybe<Scalars['UUID']['input']>;
   }) => Maybe<StudentTaskPmoStatisticsLightweightModel>;
   getTaskStatusById: (args: { taskId: Scalars['ID']['input'] }) => Maybe<TaskStatusEnum>;
   getTaskStatusByStudentTaskId: (args: { studentTaskId: Scalars['String']['input'] }) => Maybe<TaskStatusEnum>;
-  getTaskWidgetAnswers: (args: { taskId: Scalars['ID']['input'] }) => Array<StudentTaskWidgetAnswer>;
-  getTasksByIds: (args: { ids: Array<Scalars['ID']['input']> }) => Maybe<Array<Maybe<StudentTask>>>;
-  getTasksOfMineForReviewHistory: (args: {
-    answerStatuses: Array<Maybe<AnswerStatusEnum>>;
-    searchString: Scalars['String']['input'];
-  }) => Array<StudentTask>;
+  getTaskWidgetAnswers: (args: { taskId: Scalars['ID']['input'] }) => StudentTaskWidgetAnswer[];
+  getTasksByIds: (args: { ids: Scalars['ID']['input'][] }) => Maybe<Maybe<StudentTask>[]>;
+  getTasksOfMineForReviewHistory: (args: { answerStatuses: Maybe<AnswerStatusEnum>[]; searchString: Scalars['String']['input'] }) => StudentTask[];
   getTeamLeadPeriodSettings: (args: {
     currentStudentLocalCourseId: Scalars['ID']['input'];
     goalId: Scalars['ID']['input'];
     location: LocationEnum;
     teamLeadUserId: Scalars['UUID']['input'];
   }) => Maybe<TeamLeadGoalPeriodSettings>;
-  getTeamsForCurrentUserBy: (args: { teamRole: TeamRole }) => Array<ProjectTeamWithMembers>;
+  getTeamsForCurrentUserBy: (args: { teamRole: TeamRole }) => ProjectTeamWithMembers[];
   getTop5AndMeCoalitionTournamentMembers: (args: {
     gameCoalitionId: Scalars['Int']['input'];
     gameTournamentId: Scalars['Int']['input'];
   }) => Top5AndMeCoalitionTournamentMembers;
-  getTournamentResults: (args: { isShown: Scalars['Boolean']['input'] }) => Array<UserTournamentResult>;
-  getUniversityDomains: (args: { universityId: Scalars['ID']['input'] }) => Array<UniversityDomainModel>;
-  getUserBgStickers: Array<UserBgSticker>;
-  getUserCoinsHistory?: Maybe<Array<UserCoinsHistoryItemModel>>;
-  getUserDressedEquipment: (args: { userId: Scalars['ID']['input'] }) => Array<UserEquipmentAward>;
+  getTournamentResults: (args: { isShown: Scalars['Boolean']['input'] }) => UserTournamentResult[];
+  getUniversityDomains: (args: { universityId: Scalars['ID']['input'] }) => UniversityDomainModel[];
+  getUserBgStickers: UserBgSticker[];
+  getUserCoinsHistory?: Maybe<UserCoinsHistoryItemModel[]>;
+  getUserDressedEquipment: (args: { userId: Scalars['ID']['input'] }) => UserEquipmentAward[];
   getUserExperience: (args: { userId: Scalars['ID']['input'] }) => UserExperienceShort;
   /**
    * @deprecated use school21 query
    */
   getUserIdByLogin: (args: { login: Scalars['String']['input'] }) => Maybe<Scalars['UUID']['output']>;
-  getUserIdsByFavoriteSubjectIds: (args: { favoriteSubjectIds: Array<Scalars['Int']['input']> }) => Array<Scalars['UUID']['output']>;
-  getUserIdsByInterests: (args: { interests: Array<Scalars['String']['input']> }) => Array<Scalars['UUID']['output']>;
+  getUserIdsByFavoriteSubjectIds: (args: { favoriteSubjectIds: Scalars['Int']['input'][] }) => Scalars['UUID']['output'][];
+  getUserIdsByInterests: (args: { interests: Scalars['String']['input'][] }) => Scalars['UUID']['output'][];
   getUserPortfolioBadgesByUserId: (args: { userId: Scalars['UUID']['input'] }) => UserPortfolioBadges;
   getUserTournamentWidget: (args?: { schoolId?: Maybe<Scalars['ID']['input']>; userId?: Maybe<Scalars['UUID']['input']> }) => UserTournamentWidget;
   getWebinarRuLink: (args: { lessonPlanId: Scalars['ID']['input'] }) => Scalars['String']['output'];
@@ -48393,7 +48271,7 @@ export interface StudentQueries {
    * @deprecated No longer supported
    */
   isTaskInTrajectoryOrPlannedModule: (args: { taskId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  loadTaskEvaluationRules: (args: { goalId: Scalars['ID']['input'] }) => Array<StudentEvaluationRuleGroup>;
+  loadTaskEvaluationRules: (args: { goalId: Scalars['ID']['input'] }) => StudentEvaluationRuleGroup[];
   prepareNewPersonalObjectiveCatchUpOnSubject: (args: { subjectId: Scalars['ID']['input'] }) => PersonalObjectiveCandidates;
 }
 
@@ -48432,7 +48310,7 @@ export interface StudentRadarChartBySubject {
 
 export interface StudentRatingBySubjectModel {
   __typename?: 'StudentRatingBySubjectModel';
-  finalMarks: Array<Maybe<JournalFinalStudentMark>>;
+  finalMarks: Maybe<JournalFinalStudentMark>[];
   stageSubjectGroupId?: Scalars['ID']['output'];
   subjectId?: Scalars['ID']['output'];
 }
@@ -48452,7 +48330,7 @@ export interface StudentReducedProgressForBtcModel {
   middleName?: Maybe<Scalars['String']['output']>;
   progressPercentByTrajectory?: Scalars['Int']['output'];
   studentId?: Scalars['ID']['output'];
-  studyModuleProgress?: Maybe<Array<StudentStudyModuleProgress>>;
+  studyModuleProgress?: Maybe<StudentStudyModuleProgress[]>;
   trajectory?: Maybe<Scalars['String']['output']>;
   userId?: Scalars['ID']['output'];
 }
@@ -48466,21 +48344,21 @@ export interface StudentRole {
   id?: Scalars['ID']['output'];
   isDefault?: Scalars['Boolean']['output'];
   orgUnitId?: Maybe<Scalars['ID']['output']>;
-  parentUserInfo: Array<ParentUserInfo>;
+  parentUserInfo: ParentUserInfo[];
   productId?: Maybe<Scalars['ID']['output']>;
   role?: ROLES;
   school: SafeSchool;
   schoolId?: Scalars['ID']['output'];
   stageGroup?: Maybe<StageGroup>;
   status?: RoleStatus;
-  studentRestrictions?: Maybe<Array<Maybe<UserRestriction>>>;
+  studentRestrictions?: Maybe<Maybe<UserRestriction>[]>;
   studentStatus?: Maybe<StudentStatus>;
   userId?: Maybe<Scalars['ID']['output']>;
 }
 
 export interface StudentSchoolMetrics {
   __typename?: 'StudentSchoolMetrics';
-  entries?: Maybe<Array<SchoolMonitoringEntry>>;
+  entries?: Maybe<SchoolMonitoringEntry[]>;
   metricName?: Scalars['String']['output'];
   stageGroupName?: Scalars['String']['output'];
   studentFullName?: Scalars['String']['output'];
@@ -48488,7 +48366,7 @@ export interface StudentSchoolMetrics {
 
 export interface StudentSoftSkillAbout {
   __typename?: 'StudentSoftSkillAbout';
-  exampleTasks: Array<Task>;
+  exampleTasks: Task[];
   softSkillType: SoftSkillType;
 }
 
@@ -48513,7 +48391,7 @@ export interface StudentStageGroupTransferInfo {
 export interface StudentStageSubject {
   __typename?: 'StudentStageSubject';
   closedControlWork?: Maybe<PersonalControlWork>;
-  currentDaySubjectLessons: Array<StudentLesson>;
+  currentDaySubjectLessons: StudentLesson[];
   id?: Scalars['ID']['output'];
   nextControlWork?: Maybe<PersonalControlWork>;
   nextLesson?: Maybe<StudentLesson>;
@@ -48526,10 +48404,10 @@ export interface StudentStageSubject {
 export interface StudentStageSubjectStudyPeriod {
   __typename?: 'StudentStageSubjectStudyPeriod';
   classPlanCompletionPercentage?: Maybe<Scalars['Float']['output']>;
-  externalWorks: Array<ExternalWork>;
+  externalWorks: ExternalWork[];
   id?: Scalars['ID']['output'];
   mark?: Maybe<SchoolMark>;
-  modules: Array<StudentModule>;
+  modules: StudentModule[];
   personalPlanCompletionPercentage?: Maybe<Scalars['Float']['output']>;
   recommendedMark?: Maybe<Scalars['Float']['output']>;
   stageSubjectId?: Maybe<Scalars['ID']['output']>;
@@ -48541,7 +48419,7 @@ export interface StudentStageSubjectStudyPeriod {
 export interface StudentStudyDate {
   __typename?: 'StudentStudyDate';
   date?: Scalars['Date']['output'];
-  lessons: Array<Maybe<JournalCell>>;
+  lessons: Maybe<JournalCell>[];
 }
 
 export interface StudentStudyModuleProgress {
@@ -48563,27 +48441,27 @@ export interface StudentStudyPeriodFinalMark {
 
 export interface StudentStudyPeriodWithSubjectThemes {
   __typename?: 'StudentStudyPeriodWithSubjectThemes';
-  modules: Array<StudentModule>;
+  modules: StudentModule[];
   studyPeriod: StudyPeriod;
 }
 
 export interface StudentStudyPeriodsPerformanceResponse {
   __typename?: 'StudentStudyPeriodsPerformanceResponse';
-  marks: Array<StudentStageSubjectStudyPeriod>;
+  marks: StudentStageSubjectStudyPeriod[];
   subjectId?: Scalars['ID']['output'];
 }
 
 export interface StudentSubjectAcademicPerformance {
   __typename?: 'StudentSubjectAcademicPerformance';
   attestationPeriodId?: Scalars['ID']['output'];
-  externalWorks: Array<ExternalWork>;
+  externalWorks: ExternalWork[];
   finalPeriodType?: FinalPeriodType;
   mark?: Maybe<SchoolMark>;
   markAssigningMethodId?: Maybe<Scalars['ID']['output']>;
   markId?: Maybe<Scalars['ID']['output']>;
   markTeacherId?: Maybe<Scalars['ID']['output']>;
   markTime?: Maybe<Scalars['DateTime']['output']>;
-  modules: Array<StudentModule>;
+  modules: StudentModule[];
   personalSubjectPlanCompletionPercentage?: Maybe<Scalars['Float']['output']>;
   recommendedMark?: Maybe<Scalars['Float']['output']>;
   recommendedMarkLastRecalculationTime?: Maybe<Scalars['DateTime']['output']>;
@@ -48599,7 +48477,7 @@ export interface StudentSubjectProgressState {
   studyPeriodId?: Maybe<Scalars['ID']['output']>;
   subjectId?: Scalars['ID']['output'];
   subjectPerformanceInfo?: Maybe<SubjectPerformanceInfo>;
-  weekSubjectPlans?: Maybe<Array<WeekSubjectPlan>>;
+  weekSubjectPlans?: Maybe<WeekSubjectPlan[]>;
 }
 
 export interface StudentTargetGoalLevel {
@@ -48614,12 +48492,12 @@ export interface StudentTargetGoalLevel {
 
 export interface StudentTask {
   __typename?: 'StudentTask';
-  answers: Array<StudentAnswer>;
+  answers: StudentAnswer[];
   checkBucketId?: Maybe<Scalars['UUID']['output']>;
   checkingStartDate?: Maybe<Scalars['DateTime']['output']>;
   checkingUserId?: Maybe<Scalars['UUID']['output']>;
   classSubject?: Maybe<ClassSubject>;
-  evaluatedTaskCriteria: Array<EvaluatedTaskCriterion>;
+  evaluatedTaskCriteria: EvaluatedTaskCriterion[];
   examiningStudent?: Maybe<Student>;
   experienceValue?: Scalars['Int']['output'];
   externalCompetition?: Maybe<ExternalCompetition>;
@@ -48640,13 +48518,13 @@ export interface StudentTask {
   student: Student;
   studentByStudentCheckInfo: (args?: { studentId?: Maybe<Scalars['ID']['input']> }) => Maybe<StudentByStudentCheckInfo>;
   studentId?: Scalars['ID']['output'];
-  studentTaskWidgets?: Maybe<Array<StudentTaskWidget>>;
+  studentTaskWidgets?: Maybe<StudentTaskWidget[]>;
   task: Task;
   taskDeadline: TaskDeadline;
   taskId?: Scalars['ID']['output'];
   taskInfo: TaskInfo;
   taskMark?: Maybe<SchoolMark>;
-  taskMessages: Array<TaskMessage>;
+  taskMessages: TaskMessage[];
   teacher?: Maybe<Teacher>;
   /**
    * @deprecated Use StudentModule.teamSettings
@@ -48682,15 +48560,15 @@ export interface StudentTaskAndTask {
 export interface StudentTaskByModulePlaylist {
   __typename?: 'StudentTaskByModulePlaylist';
   id?: Scalars['ID']['output'];
-  levels: Array<LevelModule>;
+  levels: LevelModule[];
   name?: Scalars['String']['output'];
 }
 
 export interface StudentTaskGroup {
   __typename?: 'StudentTaskGroup';
   displayName?: Scalars['String']['output'];
-  keys: Array<StudentTaskGroupKey>;
-  studentTasks: Array<StudentTask>;
+  keys: StudentTaskGroupKey[];
+  studentTasks: StudentTask[];
 }
 
 export interface StudentTaskGroupKey {
@@ -48718,47 +48596,47 @@ export interface StudentTaskLightStatisticsModel {
   /**
    * @deprecated unused
    */
-  acceptedTasks: Array<Maybe<StudentTask>>;
+  acceptedTasks: Maybe<StudentTask>[];
   /**
    * @deprecated unused
    */
   amountOfAcceptedTasks?: Scalars['Int']['output'];
   amountOfClassWorkTasks?: Scalars['Int']['output'];
   amountOfHomework?: Scalars['Int']['output'];
-  homework: Array<Maybe<HomeworkInfo>>;
+  homework: Maybe<HomeworkInfo>[];
   /**
    * @deprecated use lessonsCompact
    */
-  lessons: Array<Maybe<StudentLesson>>;
-  lessonsCompact: Array<Maybe<StudentLessonCompact>>;
+  lessons: Maybe<StudentLesson>[];
+  lessonsCompact: Maybe<StudentLessonCompact>[];
 }
 
 export interface StudentTaskPmoStatisticsLightweightModel {
   __typename?: 'StudentTaskPmoStatisticsLightweightModel';
-  acceptedTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsLightweightModel>>>;
+  acceptedTasks?: Maybe<Maybe<SubjectTaskStatisticsLightweightModel>[]>;
   amountAccepted?: Scalars['Int']['output'];
   amountCanToDo?: Scalars['Int']['output'];
   amountNeedToCheck?: Scalars['Int']['output'];
   amountNeedToDo?: Scalars['Int']['output'];
   amountWantToDo?: Scalars['Int']['output'];
-  canToDoTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsLightweightModel>>>;
-  needToCheckTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsLightweightModel>>>;
-  needToDoTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsLightweightModel>>>;
-  wantToDoTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsLightweightModel>>>;
+  canToDoTasks?: Maybe<Maybe<SubjectTaskStatisticsLightweightModel>[]>;
+  needToCheckTasks?: Maybe<Maybe<SubjectTaskStatisticsLightweightModel>[]>;
+  needToDoTasks?: Maybe<Maybe<SubjectTaskStatisticsLightweightModel>[]>;
+  wantToDoTasks?: Maybe<Maybe<SubjectTaskStatisticsLightweightModel>[]>;
 }
 
 export interface StudentTaskPmoStatisticsModel {
   __typename?: 'StudentTaskPmoStatisticsModel';
-  acceptedTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsModel>>>;
+  acceptedTasks?: Maybe<Maybe<SubjectTaskStatisticsModel>[]>;
   amountAccepted?: Scalars['Int']['output'];
   amountCanToDo?: Scalars['Int']['output'];
   amountNeedToCheck?: Scalars['Int']['output'];
   amountNeedToDo?: Scalars['Int']['output'];
   amountWantToDo?: Scalars['Int']['output'];
-  canToDoTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsModel>>>;
-  needToCheckTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsModel>>>;
-  needToDoTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsModel>>>;
-  wantToDoTasks?: Maybe<Array<Maybe<SubjectTaskStatisticsModel>>>;
+  canToDoTasks?: Maybe<Maybe<SubjectTaskStatisticsModel>[]>;
+  needToCheckTasks?: Maybe<Maybe<SubjectTaskStatisticsModel>[]>;
+  needToDoTasks?: Maybe<Maybe<SubjectTaskStatisticsModel>[]>;
+  wantToDoTasks?: Maybe<Maybe<SubjectTaskStatisticsModel>[]>;
 }
 
 export interface StudentTaskSetPerformance {
@@ -48788,7 +48666,7 @@ export interface StudentTaskStatus {
 export interface StudentTaskStatusGroup {
   __typename?: 'StudentTaskStatusGroup';
   moduleId?: Scalars['ID']['output'];
-  studentTaskStatusCounts: Array<TaskStatusWithQuantity>;
+  studentTaskStatusCounts: TaskStatusWithQuantity[];
   totalCount?: Scalars['Int']['output'];
 }
 
@@ -48805,14 +48683,14 @@ export interface StudentTaskToCheck {
   expire3Days?: Scalars['Boolean']['output'];
   expire7Days?: Maybe<Scalars['Boolean']['output']>;
   haveComment?: Scalars['Boolean']['output'];
-  markHistory?: Maybe<Array<Maybe<MarkHistory>>>;
-  studentCriteriaValues?: Maybe<Array<Maybe<StudentCriteriaValue>>>;
+  markHistory?: Maybe<Maybe<MarkHistory>[]>;
+  studentCriteriaValues?: Maybe<Maybe<StudentCriteriaValue>[]>;
   studentTask: StudentTask;
 }
 
 export interface StudentTaskWidget {
   __typename?: 'StudentTaskWidget';
-  answers: Array<StudentTaskWidgetAnswer>;
+  answers: StudentTaskWidgetAnswer[];
   contentWidget?: Maybe<Widget>;
   createTime?: Scalars['DateTime']['output'];
   id?: Scalars['ID']['output'];
@@ -48834,7 +48712,7 @@ export interface StudentTaskWidgetAnswer {
    */
   body?: Maybe<Scalars['String']['output']>;
   createTime?: Scalars['DateTime']['output'];
-  files: Array<File>;
+  files: File[];
   id?: Scalars['ID']['output'];
   modifyTime?: Maybe<Scalars['DateTime']['output']>;
   plannedGoal?: Maybe<Scalars['Boolean']['output']>;
@@ -48848,7 +48726,7 @@ export interface StudentTaskWidgetAnswer {
 export interface StudentTaskWidgetAnswers {
   __typename?: 'StudentTaskWidgetAnswers';
   currentPage?: Maybe<Scalars['Int']['output']>;
-  studentTaskWidgets?: Maybe<Array<Maybe<StudentTaskWidget>>>;
+  studentTaskWidgets?: Maybe<Maybe<StudentTaskWidget>[]>;
 }
 
 export interface StudentTaskWithCounters {
@@ -48858,14 +48736,14 @@ export interface StudentTaskWithCounters {
   isExpired3Days?: Scalars['Boolean']['output'];
   isExpired7Days?: Scalars['Boolean']['output'];
   lastAnswerDate?: Maybe<Scalars['Date']['output']>;
-  studentAnswerIds?: Maybe<Array<Scalars['ID']['output']>>;
+  studentAnswerIds?: Maybe<Scalars['ID']['output'][]>;
   studentTask: StudentTask;
 }
 
 export interface StudentTaskWithCriterias {
   __typename?: 'StudentTaskWithCriterias';
-  markHistory?: Maybe<Array<Maybe<MarkHistory>>>;
-  studentCriteriaValues?: Maybe<Array<Maybe<StudentCriteriaValue>>>;
+  markHistory?: Maybe<Maybe<MarkHistory>[]>;
+  studentCriteriaValues?: Maybe<Maybe<StudentCriteriaValue>[]>;
   studentTask: StudentTask;
 }
 
@@ -48875,24 +48753,24 @@ export interface StudentTasksByStageSubjectGroupForStudentsResponse {
   stageGroupName?: Scalars['String']['output'];
   stageSubjectGroup: StageSubjectGroup;
   studentCount?: Scalars['Int']['output'];
-  studentsWithTasks?: Maybe<Array<StudentWithTasks>>;
+  studentsWithTasks?: Maybe<StudentWithTasks[]>;
   subjectName?: Maybe<Scalars['String']['output']>;
 }
 
 export interface StudentTasksByStageSubjectGroupResponse {
   __typename?: 'StudentTasksByStageSubjectGroupResponse';
   countOfGroups?: Scalars['Int']['output'];
-  groupedStudentTasks: Array<GroupedStudentTaskForTeacher>;
+  groupedStudentTasks: GroupedStudentTaskForTeacher[];
 }
 
 export interface StudentTasksToCheckResponse {
   __typename?: 'StudentTasksToCheckResponse';
-  assignedStudentTasks: Array<StudentTaskWithCriterias>;
-  checkedStudentTasks: Array<StudentTaskWithCriterias>;
-  defaultSchoolMarks: Array<Maybe<SchoolMark>>;
+  assignedStudentTasks: StudentTaskWithCriterias[];
+  checkedStudentTasks: StudentTaskWithCriterias[];
+  defaultSchoolMarks: Maybe<SchoolMark>[];
   studentMark?: Maybe<StudentMark>;
   studentTaskCount?: Scalars['Int']['output'];
-  studentTasks: Array<StudentTaskToCheck>;
+  studentTasks: StudentTaskToCheck[];
   taskInfo?: Maybe<TaskInfoToCheck>;
 }
 
@@ -48903,13 +48781,13 @@ export interface StudentTasksWithAnswersAndCommentsCountResponse {
   stageSubjectGroup: StageSubjectGroup;
   studentTaskCount?: Scalars['Int']['output'];
   subjectName?: Maybe<Scalars['String']['output']>;
-  tasks?: Maybe<Array<TaskWithCounters>>;
+  tasks?: Maybe<TaskWithCounters[]>;
 }
 
 export interface StudentTasksWithPerformance {
   __typename?: 'StudentTasksWithPerformance';
-  studentTaskSetPerformance: Array<StudentTaskSetPerformance>;
-  studentTasks: Array<StudentTask>;
+  studentTaskSetPerformance: StudentTaskSetPerformance[];
+  studentTasks: StudentTask[];
   taskStatusQuantityWithQuestion?: Maybe<TaskStatusQuantityWithQuestion>;
 }
 
@@ -48919,7 +48797,7 @@ export interface StudentTasksWithStageSubjectGroupInfo {
   shortSubjectName?: Maybe<Scalars['String']['output']>;
   stageGroupName?: Maybe<Scalars['String']['output']>;
   stageSubjectGroupName?: Maybe<Scalars['String']['output']>;
-  studentTaskInfoModels: Array<StudentTaskInfo>;
+  studentTaskInfoModels: StudentTaskInfo[];
 }
 
 export interface StudentTestPercentDetail {
@@ -48933,12 +48811,12 @@ export interface StudentTestPercentDetail {
 export interface StudentThemesQueries {
   __typename?: 'StudentThemesQueries';
   getModuleLightById: (args: { goalId: Scalars['ID']['input'] }) => StudentModuleLight;
-  getStudentStudyPeriodWithSubjectThemesBySubjectId: (args: { subjectId: Scalars['ID']['input'] }) => Array<StudentStudyPeriodWithSubjectThemes>;
+  getStudentStudyPeriodWithSubjectThemesBySubjectId: (args: { subjectId: Scalars['ID']['input'] }) => StudentStudyPeriodWithSubjectThemes[];
   getStudentStudyPeriodWithSubjectThemesByTextSearch: (args?: {
     onlyCurrent?: Maybe<Scalars['Boolean']['input']>;
     subjectId?: Maybe<Scalars['ID']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<StudentStudyPeriodWithSubjectThemes>;
+  }) => StudentStudyPeriodWithSubjectThemes[];
 }
 
 export interface StudentThermometerInfoBySkill {
@@ -48971,9 +48849,9 @@ export interface StudentThermometerInfoBySubject {
 
 export interface StudentThermometerPMO {
   __typename?: 'StudentThermometerPMO';
-  thermometerInfoByDigitalSkills?: Maybe<Array<StudentThermometerInfoBySkill>>;
-  thermometerInfoBySoftSkills?: Maybe<Array<StudentThermometerInfoBySkill>>;
-  thermometerInfoBySubjects?: Maybe<Array<StudentThermometerInfoBySubject>>;
+  thermometerInfoByDigitalSkills?: Maybe<StudentThermometerInfoBySkill[]>;
+  thermometerInfoBySoftSkills?: Maybe<StudentThermometerInfoBySkill[]>;
+  thermometerInfoBySubjects?: Maybe<StudentThermometerInfoBySubject[]>;
 }
 
 export interface StudentToBigChallengeV2 {
@@ -49007,7 +48885,7 @@ export interface StudentTooltipStatus {
 
 export interface StudentTraffic {
   __typename?: 'StudentTraffic';
-  days: Array<DailyTraffic>;
+  days: DailyTraffic[];
   endDate?: Scalars['Date']['output'];
   startDate?: Scalars['Date']['output'];
 }
@@ -49107,7 +48985,7 @@ export interface StudentWithTasks {
   __typename?: 'StudentWithTasks';
   student: Student;
   studentTaskCount?: Scalars['Int']['output'];
-  studentTasks?: Maybe<Array<StudentTaskWithCounters>>;
+  studentTasks?: Maybe<StudentTaskWithCounters[]>;
 }
 
 export interface StudentWithUser {
@@ -49122,13 +49000,13 @@ export interface StudentWithUser {
 
 export interface StudentsGoalsResults {
   __typename?: 'StudentsGoalsResults';
-  levelHeaders: Array<StudentsGoalsResultsHeader>;
-  studentAchievements: Array<StudentsGoalsResultsAchievements>;
+  levelHeaders: StudentsGoalsResultsHeader[];
+  studentAchievements: StudentsGoalsResultsAchievements[];
 }
 
 export interface StudentsGoalsResultsAchievements {
   __typename?: 'StudentsGoalsResultsAchievements';
-  studentAchievements: Array<Maybe<StudentsGoalsResultsAchievementsItem>>;
+  studentAchievements: Maybe<StudentsGoalsResultsAchievementsItem>[];
   studentId?: Scalars['UUID']['output'];
   studentName?: Scalars['String']['output'];
 }
@@ -49144,19 +49022,19 @@ export interface StudentsGoalsResultsAchievementsItem {
 export interface StudentsGoalsResultsHeader {
   __typename?: 'StudentsGoalsResultsHeader';
   level?: Scalars['String']['output'];
-  subLevels?: Array<Scalars['String']['output']>;
+  subLevels?: Scalars['String']['output'][];
 }
 
 export interface StudentsGoalsTaskAchievements {
   __typename?: 'StudentsGoalsTaskAchievements';
-  studentAchievements: Array<Maybe<StudentsGoalsTaskAchievementsItem>>;
+  studentAchievements: Maybe<StudentsGoalsTaskAchievementsItem>[];
   studentId?: Scalars['UUID']['output'];
   studentName?: Scalars['String']['output'];
 }
 
 export interface StudentsGoalsTaskAchievementsItem {
   __typename?: 'StudentsGoalsTaskAchievementsItem';
-  descriptions?: Maybe<Array<Scalars['String']['output']>>;
+  descriptions?: Maybe<Scalars['String']['output'][]>;
   name?: Maybe<Scalars['String']['output']>;
   taskTime?: Maybe<Scalars['DateTime']['output']>;
   value?: Scalars['Int']['output'];
@@ -49165,7 +49043,7 @@ export interface StudentsGoalsTaskAchievementsItem {
 export interface StudentsGoalsTaskStatus {
   __typename?: 'StudentsGoalsTaskStatus';
   levelHeader: StudentsGoalsResultsHeader;
-  studentAchievements: Array<StudentsGoalsTaskAchievements>;
+  studentAchievements: StudentsGoalsTaskAchievements[];
 }
 
 export interface StudentsInGroup {
@@ -49177,17 +49055,17 @@ export interface StudentsInGroup {
 
 export interface StudentsInSameProjectByCampusModel {
   __typename?: 'StudentsInSameProjectByCampusModel';
-  finishedInMyCampus: Array<Maybe<User>>;
-  finishedInNotMyCampus: Array<Maybe<User>>;
-  inProgressInMyCampus: Array<Maybe<User>>;
-  inProgressNotInMyCampus: Array<Maybe<User>>;
-  registeredInMyCampus: Array<Maybe<User>>;
-  registeredNotInMyCampus: Array<Maybe<User>>;
+  finishedInMyCampus: Maybe<User>[];
+  finishedInNotMyCampus: Maybe<User>[];
+  inProgressInMyCampus: Maybe<User>[];
+  inProgressNotInMyCampus: Maybe<User>[];
+  registeredInMyCampus: Maybe<User>[];
+  registeredNotInMyCampus: Maybe<User>[];
 }
 
 export interface StudentsInSubgroupPage {
   __typename?: 'StudentsInSubgroupPage';
-  studentsInSubgroups: Array<StudentInSubgroup>;
+  studentsInSubgroups: StudentInSubgroup[];
   total?: Scalars['Int']['output'];
 }
 
@@ -49199,10 +49077,10 @@ export interface StudentsManagement {
 
 export interface StudyActivity {
   __typename?: 'StudyActivity';
-  formControlTypes?: Maybe<Array<Maybe<FormControlTypeEnum>>>;
+  formControlTypes?: Maybe<Maybe<FormControlTypeEnum>[]>;
   governmentMarkType?: Maybe<GovernmentMarkType>;
   learningActivity?: Maybe<LearningActivity>;
-  schoolMarks?: Maybe<Array<Maybe<SchoolMark>>>;
+  schoolMarks?: Maybe<Maybe<SchoolMark>[]>;
 }
 
 export interface StudyModule {
@@ -49211,10 +49089,10 @@ export interface StudyModule {
   assignContext?: Maybe<TeacherStudyModuleAssignContext>;
   availableTasksCount?: Scalars['Int']['output'];
   avatarUrl?: Maybe<Scalars['String']['output']>;
-  awards: Array<ModuleAward>;
+  awards: ModuleAward[];
   book?: Maybe<Book>;
   bookCoverUrl?: Maybe<Scalars['String']['output']>;
-  contentTags?: Maybe<Array<ContentTag>>;
+  contentTags?: Maybe<ContentTag[]>;
   /**
    * @deprecated Will be deleted. Use instead bookCoverUrl
    */
@@ -49225,10 +49103,10 @@ export interface StudyModule {
   duration?: Scalars['Int']['output'];
   executionType?: Maybe<ModuleExecutionType>;
   existMotivationTaskInBaseDefaultTaskSet?: Maybe<Scalars['Boolean']['output']>;
-  externalCodes?: Maybe<Array<ContentExternalEntityCode>>;
-  files: Array<TaskInfoFile>;
-  goalCourses?: Maybe<Array<CourseMeta>>;
-  goalLevelTests: Array<GoalLevelTest>;
+  externalCodes?: Maybe<ContentExternalEntityCode[]>;
+  files: TaskInfoFile[];
+  goalCourses?: Maybe<CourseMeta[]>;
+  goalLevelTests: GoalLevelTest[];
   goalPoint?: Maybe<Scalars['Int']['output']>;
   hasReadAccess?: Scalars['Boolean']['output'];
   id?: Scalars['ID']['output'];
@@ -49238,7 +49116,7 @@ export interface StudyModule {
   isStartedByStudents?: Maybe<Scalars['Boolean']['output']>;
   landingTemplate: StudyModuleLandingTemplate;
   levelCount?: Scalars['Int']['output'];
-  levels: Array<StudyModuleLevel>;
+  levels: StudyModuleLevel[];
   mainIdea?: Maybe<Scalars['String']['output']>;
   mandatory?: Scalars['Boolean']['output'];
   modifyTime?: Maybe<Scalars['DateTime']['output']>;
@@ -49248,7 +49126,7 @@ export interface StudyModule {
   motivationBlockPresent?: Scalars['Boolean']['output'];
   nameRecommendation?: Maybe<StudyModuleNameRecommendation>;
   note?: Maybe<Scalars['String']['output']>;
-  planStages: Array<Stage>;
+  planStages: Stage[];
   possibleDifficulties?: Maybe<Scalars['String']['output']>;
   /**
    * @deprecated Не используется в бизнес-логике
@@ -49256,7 +49134,7 @@ export interface StudyModule {
   preset?: Maybe<ScopePresetEnum>;
   problem?: Scalars['String']['output'];
   productionStatus?: Maybe<ContentEntityProductionStatus>;
-  productionStatusHistory: Array<ContentProductionStatusChangeLog>;
+  productionStatusHistory: ContentProductionStatusChangeLog[];
   retrySettings?: Maybe<ModuleAttemptsSettings>;
   scope?: Maybe<ScopeEnum>;
   scopeInfo: StudyModuleScopeInfo;
@@ -49266,9 +49144,9 @@ export interface StudyModule {
   /**
    * @deprecated Will be deleted. Use task.contentTags
    */
-  tags?: Array<Scalars['String']['output']>;
+  tags?: Scalars['String']['output'][];
   taskCount?: Scalars['Int']['output'];
-  taskSets: Array<TaskSet>;
+  taskSets: TaskSet[];
   teamSettings?: Maybe<TeamSettings>;
   title?: Scalars['String']['output'];
   typicalLessonDistribution?: Maybe<Scalars['String']['output']>;
@@ -49284,7 +49162,7 @@ export interface StudyModuleGoalElement {
   order?: Maybe<Scalars['Int']['output']>;
   studentDescription?: Scalars['String']['output'];
   studentExample?: Scalars['String']['output'];
-  tasks: Array<Task>;
+  tasks: Task[];
 }
 
 export interface StudyModuleLandingTemplate {
@@ -49295,13 +49173,13 @@ export interface StudyModuleLandingTemplate {
 
 export interface StudyModuleLandingTemplateAttributes {
   __typename?: 'StudyModuleLandingTemplateAttributes';
-  imageUrls?: Array<Scalars['String']['output']>;
+  imageUrls?: Scalars['String']['output'][];
   moduleId?: Scalars['ID']['output'];
 }
 
 export interface StudyModuleLevel {
   __typename?: 'StudyModuleLevel';
-  goalElements: Array<StudyModuleGoalElement>;
+  goalElements: StudyModuleGoalElement[];
   goalLevelTest?: Maybe<GoalLevelTest>;
   id?: Scalars['ID']['output'];
   level?: Scalars['Float']['output'];
@@ -49314,7 +49192,7 @@ export interface StudyModuleNameRecommendation {
    * @deprecated Use instead bookIds
    */
   bookId?: Maybe<Scalars['Int']['output']>;
-  bookIds?: Maybe<Array<Scalars['Int']['output']>>;
+  bookIds?: Maybe<Scalars['Int']['output'][]>;
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
 }
@@ -49324,11 +49202,11 @@ export interface StudyModuleScopeInfo {
   /**
    * @deprecated Не корректное название. Использовать schoolShortNames
    */
-  schoolIdShortNames?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
-  schoolIds?: Array<Scalars['ID']['output']>;
-  schoolShortNames?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  schoolIdShortNames?: Maybe<Maybe<Scalars['String']['output']>[]>;
+  schoolIds?: Scalars['ID']['output'][];
+  schoolShortNames?: Maybe<Maybe<Scalars['String']['output']>[]>;
   scope?: ScopeEnum;
-  userIds?: Array<Scalars['ID']['output']>;
+  userIds?: Scalars['ID']['output'][];
 }
 
 export interface StudyPeriod {
@@ -49398,7 +49276,7 @@ export interface StudyPeriodDailyStudentSubject {
 
 export interface StudyPeriodMark {
   __typename?: 'StudyPeriodMark';
-  entries?: Maybe<Array<MarkEntry>>;
+  entries?: Maybe<MarkEntry[]>;
   stageGroup?: Scalars['String']['output'];
   stageGroupId?: Maybe<Scalars['Int']['output']>;
   stageSubjectGroup?: Scalars['String']['output'];
@@ -49417,28 +49295,28 @@ export interface StudyPeriodSet {
   isActive?: Scalars['Boolean']['output'];
   modifyTime?: Scalars['DateTime']['output'];
   name?: Scalars['String']['output'];
-  stages?: Maybe<Array<Scalars['Int']['output']>>;
-  studyPeriods: Array<StudyPeriod>;
+  stages?: Maybe<Scalars['Int']['output'][]>;
+  studyPeriods: StudyPeriod[];
 }
 
 export interface StudyPeriodSubjectMarks {
   __typename?: 'StudyPeriodSubjectMarks';
-  headers?: Array<Scalars['String']['output']>;
-  values: Array<[String!]>;
+  headers?: Scalars['String']['output'][];
+  values: string[][];
 }
 
 export interface StudyPeriodSubjectSchoolMarks {
   __typename?: 'StudyPeriodSubjectSchoolMarks';
-  footer: Array<[String!]>;
-  headers?: Array<Scalars['String']['output']>;
-  values: Array<[String!]>;
+  footer: string[][];
+  headers?: Scalars['String']['output'][];
+  values: string[][];
 }
 
 export interface StudyPeriodTeacherMarks {
   __typename?: 'StudyPeriodTeacherMarks';
-  headers: Array<StudyPeriodTeacherMarksHeader>;
-  subjects?: Maybe<Array<StudyPeriodDailyStudentSubject>>;
-  values: Array<[String!]>;
+  headers: StudyPeriodTeacherMarksHeader[];
+  subjects?: Maybe<StudyPeriodDailyStudentSubject[]>;
+  values: string[][];
 }
 
 export interface StudyPeriodTeacherMarksHeader {
@@ -49465,7 +49343,7 @@ export interface StudyProgram {
   academicYear: AcademicYear;
   id?: Scalars['ID']['output'];
   status?: StudyProgramStatus;
-  subjectStudyHours: Array<SubjectStudyHours>;
+  subjectStudyHours: SubjectStudyHours[];
 }
 
 export interface StudyStep {
@@ -49478,7 +49356,7 @@ export interface StudyStep {
 export interface StudyStepSubject {
   __typename?: 'StudyStepSubject';
   plan?: Maybe<StudyStepSubjectPlan>;
-  stageSubjects: Array<StageSubject>;
+  stageSubjects: StageSubject[];
   studyStep: StudyStep;
   subject: Subject;
 }
@@ -49486,7 +49364,7 @@ export interface StudyStepSubject {
 export interface StudyStepSubjectLearningActivities {
   __typename?: 'StudyStepSubjectLearningActivities';
   studyStep: StudyStep;
-  subjectLearningActivities: Array<SubjectLearningActivitiesV2>;
+  subjectLearningActivities: SubjectLearningActivitiesV2[];
 }
 
 export interface StudyStepSubjectLearningActivitiesAdditionResult {
@@ -49511,7 +49389,7 @@ export interface StudyStepSubjectLearningActivity {
 export interface StudyStepSubjectPlan {
   __typename?: 'StudyStepSubjectPlan';
   id?: Scalars['ID']['output'];
-  plans: Array<StagePlan>;
+  plans: StagePlan[];
   status?: PlanStatusEnum;
 }
 
@@ -49520,7 +49398,7 @@ export interface Subgroup {
   id?: Scalars['ID']['output'];
   isDefault?: Scalars['Boolean']['output'];
   name?: Scalars['String']['output'];
-  students: Array<StudentInSubgroup>;
+  students: StudentInSubgroup[];
 }
 
 export interface SubgroupStudent {
@@ -49560,7 +49438,7 @@ export interface SubjectCommonInfo {
 
 export interface SubjectData {
   __typename?: 'SubjectData';
-  stageGroups?: Array<Scalars['String']['output']>;
+  stageGroups?: Scalars['String']['output'][];
   subject: Subject;
 }
 
@@ -49578,7 +49456,7 @@ export interface SubjectFinalMarkModel {
 export interface SubjectGroupsTeacherResponse {
   __typename?: 'SubjectGroupsTeacherResponse';
   counterForCurrentSubject?: Scalars['Int']['output'];
-  stageModel: Array<StageBySubjectResponse>;
+  stageModel: StageBySubjectResponse[];
   subject: Subject;
 }
 
@@ -49589,13 +49467,13 @@ export interface SubjectHours {
 
 export interface SubjectLearningActivities {
   __typename?: 'SubjectLearningActivities';
-  learningActivities: Array<LearningActivity>;
+  learningActivities: LearningActivity[];
   subject: Subject;
 }
 
 export interface SubjectLearningActivitiesV2 {
   __typename?: 'SubjectLearningActivitiesV2';
-  studyStepSubjectLearningActivities: Array<StudyStepSubjectLearningActivity>;
+  studyStepSubjectLearningActivities: StudyStepSubjectLearningActivity[];
   subject: Subject;
 }
 
@@ -49615,7 +49493,7 @@ export interface SubjectPerformanceInfo {
   planLaboriousness?: Scalars['Float']['output'];
   subject: Subject;
   subjectId?: Scalars['ID']['output'];
-  subjectPerformancePerWeekInfoItems: Array<SubjectPerformancePerWeekInfo>;
+  subjectPerformancePerWeekInfoItems: SubjectPerformancePerWeekInfo[];
 }
 
 export interface SubjectPerformancePerWeekInfo {
@@ -49653,7 +49531,7 @@ export interface SubjectTask {
   __typename?: 'SubjectTask';
   laboriousness?: Scalars['Int']['output'];
   order?: Scalars['Int']['output'];
-  softSkills?: Maybe<Array<SoftSkillType>>;
+  softSkills?: Maybe<SoftSkillType[]>;
   taskId?: Scalars['ID']['output'];
   taskInfo: TaskInfo;
   taskStatus?: TaskStatusEnum;
@@ -49665,7 +49543,7 @@ export interface SubjectTaskStatisticsLightweightModel {
   amount?: Scalars['Int']['output'];
   subjectId?: Scalars['ID']['output'];
   subjectName?: Scalars['String']['output'];
-  tasksIds?: Maybe<Array<Maybe<Scalars['ID']['output']>>>;
+  tasksIds?: Maybe<Maybe<Scalars['ID']['output']>[]>;
 }
 
 export interface SubjectTaskStatisticsModel {
@@ -49676,13 +49554,13 @@ export interface SubjectTaskStatisticsModel {
   /**
    * @deprecated No longer supported
    */
-  tasks?: Maybe<Array<Maybe<StudentTask>>>;
-  tasksIds?: Maybe<Array<Maybe<Scalars['ID']['output']>>>;
+  tasks?: Maybe<Maybe<StudentTask>[]>;
+  tasksIds?: Maybe<Maybe<Scalars['ID']['output']>[]>;
 }
 
 export interface SubjectWithModule {
   __typename?: 'SubjectWithModule';
-  moudulesWithTasks: Array<StudentModuleWithTasksModel>;
+  moudulesWithTasks: StudentModuleWithTasksModel[];
   subject: Subject;
 }
 
@@ -49700,9 +49578,9 @@ export interface SummaryStatistics {
 
 export interface SummaryStatisticsReport {
   __typename?: 'SummaryStatisticsReport';
-  byBootCampMasters: Array<SummaryStatistics>;
-  byCities: Array<SummaryStatistics>;
-  byTrajectories: Array<SummaryStatistics>;
+  byBootCampMasters: SummaryStatistics[];
+  byCities: SummaryStatistics[];
+  byTrajectories: SummaryStatistics[];
 }
 
 export interface Survey {
@@ -49730,24 +49608,24 @@ export interface SystemAdminMigrationResult {
 
 export interface SystemAdminMutations {
   __typename?: 'SystemAdminMutations';
-  addUsersToUserGroups: (args: { request: ManageUserGroupsInput }) => Array<UserGroup>;
+  addUsersToUserGroups: (args: { request: ManageUserGroupsInput }) => UserGroup[];
   archiveAward: (args: { awardId: Scalars['ID']['input'] }) => Award;
   archiveCourse: (args: { courseId: Scalars['ID']['input']; unarchive?: Maybe<Scalars['Boolean']['input']> }) => CourseMeta;
   changeGlobalStagePlan: (args: {
     active: Scalars['Boolean']['input'];
     avatarUrl?: Maybe<Scalars['String']['input']>;
-    deletedFrames: Array<Scalars['ID']['input']>;
+    deletedFrames: Scalars['ID']['input'][];
     itemId: Scalars['ID']['input'];
-    savedFrames: Array<StagePlanFrameInput>;
-    stageIds: Array<Scalars['ID']['input']>;
+    savedFrames: StagePlanFrameInput[];
+    stageIds: Scalars['ID']['input'][];
     status: PlanStatusEnum;
-    subjectIds: Array<Scalars['ID']['input']>;
+    subjectIds: Scalars['ID']['input'][];
     title: Scalars['String']['input'];
   }) => GlobalStagePlan;
   /**
    * @deprecated No longer supported
    */
-  changeStagePlan: (args: { frames: Array<StagePlanFrameInput>; planId: Scalars['ID']['input'] }) => StagePlan;
+  changeStagePlan: (args: { frames: StagePlanFrameInput[]; planId: Scalars['ID']['input'] }) => StagePlan;
   copyBadgeAward: (args: { awardId: Scalars['ID']['input'] }) => Award;
   /**
    * @deprecated Под удаление. Использовать новую схему content.graphqls, метод copyModule
@@ -49771,10 +49649,10 @@ export interface SystemAdminMutations {
   createGlobalPlan: (args: { stageId: Scalars['ID']['input'] }) => GlobalPlan;
   createGlobalStagePlan: (args: {
     avatarUrl?: Maybe<Scalars['String']['input']>;
-    stageFrames: Array<StagePlanFrameInput>;
-    stageIds: Array<Scalars['ID']['input']>;
+    stageFrames: StagePlanFrameInput[];
+    stageIds: Scalars['ID']['input'][];
     status: PlanStatusEnum;
-    subjectIds: Array<Scalars['ID']['input']>;
+    subjectIds: Scalars['ID']['input'][];
     title: Scalars['String']['input'];
   }) => GlobalStagePlan;
   createNewGitlabProject: (args?: { projectName?: Maybe<Scalars['String']['input']> }) => GitlabProject;
@@ -49785,7 +49663,7 @@ export interface SystemAdminMutations {
   /**
    * @deprecated No longer supported
    */
-  createStagePlan: (args: { frames: Array<StagePlanFrameInput>; stageSubjectId: Scalars['ID']['input'] }) => StagePlan;
+  createStagePlan: (args: { frames: StagePlanFrameInput[]; stageSubjectId: Scalars['ID']['input'] }) => StagePlan;
   deleteBannerSection: (args: { bannerSectionId: Scalars['ID']['input'] }) => BannerSection;
   deleteGitlabFileAtPath: (args: {
     branchName?: Maybe<Scalars['String']['input']>;
@@ -49804,7 +49682,7 @@ export interface SystemAdminMutations {
   }) => Scalars['Boolean']['output'];
   grantBusinessAdminRole: (args: { schoolId: Scalars['ID']['input']; userId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   grantParentRole: (args: {
-    childrenIds: Array<Scalars['UUID']['input']>;
+    childrenIds: Scalars['UUID']['input'][];
     schoolId: Scalars['ID']['input'];
     userId: Scalars['ID']['input'];
   }) => Maybe<Scalars['Boolean']['output']>;
@@ -49815,17 +49693,17 @@ export interface SystemAdminMutations {
   }) => Maybe<Scalars['Boolean']['output']>;
   grantTeacherRole: (args: {
     schoolId: Scalars['ID']['input'];
-    subjectIds: Array<Scalars['ID']['input']>;
+    subjectIds: Scalars['ID']['input'][];
     userId: Scalars['ID']['input'];
   }) => Maybe<Scalars['Boolean']['output']>;
   publishGitlabContent: (args: {
     dockerImageName?: Maybe<Scalars['String']['input']>;
-    languages?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
+    languages?: Maybe<Maybe<Scalars['String']['input']>[]>;
     ref?: Maybe<Scalars['String']['input']>;
     taskId: Scalars['ID']['input'];
   }) => PublishContentResponse;
   publishGlobalCourse: (args: {
-    courseGoalInputModels: Array<GlobalCourseGoalInput>;
+    courseGoalInputModels: GlobalCourseGoalInput[];
     courseId: Scalars['ID']['input'];
     isAutoWeightsSetting?: Maybe<Scalars['Boolean']['input']>;
   }) => GlobalCourse;
@@ -49834,11 +49712,8 @@ export interface SystemAdminMutations {
    * @deprecated No longer supported
    */
   publishStagePlan: (args: { stagePlanId: Scalars['ID']['input'] }) => StagePlan;
-  publishStudyStepSubjectPlan: (args: {
-    planId: Scalars['ID']['input'];
-    schoolIds?: Maybe<Array<Scalars['String']['input']>>;
-  }) => StudyStepSubjectPlan;
-  removeUsersFromUserGroups: (args: { request: ManageUserGroupsInput }) => Array<UserGroup>;
+  publishStudyStepSubjectPlan: (args: { planId: Scalars['ID']['input']; schoolIds?: Maybe<Scalars['String']['input'][]> }) => StudyStepSubjectPlan;
+  removeUsersFromUserGroups: (args: { request: ManageUserGroupsInput }) => UserGroup[];
   rerunAutotestsWithNewTag: (args: {
     endPeriod: Scalars['DateTime']['input'];
     newTag: Scalars['String']['input'];
@@ -49854,45 +49729,45 @@ export interface SystemAdminMutations {
   saveCheckSequenceSettings: (args: { checkSequenceSettings: CheckSequenceSettingsInput }) => CheckSequenceSettings;
   saveCommonFile: (args: { commonFile: CommonFileInput }) => Scalars['Boolean']['output'];
   saveConfiguration: (args: {
-    configuration: Array<ConfigurationInput>;
-    deletedConfiguration?: Maybe<Array<ConfigurationDeleteInput>>;
+    configuration: ConfigurationInput[];
+    deletedConfiguration?: Maybe<ConfigurationDeleteInput[]>;
   }) => Scalars['Boolean']['output'];
   saveCourseEvaluationRulesForGlobalPlan: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     globalPlanCourseId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveCourseEvaluationRulesForStageSubjectPlan: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     stageSubjectPlanCourseId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveCourseMeta: (args: { courseMeta: CourseMetaInput }) => CourseMeta;
-  saveCourseProjectsWeights: (args: { courseId: Scalars['ID']['input']; courseProjectsWeights: Array<CourseGoalWeightInput> }) => CourseGoalsWeights;
+  saveCourseProjectsWeights: (args: { courseId: Scalars['ID']['input']; courseProjectsWeights: CourseGoalWeightInput[] }) => CourseGoalsWeights;
   saveDefaultUserAvatarUrl: (args: { avatarUrl: Scalars['String']['input'] }) => Scalars['Boolean']['output'];
   saveEvaluationRulesForGlobalCourseGoal: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     globalCourseGoalId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveEvaluationRulesForGlobalPlan: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     globalPlanGoalId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveEvaluationRulesForStageSubjectPlan: (args: {
     conditionType: ConditionType;
-    evaluationRules: Array<EvaluationRuleGroupInput>;
+    evaluationRules: EvaluationRuleGroupInput[];
     stageSubjectPlanGoalId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   saveGlobalCourse: (args: {
-    courseGoalInputModels: Array<GlobalCourseGoalInput>;
+    courseGoalInputModels: GlobalCourseGoalInput[];
     courseId: Scalars['ID']['input'];
     isAutoWeightsSetting?: Maybe<Scalars['Boolean']['input']>;
   }) => GlobalCourse;
   saveSchool: (args: { schoolId?: Maybe<Scalars['ID']['input']>; schoolUpdate: SchoolUpdateInput }) => ValidatedSchool;
-  saveStageConfigurations: (args: { stageConfigurations: Array<StageConfigurationInput> }) => Array<StageConfiguration>;
-  saveSubjects: (args: { subjects: Array<SubjectInput> }) => Array<Subject>;
+  saveStageConfigurations: (args: { stageConfigurations: StageConfigurationInput[] }) => StageConfiguration[];
+  saveSubjects: (args: { subjects: SubjectInput[] }) => Subject[];
   saveSystemNotification: (args?: { systemNotification?: Maybe<SystemNotificationInput> }) => SystemNotification;
   saveTeamSettingsInGlobalCourseGoal: (args: {
     globalCourseGoalId: Scalars['ID']['input'];
@@ -49916,7 +49791,7 @@ export interface SystemAdminMutations {
    * @deprecated Не используется и никогда не использовалось. Делалось в первой версии интеграции с гитлабом. Под удаление
    */
   startGitlabProjectExport: (args: { projectId: Scalars['ID']['input'] }) => Maybe<GitlabResponseMessage>;
-  updateAutotestWeights: (args: { autotests: Array<AutotestWithWeightInput>; taskId: Scalars['ID']['input'] }) => Array<AutotestInfo>;
+  updateAutotestWeights: (args: { autotests: AutotestWithWeightInput[]; taskId: Scalars['ID']['input'] }) => AutotestInfo[];
   updateFunctionalRoleSet: (args: { functionalRoleSet: FunctionalRoleSetInput }) => FunctionalRoleSet;
   updateGitlabFileAtPath: (args: {
     branchName?: Maybe<Scalars['String']['input']>;
@@ -49925,7 +49800,7 @@ export interface SystemAdminMutations {
     filePath?: Maybe<Scalars['String']['input']>;
     projectId: Scalars['ID']['input'];
   }) => GitlabFileCreationStatus;
-  updateGlobalPlan: (args: { globalPlanId: Scalars['ID']['input']; planGoalInputModels: Array<GlobalPlanGoalInput> }) => GlobalPlan;
+  updateGlobalPlan: (args: { globalPlanId: Scalars['ID']['input']; planGoalInputModels: GlobalPlanGoalInput[] }) => GlobalPlan;
   updateUserSecondFactorAuth: (args: {
     smsAction?: Maybe<UserSecondFactorAuthSmsAction>;
     totpAction?: Maybe<UserSecondFactorAuthTotpAction>;
@@ -49935,68 +49810,65 @@ export interface SystemAdminMutations {
 
 export interface SystemAdminQueries {
   __typename?: 'SystemAdminQueries';
-  checkGoalsContainTasks: (args: { goalIds: Array<Maybe<Scalars['ID']['input']>> }) => Scalars['Boolean']['output'];
+  checkGoalsContainTasks: (args: { goalIds: Maybe<Scalars['ID']['input']>[] }) => Scalars['Boolean']['output'];
   /**
    * @deprecated Have to be removed after ui for parameters with tariff. Remove after a new API version is rolled out that takes into account the Product configurations
    */
-  getAllBackendConfigurations: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
-    userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Configuration>;
+  getAllBackendConfigurations: (args: { entityIdList: Scalars['ID']['input'][]; userId?: Maybe<Scalars['ID']['input']> }) => Configuration[];
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
   getAllBackendConfigurationsByTariff: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
+    entityIdList: Scalars['ID']['input'][];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<ConfigurationByTariff>;
+  }) => ConfigurationByTariff[];
   getAllBackendConfigurationsByTariffV2: (args: {
     entityId: Scalars['String']['input'];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<ConfigurationByTariff>;
+  }) => ConfigurationByTariff[];
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
   getAllBackendConfigurationsOnDefaultTab: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
+    entityIdList: Scalars['ID']['input'][];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<ConfigurationEntity>;
+  }) => ConfigurationEntity[];
   getAllBackendConfigurationsOnDefaultTabV2: (args: {
     entityId: Scalars['String']['input'];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<ConfigurationEntity>;
+  }) => ConfigurationEntity[];
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
   getAllBackendConfigurationsTariffCompatible: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
+    entityIdList: Scalars['ID']['input'][];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Configuration>;
+  }) => Configuration[];
   getAllBackendConfigurationsTariffCompatibleV2: (args: {
     entityId: Scalars['String']['input'];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Configuration>;
-  getAllBackendConfigurationsV2: (args: { entityId: Scalars['String']['input']; userId?: Maybe<Scalars['ID']['input']> }) => Array<Configuration>;
-  getAllBannerSections: (args?: { schoolId?: Maybe<Scalars['ID']['input']>; stageId?: Maybe<Scalars['ID']['input']> }) => Array<BannerSection>;
-  getAllGitlabProjectUsers: (args: { projectId: Scalars['ID']['input'] }) => Array<GitlabUser>;
+  }) => Configuration[];
+  getAllBackendConfigurationsV2: (args: { entityId: Scalars['String']['input']; userId?: Maybe<Scalars['ID']['input']> }) => Configuration[];
+  getAllBannerSections: (args?: { schoolId?: Maybe<Scalars['ID']['input']>; stageId?: Maybe<Scalars['ID']['input']> }) => BannerSection[];
+  getAllGitlabProjectUsers: (args: { projectId: Scalars['ID']['input'] }) => GitlabUser[];
   /**
    * @deprecated Запрос для получения всех регионов в UserQueries
    */
-  getAllRegions: Array<Region>;
-  getAllRegionsV2: Array<Region>;
-  getAllSafeSchool: (args?: { isActive?: Maybe<Scalars['Boolean']['input']>; organizationType?: Maybe<OrganizationType> }) => Array<SafeSchool>;
+  getAllRegions: Region[];
+  getAllRegionsV2: Region[];
+  getAllSafeSchool: (args?: { isActive?: Maybe<Scalars['Boolean']['input']>; organizationType?: Maybe<OrganizationType> }) => SafeSchool[];
   /**
    * @deprecated No longer supported
    */
-  getApplicationBuildInfos: Array<ApplicationInfo>;
+  getApplicationBuildInfos: ApplicationInfo[];
   getAutotestTagsByTaskIdInThePeriod: (args: {
     endPeriod: Scalars['DateTime']['input'];
     startPeriod: Scalars['DateTime']['input'];
     taskId: Scalars['ID']['input'];
-  }) => Array<Scalars['String']['output']>;
-  getAutotestWeights: (args: { taskId: Scalars['ID']['input'] }) => Array<AutotestInfo>;
-  getAvailablePermissions?: Array<Scalars['String']['output']>;
-  getAvatars: Array<Avatar>;
+  }) => Scalars['String']['output'][];
+  getAutotestWeights: (args: { taskId: Scalars['ID']['input'] }) => AutotestInfo[];
+  getAvailablePermissions?: Scalars['String']['output'][];
+  getAvatars: Avatar[];
   getAwardById: (args: { awardId: Scalars['ID']['input'] }) => Award;
   getAwards: (args?: {
     assignmentTypeId?: Maybe<Scalars['Int']['input']>;
@@ -50004,8 +49876,8 @@ export interface SystemAdminQueries {
     badgeKindTypeId?: Maybe<Scalars['Int']['input']>;
     page?: Maybe<PagingInput>;
     schoolId?: Maybe<Scalars['ID']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<Award>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
+  }) => Award[];
   getAwardsCount: (args?: {
     assignmentTypeId?: Maybe<Scalars['Int']['input']>;
     awardName?: Maybe<Scalars['String']['input']>;
@@ -50015,148 +49887,141 @@ export interface SystemAdminQueries {
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
-  getBackendConfigurationsByFiltersOnRegionalTab: (args?: {
-    configurationFilterInput?: Maybe<ConfigurationFilterInput>;
-  }) => Array<ConfigurationEntity>;
-  getBackendConfigurationsByFiltersOnRegionalTabV2: (args?: {
-    configurationFilterInput?: Maybe<ConfigurationFilterInput>;
-  }) => Array<ConfigurationEntity>;
-  getBadges: Array<Badge>;
+  getBackendConfigurationsByFiltersOnRegionalTab: (args?: { configurationFilterInput?: Maybe<ConfigurationFilterInput> }) => ConfigurationEntity[];
+  getBackendConfigurationsByFiltersOnRegionalTabV2: (args?: { configurationFilterInput?: Maybe<ConfigurationFilterInput> }) => ConfigurationEntity[];
+  getBadges: Badge[];
   getBannerSectionById: (args: { bannerSectionId: Scalars['ID']['input'] }) => BannerSection;
-  getBannerSectionInfo: (args?: { bannerSectionCode?: Maybe<Scalars['String']['input']> }) => Array<BannerSectionInfo>;
-  getBuildingsBySchoolId: (args: { schoolId: Scalars['ID']['input'] }) => Array<Building>;
+  getBannerSectionInfo: (args?: { bannerSectionCode?: Maybe<Scalars['String']['input']> }) => BannerSectionInfo[];
+  getBuildingsBySchoolId: (args: { schoolId: Scalars['ID']['input'] }) => Building[];
   getCheckSequenceSettings: (args: { taskId: Scalars['ID']['input'] }) => CheckSequenceSettings;
   /**
    * @deprecated do not use. Will be deleted in 29.0
    */
   getClusterPlanStudents: ClusterPlanStudents;
-  getCommonFiles: Array<CommonFile>;
+  getCommonFiles: CommonFile[];
   /**
    * @deprecated Have to be removed after ui for parameters with tariff. Remove after a new API version is rolled out that takes into account the Product configurations
    */
   getConfigurations: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
-    frontConfigurationInput: Array<FrontConfigurationInput>;
+    entityIdList: Scalars['ID']['input'][];
+    frontConfigurationInput: FrontConfigurationInput[];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Configuration>;
+  }) => Configuration[];
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
   getConfigurationsByTariff: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
-    frontConfigurationInput: Array<FrontConfigurationInput>;
+    entityIdList: Scalars['ID']['input'][];
+    frontConfigurationInput: FrontConfigurationInput[];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<ConfigurationByTariff>;
+  }) => ConfigurationByTariff[];
   getConfigurationsByTariffV2: (args: {
     entityId: Scalars['String']['input'];
-    frontConfigurationInput: Array<FrontConfigurationInput>;
+    frontConfigurationInput: FrontConfigurationInput[];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<ConfigurationByTariff>;
+  }) => ConfigurationByTariff[];
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
   getConfigurationsTariffCompatible: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
-    frontConfigurationInput: Array<FrontConfigurationInput>;
+    entityIdList: Scalars['ID']['input'][];
+    frontConfigurationInput: FrontConfigurationInput[];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Configuration>;
+  }) => Configuration[];
   getConfigurationsTariffCompatibleV2: (args: {
     entityId: Scalars['String']['input'];
-    frontConfigurationInput: Array<FrontConfigurationInput>;
+    frontConfigurationInput: FrontConfigurationInput[];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Configuration>;
+  }) => Configuration[];
   getConfigurationsV2: (args: {
     entityId: Scalars['String']['input'];
-    frontConfigurationInput: Array<FrontConfigurationInput>;
+    frontConfigurationInput: FrontConfigurationInput[];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<Configuration>;
+  }) => Configuration[];
   getCourseConsistencyInfo: (args: { courseId: Scalars['ID']['input'] }) => CourseMeta;
   getCourseMeta: (args: { courseId: Scalars['ID']['input'] }) => CourseMeta;
   getCourseProjectsWeights: (args: { courseId: Scalars['ID']['input'] }) => CourseGoalsWeights;
   getCourses: (args?: {
     courseType?: Maybe<CourseType>;
-    filterExceptCourses?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterExceptCourses?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     name?: Maybe<Scalars['String']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-    tags?: Maybe<Array<Scalars['String']['input']>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
+    tags?: Maybe<Scalars['String']['input'][]>;
   }) => CourseSearchResult;
   getExperienceHistoryDate: (args: { schoolId?: Maybe<Scalars['ID']['input']>; userId: Scalars['UUID']['input'] }) => UserExperienceHistoryDate;
   getFeedbackStatisticsAverageScore: (args: { studentId: Scalars['UUID']['input'] }) => FeedbackStatisticsAverageScore;
   getFunctionalRoleSet: (args: { functionalRoleSetId: Scalars['UUID']['input'] }) => FunctionalRoleSet;
   getFunctionalRoleSets: (args?: {
-    filterFunctionalRoleNames?: Maybe<Array<Scalars['String']['input']>>;
-    filterFunctionalRoleSetNames?: Maybe<Array<Scalars['String']['input']>>;
+    filterFunctionalRoleNames?: Maybe<Scalars['String']['input'][]>;
+    filterFunctionalRoleSetNames?: Maybe<Scalars['String']['input'][]>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<SortingField>>;
+    sortingFields?: Maybe<SortingField[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<FunctionalRoleSet>;
+  }) => FunctionalRoleSet[];
   getFunctionalRoleSetsCount: (args?: {
-    filterFunctionalRoleNames?: Maybe<Array<Scalars['String']['input']>>;
-    filterFunctionalRoleSetNames?: Maybe<Array<Scalars['String']['input']>>;
+    filterFunctionalRoleNames?: Maybe<Scalars['String']['input'][]>;
+    filterFunctionalRoleSetNames?: Maybe<Scalars['String']['input'][]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
-  getFunctionalRoles: (args: { request: Array<SchoolFunctionalRoleInput> }) => Array<FunctionalRole>;
+  getFunctionalRoles: (args: { request: SchoolFunctionalRoleInput[] }) => FunctionalRole[];
   getFunctionalRolesByFilter: (args: {
     applicableRole?: Maybe<Scalars['String']['input']>;
     isScopeGlobal?: Maybe<Scalars['Boolean']['input']>;
     isScopeProduct?: Maybe<Scalars['Boolean']['input']>;
     isScopeSchool?: Maybe<Scalars['Boolean']['input']>;
-    orgUnitIds: Array<Scalars['ID']['input']>;
+    orgUnitIds: Scalars['ID']['input'][];
     paging?: Maybe<PagingInput>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<FunctionalRole>;
+  }) => FunctionalRole[];
   getFunctionalRolesByFilterCount: (args: {
     applicableRole?: Maybe<Scalars['String']['input']>;
     isScopeGlobal?: Maybe<Scalars['Boolean']['input']>;
     isScopeProduct?: Maybe<Scalars['Boolean']['input']>;
     isScopeSchool?: Maybe<Scalars['Boolean']['input']>;
-    orgUnitIds: Array<Scalars['ID']['input']>;
+    orgUnitIds: Scalars['ID']['input'][];
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   /**
    * @deprecated Использовать getFunctionalRolesByFilter
    */
-  getFunctionalRolesByOrgUnitIds: (args: { orgUnitIds: Array<Scalars['ID']['input']> }) => Array<FunctionalRole>;
+  getFunctionalRolesByOrgUnitIds: (args: { orgUnitIds: Scalars['ID']['input'][] }) => FunctionalRole[];
   getGitlabActiveProjectVersion: (args: { taskId: Scalars['ID']['input'] }) => Scalars['String']['output'];
-  getGitlabDockerImagesForAutoQA: Array<GitlabDockerImage>;
+  getGitlabDockerImagesForAutoQA: GitlabDockerImage[];
   getGitlabFileFromRepository: (args: {
     branchName?: Maybe<Scalars['String']['input']>;
     filePath?: Maybe<Scalars['String']['input']>;
     projectId: Scalars['ID']['input'];
   }) => Maybe<GitlabFile>;
-  getGitlabFileTemplates: (args: { projectId: Scalars['ID']['input']; templateType: TemplateType }) => Array<GitlabFileTemplate>;
-  getGitlabLanguagesToPublish: (args: { ref: Scalars['String']['input']; taskId: Scalars['ID']['input'] }) => Array<Scalars['String']['output']>;
+  getGitlabFileTemplates: (args: { projectId: Scalars['ID']['input']; templateType: TemplateType }) => GitlabFileTemplate[];
+  getGitlabLanguagesToPublish: (args: { ref: Scalars['String']['input']; taskId: Scalars['ID']['input'] }) => Scalars['String']['output'][];
   getGitlabMasterProjectLink: (args: { taskId: Scalars['ID']['input'] }) => GitlabLink;
   /**
    * @deprecated Не используется и никогда не использовалась. Делалась в первой версии интеграции с гитлабом. Под удаление
    */
   getGitlabProjectExport: (args: { projectId: Scalars['ID']['input'] }) => Maybe<GitlabProject>;
-  getGitlabProjectForks: (args: { projectId: Scalars['ID']['input'] }) => Array<GitlabProject>;
+  getGitlabProjectForks: (args: { projectId: Scalars['ID']['input'] }) => GitlabProject[];
   /**
    * @deprecated Слишком тяжеловесная кваря - не используется. Под удаление.
    */
-  getGitlabProjects: Array<GitlabProject>;
-  getGitlabRepositoryTags: (args: { taskId: Scalars['ID']['input'] }) => Array<GitlabRepositoryTag>;
+  getGitlabProjects: GitlabProject[];
+  getGitlabRepositoryTags: (args: { taskId: Scalars['ID']['input'] }) => GitlabRepositoryTag[];
   getGitlabStudentProjectLink: (args: { taskId: Scalars['ID']['input'] }) => GitlabLink;
   getGlobalCourse: (args: { globalCourseId: Scalars['ID']['input'] }) => GlobalCourse;
   getGlobalPlan: (args: { globalPlanId: Scalars['ID']['input'] }) => GlobalPlan;
-  getGlobalPlans: (args?: { includeExternalLearningPlans?: Maybe<Scalars['Boolean']['input']> }) => Array<GlobalPlan>;
+  getGlobalPlans: (args?: { includeExternalLearningPlans?: Maybe<Scalars['Boolean']['input']> }) => GlobalPlan[];
   getGlobalStagePlan: (args: { itemId: Scalars['ID']['input'] }) => GlobalStagePlan;
   getListOfAffectedStudentsByReImport: (args: { taskId: Scalars['ID']['input'] }) => ExcelWithAffectedStudentsModel;
-  getProductLevelTenants: Array<School>;
-  getRecommendedDurationForModules: (args: {
-    goalIds: Array<Scalars['ID']['input']>;
-    stageSubjectId: Scalars['ID']['input'];
-  }) => Array<GoalDurationMap>;
-  getSafeSchoolsByIds: (args: { ids: Array<Scalars['UUID']['input']> }) => Array<SafeSchool>;
+  getProductLevelTenants: School[];
+  getRecommendedDurationForModules: (args: { goalIds: Scalars['ID']['input'][]; stageSubjectId: Scalars['ID']['input'] }) => GoalDurationMap[];
+  getSafeSchoolsByIds: (args: { ids: Scalars['UUID']['input'][] }) => SafeSchool[];
   getSchool: (args: { schoolId: Scalars['ID']['input'] }) => School;
   getSchools: (args?: {
     isActive?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<School>;
+  }) => School[];
   getSchoolsCount: (args?: {
     isActive?: Maybe<Scalars['Boolean']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
@@ -50169,53 +50034,53 @@ export interface SystemAdminQueries {
     includingProduct?: Maybe<Scalars['Boolean']['input']>;
     isActive?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<School>;
+  }) => School[];
   getSchoolsOfSchool21Count: (args?: {
     includingProduct?: Maybe<Scalars['Boolean']['input']>;
     isActive?: Maybe<Scalars['Boolean']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
-  getSchoolsWithStageSubjects: Array<School>;
+  getSchoolsWithStageSubjects: School[];
   getSchoolsWithStudyStepSubjects: (args?: {
     isActive?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<School>;
-  getSoftSkillTypes: (args?: { isArchive?: Maybe<Scalars['Boolean']['input']>; sortingFields?: Maybe<Array<SortingField>> }) => Array<SoftSkillType>;
+  }) => School[];
+  getSoftSkillTypes: (args?: { isArchive?: Maybe<Scalars['Boolean']['input']>; sortingFields?: Maybe<SortingField[]> }) => SoftSkillType[];
   getStaff: (args?: {
     creationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     creationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
-    entityIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    entityIds?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     filterBlockedAdmin?: Maybe<Scalars['Boolean']['input']>;
     filterIsAdmin?: Maybe<Scalars['Boolean']['input']>;
     filterNoFroleSet?: Maybe<Scalars['Boolean']['input']>;
-    froleSetIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    froleSetIds?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<User>>;
+  }) => Maybe<User>[];
   getStaffCount: (args?: {
     creationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     creationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
-    entityIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    entityIds?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     filterBlockedAdmin?: Maybe<Scalars['Boolean']['input']>;
     filterIsAdmin?: Maybe<Scalars['Boolean']['input']>;
     filterNoFroleSet?: Maybe<Scalars['Boolean']['input']>;
-    froleSetIds?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    froleSetIds?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   getStageById: (args: { stageId: Scalars['ID']['input'] }) => Stage;
-  getStageConfigurations: (args?: { isSchool21?: Maybe<Scalars['Boolean']['input']> }) => Array<StageConfiguration>;
+  getStageConfigurations: (args?: { isSchool21?: Maybe<Scalars['Boolean']['input']> }) => StageConfiguration[];
   /**
    * @deprecated use school21 query
    */
-  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Array<Maybe<StageGroupS21>>>;
-  getStagePlansByIds: (args: { ids: Array<Scalars['ID']['input']> }) => Array<StagePlan>;
-  getStages: (args?: { isSchool21?: Maybe<Scalars['Boolean']['input']> }) => Array<Stage>;
-  getStudentProjectsByStageGroup: (args: { stageGroupId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Array<Maybe<StudentItem>>;
+  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Maybe<StageGroupS21>[]>;
+  getStagePlansByIds: (args: { ids: Scalars['ID']['input'][] }) => StagePlan[];
+  getStages: (args?: { isSchool21?: Maybe<Scalars['Boolean']['input']> }) => Stage[];
+  getStudentProjectsByStageGroup: (args: { stageGroupId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Maybe<StudentItem>[];
   getStudents: (args?: {
     creationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     creationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
@@ -50224,16 +50089,16 @@ export interface SystemAdminQueries {
     filterFreezingStudents?: Maybe<Scalars['Boolean']['input']>;
     filterInactiveStudents?: Maybe<Scalars['Boolean']['input']>;
     filterNoFroleSet?: Maybe<Scalars['Boolean']['input']>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStageGroups?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStages?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterSchools?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStageGroups?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStages?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterStudyCompletedStudents?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
     restrictDateEnd?: Maybe<Scalars['DateTime']['input']>;
     restrictDateStart?: Maybe<Scalars['DateTime']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<User>>;
+  }) => Maybe<User>[];
   getStudentsCount: (args?: {
     creationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     creationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
@@ -50242,44 +50107,44 @@ export interface SystemAdminQueries {
     filterFreezingStudents?: Maybe<Scalars['Boolean']['input']>;
     filterInactiveStudents?: Maybe<Scalars['Boolean']['input']>;
     filterNoFroleSet?: Maybe<Scalars['Boolean']['input']>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStageGroups?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStages?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterSchools?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStageGroups?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStages?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterStudyCompletedStudents?: Maybe<Scalars['Boolean']['input']>;
     restrictDateEnd?: Maybe<Scalars['DateTime']['input']>;
     restrictDateStart?: Maybe<Scalars['DateTime']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   getStudyStepPlansBySchoolId: (args: { schoolId: Scalars['UUID']['input'] }) => School;
-  getSubjects: (args: { organizationHierarchyTypes: Array<Maybe<OrganizationHierarchyType>> }) => Maybe<Array<Subject>>;
-  getSubjectsByIds: (args: { ids: Array<Scalars['ID']['input']> }) => Array<Subject>;
-  getSubjectsByOrgUnitId: (args: { orgUnitId: Scalars['ID']['input'] }) => Array<Subject>;
+  getSubjects: (args: { organizationHierarchyTypes: Maybe<OrganizationHierarchyType>[] }) => Maybe<Subject[]>;
+  getSubjectsByIds: (args: { ids: Scalars['ID']['input'][] }) => Subject[];
+  getSubjectsByOrgUnitId: (args: { orgUnitId: Scalars['ID']['input'] }) => Subject[];
   getSystemNotification: (args: { id: Scalars['ID']['input'] }) => SystemNotification;
   getSystemNotificationsCommon: (args?: {
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<SystemNotification>;
+  }) => SystemNotification[];
   getSystemNotificationsCountWithCommon: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => Scalars['Int']['output'];
   getSystemNotificationsCountWithoutCommon: (args?: { textSearch?: Maybe<Scalars['String']['input']> }) => Scalars['Int']['output'];
   getSystemNotificationsForPeriodWithCommon: (args: {
     endDate: Scalars['String']['input'];
     startDate: Scalars['String']['input'];
-  }) => Array<SystemNotification>;
+  }) => SystemNotification[];
   getSystemNotificationsForPeriodWithoutCommon: (args: {
     endDate: Scalars['String']['input'];
     startDate: Scalars['String']['input'];
-  }) => Array<SystemNotification>;
+  }) => SystemNotification[];
   getSystemNotificationsWithCommon: (args?: {
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<SystemNotification>;
+  }) => SystemNotification[];
   getSystemNotificationsWithoutCommon: (args?: {
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<SystemNotification>;
+  }) => SystemNotification[];
   getTaskContentImportFlag: (args: { taskId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   getTeamSettingsFromGlobalCourseGoal: (args: { globalCourseGoalId: Scalars['ID']['input'] }) => Maybe<TeamSettings>;
   getTeamSettingsFromGlobalPlanGoal: (args: { globalPlanGoalId: Scalars['ID']['input'] }) => Maybe<TeamSettings>;
@@ -50288,20 +50153,20 @@ export interface SystemAdminQueries {
   getTenants: (args?: {
     isActive?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<School>;
-  getTenantsList: Array<Maybe<School>>;
+  }) => School[];
+  getTenantsList: Maybe<School>[];
   /**
    * @deprecated Использовать запрос getTenants:[School]!. Под удаление.
    */
-  getTenantsOfProductAndGlobalLevels: Array<Maybe<School>>;
+  getTenantsOfProductAndGlobalLevels: Maybe<School>[];
   getUser: (args: { userId: Scalars['ID']['input'] }) => User;
   getUserAwardHistoryByAwardId: (args: {
     awardId: Scalars['ID']['input'];
     login?: Maybe<Scalars['String']['input']>;
     paging: PagingInput;
-  }) => Array<UserAwardHistory>;
+  }) => UserAwardHistory[];
   getUserAwardHistoryByAwardIdCount: (args: {
     awardId: Scalars['ID']['input'];
     login?: Maybe<Scalars['String']['input']>;
@@ -50310,8 +50175,8 @@ export interface SystemAdminQueries {
     awardId: Scalars['ID']['input'];
     login?: Maybe<Scalars['String']['input']>;
     paging: PagingInput;
-    sortingFields: Array<SortingField>;
-  }) => Array<UserAwardHistory>;
+    sortingFields: SortingField[];
+  }) => UserAwardHistory[];
   getUserCredentialsInfo: (args: { userId: Scalars['ID']['input'] }) => UserCredentialsInfo;
   getUsers: (args?: {
     birthdayEnd?: Maybe<Scalars['Date']['input']>;
@@ -50321,21 +50186,21 @@ export interface SystemAdminQueries {
     dismissDateEnd?: Maybe<Scalars['DateTime']['input']>;
     dismissDateStart?: Maybe<Scalars['DateTime']['input']>;
     dismissTypeId?: Maybe<Scalars['Int']['input']>;
-    entityIds?: Maybe<Array<Scalars['String']['input']>>;
+    entityIds?: Maybe<Scalars['String']['input'][]>;
     filterConfiguredUsers?: Maybe<Scalars['Boolean']['input']>;
     filterRoleStatus?: Maybe<RoleStatus>;
-    filterRoles?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStageGroups?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterRoles?: Maybe<Maybe<Scalars['String']['input']>[]>;
+    filterSchools?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStageGroups?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterUserStatus?: Maybe<UserStatus>;
-    froleSetIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    froleSetIds?: Maybe<Scalars['UUID']['input'][]>;
     graduationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     graduationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<User>>;
+  }) => Maybe<User>[];
   getUsersCount: (args?: {
     birthdayEnd?: Maybe<Scalars['Date']['input']>;
     birthdayStart?: Maybe<Scalars['Date']['input']>;
@@ -50344,31 +50209,31 @@ export interface SystemAdminQueries {
     dismissDateEnd?: Maybe<Scalars['DateTime']['input']>;
     dismissDateStart?: Maybe<Scalars['DateTime']['input']>;
     dismissTypeId?: Maybe<Scalars['Int']['input']>;
-    entityIds?: Maybe<Array<Scalars['String']['input']>>;
+    entityIds?: Maybe<Scalars['String']['input'][]>;
     filterConfiguredUsers?: Maybe<Scalars['Boolean']['input']>;
     filterRoleStatus?: Maybe<RoleStatus>;
-    filterRoles?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStageGroups?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterRoles?: Maybe<Maybe<Scalars['String']['input']>[]>;
+    filterSchools?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStageGroups?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterUserStatus?: Maybe<UserStatus>;
-    froleSetIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    froleSetIds?: Maybe<Scalars['UUID']['input'][]>;
     graduationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     graduationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   getUsersV2: (args?: {
-    filterFroleSets?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    filterFroleSets?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     filterNonConfiguredUsers?: Maybe<Scalars['Boolean']['input']>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    filterSchools?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<User>>;
+  }) => Maybe<User>[];
   getUsersV2Count: (args?: {
-    filterFroleSets?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    filterFroleSets?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     filterNonConfiguredUsers?: Maybe<Scalars['Boolean']['input']>;
-    filterSchools?: Maybe<Array<Maybe<Scalars['UUID']['input']>>>;
+    filterSchools?: Maybe<Maybe<Scalars['UUID']['input']>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   isTaskAutotestedInLastSixMonths: (args: { taskId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
@@ -50379,18 +50244,18 @@ export interface SystemAdminQueries {
   loadCourseEvaluationRulesFromGlobalPlan: (args: {
     conditionType: ConditionType;
     globalPlanCourseId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   loadDictsForChecklist: TaskContentAggregationResponse;
   loadEvaluationCourseRuleFieldOptions: (args?: {
     planGoalId?: Maybe<Scalars['ID']['input']>;
     planTypeForCondition?: Maybe<PlanTypeForCondition>;
-  }) => Array<EvaluationRuleFieldOption>;
+  }) => EvaluationRuleFieldOption[];
   loadEvaluationRuleFieldOptions: (args: {
     conditionType: ConditionType;
     courseGoalId?: Maybe<Scalars['ID']['input']>;
     planGoalId?: Maybe<Scalars['ID']['input']>;
     planTypeForCondition?: Maybe<PlanTypeForCondition>;
-  }) => Array<EvaluationRuleFieldOption>;
+  }) => EvaluationRuleFieldOption[];
   loadTaskEvaluationRuleGroupsFromStageSubjectPlan: (args: {
     conditionType: ConditionType;
     stageSubjectPlanGoalId: Scalars['ID']['input'];
@@ -50398,23 +50263,20 @@ export interface SystemAdminQueries {
   loadTaskEvaluationRulesFromGlobalCourse: (args: {
     conditionType: ConditionType;
     globalCourseGoalId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
-  loadTaskEvaluationRulesFromGlobalPlan: (args: {
-    conditionType: ConditionType;
-    globalPlanGoalId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
+  loadTaskEvaluationRulesFromGlobalPlan: (args: { conditionType: ConditionType; globalPlanGoalId: Scalars['ID']['input'] }) => EvaluationRuleGroup[];
   /**
    * @deprecated Использовать запрос loadTaskEvaluationRuleGroupsFromStageSubjectPlan. Под удаление.
    */
   loadTaskEvaluationRulesFromStageSubjectPlan: (args: {
     conditionType: ConditionType;
     stageSubjectPlanGoalId: Scalars['ID']['input'];
-  }) => Array<EvaluationRuleGroup>;
+  }) => EvaluationRuleGroup[];
   searchTags: (args: {
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
     tag: Scalars['String']['input'];
-  }) => Array<Scalars['String']['output']>;
+  }) => Scalars['String']['output'][];
 }
 
 export interface SystemAdminRole {
@@ -50469,7 +50331,7 @@ export interface SystemNotification {
 
 export interface TagHierarchyElement {
   __typename?: 'TagHierarchyElement';
-  children?: Maybe<Array<TagHierarchyElement>>;
+  children?: Maybe<TagHierarchyElement[]>;
   name?: Scalars['String']['output'];
   tagId?: Scalars['ID']['output'];
   tagType?: MediatekaTagType;
@@ -50491,21 +50353,21 @@ export interface Tariffs {
 
 export interface TariffsConfigurationsOfSchool {
   __typename?: 'TariffsConfigurationsOfSchool';
-  propertyCodes?: Array<Maybe<Scalars['String']['output']>>;
+  propertyCodes?: Maybe<Scalars['String']['output']>[];
   tariff: Tariffs;
 }
 
 export interface TariffsMutations {
   __typename?: 'TariffsMutations';
   changeConfigurationsToTariffsBinding: (args: {
-    configurationForAdd: Array<Maybe<ConfigurationsOfTariffInput>>;
-    configurationForRemove: Array<Maybe<ConfigurationsOfTariffInput>>;
+    configurationForAdd: Maybe<ConfigurationsOfTariffInput>[];
+    configurationForRemove: Maybe<ConfigurationsOfTariffInput>[];
     tariffId: Scalars['UUID']['input'];
   }) => Scalars['Boolean']['output'];
   changeTariffsConfigurationToSchoolBinding: (args: {
     schoolId: Scalars['UUID']['input'];
-    tariffsConfigurationsOfSchoolForAdd: Array<Maybe<TariffsConfigurationsOfSchoolInput>>;
-    tariffsConfigurationsOfSchoolForRemove: Array<Maybe<TariffsConfigurationsOfSchoolInput>>;
+    tariffsConfigurationsOfSchoolForAdd: Maybe<TariffsConfigurationsOfSchoolInput>[];
+    tariffsConfigurationsOfSchoolForRemove: Maybe<TariffsConfigurationsOfSchoolInput>[];
   }) => Scalars['Boolean']['output'];
   saveTariff: (args: { tariffs: TariffsInput }) => Scalars['UUID']['output'];
 }
@@ -50513,9 +50375,9 @@ export interface TariffsMutations {
 export interface TariffsQueries {
   __typename?: 'TariffsQueries';
   getTariffBySchoolId: (args: { schoolId: Scalars['UUID']['input'] }) => Maybe<Tariffs>;
-  loadAllTariffs: Array<Maybe<Tariffs>>;
-  loadConfigurationsByTariffId: (args: { tariffId: Scalars['UUID']['input'] }) => Array<Maybe<ConfigurationsOfTariff>>;
-  loadTariffsConfigurationsBySchoolId: (args: { schoolId: Scalars['UUID']['input'] }) => Array<Maybe<TariffsConfigurationsOfSchool>>;
+  loadAllTariffs: Maybe<Tariffs>[];
+  loadConfigurationsByTariffId: (args: { tariffId: Scalars['UUID']['input'] }) => Maybe<ConfigurationsOfTariff>[];
+  loadTariffsConfigurationsBySchoolId: (args: { schoolId: Scalars['UUID']['input'] }) => Maybe<TariffsConfigurationsOfSchool>[];
 }
 
 export interface Task {
@@ -50524,7 +50386,7 @@ export interface Task {
   actualLaboriousness?: Maybe<Scalars['Float']['output']>;
   archived?: Scalars['Boolean']['output'];
   assignmentType?: TaskAssignmentEnum;
-  attachmentFiles: Array<TaskFile>;
+  attachmentFiles: TaskFile[];
   attemptsNumber?: Maybe<Scalars['Int']['output']>;
   author?: Scalars['String']['output'];
   /**
@@ -50535,14 +50397,14 @@ export interface Task {
    * @deprecated Will be deleted. Use instead checkTypes
    */
   checkType?: TaskCheckEnum;
-  checkTypes?: Array<TaskCheckEnum>;
-  coAuthors: Array<User>;
+  checkTypes?: TaskCheckEnum[];
+  coAuthors: User[];
   /**
    * @deprecated No longer supported
    */
   code?: Scalars['String']['output'];
   content?: Maybe<TaskContent>;
-  contentTags?: Maybe<Array<ContentTag>>;
+  contentTags?: Maybe<ContentTag[]>;
   copyFromTaskId?: Maybe<Scalars['ID']['output']>;
   createTime?: Scalars['DateTime']['output'];
   createUser: User;
@@ -50555,11 +50417,11 @@ export interface Task {
   /**
    * @deprecated Will be deleted in 0.14.0. Use task.linkedGoalElementInfos
    */
-  goalElementName?: Array<Scalars['String']['output']>;
+  goalElementName?: Scalars['String']['output'][];
   goalId?: Maybe<Scalars['ID']['output']>;
-  goalLevels?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  goalLevels?: Maybe<Maybe<Scalars['String']['output']>[]>;
   goalName?: Scalars['String']['output'];
-  gradingScales: Array<GradingScale>;
+  gradingScales: GradingScale[];
   /**
    * @deprecated Will be deleted in 0.13.0
    */
@@ -50567,7 +50429,7 @@ export interface Task {
   hasReadAccess?: Scalars['Boolean']['output'];
   id?: Scalars['ID']['output'];
   info?: Scalars['String']['output'];
-  infoAttachmentFiles: Array<TaskInfoFile>;
+  infoAttachmentFiles: TaskInfoFile[];
   /**
    * @deprecated No longer supported
    */
@@ -50579,7 +50441,7 @@ export interface Task {
    * @deprecated No longer supported
    */
   license: License;
-  linkedGoalElementInfos: Array<LinkedGoalElementInfo>;
+  linkedGoalElementInfos: LinkedGoalElementInfo[];
   links?: Scalars['String']['output'];
   modifyTime?: Maybe<Scalars['DateTime']['output']>;
   modifyUser?: Maybe<User>;
@@ -50600,8 +50462,8 @@ export interface Task {
   /**
    * @deprecated Will be deleted in 0.14.0. Use instead task.linkedGoalElementInfos
    */
-  skills?: Array<Scalars['String']['output']>;
-  softSkillTypes: Array<TaskSoftSkillType>;
+  skills?: Scalars['String']['output'][];
+  softSkillTypes: TaskSoftSkillType[];
   stage?: Maybe<Stage>;
   studentHint?: Scalars['String']['output'];
   studentTaskAdditionalAttributes: StudentTaskAdditionalAttributes;
@@ -50610,13 +50472,13 @@ export interface Task {
   /**
    * @deprecated Will be deleted. Use task.contentTags
    */
-  tags?: Array<Scalars['String']['output']>;
+  tags?: Scalars['String']['output'][];
   taskConfig?: Maybe<TaskConfig>;
   taskContentType?: Maybe<TaskContentTypeEnum>;
-  taskCriteria: Array<TaskCriterion>;
+  taskCriteria: TaskCriterion[];
   taskExecutionType?: Maybe<ModuleExecutionType>;
   taskId?: Scalars['ID']['output'];
-  taskModules?: Maybe<Array<TaskModulesInfo>>;
+  taskModules?: Maybe<TaskModulesInfo[]>;
   taskSolutionType?: Maybe<TaskSolutionTypeEnum>;
   taskUUID?: Scalars['UUID']['output'];
   taskUserGroupId?: Maybe<Scalars['UUID']['output']>;
@@ -50634,14 +50496,14 @@ export interface TaskCardsStatusesWithQuantity {
   amountTaskStatus?: Maybe<AmountTasksInStatusesEnum>;
   newTasksQuantity?: Maybe<Scalars['Int']['output']>;
   quantity?: Scalars['Int']['output'];
-  taskDataModel?: Maybe<Array<TaskDataModel>>;
+  taskDataModel?: Maybe<TaskDataModel[]>;
 }
 
 export interface TaskCheckQueries {
   __typename?: 'TaskCheckQueries';
   getStageSubjectGroupBySubjectsForTeacher: (args?: {
-    filterStages?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterStages?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     studentTaskFilter?: Maybe<StudentTaskCheckFilterEnum>;
     studentTaskNonTimeFilter?: Maybe<StudentTaskCheckNonTimeFilterEnum>;
     studentTaskNonTimeTeacherFilter?: Maybe<StudentTaskCheckNonTimeTeacherFilterEnum>;
@@ -50650,8 +50512,8 @@ export interface TaskCheckQueries {
     byLastNameFilterDesc: Scalars['Boolean']['input'];
     byTaskNumberFilterDesc: Scalars['Boolean']['input'];
     endDate: Scalars['Date']['input'];
-    filterByStatus: Array<TaskStatusEnum>;
-    goalIds: Array<Scalars['ID']['input']>;
+    filterByStatus: TaskStatusEnum[];
+    goalIds: Scalars['ID']['input'][];
     nameOrTitleFilter?: Maybe<Scalars['String']['input']>;
     stageSubjectGroupId: Scalars['ID']['input'];
     startDate: Scalars['Date']['input'];
@@ -50698,8 +50560,8 @@ export interface TaskCheckQueries {
     taskNameFilter?: Maybe<Scalars['String']['input']>;
   }) => StudentTasksWithAnswersAndCommentsCountResponse;
   getVerifiedTasksByStageSubjectGroupsForTeacher: (args?: {
-    filterStages?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterStages?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
   }) => StageSubjectGroupsBySubjectTeacherResponse;
 }
 
@@ -50750,23 +50612,23 @@ export interface TaskContent {
    */
   externalSurvey?: Maybe<Scalars['String']['output']>;
   id?: Scalars['ID']['output'];
-  mbSectionList?: Maybe<Array<ContentMBSection>>;
+  mbSectionList?: Maybe<ContentMBSection[]>;
   motivationView?: Maybe<ContentMotivationView>;
-  pages: Array<ContentBodyPage>;
+  pages: ContentBodyPage[];
   proView?: Maybe<ContentProView>;
-  s21PageList?: Maybe<Array<ContentS21Page>>;
+  s21PageList?: Maybe<ContentS21Page[]>;
   s21View?: Maybe<ContentS21View>;
-  sectionList?: Maybe<Array<ContentSection>>;
+  sectionList?: Maybe<ContentSection[]>;
   simpleView?: Maybe<ContentSimpleView>;
   type?: ContentTypeEnum;
-  widgetList?: Maybe<Array<ContentWidget>>;
+  widgetList?: Maybe<ContentWidget[]>;
 }
 
 export interface TaskContentAggregationResponse {
   __typename?: 'TaskContentAggregationResponse';
-  criterionScale?: Maybe<Array<CriterionScale>>;
-  kindQuestions?: Maybe<Array<KindQuestion>>;
-  language?: Maybe<Array<KeyValue>>;
+  criterionScale?: Maybe<CriterionScale[]>;
+  kindQuestions?: Maybe<KindQuestion[]>;
+  language?: Maybe<KeyValue[]>;
 }
 
 export interface TaskCriteriaValue {
@@ -50799,8 +50661,8 @@ export interface TaskDeadline {
 export interface TaskExecutionContext {
   __typename?: 'TaskExecutionContext';
   canExecute?: Scalars['Boolean']['output'];
-  executeDenyInfos: Array<ExecuteDenyInfo>;
-  schoolLearningProgramInfos?: Maybe<Array<LearningProgramInfo>>;
+  executeDenyInfos: ExecuteDenyInfo[];
+  schoolLearningProgramInfos?: Maybe<LearningProgramInfo[]>;
 }
 
 export interface TaskFile {
@@ -50930,11 +50792,11 @@ export interface TaskLevelModule {
 
 export interface TaskMessage {
   __typename?: 'TaskMessage';
-  files: Array<File>;
+  files: File[];
   id?: Scalars['ID']['output'];
   message: Message;
   messageSource?: Maybe<MessageSource>;
-  readFacts: Array<TaskMessageReadFact>;
+  readFacts: TaskMessageReadFact[];
   taskId?: Scalars['ID']['output'];
 }
 
@@ -50949,7 +50811,7 @@ export interface TaskMessageReadFact {
 export interface TaskModulesInfo {
   __typename?: 'TaskModulesInfo';
   executionType?: ModuleExecutionType;
-  modules: Array<Goal>;
+  modules: Goal[];
 }
 
 export interface TaskNotification {
@@ -51017,7 +50879,7 @@ export interface TaskSet {
   createUser: User;
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
-  slots: Array<TaskSetSlot>;
+  slots: TaskSetSlot[];
   taskSetId?: Scalars['ID']['output'];
   type?: PlaylistType;
 }
@@ -51029,9 +50891,9 @@ export interface TaskSetPerformance {
   endDate?: Maybe<Scalars['DateTime']['output']>;
   goalElementsCount?: Maybe<Scalars['Int']['output']>;
   goalId?: Scalars['ID']['output'];
-  levelPerformance: Array<LevelPerformance>;
+  levelPerformance: LevelPerformance[];
   startDate?: Maybe<Scalars['DateTime']['output']>;
-  studentTaskSetPerformance: Array<StudentTaskSetPerformance>;
+  studentTaskSetPerformance: StudentTaskSetPerformance[];
   taskSetId?: Scalars['ID']['output'];
   taskSetName?: Scalars['String']['output'];
   title?: Scalars['String']['output'];
@@ -51047,7 +50909,7 @@ export interface TaskSetSlot {
   minimumNumberOfTasks?: Scalars['Int']['output'];
   slotId?: Scalars['ID']['output'];
   slotType?: Maybe<PlaylistSlotTypeEnum>;
-  tasks: Array<TaskIntoSlot>;
+  tasks: TaskIntoSlot[];
 }
 
 export interface TaskSoftSkillType {
@@ -51070,7 +50932,7 @@ export interface TaskSoftSkillType {
 export interface TaskStatusQuantityWithQuestion {
   __typename?: 'TaskStatusQuantityWithQuestion';
   questionsQuantity?: Scalars['Int']['output'];
-  statusesQuantity: Array<TaskStatusWithQuantity>;
+  statusesQuantity: TaskStatusWithQuantity[];
 }
 
 export interface TaskStatusWithQuantity {
@@ -51105,7 +50967,7 @@ export interface TaskWithCounters {
   isExpired3Days?: Scalars['Boolean']['output'];
   isExpired7Days?: Scalars['Boolean']['output'];
   minExpiredDate?: Maybe<Scalars['Date']['output']>;
-  studentAnswerIds?: Maybe<Array<Scalars['ID']['output']>>;
+  studentAnswerIds?: Maybe<Scalars['ID']['output'][]>;
   task: Task;
 }
 
@@ -51131,8 +50993,8 @@ export interface TasksCountByTaskCheckType {
 
 export interface TasksCountInfo {
   __typename?: 'TasksCountInfo';
-  tasksCountByGoalLevels: Array<TasksCountByGoalLevel>;
-  tasksCountByTaskCheckTypes: Array<TasksCountByTaskCheckType>;
+  tasksCountByGoalLevels: TasksCountByGoalLevel[];
+  tasksCountByTaskCheckTypes: TasksCountByTaskCheckType[];
 }
 
 export interface TasksOnCheck {
@@ -51152,7 +51014,7 @@ export interface TasksOnCheck {
 export interface TasksWithCount {
   __typename?: 'TasksWithCount';
   count?: Scalars['Int']['output'];
-  tasks: Array<Task>;
+  tasks: Task[];
 }
 
 export interface Teacher {
@@ -51161,9 +51023,9 @@ export interface Teacher {
   /**
    * @deprecated Используйте classroom
    */
-  classrooms: Array<ClassRoom>;
+  classrooms: ClassRoom[];
   id?: Scalars['ID']['output'];
-  subjects: Array<Subject>;
+  subjects: Subject[];
   user: User;
 }
 
@@ -51182,8 +51044,8 @@ export interface TeacherCommonInfo {
 
 export interface TeacherDiary {
   __typename?: 'TeacherDiary';
-  lessons: Array<TeacherDiaryLesson>;
-  userEvents: Array<TeacherDiaryEvent>;
+  lessons: TeacherDiaryLesson[];
+  userEvents: TeacherDiaryEvent[];
 }
 
 export interface TeacherDiaryEvent {
@@ -51231,7 +51093,7 @@ export interface TeacherDiaryLessonPlan {
 
 export interface TeacherMonitoring {
   __typename?: 'TeacherMonitoring';
-  entries?: Maybe<Array<SchoolMonitoringEntry>>;
+  entries?: Maybe<SchoolMonitoringEntry[]>;
   level?: Scalars['Int']['output'];
   metricCode?: Maybe<Scalars['String']['output']>;
   metricName?: Scalars['String']['output'];
@@ -51243,7 +51105,7 @@ export interface TeacherMutations {
   __typename?: 'TeacherMutations';
   acceptStudentAnswer: (args: {
     answerId: Scalars['ID']['input'];
-    criteriaEvaluations: Array<EvaluatedTaskCriterionInput>;
+    criteriaEvaluations: EvaluatedTaskCriterionInput[];
     governmentMarkId?: Maybe<Scalars['Int']['input']>;
     studentId: Scalars['ID']['input'];
   }) => StudentTaskInfo;
@@ -51286,21 +51148,21 @@ export interface TeacherMutations {
     videoconferenceType: VideoconferenceType;
   }) => Scalars['Int']['output'];
   addOnlineLessonToLessonPlan: (args: { newOnlineLesson: OnlineLessonToLessonPlanInput }) => OnlineLessonToLessonPlan;
-  addOrUpdateNotes: (args: { noteInputModels: Array<NoteInput> }) => Maybe<Scalars['Int']['output']>;
+  addOrUpdateNotes: (args: { noteInputModels: NoteInput[] }) => Maybe<Scalars['Int']['output']>;
   addTopicToLessonPlan: (args: { newLessonTopic: LessonTopicToLessonPlanInput }) => LessonTopicToLessonPlan;
   addVariantToControlWork: (args: {
     classSubjectControlWorkId: Scalars['ID']['input'];
-    taskIds: Array<Scalars['ID']['input']>;
+    taskIds: Scalars['ID']['input'][];
   }) => ClassSubjectControlWork;
   assignControlWorkToStudentsInSubgroup: (args: {
     classSubjectControlWorkId: Scalars['ID']['input'];
-    variantsToStudents: Array<AssignVariantToStudentRequest>;
-  }) => Array<PersonalControlWork>;
+    variantsToStudents: AssignVariantToStudentRequest[];
+  }) => PersonalControlWork[];
   assignTaskSetToStudent: (args: { request: AssignTaskSetToStudentRequest }) => AssignTaskSetToStudentResponse;
   attachExternalWorkFile: (args: { externalWorkId: Scalars['ID']['input']; fileInput: FileInput }) => ExternalWork;
   attachTaskMessageFile: (args: { file?: Maybe<FileInput>; messageId: Scalars['ID']['input'] }) => File;
   changeClassPlanWithChecking: (args: {
-    frames: Array<ClassPlanFrameInput>;
+    frames: ClassPlanFrameInput[];
     isNeedToCheckAffecting: Scalars['Boolean']['input'];
     planId: Scalars['ID']['input'];
   }) => ClassPlanChangeResponse;
@@ -51320,7 +51182,7 @@ export interface TeacherMutations {
   }) => OnlineLessonToLessonPlan;
   changePersonalPlanWithChecking: (args: {
     endDate?: Maybe<Scalars['String']['input']>;
-    frames: Array<PersonalPlanFrameInput>;
+    frames: PersonalPlanFrameInput[];
     isNeedToCheckAffecting: Scalars['Boolean']['input'];
     orderNumber?: Maybe<Scalars['Int']['input']>;
     planId: Scalars['ID']['input'];
@@ -51332,7 +51194,7 @@ export interface TeacherMutations {
    */
   changePersonalPlanWithCheckingForBTC: (args: {
     endDate?: Maybe<Scalars['String']['input']>;
-    frames: Array<PersonalPlanFrameInput>;
+    frames: PersonalPlanFrameInput[];
     isNeedToCheckAffecting: Scalars['Boolean']['input'];
     orderNumber?: Maybe<Scalars['Int']['input']>;
     planId: Scalars['ID']['input'];
@@ -51340,7 +51202,7 @@ export interface TeacherMutations {
     trajectory: Scalars['String']['input'];
   }) => PersonalPlanChangeResponse;
   changeStudentGenericTaskStatus: (args: {
-    criteriaEvaluations: Array<EvaluatedTaskCriterionInput>;
+    criteriaEvaluations: EvaluatedTaskCriterionInput[];
     governmentMarkId?: Maybe<Scalars['Int']['input']>;
     studentTaskId: Scalars['ID']['input'];
     taskStatus: TaskStatusEnum;
@@ -51354,32 +51216,32 @@ export interface TeacherMutations {
   }) => ChangeStudentModuleLaboriousnessAndDatesResponse;
   changeSubgroup: (args: {
     name: Scalars['String']['input'];
-    studentIds: Array<Scalars['UUID']['input']>;
+    studentIds: Scalars['UUID']['input'][];
     subgroupId: Scalars['ID']['input'];
   }) => ClassSubject;
   changeTaskProgressStatus: (args: {
-    criteriaEvaluations: Array<EvaluatedTaskCriterionInput>;
+    criteriaEvaluations: EvaluatedTaskCriterionInput[];
     governmentMarkId?: Maybe<Scalars['ID']['input']>;
     studentId: Scalars['ID']['input'];
     taskId: Scalars['ID']['input'];
     taskStatus: TaskStatusEnum;
   }) => StudentTaskInfo;
-  changeTaskSet: (args: { playlistType: PlaylistType; slots: Array<TaskSetSlotInput>; taskSetId: Scalars['ID']['input'] }) => StudyModule;
+  changeTaskSet: (args: { playlistType: PlaylistType; slots: TaskSetSlotInput[]; taskSetId: Scalars['ID']['input'] }) => StudyModule;
   changeTaskSetName: (args: { newName: Scalars['String']['input']; taskSetId: Scalars['ID']['input']; taskSetType: PlaylistType }) => TaskSet;
   changeTaskSetSlot: (args: { request: ChangeTaskSetSlotRequest }) => ChangeTaskSetSlotResponse;
   changeTaskSetSlots: (args: { request: ChangeTaskSetSlotsRequest }) => ChangeTaskSetSlotsResponse;
   changeTaskSetSlotsV2: (args: { request: ChangeTaskSetSlotsRequest }) => ChangeTaskSetSlotsResponse;
   copyBasePlaylist: (args: {
     basePlaylistId: Scalars['ID']['input'];
-    classSubjectIds: Array<Scalars['ID']['input']>;
+    classSubjectIds: Scalars['ID']['input'][];
     excludePersonalPlansFromChangingClassPlan?: Maybe<Scalars['Boolean']['input']>;
-    studentInSubgroupIds: Array<Scalars['ID']['input']>;
+    studentInSubgroupIds: Scalars['ID']['input'][];
   }) => TaskSet;
   copyClassPlan: (args: {
     classPlanId: Scalars['ID']['input'];
-    classSubjectIds: Array<Scalars['ID']['input']>;
+    classSubjectIds: Scalars['ID']['input'][];
     status: PlanStatusEnum;
-    studentInSubgroupIds: Array<Scalars['ID']['input']>;
+    studentInSubgroupIds: Scalars['ID']['input'][];
   }) => ClassPlan;
   copyControlWork: (args: { classSubjectControlWorkId: Scalars['ID']['input'] }) => ClassSubjectControlWork;
   /**
@@ -51387,27 +51249,23 @@ export interface TeacherMutations {
    */
   copyModule: (args: { moduleId: Scalars['ID']['input'] }) => StudyModule;
   copyPersonalPlan: (args: {
-    classSubjectIds: Array<Scalars['ID']['input']>;
+    classSubjectIds: Scalars['ID']['input'][];
     personalPlanId: Scalars['ID']['input'];
-    studentInSubgroupIds: Array<Scalars['ID']['input']>;
+    studentInSubgroupIds: Scalars['ID']['input'][];
   }) => PersonalPlan;
   copyTeacherTaskSet: (args: {
-    classSubjectIds: Array<Scalars['ID']['input']>;
+    classSubjectIds: Scalars['ID']['input'][];
     excludePersonalPlansFromChangingClassPlan?: Maybe<Scalars['Boolean']['input']>;
-    studentInSubgroupIds: Array<Scalars['ID']['input']>;
+    studentInSubgroupIds: Scalars['ID']['input'][];
     teacherTaskSetId: Scalars['ID']['input'];
   }) => TaskSet;
   copyTeacherTaskSetV2: (args: {
-    classSubjectIds: Array<Scalars['ID']['input']>;
+    classSubjectIds: Scalars['ID']['input'][];
     excludePersonalPlansFromChangingClassPlan?: Maybe<Scalars['Boolean']['input']>;
-    studentInSubgroupIds: Array<Scalars['ID']['input']>;
+    studentInSubgroupIds: Scalars['ID']['input'][];
     teacherTaskSetId: Scalars['ID']['input'];
   }) => TaskSet;
-  createClassPlan: (args: {
-    classSubjectId: Scalars['ID']['input'];
-    frames: Array<ClassPlanFrameInput>;
-    status?: Maybe<PlanStatusEnum>;
-  }) => ClassPlan;
+  createClassPlan: (args: { classSubjectId: Scalars['ID']['input']; frames: ClassPlanFrameInput[]; status?: Maybe<PlanStatusEnum> }) => ClassPlan;
   createControlWorkForModule: (args: { moduleId: Scalars['ID']['input'] }) => ClassSubjectControlWork;
   createEmptyTaskSet: (args: { taskSet: TaskSetInput }) => TaskSet;
   createEmptyTaskSetV2: (args: { taskSet: TaskSetInput }) => TaskSet;
@@ -51416,14 +51274,14 @@ export interface TeacherMutations {
     classSubjectId: Scalars['ID']['input'];
     name: Scalars['String']['input'];
     studyPeriodId: Scalars['ID']['input'];
-  }) => Array<Maybe<StudentStageSubjectStudyPeriod>>;
+  }) => Maybe<StudentStageSubjectStudyPeriod>[];
   createLessonPlanRecommendation: (args: {
     lessonPlanRecommendation: LessonPlanRecommendationInput;
     moduleId: Scalars['ID']['input'];
   }) => LessonPlanRecommendation;
   createPersonalPlanWithChecking: (args: {
     endDate?: Maybe<Scalars['String']['input']>;
-    frames: Array<PersonalPlanFrameInput>;
+    frames: PersonalPlanFrameInput[];
     isNeedToCheckAffecting: Scalars['Boolean']['input'];
     orderNumber?: Maybe<Scalars['Int']['input']>;
     startDate?: Maybe<Scalars['String']['input']>;
@@ -51433,7 +51291,7 @@ export interface TeacherMutations {
   }) => PersonalPlanChangeResponse;
   createPersonalPlanWithCheckingWithoutClassPlan: (args: {
     endDate?: Maybe<Scalars['String']['input']>;
-    frames: Array<PersonalPlanFrameInput>;
+    frames: PersonalPlanFrameInput[];
     isNeedToCheckAffecting: Scalars['Boolean']['input'];
     orderNumber?: Maybe<Scalars['Int']['input']>;
     startDate?: Maybe<Scalars['String']['input']>;
@@ -51444,16 +51302,16 @@ export interface TeacherMutations {
   createSubgroup: (args: {
     classSubjectId: Scalars['ID']['input'];
     name: Scalars['String']['input'];
-    studentIds: Array<Scalars['UUID']['input']>;
+    studentIds: Scalars['UUID']['input'][];
   }) => ClassSubject;
   createTaskMessage: (args: {
-    files: Array<FileInput>;
+    files: FileInput[];
     readOnly?: Maybe<Scalars['Boolean']['input']>;
     studentId: Scalars['UUID']['input'];
     taskId: Scalars['ID']['input'];
     text: Scalars['String']['input'];
   }) => TaskMessage;
-  createTaskMessageReadFacts: (args: { messageIds: Array<Scalars['ID']['input']> }) => Array<TaskMessageReadFact>;
+  createTaskMessageReadFacts: (args: { messageIds: Scalars['ID']['input'][] }) => TaskMessageReadFact[];
   /**
    * @deprecated Will be deleted in 0.15.0
    */
@@ -51472,13 +51330,13 @@ export interface TeacherMutations {
   deleteLessonPlan: (args: { lessonPlanId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   deleteLessonPlanById: (args: { lessonPlanId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   deleteMotivationBlockByModuleId: (args: { goalID: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  deleteNotesByIds: (args: { noteIds: Array<Scalars['ID']['input']> }) => Array<Note>;
+  deleteNotesByIds: (args: { noteIds: Scalars['ID']['input'][] }) => Note[];
   deleteOnlineLessonForAllFutureLessons: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => Scalars['Int']['output'];
-  deletePortfolioDocuments: (args: { portfolioDocumentIds: Array<Maybe<Scalars['UUID']['input']>> }) => Scalars['Boolean']['output'];
-  editTaskMessage: (args: { files: Array<FileInput>; messageId: Scalars['ID']['input']; text: Scalars['String']['input'] }) => TaskMessage;
+  deletePortfolioDocuments: (args: { portfolioDocumentIds: Maybe<Scalars['UUID']['input']>[] }) => Scalars['Boolean']['output'];
+  editTaskMessage: (args: { files: FileInput[]; messageId: Scalars['ID']['input']; text: Scalars['String']['input'] }) => TaskMessage;
   getLessonPlanFromArchive: (args: { lessonPlanId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   markClassPlanVersionAsViewed: (args: { classPlanVersionId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  markNotificationsAsRead: (args: { studentId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => Array<Notification>;
+  markNotificationsAsRead: (args: { studentId: Scalars['ID']['input']; taskId: Scalars['ID']['input'] }) => Notification[];
   markPersonalPlanVersionAsViewed: (args: { personalPlanVersionId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   markTaskMessageAsRemoved: (args: { messageId: Scalars['ID']['input'] }) => TaskMessage;
   /**
@@ -51499,7 +51357,7 @@ export interface TeacherMutations {
   readNotification: (args: { notificationId: Scalars['ID']['input'] }) => Scalars['ID']['output'];
   rejectStudentAnswer: (args: {
     answerId: Scalars['ID']['input'];
-    criteriaEvaluations: Array<EvaluatedTaskCriterionInput>;
+    criteriaEvaluations: EvaluatedTaskCriterionInput[];
     finalTry: Scalars['Boolean']['input'];
     governmentMarkId?: Maybe<Scalars['Int']['input']>;
     studentId: Scalars['ID']['input'];
@@ -51517,7 +51375,7 @@ export interface TeacherMutations {
   }) => RemoveLessonLearningActivityRespose;
   removeModulesFromPlan: (args: {
     isNeedToCheckAffecting: Scalars['Boolean']['input'];
-    moduleIdsToRemove: Array<Scalars['Int']['input']>;
+    moduleIdsToRemove: Scalars['Int']['input'][];
     planId: Scalars['ID']['input'];
   }) => ClassPlanChangeResponse;
   removePersonalPlanWithChecking: (args: {
@@ -51557,10 +51415,10 @@ export interface TeacherMutations {
     studyPeriodId?: Maybe<Scalars['ID']['input']>;
   }) => SaveJournalStudentMarkResponse;
   saveLessonPlan: (args: { lessonPlanInput: LessonPlanInput }) => LessonPlan;
-  saveLessonPlanList: (args: { lessonPlanInput: Array<LessonPlanInput> }) => Array<LessonPlan>;
+  saveLessonPlanList: (args: { lessonPlanInput: LessonPlanInput[] }) => LessonPlan[];
   saveLessonPlanV4: (args: { lessonPlanInput: LessonPlanV4Input }) => LessonPlanV4;
   saveModule: (args?: {
-    levels?: Maybe<Array<StudyModuleLevelInput>>;
+    levels?: Maybe<StudyModuleLevelInput[]>;
     module?: Maybe<StudyModuleMetaInput>;
     moduleId?: Maybe<Scalars['ID']['input']>;
   }) => StudyModule;
@@ -51570,8 +51428,8 @@ export interface TeacherMutations {
     categoryCode: Scalars['String']['input'];
     documentDate: Scalars['Date']['input'];
     documentName: Scalars['String']['input'];
-    fields: Array<PortfolioDocumentFieldsInput>;
-    files?: Maybe<Array<PortfolioDocumentFileInput>>;
+    fields: PortfolioDocumentFieldsInput[];
+    files?: Maybe<PortfolioDocumentFileInput[]>;
     portfolioDocumentId?: Maybe<Scalars['UUID']['input']>;
     typeCode: Scalars['String']['input'];
   }) => Maybe<PortfolioDocument>;
@@ -51597,7 +51455,7 @@ export interface TeacherMutations {
   /**
    * @deprecated Use saveModule instead. Will be deleted in 0.13.0
    */
-  setModuleLevels: (args: { levels: Array<StudyModuleLevelInput>; moduleId: Scalars['ID']['input'] }) => StudyModule;
+  setModuleLevels: (args: { levels: StudyModuleLevelInput[]; moduleId: Scalars['ID']['input'] }) => StudyModule;
   setPersonalControlWorkMark: (args: { markId: Scalars['ID']['input']; personalControlWorkId: Scalars['ID']['input'] }) => PersonalControlWork;
   setPersonalPlanStatus: (args: { planId: Scalars['ID']['input']; status: PlanStatusEnum }) => PersonalPlan;
   setStudentModuleMark: (args: {
@@ -51619,12 +51477,12 @@ export interface TeacherMutations {
   setStudyModuleArchiveFlag: (args: {
     archive: Scalars['Boolean']['input'];
     cascade?: Maybe<Scalars['Boolean']['input']>;
-    studyModuleIds: Array<Scalars['ID']['input']>;
-  }) => Array<StudyModule>;
-  setTaskCriteriaConformity: (args?: { studentCriteriaValueWrappers?: Maybe<Array<StudentCriteriaValueInput>> }) => Array<StudentCriteriaValue>;
+    studyModuleIds: Scalars['ID']['input'][];
+  }) => StudyModule[];
+  setTaskCriteriaConformity: (args?: { studentCriteriaValueWrappers?: Maybe<StudentCriteriaValueInput[]> }) => StudentCriteriaValue[];
   setTaskCriteriaConformityForStudentTasks: (args: {
-    studentCriteriaValueWrappers: Array<StudentCriteriaValueInput>;
-  }) => Array<SetTaskCriteriaConformityForStudentTasksResponse>;
+    studentCriteriaValueWrappers: StudentCriteriaValueInput[];
+  }) => SetTaskCriteriaConformityForStudentTasksResponse[];
   /**
    * @deprecated No longer supported
    */
@@ -51642,37 +51500,37 @@ export interface TeacherMutations {
   stopCheckStudentTask: (args: { studentTaskId: Scalars['ID']['input'] }) => StudentTask;
   unpublishLessonPlan: (args: { lessonPlanId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
   unshareLessonPlan: (args: { lessonPlanId: Scalars['ID']['input'] }) => Maybe<Scalars['Boolean']['output']>;
-  updateCompleteness: (args: { isCompleted: Scalars['Boolean']['input']; noteId: Scalars['ID']['input'] }) => Array<Maybe<Note>>;
+  updateCompleteness: (args: { isCompleted: Scalars['Boolean']['input']; noteId: Scalars['ID']['input'] }) => Maybe<Note>[];
   updateModuleGoalElements: (args: {
-    changedGoalElements: Array<StudyModuleGoalElementInput>;
-    deletedGoalElementIds: Array<Scalars['ID']['input']>;
+    changedGoalElements: StudyModuleGoalElementInput[];
+    deletedGoalElementIds: Scalars['ID']['input'][];
     moduleId: Scalars['ID']['input'];
   }) => StudyModule;
   updateModuleMeta: (args: { module: StudyModuleMetaInput; moduleId: Scalars['ID']['input'] }) => StudyModule;
   updateStageGroupStudentRequest: (args: { requestId: Scalars['ID']['input']; status: StageGroupStudentRequestStatus }) => StageGroupStudentRequest;
   updateStudentModuleAchievementAndComment: (args: {
-    achievedGoalLevelIds: Array<Scalars['ID']['input']>;
-    achievedSkillIds: Array<Scalars['ID']['input']>;
+    achievedGoalLevelIds: Scalars['ID']['input'][];
+    achievedSkillIds: Scalars['ID']['input'][];
     comment?: Maybe<Scalars['String']['input']>;
     maxAchievedLevel?: Maybe<Scalars['Float']['input']>;
     moduleId: Scalars['ID']['input'];
     studentId: Scalars['UUID']['input'];
   }) => StudentModule;
   updateStudentTaskCriteriaAssessments: (args: {
-    criteriaEvaluations: Array<EvaluatedTaskCriterionInput>;
+    criteriaEvaluations: EvaluatedTaskCriterionInput[];
     studentTaskId: Scalars['ID']['input'];
-  }) => Array<EvaluatedTaskCriterion>;
+  }) => EvaluatedTaskCriterion[];
 }
 
 export interface TeacherPersonalTraining {
   __typename?: 'TeacherPersonalTraining';
-  items: Array<TeacherPersonalTrainingItem>;
+  items: TeacherPersonalTrainingItem[];
   scanDateTime?: Maybe<Scalars['DateTime']['output']>;
 }
 
 export interface TeacherPersonalTrainingDetailed {
   __typename?: 'TeacherPersonalTrainingDetailed';
-  items: Array<TeacherPersonalTrainingDetailedItem>;
+  items: TeacherPersonalTrainingDetailedItem[];
   scanDateTime?: Maybe<Scalars['DateTime']['output']>;
   userRole?: Scalars['Int']['output'];
 }
@@ -51728,7 +51586,7 @@ export interface TeacherPublicData {
   lastName?: Scalars['String']['output'];
   middleName?: Maybe<Scalars['String']['output']>;
   subject?: Maybe<Subject>;
-  subjects?: Maybe<Array<Maybe<Subject>>>;
+  subjects?: Maybe<Maybe<Subject>[]>;
 }
 
 export interface TeacherPublicProfile {
@@ -51736,10 +51594,10 @@ export interface TeacherPublicProfile {
   aboutMePersonalInfo?: Maybe<Scalars['String']['output']>;
   avatarUrl?: Maybe<Scalars['String']['output']>;
   birthdayDate?: Maybe<Scalars['Date']['output']>;
-  classroomIds?: Array<Scalars['ID']['output']>;
+  classroomIds?: Scalars['ID']['output'][];
   email?: Maybe<Scalars['String']['output']>;
   firstName?: Scalars['String']['output'];
-  formMasterStageGroups?: Array<Scalars['String']['output']>;
+  formMasterStageGroups?: Scalars['String']['output'][];
   id?: Scalars['ID']['output'];
   lastName?: Scalars['String']['output'];
   login?: Scalars['String']['output'];
@@ -51748,21 +51606,21 @@ export interface TeacherPublicProfile {
   showBirthYear?: Maybe<Scalars['Boolean']['output']>;
   showContacts?: Maybe<Scalars['Boolean']['output']>;
   stageGroupName?: Scalars['String']['output'];
-  stageGroupNameList?: Array<Scalars['String']['output']>;
-  subjects: Array<SubjectData>;
+  stageGroupNameList?: Scalars['String']['output'][];
+  subjects: SubjectData[];
 }
 
 export interface TeacherQueries {
   __typename?: 'TeacherQueries';
   checkClassSubjectPermissionByControlWorkId: (args: { classSubjectControlWorkId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   checkClassSubjectPermissions: (args: { classSubjectId: Scalars['ID']['input'] }) => ClassSubjectPermission;
-  checkClassSubjectPermissionsForSubjectIDs: (args: { classSubjectIds: Array<Scalars['ID']['input']> }) => Array<ClassSubjectIdToPermission>;
+  checkClassSubjectPermissionsForSubjectIDs: (args: { classSubjectIds: Scalars['ID']['input'][] }) => ClassSubjectIdToPermission[];
   checkClassSubjectViewPermissionByControlWorkId: (args: { classSubjectControlWorkId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   checkGoalAllowEdit: (args: { goalId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
   checkJournalLessonsPermissions: (args: { classSubjectId: Scalars['ID']['input'] }) => ElectronicJournalPermission;
   checkMyStudentsPresent?: Scalars['Boolean']['output'];
   checkTaskAllowEdit: (args: { taskId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
-  checkTeacherLeadRoleByClassSubjectIDs: (args: { classSubjectIds: Array<Scalars['ID']['input']> }) => Array<Scalars['ID']['output']>;
+  checkTeacherLeadRoleByClassSubjectIDs: (args: { classSubjectIds: Scalars['ID']['input'][] }) => Scalars['ID']['output'][];
   /**
    * @deprecated Will be deleted in 0.14
    */
@@ -51858,14 +51716,14 @@ export interface TeacherQueries {
   downloadStudentsMonitoringExcel: (args: {
     classSubjectId: Scalars['ID']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     reportDateTime: Scalars['String']['input'];
-    studentIds: Array<Scalars['UUID']['input']>;
-    taskCheckTypes: Array<Maybe<TaskCheckEnum>>;
-    taskForms: Array<Maybe<TaskAssignmentEnum>>;
-    taskIds: Array<Scalars['ID']['input']>;
-    taskStatuses: Array<TaskStatusEnum>;
-    taskTypes: Array<Maybe<TaskTypeEnum>>;
+    studentIds: Scalars['UUID']['input'][];
+    taskCheckTypes: Maybe<TaskCheckEnum>[];
+    taskForms: Maybe<TaskAssignmentEnum>[];
+    taskIds: Scalars['ID']['input'][];
+    taskStatuses: TaskStatusEnum[];
+    taskTypes: Maybe<TaskTypeEnum>[];
   }) => ReportExcelFile;
   downloadStudyPeriodMarksExcel: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
@@ -51892,7 +51750,7 @@ export interface TeacherQueries {
   exportStudentProgressForBTC: (args: { exportRequest: StudentPersonalProgressExportInput }) => StudentPersonalProgressReport;
   exportStudentProgressForBTCV2: (args: { exportRequest: StudentPersonalProgressExportBTCInput }) => ReportExcelFile;
   exportStudentProgressForBTCV3: (args: { exportRequest: StudentProgressFilterBTCInputModelV2 }) => ReportExcelFile;
-  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => Array<AcademicYear>;
+  getAcademicYears: (args?: { schoolId?: Maybe<Scalars['ID']['input']> }) => AcademicYear[];
   getAggregatedStudentRadarChartData: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     studentId: Scalars['ID']['input'];
@@ -51901,36 +51759,36 @@ export interface TeacherQueries {
   getAllExistedTasksQuantity: (args?: {
     archived?: Maybe<Scalars['Boolean']['input']>;
     filterAccess?: Maybe<Scalars['Boolean']['input']>;
-    filterGoalLevelValues?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
+    filterGoalLevelValues?: Maybe<Maybe<Scalars['String']['input']>[]>;
     filterLaboriousnessFrom?: Maybe<Scalars['Int']['input']>;
     filterLaboriousnessTo?: Maybe<Scalars['Int']['input']>;
     /**
      * @deprecated No longer supported
      */
-    filterLicense?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterLicense?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterNoParent?: Maybe<Scalars['Boolean']['input']>;
-    filterScopes?: Maybe<Array<Maybe<ScopeEnum>>>;
-    filterSoftSkillTypes?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterStages?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterTaskTypes?: Maybe<Array<TaskTypeEnum>>;
+    filterScopes?: Maybe<Maybe<ScopeEnum>[]>;
+    filterSoftSkillTypes?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterStages?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterTaskTypes?: Maybe<TaskTypeEnum[]>;
     isInModule?: Maybe<Scalars['Boolean']['input']>;
     myCreatedTasks?: Maybe<Scalars['Boolean']['input']>;
     myStagesAndModules?: Maybe<Scalars['Boolean']['input']>;
-    tags?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
+    tags?: Maybe<Maybe<Scalars['String']['input']>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   getAllPlausibleModuleTasksFromSets: (args: {
     goalId: Scalars['ID']['input'];
     stageSubjectGroupId: Scalars['ID']['input'];
-  }) => Maybe<Array<GoalLevelWithElements>>;
+  }) => Maybe<GoalLevelWithElements[]>;
   /**
    * @deprecated Запрос для получения всех регионов в UserQueries
    */
-  getAllRegions: Array<Region>;
-  getAllowedTaskTypesByLevel: (args: { level: Scalars['Float']['input'] }) => Array<TaskTypeEnum>;
-  getAvailableModuleTaskSets: (args: { moduleId: Scalars['ID']['input']; studentInSubgroupId: Scalars['ID']['input'] }) => Array<TaskSet>;
-  getAvailableModuleTaskSetsV2: (args: { moduleId: Scalars['ID']['input']; studentInSubgroupId: Scalars['ID']['input'] }) => Array<TaskSet>;
+  getAllRegions: Region[];
+  getAllowedTaskTypesByLevel: (args: { level: Scalars['Float']['input'] }) => TaskTypeEnum[];
+  getAvailableModuleTaskSets: (args: { moduleId: Scalars['ID']['input']; studentInSubgroupId: Scalars['ID']['input'] }) => TaskSet[];
+  getAvailableModuleTaskSetsV2: (args: { moduleId: Scalars['ID']['input']; studentInSubgroupId: Scalars['ID']['input'] }) => TaskSet[];
   getAvailableScopeTypesForCreateGoal: AvailableScopes;
   getAvailableScopeTypesForCreateTask: AvailableScopes;
   getAwards: (args?: {
@@ -51939,31 +51797,31 @@ export interface TeacherQueries {
     badgeKindTypeId?: Maybe<Scalars['Int']['input']>;
     page?: Maybe<PagingInput>;
     schoolId?: Maybe<Scalars['ID']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<Award>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
+  }) => Award[];
   getAwardsCount: (args?: {
     assignmentTypeId?: Maybe<Scalars['Int']['input']>;
     awardName?: Maybe<Scalars['String']['input']>;
     badgeKindTypeId?: Maybe<Scalars['Int']['input']>;
     schoolId?: Maybe<Scalars['ID']['input']>;
   }) => Scalars['Int']['output'];
-  getBadgesByKindId: (args: { kindId: Scalars['Int']['input'] }) => Array<Badge>;
-  getBookAvatarsByIds: (args: { bookIds: Array<Scalars['ID']['input']> }) => Array<BookAvatar>;
-  getBooksByUMKIds: (args: { umkIds: Array<Scalars['ID']['input']> }) => Array<Book>;
-  getBooksByUMKIdsAndBookType: (args: { bookType: BookTypeEnum; umkIds: Array<Scalars['ID']['input']> }) => Array<Book>;
+  getBadgesByKindId: (args: { kindId: Scalars['Int']['input'] }) => Badge[];
+  getBookAvatarsByIds: (args: { bookIds: Scalars['ID']['input'][] }) => BookAvatar[];
+  getBooksByUMKIds: (args: { umkIds: Scalars['ID']['input'][] }) => Book[];
+  getBooksByUMKIdsAndBookType: (args: { bookType: BookTypeEnum; umkIds: Scalars['ID']['input'][] }) => Book[];
   getChangeScheduleNotification?: Maybe<Notification>;
-  getClassParent: Array<Maybe<ParentPublicProfile>>;
+  getClassParent: Maybe<ParentPublicProfile>[];
   getClassPlansByFilters: (args: {
-    academicYearIds: Array<Scalars['ID']['input']>;
-    planStatuses?: Maybe<Array<PlanStatusEnum>>;
+    academicYearIds: Scalars['ID']['input'][];
+    planStatuses?: Maybe<PlanStatusEnum[]>;
     searchName?: Maybe<Scalars['String']['input']>;
-    stageIds: Array<Scalars['ID']['input']>;
+    stageIds: Scalars['ID']['input'][];
     subjectId: Scalars['ID']['input'];
   }) => GetClassSubjectsByFiltersResponse;
   getClassSubjectAssessments: (args: { classSubjectId: Scalars['ID']['input'] }) => ClassSubject;
   getClassSubjectControlWorkInfo: (args: { classSubjectControlWorkId: Scalars['ID']['input'] }) => ClassSubjectControlWorkInfo;
   getClassSubjectControlWorks: (args: { classSubjectId: Scalars['ID']['input'] }) => ClassSubject;
-  getClassSubjectGroupsForTeacher: (args: { academicYearId: Scalars['ID']['input']; teacherId: Scalars['ID']['input'] }) => Array<StageGroupInfo>;
+  getClassSubjectGroupsForTeacher: (args: { academicYearId: Scalars['ID']['input']; teacherId: Scalars['ID']['input'] }) => StageGroupInfo[];
   getClassSubjectIdByStudentIdAndTaskId: (args: {
     studentId: Scalars['UUID']['input'];
     taskId: Scalars['ID']['input'];
@@ -51974,17 +51832,17 @@ export interface TeacherQueries {
   getClassSubjectMonitoring: (args: { classSubjectId: Scalars['ID']['input'] }) => ClassSubject;
   getClassSubjectPerformance: (args: {
     classSubjectId: Scalars['ID']['input'];
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     paging: PagingInput;
-    studentIds: Array<Scalars['ID']['input']>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskForms: Array<TaskAssignmentEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
-    taskStatuses: Array<TaskStatusEnum>;
-    taskTypes: Array<TaskTypeEnum>;
+    studentIds: Scalars['ID']['input'][];
+    taskCheckTypes: TaskCheckEnum[];
+    taskForms: TaskAssignmentEnum[];
+    taskIds: Scalars['ID']['input'][];
+    taskStatuses: TaskStatusEnum[];
+    taskTypes: TaskTypeEnum[];
   }) => GetClassSubjectPerformanceResponse;
-  getClassSubjectPerformanceByModules: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => Array<StudentTaskStatusGroup>;
-  getClassSubjectPlansByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => Array<ClassSubject>;
+  getClassSubjectPerformanceByModules: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => StudentTaskStatusGroup[];
+  getClassSubjectPlansByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => ClassSubject[];
   getClassSubjectStudents: (args: { classSubjectId: Scalars['ID']['input'] }) => ClassSubject;
   getClassSubjectStudentsMonitoring: (args: {
     classSubjectId: Scalars['ID']['input'];
@@ -51992,118 +51850,118 @@ export interface TeacherQueries {
     page: PagingInput;
     sorting?: Maybe<SortingField>;
   }) => ClassSubjectStudentsBySubgroupsPage;
-  getClassSubjects: Array<ClassSubject>;
-  getClassSubjectsByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => Array<ClassSubject>;
+  getClassSubjects: ClassSubject[];
+  getClassSubjectsByAcademicYearId: (args: { academicYearId: Scalars['ID']['input'] }) => ClassSubject[];
   getClassSubjectsByClassName: (args: {
     className?: Maybe<Scalars['String']['input']>;
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
-  }) => Array<ClassSubject>;
+  }) => ClassSubject[];
   getClassSubjectsByFilters: (args: {
     classSubjectTitleTextSearch?: Maybe<Scalars['String']['input']>;
     excludeConsulting?: Maybe<Scalars['Boolean']['input']>;
-    filterAcademyYears: Array<Scalars['ID']['input']>;
-    filterStages: Array<Scalars['ID']['input']>;
-    filterSubjects: Array<Scalars['ID']['input']>;
+    filterAcademyYears: Scalars['ID']['input'][];
+    filterStages: Scalars['ID']['input'][];
+    filterSubjects: Scalars['ID']['input'][];
     includeFormMasterGroup?: Maybe<Scalars['Boolean']['input']>;
-    learningTypes?: Maybe<Array<LearningTypeEnum>>;
+    learningTypes?: Maybe<LearningTypeEnum[]>;
     page?: Maybe<PagingInput>;
-    regionIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    regionIds?: Maybe<Scalars['UUID']['input'][]>;
     schoolINameTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    schoolIds?: Maybe<Array<Scalars['ID']['input']>>;
-    stageSubjectGroupIds?: Maybe<Array<Scalars['ID']['input']>>;
+    schoolIds?: Maybe<Scalars['ID']['input'][]>;
+    stageSubjectGroupIds?: Maybe<Scalars['ID']['input'][]>;
   }) => GetClassSubjectsByFiltersResponse;
-  getClassSubjectsByIds: (args: { classSubjectIds: Array<Scalars['ID']['input']> }) => Array<ClassSubject>;
-  getClassSubjectsByIdsWithLevels: (args: { classSubjectIds: Array<Scalars['ID']['input']> }) => Array<ClassSubject>;
+  getClassSubjectsByIds: (args: { classSubjectIds: Scalars['ID']['input'][] }) => ClassSubject[];
+  getClassSubjectsByIdsWithLevels: (args: { classSubjectIds: Scalars['ID']['input'][] }) => ClassSubject[];
   getClassSubjectsBySubject: (args: {
     limit: Scalars['Int']['input'];
     offset: Scalars['Int']['input'];
     subjectId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<ClassSubject>;
-  getClassSubjectsBySubjectIdAndStageId: (args: { stageId: Scalars['ID']['input']; subjectId: Scalars['ID']['input'] }) => Array<ClassSubject>;
+  }) => ClassSubject[];
+  getClassSubjectsBySubjectIdAndStageId: (args: { stageId: Scalars['ID']['input']; subjectId: Scalars['ID']['input'] }) => ClassSubject[];
   /**
    * @deprecated Под удаление. Использовать getClassSubjectsByTeacherTrainingWithEnumType
    */
   getClassSubjectsByTeacherTraining: (args: {
     classSubjectTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    filterAcademyYears: Array<Scalars['ID']['input']>;
+    filterAcademyYears: Scalars['ID']['input'][];
     learningType: LearningTypeEnum;
     paging?: Maybe<PagingInput>;
-    regionIds: Array<Scalars['UUID']['input']>;
+    regionIds: Scalars['UUID']['input'][];
     schoolINameTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    schoolIds: Array<Scalars['ID']['input']>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
-  }) => Array<ClassSubject>;
+    schoolIds: Scalars['ID']['input'][];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
+  }) => ClassSubject[];
   /**
    * @deprecated Под удаление. Использовать getClassSubjectsByFilters
    */
   getClassSubjectsByTeacherTrainingWithEnumType: (args: {
     classSubjectTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    filterAcademyYears: Array<Scalars['ID']['input']>;
-    learningTypes: Array<LearningTypeEnum>;
+    filterAcademyYears: Scalars['ID']['input'][];
+    learningTypes: LearningTypeEnum[];
     paging?: Maybe<PagingInput>;
-    regionIds: Array<Scalars['UUID']['input']>;
+    regionIds: Scalars['UUID']['input'][];
     schoolINameTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    schoolIds: Array<Scalars['ID']['input']>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
-  }) => Array<ClassSubject>;
-  getClassSubjectsExtendedInfo: (args: { classSubjectIds: Array<Scalars['ID']['input']> }) => Array<ClassSubject>;
-  getClassSubjectsForFormMasterByStageGroupId: (args: { stageGroupId: Scalars['ID']['input'] }) => Array<ClassSubject>;
+    schoolIds: Scalars['ID']['input'][];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
+  }) => ClassSubject[];
+  getClassSubjectsExtendedInfo: (args: { classSubjectIds: Scalars['ID']['input'][] }) => ClassSubject[];
+  getClassSubjectsForFormMasterByStageGroupId: (args: { stageGroupId: Scalars['ID']['input'] }) => ClassSubject[];
   getClassSubjectsTaughtByTeacherBySubjectIdAndStageId: (args: {
     stageId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<ClassSubject>;
+  }) => ClassSubject[];
   getClassSubjectsWithPerformanceByFilters: (args: {
     classSubjectTitleTextSearch?: Maybe<Scalars['String']['input']>;
     excludeConsulting?: Maybe<Scalars['Boolean']['input']>;
-    filterAcademyYears: Array<Scalars['ID']['input']>;
-    filterStages: Array<Scalars['ID']['input']>;
-    filterSubjects: Array<Scalars['ID']['input']>;
+    filterAcademyYears: Scalars['ID']['input'][];
+    filterStages: Scalars['ID']['input'][];
+    filterSubjects: Scalars['ID']['input'][];
     includeFormMasterGroup?: Maybe<Scalars['Boolean']['input']>;
-    learningTypes?: Maybe<Array<LearningTypeEnum>>;
+    learningTypes?: Maybe<LearningTypeEnum[]>;
     page?: Maybe<PagingInput>;
-    regionIds?: Maybe<Array<Scalars['UUID']['input']>>;
+    regionIds?: Maybe<Scalars['UUID']['input'][]>;
     schoolINameTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    schoolIds?: Maybe<Array<Scalars['ID']['input']>>;
-    stageSubjectGroupIds?: Maybe<Array<Scalars['ID']['input']>>;
+    schoolIds?: Maybe<Scalars['ID']['input'][]>;
+    stageSubjectGroupIds?: Maybe<Scalars['ID']['input'][]>;
   }) => GetClassSubjectsByFiltersResponse;
-  getControlWorksByIds: (args: { classSubjectControlWorkIds: Array<Scalars['ID']['input']> }) => Array<ClassSubjectControlWork>;
-  getControlWorksByModuleId: (args: { moduleId: Scalars['ID']['input'] }) => Array<ClassSubjectControlWork>;
+  getControlWorksByIds: (args: { classSubjectControlWorkIds: Scalars['ID']['input'][] }) => ClassSubjectControlWork[];
+  getControlWorksByModuleId: (args: { moduleId: Scalars['ID']['input'] }) => ClassSubjectControlWork[];
   getCountUnreadMessages: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => Scalars['Int']['output'];
-  getCriteriaMeta: Array<Criterion>;
-  getCriteriaPresetsAll: Array<CriterionPreset>;
-  getCriteriaPresetsForCurrentSchool: Array<CriterionPreset>;
-  getCriteriaScales: Array<CriterionScale>;
-  getCurrentClassSubjectsGrid: Array<ClassSubject>;
-  getCurrentSchoolBusinessAdmins: (args?: { onlyWithEmails?: Maybe<Scalars['Boolean']['input']>; paging?: Maybe<PagingInput> }) => Array<User>;
-  getCurrentStudyPeriodsByStage: (args: { stageId: Scalars['ID']['input'] }) => Array<StudyPeriod>;
-  getEventsByGoalId: (args: { goalId: Scalars['ID']['input']; stageSubjectGroupId: Scalars['ID']['input'] }) => Array<Event>;
-  getEventsByGoalIds: (args: { goalIds: Array<Scalars['ID']['input']>; stageSubjectGroupId: Scalars['ID']['input'] }) => Array<Event>;
+  getCriteriaMeta: Criterion[];
+  getCriteriaPresetsAll: CriterionPreset[];
+  getCriteriaPresetsForCurrentSchool: CriterionPreset[];
+  getCriteriaScales: CriterionScale[];
+  getCurrentClassSubjectsGrid: ClassSubject[];
+  getCurrentSchoolBusinessAdmins: (args?: { onlyWithEmails?: Maybe<Scalars['Boolean']['input']>; paging?: Maybe<PagingInput> }) => User[];
+  getCurrentStudyPeriodsByStage: (args: { stageId: Scalars['ID']['input'] }) => StudyPeriod[];
+  getEventsByGoalId: (args: { goalId: Scalars['ID']['input']; stageSubjectGroupId: Scalars['ID']['input'] }) => Event[];
+  getEventsByGoalIds: (args: { goalIds: Scalars['ID']['input'][]; stageSubjectGroupId: Scalars['ID']['input'] }) => Event[];
   getExamModuleById: (args: { goalId: Scalars['ID']['input'] }) => ExamModule;
-  getExecutionTypes: Array<ModuleExecutionTypeModel>;
+  getExecutionTypes: ModuleExecutionTypeModel[];
   getExperienceHistoryDate: (args: { schoolId?: Maybe<Scalars['ID']['input']>; userId: Scalars['UUID']['input'] }) => UserExperienceHistoryDate;
   /**
    * @deprecated Не используется
    */
-  getExternalCheckingSystems: Array<ExternalCheckingSystem>;
+  getExternalCheckingSystems: ExternalCheckingSystem[];
   getFeedbackStatisticsAverageScore: (args: { studentId: Scalars['UUID']['input'] }) => FeedbackStatisticsAverageScore;
   getFilterForMasterTeacherDashBoardBTC: BtcTeacherDashboardFilterParamsModel;
   getFilterForTeacherDashBoardBTC: BtcTeacherDashboardFilterParamsModel;
   getFilterLessonPlans: (args?: {
     isArchived?: Maybe<Scalars['Boolean']['input']>;
     searchString?: Maybe<Scalars['String']['input']>;
-  }) => Array<LessonPlanV4>;
-  getGoalAvailableSchools: (args: { goalId: Scalars['ID']['input']; paging?: Maybe<PagingInput> }) => Array<Scalars['UUID']['output']>;
-  getGoalAvailableUsers: (args: { goalId: Scalars['ID']['input']; paging?: Maybe<PagingInput> }) => Array<User>;
+  }) => LessonPlanV4[];
+  getGoalAvailableSchools: (args: { goalId: Scalars['ID']['input']; paging?: Maybe<PagingInput> }) => Scalars['UUID']['output'][];
+  getGoalAvailableUsers: (args: { goalId: Scalars['ID']['input']; paging?: Maybe<PagingInput> }) => User[];
   getGoalConsistencyInfo: (args: { goalId: Scalars['ID']['input'] }) => GoalConsistency;
   getGoalCurrentAndAvailableScopeTypes: (args: { goalId: Scalars['ID']['input'] }) => CurrentAndAvailableScopeTypes;
   getGoalsByDatePeriodAndStageSubjectGroup: (args: {
     endDate?: Maybe<Scalars['DateTime']['input']>;
     stageSubjectGroupId: Scalars['ID']['input'];
     startDate?: Maybe<Scalars['DateTime']['input']>;
-  }) => Array<Goal>;
+  }) => Goal[];
   getGoalsNumberByStageGroupId: (args: { stageGroupId: Scalars['ID']['input'] }) => Scalars['Int']['output'];
   getGovernmentMarkTypeBySchoolAndStage: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
@@ -52119,14 +51977,11 @@ export interface TeacherQueries {
   getJournalFinalStudentMarks: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     stageSubjectGroupId: Scalars['ID']['input'];
-  }) => Array<JournalFinalStudentMark>;
+  }) => JournalFinalStudentMark[];
   getJournalNotifications: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => GetJournalNotificationsResponseModel;
-  getLandingTemplates: Array<LandingTemplate>;
-  getLearningActivitiesBySchoolAndSubject: (args: {
-    schoolId: Scalars['UUID']['input'];
-    subjectId: Scalars['ID']['input'];
-  }) => Array<LearningActivity>;
-  getLearningActivitiesBySubjectAndStage: (args: { stageId: Scalars['ID']['input']; subjectId: Scalars['ID']['input'] }) => Array<LearningActivity>;
+  getLandingTemplates: LandingTemplate[];
+  getLearningActivitiesBySchoolAndSubject: (args: { schoolId: Scalars['UUID']['input']; subjectId: Scalars['ID']['input'] }) => LearningActivity[];
+  getLearningActivitiesBySubjectAndStage: (args: { stageId: Scalars['ID']['input']; subjectId: Scalars['ID']['input'] }) => LearningActivity[];
   getLessonPlanById: (args: { lessonPlanId: Scalars['ID']['input'] }) => LessonPlanV4;
   getLessonPlanByIdV2: (args: { lessonPlanId: Scalars['ID']['input'] }) => LessonPlanV4Response;
   getLessonPlanByLessonId: (args: { lessonId: Scalars['ID']['input'] }) => Maybe<LessonPlan>;
@@ -52137,37 +51992,34 @@ export interface TeacherQueries {
     isArchived?: Maybe<Scalars['Boolean']['input']>;
     pagingInput: PagingInput;
     searchString?: Maybe<Scalars['String']['input']>;
-  }) => Array<LessonPlanV4>;
-  getLessonPlansByGoalIdAndClassSubjectId: (args: { classSubjectId: Scalars['ID']['input']; goalId: Scalars['ID']['input'] }) => Array<LessonPlan>;
-  getLessonPlansByGoalIdsAndClassSubjectId: (args: {
-    classSubjectId: Scalars['ID']['input'];
-    goalIds: Array<Scalars['ID']['input']>;
-  }) => Array<LessonPlan>;
-  getLessonPlansByIds: (args: { lessonPlanIds: Array<Scalars['ID']['input']> }) => Array<LessonPlan>;
+  }) => LessonPlanV4[];
+  getLessonPlansByGoalIdAndClassSubjectId: (args: { classSubjectId: Scalars['ID']['input']; goalId: Scalars['ID']['input'] }) => LessonPlan[];
+  getLessonPlansByGoalIdsAndClassSubjectId: (args: { classSubjectId: Scalars['ID']['input']; goalIds: Scalars['ID']['input'][] }) => LessonPlan[];
+  getLessonPlansByIds: (args: { lessonPlanIds: Scalars['ID']['input'][] }) => LessonPlan[];
   getLessonPlansCount: (args?: {
     isArchived?: Maybe<Scalars['Boolean']['input']>;
     searchString?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
-  getLessonsForWeek: (args: { classSubjectId: Scalars['ID']['input']; weekStart: Scalars['DateTime']['input'] }) => Array<Lesson>;
+  getLessonsForWeek: (args: { classSubjectId: Scalars['ID']['input']; weekStart: Scalars['DateTime']['input'] }) => Lesson[];
   getLessonsWithLearningActivities: (args: {
     classSubjectId: Scalars['ID']['input'];
     studyPeriodId: Scalars['ID']['input'];
-  }) => Array<LessonsWithLearningActivities>;
-  getLessonsWithPublishedLessonPlan: (args: { lessonIds: Array<Scalars['ID']['input']> }) => Array<Scalars['ID']['output']>;
+  }) => LessonsWithLearningActivities[];
+  getLessonsWithPublishedLessonPlan: (args: { lessonIds: Scalars['ID']['input'][] }) => Scalars['ID']['output'][];
   /**
    * @deprecated No longer supported
    */
-  getLicenses: Array<License>;
-  getMasterTeacherDashBoardBTC: (args: { filter: BtcTeacherDashboardFilterInputModel }) => Array<BtcStudentReviewModel>;
-  getModuleAchieveAwards: Array<Award>;
-  getModuleTaskSets: (args: { moduleId: Scalars['ID']['input'] }) => Array<TaskSet>;
+  getLicenses: License[];
+  getMasterTeacherDashBoardBTC: (args: { filter: BtcTeacherDashboardFilterInputModel }) => BtcStudentReviewModel[];
+  getModuleAchieveAwards: Award[];
+  getModuleTaskSets: (args: { moduleId: Scalars['ID']['input'] }) => TaskSet[];
   getModules: (args: {
     authorFIOTextSearch?: Maybe<Scalars['String']['input']>;
     filterAccess?: Maybe<Scalars['Boolean']['input']>;
     filterArchived?: Maybe<Scalars['Boolean']['input']>;
     filterCreateTimeFrom?: Maybe<Scalars['String']['input']>;
     filterCreateTimeTo?: Maybe<Scalars['String']['input']>;
-    filterExceptGoals?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterExceptGoals?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterExecutionType?: Maybe<Scalars['Int']['input']>;
     filterForCurrentUser?: Maybe<Scalars['Boolean']['input']>;
     filterImported?: Maybe<Scalars['Boolean']['input']>;
@@ -52175,22 +52027,22 @@ export interface TeacherQueries {
     filterLaboriousnessFrom?: Maybe<Scalars['Int']['input']>;
     filterLaboriousnessTo?: Maybe<Scalars['Int']['input']>;
     filterReady?: Maybe<Scalars['Boolean']['input']>;
-    filterSchoolIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterSchoolIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterScope?: Maybe<ScopeEnum>;
-    filterScopes?: Maybe<Array<Maybe<ScopeEnum>>>;
-    filterSoftSkills: Array<Scalars['ID']['input']>;
-    filterStages?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterScopes?: Maybe<Maybe<ScopeEnum>[]>;
+    filterSoftSkills: Scalars['ID']['input'][];
+    filterStages?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     moduleTaskAvailability: ModuleTaskAvailabilityEnum;
     nameOnlyTextSearch?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-    tags?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
+    tags?: Maybe<Maybe<Scalars['String']['input']>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => GetModulesResponse;
-  getModulesByBookId: (args: { bookId: Scalars['ID']['input'] }) => Array<StudyModule>;
-  getModulesByIds: (args?: { ids?: Maybe<Array<Scalars['ID']['input']>> }) => Array<StudyModule>;
-  getModulesByIdsV2: (args?: { ids?: Maybe<Array<Scalars['ID']['input']>> }) => Array<StudyModule>;
+  getModulesByBookId: (args: { bookId: Scalars['ID']['input'] }) => StudyModule[];
+  getModulesByIds: (args?: { ids?: Maybe<Scalars['ID']['input'][]> }) => StudyModule[];
+  getModulesByIdsV2: (args?: { ids?: Maybe<Scalars['ID']['input'][]> }) => StudyModule[];
   /**
    * @deprecated Use getModules instead. Will be deleted in 23.0.0
    */
@@ -52207,23 +52059,23 @@ export interface TeacherQueries {
     filterLaboriousnessFrom?: Maybe<Scalars['Int']['input']>;
     filterLaboriousnessTo?: Maybe<Scalars['Int']['input']>;
     filterReady?: Maybe<Scalars['Boolean']['input']>;
-    filterSchoolIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterSchoolIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterScope?: Maybe<ScopeEnum>;
-    filterScopes?: Maybe<Array<Maybe<ScopeEnum>>>;
-    filterStages?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    tags?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
+    filterScopes?: Maybe<Maybe<ScopeEnum>[]>;
+    filterStages?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    tags?: Maybe<Maybe<Scalars['String']['input']>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   getModulesForPlan: (args?: {
     fLaboriousnessFrom?: Maybe<Scalars['Int']['input']>;
     fLaboriousnessTo?: Maybe<Scalars['Int']['input']>;
-    fSoftSkillIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    fSoftSkillIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterIsCreatedByCurrentUser?: Maybe<Scalars['Boolean']['input']>;
-    filterScopes?: Maybe<Array<Maybe<ScopeEnum>>>;
-    filterStages?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    filterSubjects?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    filterScopes?: Maybe<Maybe<ScopeEnum>[]>;
+    filterStages?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    filterSubjects?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => GetModulesResponse;
   getModulesProgressBySubjectAndStageReport: (args: {
@@ -52231,45 +52083,42 @@ export interface TeacherQueries {
     endDate: Scalars['DateTime']['input'];
     stageSubjectGroupId?: Maybe<Scalars['Int']['input']>;
     startDate: Scalars['DateTime']['input'];
-  }) => Array<ModulesProgressBySubjectAndStage>;
+  }) => ModulesProgressBySubjectAndStage[];
   getMotivationBlockByGoalId: (args: { id: Scalars['ID']['input'] }) => Maybe<MotivationBlock>;
-  getMotivationBlockSections: (args: { id: Scalars['ID']['input'] }) => Array<MotivationBlockSection>;
+  getMotivationBlockSections: (args: { id: Scalars['ID']['input'] }) => MotivationBlockSection[];
   getMyRegionsByTeacherTraining: (args: {
-    schoolIds: Array<Scalars['UUID']['input']>;
-    studentIds: Array<Scalars['UUID']['input']>;
+    schoolIds: Scalars['UUID']['input'][];
+    studentIds: Scalars['UUID']['input'][];
   }) => GetMyRegionsByTeacherTrainingResponse;
   /**
    * @deprecated Под удаление. Использовать getMySchoolsByTeacherTrainingWithEnumType
    */
   getMySchoolsByTeacherTraining: (args: {
-    filterAcademyYears: Array<Scalars['ID']['input']>;
+    filterAcademyYears: Scalars['ID']['input'][];
     learningType: LearningTypeEnum;
-    regionIds: Array<Scalars['UUID']['input']>;
-    studentIds: Array<Scalars['UUID']['input']>;
+    regionIds: Scalars['UUID']['input'][];
+    studentIds: Scalars['UUID']['input'][];
   }) => GetMySchoolsByTeacherTrainingResponse;
   getMySchoolsByTeacherTrainingWithEnumType: (args: {
-    filterAcademyYears: Array<Scalars['ID']['input']>;
-    learningTypes: Array<LearningTypeEnum>;
-    regionIds: Array<Scalars['UUID']['input']>;
-    studentIds: Array<Scalars['UUID']['input']>;
+    filterAcademyYears: Scalars['ID']['input'][];
+    learningTypes: LearningTypeEnum[];
+    regionIds: Scalars['UUID']['input'][];
+    studentIds: Scalars['UUID']['input'][];
   }) => GetMySchoolsByTeacherTrainingResponse;
   getMyStudents: (args: {
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     needFormTeacherStudent?: Maybe<Scalars['Boolean']['input']>;
-    regionIds: Array<Scalars['UUID']['input']>;
-    schoolIds: Array<Scalars['UUID']['input']>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
+    regionIds: Scalars['UUID']['input'][];
+    schoolIds: Scalars['UUID']['input'][];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
     studentFioTextSearch?: Maybe<Scalars['String']['input']>;
-    taskIds: Array<Scalars['ID']['input']>;
-  }) => Array<Student>;
-  getMySubjects: (args?: {
-    filterAcademyYears?: Maybe<Array<Scalars['ID']['input']>>;
-    learningTypes?: Maybe<Array<LearningTypeEnum>>;
-  }) => Array<Subject>;
+    taskIds: Scalars['ID']['input'][];
+  }) => Student[];
+  getMySubjects: (args?: { filterAcademyYears?: Maybe<Scalars['ID']['input'][]>; learningTypes?: Maybe<LearningTypeEnum[]> }) => Subject[];
   getMySubjectsWithActiveGroups: (args?: {
-    filterAcademyYears?: Maybe<Array<Scalars['ID']['input']>>;
-    learningTypes?: Maybe<Array<LearningTypeEnum>>;
-  }) => Array<Subject>;
+    filterAcademyYears?: Maybe<Scalars['ID']['input'][]>;
+    learningTypes?: Maybe<LearningTypeEnum[]>;
+  }) => Subject[];
   getNeedCheckTasksForDashboardBootcamp: (args: {
     ascending: Scalars['Boolean']['input'];
     defaultPeriod?: Maybe<Scalars['Boolean']['input']>;
@@ -52280,25 +52129,25 @@ export interface TeacherQueries {
     filteringDateFrom?: Maybe<Scalars['Date']['input']>;
     filteringDateTo?: Maybe<Scalars['Date']['input']>;
     groupKey?: Maybe<StudentTaskGroupTypeEnum>;
-    learningTypes: Array<LearningTypeEnum>;
+    learningTypes: LearningTypeEnum[];
     paging?: Maybe<PagingInput>;
   }) => GetStudentTasksGroupedResponse;
-  getNestedClassSubjectsByStageSubjectGroupId: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => Array<ClassSubject>;
-  getNotesBetweenDate: (args: { fromDate: Scalars['DateTime']['input']; toDate: Scalars['DateTime']['input'] }) => Array<Note>;
-  getNotesByDate: (args: { atDate: Scalars['Date']['input'] }) => Array<Note>;
-  getNotifications: (args?: { paging?: Maybe<PagingInput>; wasReadIncluded?: Maybe<Scalars['Boolean']['input']> }) => Array<Notification>;
+  getNestedClassSubjectsByStageSubjectGroupId: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => ClassSubject[];
+  getNotesBetweenDate: (args: { fromDate: Scalars['DateTime']['input']; toDate: Scalars['DateTime']['input'] }) => Note[];
+  getNotesByDate: (args: { atDate: Scalars['Date']['input'] }) => Note[];
+  getNotifications: (args?: { paging?: Maybe<PagingInput>; wasReadIncluded?: Maybe<Scalars['Boolean']['input']> }) => Notification[];
   getNotificationsByTypes: (args: {
     includeOnlyCurrentYearNotifications?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    typeIds: Array<Scalars['ID']['input']>;
+    typeIds: Scalars['ID']['input'][];
     wasReadIncluded?: Maybe<Scalars['Boolean']['input']>;
-  }) => Array<Notification>;
+  }) => Notification[];
   getNotificationsCount: (args?: { wasReadIncluded?: Maybe<Scalars['Boolean']['input']> }) => Scalars['Int']['output'];
   getPedagogicalTechniques: (args?: {
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<SortingField>>;
+    sortingFields?: Maybe<SortingField[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<PedagogicalTechnique>;
+  }) => PedagogicalTechnique[];
   getPersonalTrajectory: (args: {
     goalId?: Maybe<Scalars['ID']['input']>;
     studentId: Scalars['ID']['input'];
@@ -52308,12 +52157,9 @@ export interface TeacherQueries {
     documentAmount?: Maybe<Scalars['String']['input']>;
     documentCategory?: Maybe<Scalars['String']['input']>;
     documentType?: Maybe<Scalars['String']['input']>;
-  }) => Maybe<Array<Maybe<PortfolioDocument>>>;
+  }) => Maybe<Maybe<PortfolioDocument>[]>;
   getQuote: Quote;
-  getRecommendedDurationForModules: (args: {
-    classSubjectId: Scalars['ID']['input'];
-    goalIds: Array<Scalars['ID']['input']>;
-  }) => Array<GoalDurationMap>;
+  getRecommendedDurationForModules: (args: { classSubjectId: Scalars['ID']['input']; goalIds: Scalars['ID']['input'][] }) => GoalDurationMap[];
   getSchedule: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => Schedule;
   getScheduleByStageSubjectGroup: (args: {
     from: Scalars['DateTime']['input'];
@@ -52325,64 +52171,58 @@ export interface TeacherQueries {
     schoolId: Scalars['UUID']['input'];
     stageId: Scalars['Int']['input'];
   }) => SchoolMarkTypeGroupConfiguration;
-  getSchoolMarks: Array<SchoolMark>;
+  getSchoolMarks: SchoolMark[];
   getSchoolMonitoring: (args?: {
     currentRole?: Maybe<Scalars['String']['input']>;
     schoolMonitoringInput?: Maybe<SchoolMonitoringInput>;
-  }) => Array<SchoolMonitoring>;
+  }) => SchoolMonitoring[];
   getSchoolStageMarks: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     schoolId: Scalars['UUID']['input'];
     stageId: Scalars['ID']['input'];
-  }) => Array<SchoolMark>;
+  }) => SchoolMark[];
   getSchoolTeachers: (args?: {
     page?: Maybe<PagingInput>;
     schoolId?: Maybe<Scalars['ID']['input']>;
     stageGroupNameFormMaster?: Maybe<Scalars['String']['input']>;
-    stageGroupNameTeacher?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-  }) => Array<TeacherPublicProfile>;
-  getSoftSkillTypes: (args?: {
-    isArchive?: Maybe<Scalars['Boolean']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
-  }) => Array<SoftSkillType>;
+    stageGroupNameTeacher?: Maybe<Maybe<Scalars['String']['input']>[]>;
+  }) => TeacherPublicProfile[];
+  getSoftSkillTypes: (args?: { isArchive?: Maybe<Scalars['Boolean']['input']>; sortingFields?: Maybe<Maybe<SortingField>[]> }) => SoftSkillType[];
   getSoftSkillTypesV2: (args?: {
     isArchive?: Maybe<Scalars['Boolean']['input']>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     taskId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<SoftSkillType>;
+  }) => SoftSkillType[];
   getStageGroupStudentRequests: (args?: {
     stageGroupId?: Maybe<Scalars['ID']['input']>;
     status?: Maybe<StageGroupStudentRequestStatus>;
-  }) => Array<StageGroupStudentRequest>;
+  }) => StageGroupStudentRequest[];
   getStageGroupsBySchoolAndTeacher: (args?: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     excludeConsulting?: Maybe<Scalars['Boolean']['input']>;
     stageId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<StageGroupInfo>;
-  getStageGroupsForExternalTeacher: Array<Maybe<StageGroup>>;
+  }) => StageGroupInfo[];
+  getStageGroupsForExternalTeacher: Maybe<StageGroup>[];
   /**
    * @deprecated use school21 query
    */
-  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Array<Maybe<StageGroupS21>>>;
+  getStageGroupsS21PublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => Maybe<Maybe<StageGroupS21>[]>;
   getStageSubjectGroupStudentsByYear: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => GetStageSubjectGroupStudentsByYearResponse;
   getStageSubjectGroupsByStageGroupAndSubject: (args: {
     stageGroupId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
-  }) => Array<StageSubjectGroup>;
-  getStages: (args?: { isSchool21?: Maybe<Scalars['Boolean']['input']> }) => Array<Stage>;
-  getStagesForTeacher: (args?: {
-    filterAcademyYears?: Maybe<Array<Scalars['ID']['input']>>;
-    learningTypes?: Maybe<Array<LearningTypeEnum>>;
-  }) => Array<Stage>;
+  }) => StageSubjectGroup[];
+  getStages: (args?: { isSchool21?: Maybe<Scalars['Boolean']['input']> }) => Stage[];
+  getStagesForTeacher: (args?: { filterAcademyYears?: Maybe<Scalars['ID']['input'][]>; learningTypes?: Maybe<LearningTypeEnum[]> }) => Stage[];
   getStagesForTeacherWithoutFormMaster: (args?: {
-    filterAcademyYears?: Maybe<Array<Scalars['ID']['input']>>;
-    learningTypes?: Maybe<Array<LearningTypeEnum>>;
-  }) => Array<Stage>;
+    filterAcademyYears?: Maybe<Scalars['ID']['input'][]>;
+    learningTypes?: Maybe<LearningTypeEnum[]>;
+  }) => Stage[];
   getStudentAttendance: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     studentId: Scalars['ID']['input'];
-    studyPeriodIds?: Maybe<Array<Scalars['ID']['input']>>;
-    subjectIds?: Maybe<Array<Scalars['ID']['input']>>;
+    studyPeriodIds?: Maybe<Scalars['ID']['input'][]>;
+    subjectIds?: Maybe<Scalars['ID']['input'][]>;
   }) => StudentAttendanceStatistic;
   getStudentAttendanceStatisticsByPeriod: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
@@ -52396,10 +52236,7 @@ export interface TeacherQueries {
   }) => Maybe<StudentEffortEstimation>;
   getStudentFeedback: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => Maybe<Feedback>;
   getStudentInSubgroupWithPersonalizedPlan: (args: { studentInSubgroupId: Scalars['ID']['input'] }) => StudentInSubgroup;
-  getStudentJournalPerformance: (args: {
-    stageId: Scalars['Int']['input'];
-    studyPeriodId: Scalars['Int']['input'];
-  }) => Array<StudentJournalPerformance>;
+  getStudentJournalPerformance: (args: { stageId: Scalars['Int']['input']; studyPeriodId: Scalars['Int']['input'] }) => StudentJournalPerformance[];
   getStudentModule: (args: { moduleId: Scalars['ID']['input']; studentId?: Maybe<Scalars['UUID']['input']> }) => StudentModule;
   getStudentModuleInformation: (args: { moduleId: Scalars['ID']['input']; studentId?: Maybe<Scalars['UUID']['input']> }) => StudentModuleInfo;
   getStudentModuleInformationWithAvailablePlaylists: (args: {
@@ -52408,25 +52245,22 @@ export interface TeacherQueries {
     studentId: Scalars['UUID']['input'];
   }) => StudentModuleInfo;
   getStudentModuleV2: (args: { moduleId: Scalars['ID']['input']; studentId?: Maybe<Scalars['UUID']['input']> }) => StudentModule;
-  getStudentModulesForProgressReport: (args: { filter: StudentProgressSearchModulesInput }) => Array<StudyModule>;
-  getStudentModulesForProgressReportForBTC: (args: { filter: StudentProgressSearchModulesInput }) => Array<StudyModule>;
+  getStudentModulesForProgressReport: (args: { filter: StudentProgressSearchModulesInput }) => StudyModule[];
+  getStudentModulesForProgressReportForBTC: (args: { filter: StudentProgressSearchModulesInput }) => StudyModule[];
   getStudentModulesTaskStatusQuantityWithEnumType: (args: {
-    moduleIds?: Maybe<Array<Scalars['ID']['input']>>;
-    statuses?: Maybe<Array<TaskStatusEnum>>;
-    studentInSubgroupIds: Array<Scalars['ID']['input']>;
-    taskCheckTypes?: Maybe<Array<TaskCheckEnum>>;
-    taskIds?: Maybe<Array<Scalars['ID']['input']>>;
-  }) => Array<StudentModulesTaskStatusWithQuantity>;
-  getStudentObjectivesByStatuses: (args: {
-    statuses: Array<PersonalObjectiveStatusEnum>;
-    studentId: Scalars['UUID']['input'];
-  }) => Array<PersonalObjective>;
-  getStudentPlanGoalsWithTaskSetsForClassSubject: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => Array<StudentPlanGoalWithTaskSet>;
+    moduleIds?: Maybe<Scalars['ID']['input'][]>;
+    statuses?: Maybe<TaskStatusEnum[]>;
+    studentInSubgroupIds: Scalars['ID']['input'][];
+    taskCheckTypes?: Maybe<TaskCheckEnum[]>;
+    taskIds?: Maybe<Scalars['ID']['input'][]>;
+  }) => StudentModulesTaskStatusWithQuantity[];
+  getStudentObjectivesByStatuses: (args: { statuses: PersonalObjectiveStatusEnum[]; studentId: Scalars['UUID']['input'] }) => PersonalObjective[];
+  getStudentPlanGoalsWithTaskSetsForClassSubject: (args: { stageSubjectGroupId: Scalars['ID']['input'] }) => StudentPlanGoalWithTaskSet[];
   getStudentProfile: (args: { studentId: Scalars['ID']['input'] }) => Student;
-  getStudentProgressForBM: (args: { filter: StudentProgressFilterBTCInputModelV2 }) => Array<StudentProgressForBTCModel>;
+  getStudentProgressForBM: (args: { filter: StudentProgressFilterBTCInputModelV2 }) => StudentProgressForBTCModel[];
   getStudentProgressForBMCount: (args: { filter: StudentProgressFilterBTCInputModelV2 }) => Scalars['Int']['output'];
-  getStudentProjectsByStageGroup: (args: { stageGroupId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Array<Maybe<StudentItem>>;
-  getStudentRadarChartData: (args: { atDate?: Maybe<Scalars['Date']['input']>; studentId: Scalars['ID']['input'] }) => Array<StudentRadarChart>;
+  getStudentProjectsByStageGroup: (args: { stageGroupId: Scalars['ID']['input']; studentId: Scalars['UUID']['input'] }) => Maybe<StudentItem>[];
+  getStudentRadarChartData: (args: { atDate?: Maybe<Scalars['Date']['input']>; studentId: Scalars['ID']['input'] }) => StudentRadarChart[];
   getStudentSkillRadarChartData: (args: {
     softSkillId?: Maybe<Scalars['ID']['input']>;
     studentId: Scalars['ID']['input'];
@@ -52435,92 +52269,92 @@ export interface TeacherQueries {
     studentId: Scalars['ID']['input'];
     subjectId: Scalars['ID']['input'];
   }) => StudentSubjectProgressState;
-  getStudentTaskAmountForDashboard: Array<TaskCardsStatusesWithQuantity>;
-  getStudentTaskAnswers: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => Array<StudentAnswer>;
+  getStudentTaskAmountForDashboard: TaskCardsStatusesWithQuantity[];
+  getStudentTaskAnswers: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => StudentAnswer[];
   getStudentTaskInfo: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => Maybe<StudentTaskInfo>;
   /**
    * @deprecated Под удаление. Использовать getStudentTaskStatusQuantityWithEnumType
    */
   getStudentTaskStatusQuantity: (args: {
-    goalLevelValues: Array<Scalars['Float']['input']>;
+    goalLevelValues: Scalars['Float']['input'][];
     lastNeedCheckStatusDateTimeFrom?: Maybe<Scalars['DateTime']['input']>;
     lastNeedCheckStatusDateTimeTo?: Maybe<Scalars['DateTime']['input']>;
     learningType?: Maybe<LearningTypeEnum>;
     modifiedFrom?: Maybe<Scalars['DateTime']['input']>;
     modifiedTo?: Maybe<Scalars['DateTime']['input']>;
-    moduleIds: Array<Scalars['ID']['input']>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
     statusDateModifiedFrom?: Maybe<Scalars['Date']['input']>;
     statusDateModifiedTo?: Maybe<Scalars['Date']['input']>;
-    statuses: Array<TaskStatusEnum>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
-    taskTypes: Array<TaskTypeEnum>;
+    statuses: TaskStatusEnum[];
+    studentIds: Scalars['UUID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
+    taskCheckTypes: TaskCheckEnum[];
+    taskIds: Scalars['ID']['input'][];
+    taskTypes: TaskTypeEnum[];
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<TaskStatusWithQuantity>;
+  }) => TaskStatusWithQuantity[];
   getStudentTaskStatusQuantityCompetition: (args: {
-    externalCompetitionIds: Array<Scalars['ID']['input']>;
-    moduleIds: Array<Scalars['ID']['input']>;
+    externalCompetitionIds: Scalars['ID']['input'][];
+    moduleIds: Scalars['ID']['input'][];
     statusDateModifiedFrom?: Maybe<Scalars['Date']['input']>;
     statusDateModifiedTo?: Maybe<Scalars['Date']['input']>;
-    statuses: Array<TaskStatusEnum>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
+    statuses: TaskStatusEnum[];
+    taskCheckTypes: TaskCheckEnum[];
+    taskIds: Scalars['ID']['input'][];
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<TaskStatusWithQuantity>;
+  }) => TaskStatusWithQuantity[];
   getStudentTaskStatusQuantityWithEnumType: (args: {
-    goalLevelValues: Array<Scalars['Float']['input']>;
+    goalLevelValues: Scalars['Float']['input'][];
     includeFormMaster?: Maybe<Scalars['Boolean']['input']>;
     lastNeedCheckStatusDateTimeFrom?: Maybe<Scalars['DateTime']['input']>;
     lastNeedCheckStatusDateTimeTo?: Maybe<Scalars['DateTime']['input']>;
-    learningTypes: Array<LearningTypeEnum>;
+    learningTypes: LearningTypeEnum[];
     modifiedFrom?: Maybe<Scalars['DateTime']['input']>;
     modifiedTo?: Maybe<Scalars['DateTime']['input']>;
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     replaceStudentTaskStatusesForTeacher?: Maybe<Scalars['Boolean']['input']>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
+    stageSubjectGroupIds: Scalars['ID']['input'][];
     statusDateModifiedFrom?: Maybe<Scalars['Date']['input']>;
     statusDateModifiedTo?: Maybe<Scalars['Date']['input']>;
-    statuses: Array<TaskStatusEnum>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
-    taskTypes: Array<TaskTypeEnum>;
+    statuses: TaskStatusEnum[];
+    studentIds: Scalars['UUID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
+    taskCheckTypes: TaskCheckEnum[];
+    taskIds: Scalars['ID']['input'][];
+    taskTypes: TaskTypeEnum[];
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<TaskStatusWithQuantity>;
+  }) => TaskStatusWithQuantity[];
   /**
    * @deprecated Под удаление. Использовать getStudentTasksWithEnumType
    */
   getStudentTasks: (args: {
-    goalLevelValues: Array<Scalars['Float']['input']>;
-    groupKeys: Array<StudentTaskGroupTypeEnum>;
+    goalLevelValues: Scalars['Float']['input'][];
+    groupKeys: StudentTaskGroupTypeEnum[];
     lastNeedCheckStatusDateTimeFrom?: Maybe<Scalars['DateTime']['input']>;
     lastNeedCheckStatusDateTimeTo?: Maybe<Scalars['DateTime']['input']>;
     learningType?: Maybe<LearningTypeEnum>;
     modifiedFrom?: Maybe<Scalars['DateTime']['input']>;
     modifiedTo?: Maybe<Scalars['DateTime']['input']>;
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     moduleTitleTextSearch?: Maybe<Scalars['String']['input']>;
     paging: PagingInput;
-    regionIds: Array<Scalars['UUID']['input']>;
-    schoolIds?: Maybe<Array<Scalars['UUID']['input']>>;
-    sorting: Array<SortingField>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
+    regionIds: Scalars['UUID']['input'][];
+    schoolIds?: Maybe<Scalars['UUID']['input'][]>;
+    sorting: SortingField[];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
     stageSubjectGroupTitleTextSearch?: Maybe<Scalars['String']['input']>;
     statusDateModifiedFrom?: Maybe<Scalars['Date']['input']>;
     statusDateModifiedTo?: Maybe<Scalars['Date']['input']>;
-    statuses: Array<TaskStatusEnum>;
+    statuses: TaskStatusEnum[];
     studentFioTextSearch?: Maybe<Scalars['String']['input']>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
+    studentIds: Scalars['UUID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
     subjectTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
+    taskCheckTypes: TaskCheckEnum[];
+    taskIds: Scalars['ID']['input'][];
     taskTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    taskTypes: Array<TaskTypeEnum>;
+    taskTypes: TaskTypeEnum[];
     /**
      * @deprecated Текстовый поиск разделен на отдельные поля, удалить использование после удаления с фронта. Фронт - EDU-31036, бэк - EDU-31038
      */
@@ -52532,110 +52366,110 @@ export interface TeacherQueries {
    * @deprecated Под удаление. Использовать getStudentTasksCountWithEnumType
    */
   getStudentTasksCount: (args: {
-    goalLevelValues: Array<Scalars['Float']['input']>;
+    goalLevelValues: Scalars['Float']['input'][];
     lastNeedCheckStatusDateTimeFrom?: Maybe<Scalars['DateTime']['input']>;
     lastNeedCheckStatusDateTimeTo?: Maybe<Scalars['DateTime']['input']>;
     modifiedFrom?: Maybe<Scalars['DateTime']['input']>;
     modifiedTo?: Maybe<Scalars['DateTime']['input']>;
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     moduleTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    schoolIds?: Maybe<Array<Scalars['UUID']['input']>>;
-    searchType?: Maybe<Array<TaskSearchTypeEnum>>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
+    schoolIds?: Maybe<Scalars['UUID']['input'][]>;
+    searchType?: Maybe<TaskSearchTypeEnum[]>;
+    stageSubjectGroupIds: Scalars['ID']['input'][];
     stageSubjectGroupTitleTextSearch?: Maybe<Scalars['String']['input']>;
     statusDateModifiedFrom?: Maybe<Scalars['Date']['input']>;
     statusDateModifiedTo?: Maybe<Scalars['Date']['input']>;
-    statuses: Array<TaskStatusEnum>;
+    statuses: TaskStatusEnum[];
     studentFioTextSearch?: Maybe<Scalars['String']['input']>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
+    studentIds: Scalars['UUID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
     subjectTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
+    taskCheckTypes: TaskCheckEnum[];
+    taskIds: Scalars['ID']['input'][];
     taskTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    taskTypes: Array<TaskTypeEnum>;
+    taskTypes: TaskTypeEnum[];
     /**
      * @deprecated Текстовый поиск разделен на отдельные поля, удалить использование после удаления с фронта. Фронт - EDU-31036, бэк - EDU-31038
      */
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
   getStudentTasksCountWithEnumType: (args: {
-    goalLevelValues: Array<Scalars['Float']['input']>;
+    goalLevelValues: Scalars['Float']['input'][];
     includeFormMaster?: Maybe<Scalars['Boolean']['input']>;
     lastNeedCheckStatusDateTimeFrom?: Maybe<Scalars['DateTime']['input']>;
     lastNeedCheckStatusDateTimeTo?: Maybe<Scalars['DateTime']['input']>;
-    learningTypes: Array<LearningTypeEnum>;
+    learningTypes: LearningTypeEnum[];
     modifiedFrom?: Maybe<Scalars['DateTime']['input']>;
     modifiedTo?: Maybe<Scalars['DateTime']['input']>;
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     moduleTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    schoolIds?: Maybe<Array<Scalars['UUID']['input']>>;
-    searchType?: Maybe<Array<TaskSearchTypeEnum>>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
+    schoolIds?: Maybe<Scalars['UUID']['input'][]>;
+    searchType?: Maybe<TaskSearchTypeEnum[]>;
+    stageSubjectGroupIds: Scalars['ID']['input'][];
     stageSubjectGroupTitleTextSearch?: Maybe<Scalars['String']['input']>;
     statusDateModifiedFrom?: Maybe<Scalars['Date']['input']>;
     statusDateModifiedTo?: Maybe<Scalars['Date']['input']>;
-    statuses: Array<TaskStatusEnum>;
+    statuses: TaskStatusEnum[];
     studentFioTextSearch?: Maybe<Scalars['String']['input']>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
+    studentIds: Scalars['UUID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
     subjectTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
+    taskCheckTypes: TaskCheckEnum[];
+    taskIds: Scalars['ID']['input'][];
     taskTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    taskTypes: Array<TaskTypeEnum>;
+    taskTypes: TaskTypeEnum[];
     /**
      * @deprecated Текстовый поиск разделен на отдельные поля, удалить использование после удаления с фронта. Фронт - EDU-31036, бэк - EDU-31038
      */
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
-  getStudentTasksForDashboard: Array<StudentTask>;
+  getStudentTasksForDashboard: StudentTask[];
   getStudentTasksForExternalCompetitions: (args: {
     competitionTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    externalCompetitionIds: Array<Scalars['ID']['input']>;
-    groupKeys: Array<StudentTaskGroupTypeEnum>;
-    moduleIds: Array<Scalars['ID']['input']>;
+    externalCompetitionIds: Scalars['ID']['input'][];
+    groupKeys: StudentTaskGroupTypeEnum[];
+    moduleIds: Scalars['ID']['input'][];
     moduleTitleTextSearch?: Maybe<Scalars['String']['input']>;
     paging: PagingInput;
-    sorting: Array<SortingField>;
+    sorting: SortingField[];
     statusDateModifiedFrom?: Maybe<Scalars['Date']['input']>;
     statusDateModifiedTo?: Maybe<Scalars['Date']['input']>;
-    statuses: Array<TaskStatusEnum>;
-    studentIds?: Maybe<Array<Scalars['ID']['input']>>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
+    statuses: TaskStatusEnum[];
+    studentIds?: Maybe<Scalars['ID']['input'][]>;
+    taskCheckTypes: TaskCheckEnum[];
+    taskIds: Scalars['ID']['input'][];
     taskTitleTextSearch?: Maybe<Scalars['String']['input']>;
   }) => GetStudentTasksGroupedResponse;
   getStudentTasksWithEnumType: (args: {
-    goalLevelValues: Array<Scalars['Float']['input']>;
-    groupKeys: Array<StudentTaskGroupTypeEnum>;
+    goalLevelValues: Scalars['Float']['input'][];
+    groupKeys: StudentTaskGroupTypeEnum[];
     includeFormMaster?: Maybe<Scalars['Boolean']['input']>;
     includeOnlyCurrentYear?: Maybe<Scalars['Boolean']['input']>;
     lastNeedCheckStatusDateTimeFrom?: Maybe<Scalars['DateTime']['input']>;
     lastNeedCheckStatusDateTimeTo?: Maybe<Scalars['DateTime']['input']>;
-    learningTypes: Array<LearningTypeEnum>;
+    learningTypes: LearningTypeEnum[];
     modifiedFrom?: Maybe<Scalars['DateTime']['input']>;
     modifiedTo?: Maybe<Scalars['DateTime']['input']>;
-    moduleIds: Array<Scalars['ID']['input']>;
+    moduleIds: Scalars['ID']['input'][];
     moduleTitleTextSearch?: Maybe<Scalars['String']['input']>;
     paging: PagingInput;
-    regionIds: Array<Scalars['UUID']['input']>;
-    schoolIds?: Maybe<Array<Scalars['UUID']['input']>>;
-    searchType?: Maybe<Array<TaskSearchTypeEnum>>;
-    sorting: Array<SortingField>;
-    stageSubjectGroupIds: Array<Scalars['ID']['input']>;
+    regionIds: Scalars['UUID']['input'][];
+    schoolIds?: Maybe<Scalars['UUID']['input'][]>;
+    searchType?: Maybe<TaskSearchTypeEnum[]>;
+    sorting: SortingField[];
+    stageSubjectGroupIds: Scalars['ID']['input'][];
     stageSubjectGroupTitleTextSearch?: Maybe<Scalars['String']['input']>;
     statusDateModifiedFrom?: Maybe<Scalars['Date']['input']>;
     statusDateModifiedTo?: Maybe<Scalars['Date']['input']>;
-    statuses: Array<TaskStatusEnum>;
+    statuses: TaskStatusEnum[];
     studentFioTextSearch?: Maybe<Scalars['String']['input']>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    subjectIds: Array<Scalars['ID']['input']>;
+    studentIds: Scalars['UUID']['input'][];
+    subjectIds: Scalars['ID']['input'][];
     subjectTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
+    taskCheckTypes: TaskCheckEnum[];
+    taskIds: Scalars['ID']['input'][];
     taskTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    taskTypes: Array<TaskTypeEnum>;
+    taskTypes: TaskTypeEnum[];
     /**
      * @deprecated Текстовый поиск разделен на отдельные поля, удалить использование после удаления с фронта. Фронт - EDU-31036, бэк - EDU-31038
      */
@@ -52646,26 +52480,26 @@ export interface TeacherQueries {
     hasQuestion?: Maybe<Scalars['Boolean']['input']>;
     paging: PagingInput;
     playlistType: PlaylistType;
-    sorting?: Maybe<Array<SortingField>>;
-    statuses?: Maybe<Array<TaskStatusEnum>>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    taskIds: Array<Scalars['ID']['input']>;
+    sorting?: Maybe<SortingField[]>;
+    statuses?: Maybe<TaskStatusEnum[]>;
+    studentIds: Scalars['UUID']['input'][];
+    taskIds: Scalars['ID']['input'][];
     taskSetId: Scalars['ID']['input'];
   }) => Maybe<StudentTasksWithPerformance>;
   getStudentTasksWithStatusReplacement: (args: {
-    groupKeys: Array<StudentTaskGroupTypeEnum>;
+    groupKeys: StudentTaskGroupTypeEnum[];
     hideNotStartedOutOfTrajectoryTasks?: Maybe<Scalars['Boolean']['input']>;
     lastNeedCheckStatusDateTimeFrom?: Maybe<Scalars['DateTime']['input']>;
     lastNeedCheckStatusDateTimeTo?: Maybe<Scalars['DateTime']['input']>;
-    learningTypes: Array<LearningTypeEnum>;
-    moduleIds: Array<Scalars['ID']['input']>;
+    learningTypes: LearningTypeEnum[];
+    moduleIds: Scalars['ID']['input'][];
     paging: PagingInput;
-    schoolIds?: Maybe<Array<Scalars['UUID']['input']>>;
-    sorting: Array<SortingField>;
-    statuses: Array<TaskStatusEnum>;
-    studentIds: Array<Scalars['UUID']['input']>;
-    taskCheckTypes: Array<TaskCheckEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
+    schoolIds?: Maybe<Scalars['UUID']['input'][]>;
+    sorting: SortingField[];
+    statuses: TaskStatusEnum[];
+    studentIds: Scalars['UUID']['input'][];
+    taskCheckTypes: TaskCheckEnum[];
+    taskIds: Scalars['ID']['input'][];
   }) => GetStudentTasksGroupedResponse;
   /**
    * @deprecated Использовать getStudentsAcademicPerformanceExpandedV2
@@ -52677,7 +52511,7 @@ export interface TeacherQueries {
     stageSubjectGroupId?: Maybe<Scalars['Int']['input']>;
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformance>;
+  }) => StudentAcademicPerformance[];
   getStudentsAcademicPerformanceByAttestationPeriod: (args: {
     closeModuleDate: Scalars['Date']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
@@ -52685,7 +52519,7 @@ export interface TeacherQueries {
     stageId: Scalars['Int']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformance>;
+  }) => StudentAcademicPerformance[];
   getStudentsAcademicPerformanceByAttestationPeriodExpanded: (args: {
     closeModuleDate: Scalars['Date']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
@@ -52693,7 +52527,7 @@ export interface TeacherQueries {
     stageId: Scalars['Int']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformanceExpandedV2>;
+  }) => StudentAcademicPerformanceExpandedV2[];
   getStudentsAcademicPerformanceByAttestationPeriodExpandedV2: (args: {
     closeModuleDate: Scalars['Date']['input'];
     currentRole?: Maybe<Scalars['String']['input']>;
@@ -52701,14 +52535,14 @@ export interface TeacherQueries {
     stageId: Scalars['Int']['input'];
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformanceExpandedV2>;
+  }) => StudentAcademicPerformanceExpandedV2[];
   getStudentsAcademicPerformanceExpanded: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
     stageId: Scalars['Int']['input'];
     stageSubjectGroupId?: Maybe<Scalars['Int']['input']>;
     startDate: Scalars['DateTime']['input'];
-  }) => Array<StudentAcademicPerformanceExpanded>;
+  }) => StudentAcademicPerformanceExpanded[];
   getStudentsAcademicPerformanceExpandedV2: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
@@ -52716,7 +52550,7 @@ export interface TeacherQueries {
     stageSubjectGroupId?: Maybe<Scalars['Int']['input']>;
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudentAcademicPerformanceExpandedV2>;
+  }) => StudentAcademicPerformanceExpandedV2[];
   getStudentsAcademicPerformanceExpandedV3: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     endDate: Scalars['DateTime']['input'];
@@ -52724,8 +52558,8 @@ export interface TeacherQueries {
     stageSubjectGroupId?: Maybe<Scalars['Int']['input']>;
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Maybe<Array<StudentAcademicPerformanceExpandedV2>>;
-  getStudentsForProgress: (args: { filter: StudentSearchFilterInput }) => Array<StudentForProgress>;
+  }) => Maybe<StudentAcademicPerformanceExpandedV2[]>;
+  getStudentsForProgress: (args: { filter: StudentSearchFilterInput }) => StudentForProgress[];
   getStudentsForProgressCount: (args: { filter: StudentSearchCountFilterInput }) => Scalars['Int']['output'];
   getStudentsForProgressCountForBTC: (args: {
     filter: StudentSearchCountFilterInput;
@@ -52735,7 +52569,7 @@ export interface TeacherQueries {
     filter: StudentSearchCountFilterBTCInput;
     mode?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
-  getStudentsInSubgroupByIds: (args: { studentsInSubgroupIds: Array<Scalars['ID']['input']> }) => Array<StudentInSubgroup>;
+  getStudentsInSubgroupByIds: (args: { studentsInSubgroupIds: Scalars['ID']['input'][] }) => StudentInSubgroup[];
   getStudentsInSubgroupByStudentInSubgroupId: (args: {
     paging?: Maybe<PagingInput>;
     studentInSubgroupId: Scalars['ID']['input'];
@@ -52771,41 +52605,41 @@ export interface TeacherQueries {
     stageId: Scalars['Int']['input'];
     studentId: Scalars['UUID']['input'];
   }) => StudentFinalMarkSubjectsModel;
-  getStudentsProgress: (args: { filter: StudentProgressFilterInput }) => Array<StudentPersonalProgress>;
-  getStudentsProgressByTrajectoryForBTC: (args: { filter: StudentProgressFilterInput }) => Array<StudentPersonalProgressByTrajectory>;
-  getStudentsProgressByTrajectoryForBTCV2: (args: { filter: StudentProgressFilterBTCInput }) => Array<StudentPersonalProgressByTrajectory>;
-  getStudentsProgressForBTC: (args: { filter: StudentProgressFilterInput }) => Array<StudentPersonalProgress>;
-  getStudentsProgressForBTCV2: (args: { filter: StudentProgressFilterBTCInput }) => Array<StudentPersonalProgress>;
-  getStudentsSkillRadarChartData: (args: { stageGroupIds: Array<Scalars['ID']['input']> }) => Array<AggregatedSkillStudentRadarChart>;
+  getStudentsProgress: (args: { filter: StudentProgressFilterInput }) => StudentPersonalProgress[];
+  getStudentsProgressByTrajectoryForBTC: (args: { filter: StudentProgressFilterInput }) => StudentPersonalProgressByTrajectory[];
+  getStudentsProgressByTrajectoryForBTCV2: (args: { filter: StudentProgressFilterBTCInput }) => StudentPersonalProgressByTrajectory[];
+  getStudentsProgressForBTC: (args: { filter: StudentProgressFilterInput }) => StudentPersonalProgress[];
+  getStudentsProgressForBTCV2: (args: { filter: StudentProgressFilterBTCInput }) => StudentPersonalProgress[];
+  getStudentsSkillRadarChartData: (args: { stageGroupIds: Scalars['ID']['input'][] }) => AggregatedSkillStudentRadarChart[];
   getStudentsWithPerformance: (args: {
     classSubjectGroupId: Scalars['ID']['input'];
     studyPeriodId: Scalars['ID']['input'];
-  }) => Array<StudentWithPerformance>;
-  getStudyModuleGoalElementsForTaskSet: (args: { playlistType: PlaylistType; taskSetId: Scalars['ID']['input'] }) => Array<StudyModuleGoalElement>;
+  }) => StudentWithPerformance[];
+  getStudyModuleGoalElementsForTaskSet: (args: { playlistType: PlaylistType; taskSetId: Scalars['ID']['input'] }) => StudyModuleGoalElement[];
   /**
    * @deprecated Book now contains coverUrl, use any other query instead.
    */
-  getStudyModuleNameRecommendationsByBookIds: (args: { bookIds: Array<Scalars['ID']['input']> }) => Array<StudyModuleNameRecommendation>;
-  getStudyModuleNameRecommendationsBySearchString: (args: { searchString: Scalars['String']['input'] }) => Array<StudyModuleNameRecommendation>;
-  getStudyModulesList: Array<StudyModule>;
+  getStudyModuleNameRecommendationsByBookIds: (args: { bookIds: Scalars['ID']['input'][] }) => StudyModuleNameRecommendation[];
+  getStudyModuleNameRecommendationsBySearchString: (args: { searchString: Scalars['String']['input'] }) => StudyModuleNameRecommendation[];
+  getStudyModulesList: StudyModule[];
   getStudyPeriodMarks: (args: {
     academicYearId?: Maybe<Scalars['ID']['input']>;
     currentRole?: Maybe<Scalars['String']['input']>;
     stageGroupId?: Maybe<Scalars['Int']['input']>;
     stageId: Scalars['Int']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
-  }) => Array<StudyPeriodMark>;
-  getStudyPeriodsByStudyPeriodSet: (args: { studyPeriodSetId: Scalars['ID']['input'] }) => Array<StudyPeriod>;
-  getSubgroupsByIds: (args: { subgroupIds: Array<Scalars['ID']['input']> }) => Array<Subgroup>;
-  getSubjectMarks: Array<SubjectMarks>;
-  getSubjects: Array<Subject>;
-  getSubjectsByStageGroupAntSchoolAndTeacher: (args: { stageGroupId: Scalars['ID']['input'] }) => Array<Subject>;
-  getSubjectsByStageGroups: (args: { stageGroupIds: Array<Scalars['ID']['input']> }) => Array<Subject>;
-  getTaskAnswers: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => Array<StudentAnswer>;
-  getTaskAvailableSchools: (args: { paging?: Maybe<PagingInput>; taskId: Scalars['ID']['input'] }) => Array<Scalars['UUID']['output']>;
-  getTaskAvailableUsers: (args: { paging?: Maybe<PagingInput>; taskId: Scalars['ID']['input'] }) => Array<User>;
+  }) => StudyPeriodMark[];
+  getStudyPeriodsByStudyPeriodSet: (args: { studyPeriodSetId: Scalars['ID']['input'] }) => StudyPeriod[];
+  getSubgroupsByIds: (args: { subgroupIds: Scalars['ID']['input'][] }) => Subgroup[];
+  getSubjectMarks: SubjectMarks[];
+  getSubjects: Subject[];
+  getSubjectsByStageGroupAntSchoolAndTeacher: (args: { stageGroupId: Scalars['ID']['input'] }) => Subject[];
+  getSubjectsByStageGroups: (args: { stageGroupIds: Scalars['ID']['input'][] }) => Subject[];
+  getTaskAnswers: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => StudentAnswer[];
+  getTaskAvailableSchools: (args: { paging?: Maybe<PagingInput>; taskId: Scalars['ID']['input'] }) => Scalars['UUID']['output'][];
+  getTaskAvailableUsers: (args: { paging?: Maybe<PagingInput>; taskId: Scalars['ID']['input'] }) => User[];
   getTaskConsistencyInfo: (args: { taskId: Scalars['ID']['input'] }) => TaskInModuleConsistency;
-  getTaskCriteria: (args: { taskId: Scalars['ID']['input'] }) => Array<Criteria>;
+  getTaskCriteria: (args: { taskId: Scalars['ID']['input'] }) => Criteria[];
   /**
    * @deprecated Под удаление.
    */
@@ -52818,61 +52652,61 @@ export interface TeacherQueries {
     isConfirmed?: Maybe<Scalars['Boolean']['input']>;
     studentId: Scalars['ID']['input'];
     taskId: Scalars['ID']['input'];
-  }) => Array<StudentCriteriaValue>;
+  }) => StudentCriteriaValue[];
   getTaskCurrentAndAvailableScopeTypes: (args: { taskId: Scalars['ID']['input'] }) => CurrentAndAvailableScopeTypes;
-  getTaskMessages: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => Array<TaskMessage>;
+  getTaskMessages: (args: { studentId: Scalars['UUID']['input']; taskId: Scalars['ID']['input'] }) => TaskMessage[];
   getTaskMeta: (args: { language?: Maybe<Scalars['String']['input']>; taskId: Scalars['ID']['input'] }) => Task;
-  getTaskSetByGoalIds: (args: { goalIds: Array<Scalars['ID']['input']> }) => Array<TaskSet>;
+  getTaskSetByGoalIds: (args: { goalIds: Scalars['ID']['input'][] }) => TaskSet[];
   getTaskSetPerformance: (args: {
     classSubjectId: Scalars['ID']['input'];
-    goalElementIds: Array<Scalars['ID']['input']>;
+    goalElementIds: Scalars['ID']['input'][];
     hasQuestions?: Maybe<Scalars['Boolean']['input']>;
     playlistType: PlaylistType;
-    studentIds: Array<Scalars['UUID']['input']>;
-    taskForms: Array<TaskAssignmentEnum>;
-    taskIds: Array<Scalars['ID']['input']>;
+    studentIds: Scalars['UUID']['input'][];
+    taskForms: TaskAssignmentEnum[];
+    taskIds: Scalars['ID']['input'][];
     taskSetId: Scalars['ID']['input'];
-    taskStatuses: Array<TaskStatusEnum>;
-    taskTypes: Array<TaskTypeEnum>;
+    taskStatuses: TaskStatusEnum[];
+    taskTypes: TaskTypeEnum[];
   }) => Maybe<TaskSetPerformance>;
   getTaskSetSLotsByFilter: (args: {
     isCheckSlot?: Maybe<Scalars['Boolean']['input']>;
-    moduleIds: Array<Scalars['ID']['input']>;
-    moduleLevelValues: Array<Scalars['String']['input']>;
+    moduleIds: Scalars['ID']['input'][];
+    moduleLevelValues: Scalars['String']['input'][];
     slotType?: Maybe<PlaylistSlotTypeEnum>;
-    taskSetIds: Array<Scalars['ID']['input']>;
-  }) => Array<TaskSetSlot>;
+    taskSetIds: Scalars['ID']['input'][];
+  }) => TaskSetSlot[];
   getTaskSetSlotById: (args: { slotId: Scalars['ID']['input']; taskSetType: PlaylistType }) => TaskSetSlot;
   getTasks: (args: {
     archived?: Maybe<Scalars['Boolean']['input']>;
     filterAccess?: Maybe<Scalars['Boolean']['input']>;
-    filterGoalLevelValues: Array<Scalars['String']['input']>;
+    filterGoalLevelValues: Scalars['String']['input'][];
     filterLaboriousnessFrom?: Maybe<Scalars['Int']['input']>;
     filterLaboriousnessTo?: Maybe<Scalars['Int']['input']>;
     /**
      * @deprecated No longer supported
      */
-    filterLicense?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterLicense?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterNoParent?: Maybe<Scalars['Boolean']['input']>;
-    filterScopes: Array<ScopeEnum>;
-    filterSoftSkillTypes: Array<Scalars['ID']['input']>;
-    filterStages: Array<Scalars['ID']['input']>;
-    filterSubjects: Array<Scalars['ID']['input']>;
-    filterTaskTypes: Array<TaskTypeEnum>;
+    filterScopes: ScopeEnum[];
+    filterSoftSkillTypes: Scalars['ID']['input'][];
+    filterStages: Scalars['ID']['input'][];
+    filterSubjects: Scalars['ID']['input'][];
+    filterTaskTypes: TaskTypeEnum[];
     goalExecutionType?: Maybe<ModuleExecutionType>;
     isInModule?: Maybe<Scalars['Boolean']['input']>;
     myCreatedTasks?: Maybe<Scalars['Boolean']['input']>;
     myStagesAndModules?: Maybe<Scalars['Boolean']['input']>;
     organizationType?: Maybe<OrganizationType>;
     paging?: Maybe<PagingInput>;
-    sortingFields: Array<SortingField>;
-    tags: Array<Scalars['String']['input']>;
-    taskAssignmentTypes?: Maybe<Array<Maybe<TaskAssignmentEnum>>>;
-    taskCheckTypes: Array<TaskCheckEnum>;
+    sortingFields: SortingField[];
+    tags: Scalars['String']['input'][];
+    taskAssignmentTypes?: Maybe<Maybe<TaskAssignmentEnum>[]>;
+    taskCheckTypes: TaskCheckEnum[];
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Task>;
-  getTasksByIds: (args: { ids: Array<Scalars['ID']['input']>; studentId?: Maybe<Scalars['ID']['input']> }) => Maybe<Array<Maybe<StudentTask>>>;
-  getTasksConsistencyInfo: (args: { taskIds: Array<Scalars['ID']['input']> }) => Array<TaskInModuleConsistency>;
+  }) => Task[];
+  getTasksByIds: (args: { ids: Scalars['ID']['input'][]; studentId?: Maybe<Scalars['ID']['input']> }) => Maybe<Maybe<StudentTask>[]>;
+  getTasksConsistencyInfo: (args: { taskIds: Scalars['ID']['input'][] }) => TaskInModuleConsistency[];
   getTasksOnCheck: (args: {
     currentRole: Scalars['String']['input'];
     endDate: Scalars['DateTime']['input'];
@@ -52882,76 +52716,73 @@ export interface TeacherQueries {
     startDate: Scalars['DateTime']['input'];
     subjectId?: Maybe<Scalars['Int']['input']>;
     tasksDate: Scalars['DateTime']['input'];
-  }) => Array<TasksOnCheck>;
-  getTasksOnCheckDetailed: (args: {
-    currentRole?: Maybe<Scalars['String']['input']>;
-    tasksOnCheckInput: TasksOnCheckInput;
-  }) => Array<TaskOnCheckDetailed>;
+  }) => TasksOnCheck[];
+  getTasksOnCheckDetailed: (args: { currentRole?: Maybe<Scalars['String']['input']>; tasksOnCheckInput: TasksOnCheckInput }) => TaskOnCheckDetailed[];
   getTasksWithCount: (args: {
     archived?: Maybe<Scalars['Boolean']['input']>;
     filterAccess?: Maybe<Scalars['Boolean']['input']>;
-    filterGoalLevelValues: Array<Scalars['String']['input']>;
+    filterGoalLevelValues: Scalars['String']['input'][];
     filterLaboriousnessFrom?: Maybe<Scalars['Int']['input']>;
     filterLaboriousnessTo?: Maybe<Scalars['Int']['input']>;
     /**
      * @deprecated No longer supported
      */
-    filterLicense?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
+    filterLicense?: Maybe<Maybe<Scalars['ID']['input']>[]>;
     filterNoParent?: Maybe<Scalars['Boolean']['input']>;
-    filterScopes: Array<ScopeEnum>;
-    filterSoftSkillTypes: Array<Scalars['ID']['input']>;
-    filterStages: Array<Scalars['ID']['input']>;
-    filterSubjects: Array<Scalars['ID']['input']>;
-    filterTaskTypes: Array<TaskTypeEnum>;
+    filterScopes: ScopeEnum[];
+    filterSoftSkillTypes: Scalars['ID']['input'][];
+    filterStages: Scalars['ID']['input'][];
+    filterSubjects: Scalars['ID']['input'][];
+    filterTaskTypes: TaskTypeEnum[];
     goalExecutionType?: Maybe<ModuleExecutionType>;
     isInModule?: Maybe<Scalars['Boolean']['input']>;
     myCreatedTasks?: Maybe<Scalars['Boolean']['input']>;
     myStagesAndModules?: Maybe<Scalars['Boolean']['input']>;
     organizationType?: Maybe<OrganizationType>;
     paging?: Maybe<PagingInput>;
-    solutionTypes?: Maybe<Array<Maybe<TaskSolutionTypeEnum>>>;
-    sortingFields: Array<SortingField>;
-    tags: Array<Scalars['String']['input']>;
-    taskAssignmentTypes?: Maybe<Array<Maybe<TaskAssignmentEnum>>>;
-    taskCheckTypes: Array<TaskCheckEnum>;
+    solutionTypes?: Maybe<Maybe<TaskSolutionTypeEnum>[]>;
+    sortingFields: SortingField[];
+    tags: Scalars['String']['input'][];
+    taskAssignmentTypes?: Maybe<Maybe<TaskAssignmentEnum>[]>;
+    taskCheckTypes: TaskCheckEnum[];
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => TasksWithCount;
-  getTeacherDashBoardBTC: (args: { filter: BtcTeacherDashboardFilterInputModel }) => Array<BtcStudentReviewModel>;
+  getTeacherDashBoardBTC: (args: { filter: BtcTeacherDashboardFilterInputModel }) => BtcStudentReviewModel[];
   getTeacherDiary: (args: { date: Scalars['Date']['input'] }) => Maybe<TeacherDiary>;
   getTeacherSchedule: (args: { from: Scalars['DateTime']['input']; to: Scalars['DateTime']['input'] }) => Schedule;
   getTeacherSchoolMetrics: (args: {
     currentRole: Scalars['String']['input'];
     teacherSchoolMetricsInput?: Maybe<SchoolMonitoringInput>;
-  }) => Array<TeacherSchoolMetrics>;
+  }) => TeacherSchoolMetrics[];
   getTeacherSchoolMetricsExcel: (args: {
     currentRole?: Maybe<Scalars['String']['input']>;
     reportDateTime: Scalars['String']['input'];
     teacherSchoolMetricsInput: SchoolMonitoringInput;
   }) => ReportExcelFile;
   getTeacherTimetableByPeriod: (args: { fromDateTime: Scalars['DateTime']['input']; toDateTime: Scalars['DateTime']['input'] }) => TeacherDiary;
-  getTimeSlotSets: Array<TimeSlotSet>;
-  getTimeSlotSetsByStageGroup: (args: { stageGroupId: Scalars['ID']['input'] }) => Array<TimeSlotSet>;
-  getTodos: (args: { limit: Scalars['Int']['input']; offset: Scalars['Int']['input'] }) => Array<Todo>;
-  getTrajectories?: Maybe<Array<Scalars['String']['output']>>;
-  getUMKs: (args: { filter: UmkFilterInput }) => Array<UMK>;
+  getTimeSlotSets: TimeSlotSet[];
+  getTimeSlotSetsByStageGroup: (args: { stageGroupId: Scalars['ID']['input'] }) => TimeSlotSet[];
+  getTodos: (args: { limit: Scalars['Int']['input']; offset: Scalars['Int']['input'] }) => Todo[];
+  getTrajectories?: Maybe<Scalars['String']['output'][]>;
+  getUMKs: (args: { filter: UmkFilterInput }) => UMK[];
   /**
    * @deprecated Use getUMKs(filter: UmkFilterInput!)
    */
-  getUMKsBySubjectIdsAndStageIds: (args: { stageIds: Array<Scalars['ID']['input']>; subjectIds: Array<Scalars['ID']['input']> }) => Array<UMK>;
+  getUMKsBySubjectIdsAndStageIds: (args: { stageIds: Scalars['ID']['input'][]; subjectIds: Scalars['ID']['input'][] }) => UMK[];
   getUserExperience: (args: { userId: Scalars['ID']['input'] }) => UserExperience;
   getUsers: (args: {
     filterConfiguredUsers?: Maybe<Scalars['Boolean']['input']>;
     filterRoleStatus?: Maybe<RoleStatus>;
-    filterRoles: Array<Scalars['String']['input']>;
-    filterStageGroups: Array<Scalars['ID']['input']>;
-    filterSubjects: Array<Scalars['ID']['input']>;
+    filterRoles: Scalars['String']['input'][];
+    filterStageGroups: Scalars['ID']['input'][];
+    filterSubjects: Scalars['ID']['input'][];
     filterUserStatus?: Maybe<UserStatus>;
     graduationDateTimeEnd?: Maybe<Scalars['DateTime']['input']>;
     graduationDateTimeStart?: Maybe<Scalars['DateTime']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields: Array<SortingField>;
+    sortingFields: SortingField[];
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<User>;
+  }) => User[];
   getVCUrl: (args?: { roomTitle?: Maybe<Scalars['String']['input']> }) => Maybe<VCLink>;
 }
 
@@ -52960,7 +52791,7 @@ export interface TeacherRole {
   /**
    * @deprecated Кабинеты не являются частью роли
    */
-  classrooms: Array<ClassRoom>;
+  classrooms: ClassRoom[];
   dateEnd?: Maybe<Scalars['DateTime']['output']>;
   dateStart?: Maybe<Scalars['DateTime']['output']>;
   id?: Scalars['ID']['output'];
@@ -52974,15 +52805,15 @@ export interface TeacherRole {
   /**
    * @deprecated Too heavy. Trip to DB for every group parameter. Instead use query:userProfile:getTeacherPublicProfile:subjects:stageGroups
    */
-  subjectGroups?: Maybe<Array<ClassSubject>>;
-  subjects: Array<Subject>;
+  subjectGroups?: Maybe<ClassSubject[]>;
+  subjects: Subject[];
 }
 
 export interface TeacherSchoolMetrics {
   __typename?: 'TeacherSchoolMetrics';
   hasNoMetrics?: Scalars['Boolean']['output'];
-  mainMetrics?: Maybe<Array<TeacherMonitoring>>;
-  subjectMetrics?: Maybe<Array<TeacherSchoolSubjectMetrics>>;
+  mainMetrics?: Maybe<TeacherMonitoring[]>;
+  subjectMetrics?: Maybe<TeacherSchoolSubjectMetrics[]>;
   teacherFullName?: Scalars['String']['output'];
   teacherId?: Scalars['UUID']['output'];
 }
@@ -53002,38 +52833,38 @@ export interface TeacherSchoolMetricsFilter {
 
 export interface TeacherSchoolSubjectMetrics {
   __typename?: 'TeacherSchoolSubjectMetrics';
-  metrics?: Maybe<Array<TeacherMonitoring>>;
+  metrics?: Maybe<TeacherMonitoring[]>;
   subjectName?: Scalars['String']['output'];
 }
 
 export interface TeacherStudyModuleAssignContext {
   __typename?: 'TeacherStudyModuleAssignContext';
-  currentClassSubjects: Array<ClassSubject>;
+  currentClassSubjects: ClassSubject[];
   id?: Scalars['ID']['output'];
 }
 
 export interface TeacherTaskSetAssignContext {
   __typename?: 'TeacherTaskSetAssignContext';
-  currentClassSubjects: Array<ClassSubject>;
+  currentClassSubjects: ClassSubject[];
   id?: Scalars['ID']['output'];
 }
 
 export interface TeacherTraining {
   __typename?: 'TeacherTraining';
-  items: Array<TeacherTrainingItem>;
+  items: TeacherTrainingItem[];
   scanDateTime?: Maybe<Scalars['DateTime']['output']>;
 }
 
 export interface TeacherTraining3rdWave {
   __typename?: 'TeacherTraining3rdWave';
-  items: Array<TeacherTraining3rdWaveItem>;
+  items: TeacherTraining3rdWaveItem[];
   scanDateTime?: Maybe<Scalars['DateTime']['output']>;
   userRole?: Scalars['Int']['output'];
 }
 
 export interface TeacherTraining3rdWaveDetailed {
   __typename?: 'TeacherTraining3rdWaveDetailed';
-  items: Array<TeacherTraining3rdWaveDetailedItem>;
+  items: TeacherTraining3rdWaveDetailedItem[];
   scanDateTime?: Maybe<Scalars['DateTime']['output']>;
   userRole?: Scalars['Int']['output'];
 }
@@ -53044,7 +52875,7 @@ export interface TeacherTraining3rdWaveDetailedItem {
   fio?: Maybe<Scalars['String']['output']>;
   identifier?: Scalars['String']['output'];
   login?: Maybe<Scalars['String']['output']>;
-  modules: Array<TeacherTraining3rdWaveDetailedModule>;
+  modules: TeacherTraining3rdWaveDetailedModule[];
   phoneNumber?: Maybe<Scalars['String']['output']>;
   region?: Scalars['String']['output'];
   schoolName?: Scalars['String']['output'];
@@ -53067,7 +52898,7 @@ export interface TeacherTraining3rdWaveItem {
   activeTeachersCount?: Scalars['Int']['output'];
   configuratorsCount?: Scalars['Int']['output'];
   identifier?: Scalars['String']['output'];
-  modules: Array<TeacherTraining3rdWaveModule>;
+  modules: TeacherTraining3rdWaveModule[];
   region?: Scalars['String']['output'];
   schoolName?: Scalars['String']['output'];
   teachersCount?: Scalars['Int']['output'];
@@ -53083,7 +52914,7 @@ export interface TeacherTraining3rdWaveModule {
 
 export interface TeacherTrainingDetailed {
   __typename?: 'TeacherTrainingDetailed';
-  items: Array<TeacherTrainingDetailedItem>;
+  items: TeacherTrainingDetailedItem[];
   scanDateTime?: Maybe<Scalars['DateTime']['output']>;
   userRole?: Scalars['Int']['output'];
 }
@@ -53232,21 +53063,21 @@ export interface TeamMutations {
 
 export interface TeamQueries {
   __typename?: 'TeamQueries';
-  getAllDeclineReasons: Array<Maybe<DeclineReason>>;
-  getAllTeamExitReasons: Array<TeamExitReason>;
-  getAllTeamHistory: Array<TeamHistory>;
+  getAllDeclineReasons: Maybe<DeclineReason>[];
+  getAllTeamExitReasons: TeamExitReason[];
+  getAllTeamHistory: TeamHistory[];
   getAvailableRequestToProjectCount: RequestToProjectCount;
   getCreatedJoinTeamRequestCount?: Scalars['Int']['output'];
   getDeclineReasonById: (args: { declineReasonId: Scalars['UUID']['input'] }) => Maybe<DeclineReason>;
   getRequestForUserByProjectId: (args: { projectId: Scalars['UUID']['input'] }) => Maybe<JoinTeamRequestAdd>;
-  getTeamHistoryByExitReason: (args: { teamExitReasonId: Scalars['Int']['input'] }) => Array<TeamHistory>;
-  getTeamMembersByRole: (args: { teamRoleId: Scalars['Int']['input'] }) => Array<TeamMember>;
-  getTeamMembersByTeam: (args: { teamId: Scalars['UUID']['input'] }) => Array<TeamMember>;
-  getTeamMembersWithVacancyByRole: (args: { teamRoleId: Scalars['Int']['input'] }) => Array<TeamMemberWithVacancy>;
+  getTeamHistoryByExitReason: (args: { teamExitReasonId: Scalars['Int']['input'] }) => TeamHistory[];
+  getTeamMembersByRole: (args: { teamRoleId: Scalars['Int']['input'] }) => TeamMember[];
+  getTeamMembersByTeam: (args: { teamId: Scalars['UUID']['input'] }) => TeamMember[];
+  getTeamMembersWithVacancyByRole: (args: { teamRoleId: Scalars['Int']['input'] }) => TeamMemberWithVacancy[];
   /**
    * @deprecated unused method
    */
-  getTeamMembersWithVacancyByTeam: (args: { teamId: Scalars['UUID']['input'] }) => Array<TeamMemberWithVacancy>;
+  getTeamMembersWithVacancyByTeam: (args: { teamId: Scalars['UUID']['input'] }) => TeamMemberWithVacancy[];
 }
 
 export interface TeamSettingTask {
@@ -53272,7 +53103,7 @@ export interface TeamSettings {
 
 export interface TeamSettingsGroupWithEquivalentFlag {
   __typename?: 'TeamSettingsGroupWithEquivalentFlag';
-  campusNamesList?: Maybe<Array<Scalars['String']['output']>>;
+  campusNamesList?: Maybe<Scalars['String']['output'][]>;
   equivalentTeamSettings?: Scalars['Boolean']['output'];
   multiCampusIsEnabled?: Maybe<Scalars['Boolean']['output']>;
   superiorTeamSettings?: Maybe<TeamSettings>;
@@ -53288,8 +53119,8 @@ export interface TeamSizeInfo {
 
 export interface TeamWithMembers {
   __typename?: 'TeamWithMembers';
-  captains: Array<User>;
-  members: Array<TeamMember>;
+  captains: User[];
+  members: TeamMember[];
   team: Team;
 }
 
@@ -53313,25 +53144,25 @@ export interface TemplateAssignmentTask {
 
 export interface TemplateAssignmentTaskFilterData {
   __typename?: 'TemplateAssignmentTaskFilterData';
-  taskStatuses?: Maybe<Array<Maybe<AsyncTaskStatus>>>;
+  taskStatuses?: Maybe<Maybe<AsyncTaskStatus>[]>;
 }
 
 export interface TenantConfiguration {
   __typename?: 'TenantConfiguration';
-  tenantToReadFrom?: Array<Scalars['UUID']['output']>;
-  tenantToWriteTo?: Array<Scalars['UUID']['output']>;
+  tenantToReadFrom?: Scalars['UUID']['output'][];
+  tenantToWriteTo?: Scalars['UUID']['output'][];
 }
 
 export interface TerbanksModel {
   __typename?: 'TerbanksModel';
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
-  regions?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  regions?: Maybe<Maybe<Scalars['String']['output']>[]>;
 }
 
 export interface TestAnswerBody {
   __typename?: 'TestAnswerBody';
-  choices: Array<TestAnswerBodyChoice>;
+  choices: TestAnswerBodyChoice[];
 }
 
 export interface TestAnswerBodyChoice {
@@ -53351,7 +53182,7 @@ export interface ThematicPlan {
   thematicPlanHours?: Maybe<Scalars['Int']['output']>;
   thematicPlanId?: Scalars['ID']['output'];
   thematicPlanName?: Scalars['String']['output'];
-  topics?: Maybe<Array<Maybe<ThematicPlanTopic>>>;
+  topics?: Maybe<Maybe<ThematicPlanTopic>[]>;
   updatedTs?: Maybe<Scalars['DateTime']['output']>;
   updatedUser?: Maybe<PlanningUserInfo>;
 }
@@ -53364,7 +53195,7 @@ export interface ThematicPlanAccessLevel {
 
 export interface ThematicPlanTopic {
   __typename?: 'ThematicPlanTopic';
-  lessons?: Maybe<Array<Maybe<ThematicPlanTopicLesson>>>;
+  lessons?: Maybe<Maybe<ThematicPlanTopicLesson>[]>;
   thematicPlanTopicId?: Scalars['ID']['output'];
   topicHours?: Scalars['Int']['output'];
   topicName?: Scalars['String']['output'];
@@ -53394,45 +53225,45 @@ export interface TimeSlotSet {
   isActive?: Scalars['Boolean']['output'];
   lessonLengthType: LessonLengthType;
   name?: Scalars['String']['output'];
-  stageGroupIds?: Array<Scalars['ID']['output']>;
-  timeSlots: Array<TimeSlot>;
+  stageGroupIds?: Scalars['ID']['output'][];
+  timeSlots: TimeSlot[];
 }
 
 export interface Timetable {
   __typename?: 'Timetable';
   isEmpty?: Scalars['Boolean']['output'];
-  timetableDays: Array<TimetableDay>;
+  timetableDays: TimetableDay[];
 }
 
 export interface TimetableByLessonNumber {
   __typename?: 'TimetableByLessonNumber';
   lessonNumber?: Scalars['Int']['output'];
-  stageGroupTimetables: Array<StageGroupTimetable>;
+  stageGroupTimetables: StageGroupTimetable[];
 }
 
 export interface TimetableDay {
   __typename?: 'TimetableDay';
   date?: Scalars['Date']['output'];
-  timetableByLessonNumbers: Array<TimetableByLessonNumber>;
+  timetableByLessonNumbers: TimetableByLessonNumber[];
 }
 
 export interface TimetableDraft {
   __typename?: 'TimetableDraft';
   isEmpty?: Scalars['Boolean']['output'];
-  timetableDraftDays: Array<TimetableDraftDay>;
+  timetableDraftDays: TimetableDraftDay[];
   timetableDraftSummary: TimetableDraftSummary;
 }
 
 export interface TimetableDraftByLessonNumber {
   __typename?: 'TimetableDraftByLessonNumber';
   lessonNumber?: Scalars['Int']['output'];
-  stageGroupTimetableDrafts: Array<StageGroupTimetableDraft>;
+  stageGroupTimetableDrafts: StageGroupTimetableDraft[];
 }
 
 export interface TimetableDraftDay {
   __typename?: 'TimetableDraftDay';
   dayOrderNumber?: Scalars['Int']['output'];
-  timetableDraftByLessonNumbers: Array<TimetableDraftByLessonNumber>;
+  timetableDraftByLessonNumbers: TimetableDraftByLessonNumber[];
 }
 
 export interface TimetableDraftSummary {
@@ -53446,21 +53277,21 @@ export interface TimetableDraftSummary {
   schoolDaysCountPerWeek?: Scalars['Int']['output'];
   schoolId?: Scalars['ID']['output'];
   scoreExplanation?: Maybe<ScoreExplanation>;
-  stageGroups: Array<StageGroupCommonInfo>;
+  stageGroups: StageGroupCommonInfo[];
   status?: TimetableGeneratorStatus;
   timetableDraftId?: Scalars['ID']['output'];
 }
 
 export interface TimetableDraftV2 {
   __typename?: 'TimetableDraftV2';
-  assignedLessonDraftsByDays: Array<LessonDraftsByStageGroup>;
+  assignedLessonDraftsByDays: LessonDraftsByStageGroup[];
   timetableDraftSummary: TimetableDraftSummary;
-  unassignedLessonDraftsByTeachers: Array<LessonDraftsByTeacher>;
+  unassignedLessonDraftsByTeachers: LessonDraftsByTeacher[];
 }
 
 export interface TimetableGroupedByPeriods {
   __typename?: 'TimetableGroupedByPeriods';
-  lessonsByPeriods: Array<LessonsByPeriod>;
+  lessonsByPeriods: LessonsByPeriod[];
 }
 
 export interface Todo {
@@ -53476,7 +53307,7 @@ export interface Todo {
 export interface Top5AndMeCoalitionTournamentMembers {
   __typename?: 'Top5AndMeCoalitionTournamentMembers';
   me?: Maybe<CoalitionMemberPowerRank>;
-  top5: Array<CoalitionMemberPowerRank>;
+  top5: CoalitionMemberPowerRank[];
 }
 
 export interface TournamentAwardSetting {
@@ -53485,7 +53316,7 @@ export interface TournamentAwardSetting {
   awardId?: Maybe<Scalars['ID']['output']>;
   coalitionPlace?: Scalars['Int']['output'];
   coins?: Maybe<Scalars['Int']['output']>;
-  memberAwards?: Maybe<Array<TournamentAwardSetting>>;
+  memberAwards?: Maybe<TournamentAwardSetting[]>;
   memberPlace?: Maybe<Scalars['Int']['output']>;
   tournamentAwardSettingId?: Scalars['ID']['output'];
   tournamentId?: Scalars['ID']['output'];
@@ -53513,7 +53344,7 @@ export interface TrajectoryMutations {
   changeTrajectoryPlanDatesForStudents: (args: {
     beginPlanDate: Scalars['Date']['input'];
     endPlanDate: Scalars['Date']['input'];
-    studentIds: Array<Scalars['UUID']['input']>;
+    studentIds: Scalars['UUID']['input'][];
     trajectory: Scalars['String']['input'];
   }) => Maybe<Scalars['Boolean']['output']>;
   createTrajectory: (args: { name: Scalars['String']['input']; slug: Scalars['String']['input'] }) => Trajectory;
@@ -53527,37 +53358,35 @@ export interface TrajectoryMutations {
 export interface TrajectoryQueries {
   __typename?: 'TrajectoryQueries';
   countPulseJobCodeMapperByFilter: (args: { filter: TrajectoryTemplateJobCodeMapperFilter }) => Scalars['ID']['output'];
-  filterTemplateAssignmentTasks: (args: {
-    templateAssignmentTaskFilter: TemplateAssignmentTaskFilter;
-  }) => Maybe<Array<Maybe<TemplateAssignmentTask>>>;
-  findPulseJobCodeByJobCodeType: (args: { pulseJobCodeType: Array<PulseJobCodeType> }) => Array<Maybe<PulseJobCode>>;
-  findPulseJobCodeMapperByFilter: (args: { filter: TrajectoryTemplateJobCodeMapperFilter; page: PagingInput }) => Array<Maybe<PulseJobCodeMapper>>;
+  filterTemplateAssignmentTasks: (args: { templateAssignmentTaskFilter: TemplateAssignmentTaskFilter }) => Maybe<Maybe<TemplateAssignmentTask>[]>;
+  findPulseJobCodeByJobCodeType: (args: { pulseJobCodeType: PulseJobCodeType[] }) => Maybe<PulseJobCode>[];
+  findPulseJobCodeMapperByFilter: (args: { filter: TrajectoryTemplateJobCodeMapperFilter; page: PagingInput }) => Maybe<PulseJobCodeMapper>[];
   findTrajectoryTemplates: (args?: {
-    creatorUserIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    goalIds?: Maybe<Array<Maybe<Scalars['ID']['input']>>>;
-    statuses?: Maybe<Array<Maybe<TrajectoryTemplateStatus>>>;
+    creatorUserIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    goalIds?: Maybe<Maybe<Scalars['ID']['input']>[]>;
+    statuses?: Maybe<Maybe<TrajectoryTemplateStatus>[]>;
     templateName?: Maybe<Scalars['String']['input']>;
-    types?: Maybe<Array<Maybe<Scalars['String']['input']>>>;
-  }) => Array<Maybe<TrajectoryTemplate>>;
-  getAccessibleTrajectoryTemplatesByStageGroupId: (args: { stageGroupId: Scalars['ID']['input'] }) => Maybe<Array<TrajectoryTemplate>>;
-  getAllTrajectories: Array<Trajectory>;
-  getAllTrajectoriesFromStudentWhitelists: Array<Trajectory>;
-  getAllTrajectoryTemplatesWithStageGroupV2: (args: { trajectoryTemplateType: Scalars['String']['input'] }) => Array<Maybe<TrajectoryTemplate>>;
-  getAssignedTrajectories: (args: { studentIds: Array<Scalars['ID']['input']> }) => Array<Maybe<StudentTrajectorySlug>>;
+    types?: Maybe<Maybe<Scalars['String']['input']>[]>;
+  }) => Maybe<TrajectoryTemplate>[];
+  getAccessibleTrajectoryTemplatesByStageGroupId: (args: { stageGroupId: Scalars['ID']['input'] }) => Maybe<TrajectoryTemplate[]>;
+  getAllTrajectories: Trajectory[];
+  getAllTrajectoriesFromStudentWhitelists: Trajectory[];
+  getAllTrajectoryTemplatesWithStageGroupV2: (args: { trajectoryTemplateType: Scalars['String']['input'] }) => Maybe<TrajectoryTemplate>[];
+  getAssignedTrajectories: (args: { studentIds: Scalars['ID']['input'][] }) => Maybe<StudentTrajectorySlug>[];
   getMaxPlanEndDateByStudentIdAndTrajectory: (args: {
     studentId: Scalars['UUID']['input'];
     trajectory: Scalars['String']['input'];
   }) => Maybe<Scalars['Date']['output']>;
   getRecommendedTrajectoryTemplateV2: (args: { studentId: Scalars['ID']['input']; userId: Scalars['ID']['input'] }) => Maybe<TrajectoryTemplate>;
-  getStudentAssignedTrajectories: (args: { studentIds: Array<Scalars['UUID']['input']> }) => Array<StudentAssignedTrajectoryModel>;
+  getStudentAssignedTrajectories: (args: { studentIds: Scalars['UUID']['input'][] }) => StudentAssignedTrajectoryModel[];
   getTemplateAssignmentTaskFilterData?: Maybe<TemplateAssignmentTaskFilterData>;
-  getTrajectoriesByIds: (args: { ids: Array<Scalars['ID']['input']> }) => Array<Trajectory>;
-  getTrajectoriesByStageGroupIds: (args: { stageGroupIds: Array<Scalars['ID']['input']> }) => Array<Trajectory>;
+  getTrajectoriesByIds: (args: { ids: Scalars['ID']['input'][] }) => Trajectory[];
+  getTrajectoriesByStageGroupIds: (args: { stageGroupIds: Scalars['ID']['input'][] }) => Trajectory[];
   getTrajectoryById: (args: { id: Scalars['ID']['input'] }) => Trajectory;
-  getTrajectoryTemplateAuthors: Array<User>;
+  getTrajectoryTemplateAuthors: User[];
   getTrajectoryTemplateById: (args: { trajectoryTemplateId: Scalars['ID']['input'] }) => TrajectoryTemplate;
-  getTrajectoryTemplateStatuses?: Array<Maybe<TrajectoryTemplateStatus>>;
-  getTrajectoryTemplateTypesV2: Array<TrajectoryTemplateTypeModel>;
+  getTrajectoryTemplateStatuses?: Maybe<TrajectoryTemplateStatus>[];
+  getTrajectoryTemplateTypesV2: TrajectoryTemplateTypeModel[];
 }
 
 export interface TrajectorySimpleInfo {
@@ -53581,9 +53410,9 @@ export interface TrajectoryTemplate {
   planEndDate?: Maybe<Scalars['Date']['output']>;
   stageGroupId?: Maybe<Scalars['ID']['output']>;
   status?: TrajectoryTemplateStatus;
-  tags?: Maybe<Array<BtcTagModel>>;
+  tags?: Maybe<BtcTagModel[]>;
   trajectorySlug?: Maybe<Scalars['String']['output']>;
-  trajectoryTemplateGoals?: Maybe<Array<Maybe<TrajectoryTemplateGoal>>>;
+  trajectoryTemplateGoals?: Maybe<Maybe<TrajectoryTemplateGoal>[]>;
   trajectoryTemplateId?: Scalars['ID']['output'];
   trajectoryTemplateName?: Scalars['String']['output'];
   trajectoryTemplateTypeV2?: Maybe<Scalars['String']['output']>;
@@ -53614,13 +53443,13 @@ export interface TrajectoryTemplateTypeModel {
 export interface TrajectoryWithUsedModels {
   __typename?: 'TrajectoryWithUsedModels';
   trajectory?: Maybe<TrajectorySimpleInfo>;
-  usedModules?: Maybe<Array<Maybe<ModuleInfo>>>;
+  usedModules?: Maybe<Maybe<ModuleInfo>[]>;
 }
 
 export interface TransferResult {
   __typename?: 'TransferResult';
-  studentsWithErrors?: Maybe<Array<Student>>;
-  successfullyTransferredStudents?: Maybe<Array<Student>>;
+  studentsWithErrors?: Maybe<Student[]>;
+  successfullyTransferredStudents?: Maybe<Student[]>;
 }
 
 export interface TypedUserGroup {
@@ -53652,7 +53481,7 @@ export interface UniversityDomainModel {
 
 export interface UniversityInfoModel {
   __typename?: 'UniversityInfoModel';
-  domains: Array<Maybe<UniversityDomainModel>>;
+  domains: Maybe<UniversityDomainModel>[];
   universityId?: Scalars['ID']['output'];
   universityName?: Scalars['String']['output'];
 }
@@ -53689,8 +53518,8 @@ export interface User {
   activeSchoolShortName?: Maybe<Scalars['String']['output']>;
   avatarUrl?: Scalars['String']['output'];
   birthDate?: Maybe<Scalars['Date']['output']>;
-  businessAdminRoles?: Maybe<Array<BusinessAdminRole>>;
-  businessAdminRolesV2?: Maybe<Array<BusinessAdminRoleV2>>;
+  businessAdminRoles?: Maybe<BusinessAdminRole[]>;
+  businessAdminRolesV2?: Maybe<BusinessAdminRoleV2[]>;
   currentSchoolStudentId?: Maybe<Scalars['UUID']['output']>;
   currentSchoolTeacherId?: Maybe<Scalars['UUID']['output']>;
   dialect?: Maybe<Scalars['String']['output']>;
@@ -53698,8 +53527,8 @@ export interface User {
   emailConfirmed?: Maybe<Scalars['Boolean']['output']>;
   externalSession?: Scalars['Boolean']['output'];
   firstName?: Scalars['String']['output'];
-  froleSets: Array<FunctionalRoleSet>;
-  functionalRoles: Array<FunctionalRole>;
+  froleSets: FunctionalRoleSet[];
+  functionalRoles: FunctionalRole[];
   groupId?: Maybe<Scalars['UUID']['output']>;
   id?: Scalars['ID']['output'];
   lastLoginTs?: Maybe<Scalars['DateTime']['output']>;
@@ -53712,18 +53541,18 @@ export interface User {
   middleName?: Maybe<Scalars['String']['output']>;
   mobileNumberEditInfo: MobilePhoneEditInfo;
   mobilePhone?: Maybe<Scalars['String']['output']>;
-  parentRoles?: Maybe<Array<ParentRole>>;
+  parentRoles?: Maybe<ParentRole[]>;
   shortFio?: Scalars['String']['output'];
   status?: UserStatus;
-  studentRoles?: Maybe<Array<StudentRole>>;
+  studentRoles?: Maybe<StudentRole[]>;
   systemAdminRole?: Maybe<SystemAdminRole>;
-  teacherRoles?: Maybe<Array<TeacherRole>>;
+  teacherRoles?: Maybe<TeacherRole[]>;
   userCreationDate?: Scalars['DateTime']['output'];
   userExperience?: Maybe<UserExperience>;
-  userFiles?: Maybe<Array<Maybe<UserFile>>>;
-  userFroleSets: Array<UserFroleSet>;
-  userPermissions: Array<UserPermission>;
-  userSchoolPermissions: Array<UserSchoolPermission>;
+  userFiles?: Maybe<Maybe<UserFile>[]>;
+  userFroleSets: UserFroleSet[];
+  userPermissions: UserPermission[];
+  userSchoolPermissions: UserSchoolPermission[];
 }
 
 export interface UserAccount {
@@ -53787,7 +53616,7 @@ export interface UserBadgeAward {
   __typename?: 'UserBadgeAward';
   award: Award;
   badge: Badge;
-  histories: Array<UserAwardHistory>;
+  histories: UserAwardHistory[];
   id?: Scalars['ID']['output'];
   isFake?: Scalars['Boolean']['output'];
   lastAwardDate?: Maybe<Scalars['DateTime']['output']>;
@@ -53813,7 +53642,7 @@ export interface UserBgSticker {
   description?: Scalars['String']['output'];
   id?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
-  parts?: Maybe<Array<Maybe<UserBgStickerPart>>>;
+  parts?: Maybe<Maybe<UserBgStickerPart>[]>;
   url?: Maybe<Scalars['String']['output']>;
 }
 
@@ -53858,9 +53687,9 @@ export interface UserChangeRequestQueries {
     filterByStatus?: Maybe<ChangeRequestStatusType>;
     filterMyRequests?: Maybe<Scalars['Boolean']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Maybe<UserChangeRequest>>;
+  }) => Maybe<UserChangeRequest>[];
   getUserChangeRequestsCount: (args?: {
     filterByStatus?: Maybe<ChangeRequestStatusType>;
     filterMyRequests?: Maybe<Scalars['Boolean']['input']>;
@@ -53897,7 +53726,7 @@ export interface UserCoinsHistoryItemModel {
 export interface UserCoinsHistoryModel {
   __typename?: 'UserCoinsHistoryModel';
   avatarUrl?: Maybe<Scalars['String']['output']>;
-  histories: Array<Maybe<UserCoinsHistoryItemModel>>;
+  histories: Maybe<UserCoinsHistoryItemModel>[];
   login?: Scalars['String']['output'];
   userId?: Scalars['UUID']['output'];
 }
@@ -53907,7 +53736,7 @@ export interface UserCredentialsInfo {
   id?: Scalars['ID']['output'];
   passwordConfigured?: Scalars['Boolean']['output'];
   passwordUpdateRequired?: Scalars['Boolean']['output'];
-  requiredOnLoginActionList?: Maybe<Array<Scalars['String']['output']>>;
+  requiredOnLoginActionList?: Maybe<Scalars['String']['output'][]>;
   requiredOnLoginActionVisible?: Scalars['Boolean']['output'];
   secondFactorAuthRequired?: Scalars['Boolean']['output'];
   smsAuthEnabled?: Scalars['Boolean']['output'];
@@ -53946,13 +53775,13 @@ export interface UserDraft {
   preferredLogin?: Scalars['String']['output'];
   stageGroupId?: Maybe<Scalars['Int']['output']>;
   userDraftId?: Scalars['UUID']['output'];
-  userDraftProfiles: Array<UserDraftProfile>;
+  userDraftProfiles: UserDraftProfile[];
 }
 
 export interface UserDraftList {
   __typename?: 'UserDraftList';
   count?: Scalars['Int']['output'];
-  userDrafts: Array<UserDraft>;
+  userDrafts: UserDraft[];
 }
 
 export interface UserDraftOperationsResult {
@@ -53980,7 +53809,7 @@ export interface UserEquipmentAward {
   isFake?: Scalars['Boolean']['output'];
   lastAwardDate?: Maybe<Scalars['DateTime']['output']>;
   points?: Scalars['Int']['output'];
-  totalAbilitiesPower: Array<AbilityPower>;
+  totalAbilitiesPower: AbilityPower[];
 }
 
 export interface UserExperience {
@@ -53993,7 +53822,7 @@ export interface UserExperience {
   level: ExperienceLevel;
   showed?: Scalars['Boolean']['output'];
   tenantId?: Scalars['ID']['output'];
-  totalAbilitiesPower: Array<AbilityPower>;
+  totalAbilitiesPower: AbilityPower[];
   value?: Scalars['Int']['output'];
   valueOnDate?: Maybe<UserExperienceHistory>;
   valueToSpent?: Scalars['Int']['output'];
@@ -54015,7 +53844,7 @@ export interface UserExperienceHistory {
 
 export interface UserExperienceHistoryDate {
   __typename?: 'UserExperienceHistoryDate';
-  history?: Maybe<Array<Maybe<ExperienceHistoryDate>>>;
+  history?: Maybe<Maybe<ExperienceHistoryDate>[]>;
   userId?: Scalars['UUID']['output'];
 }
 
@@ -54049,7 +53878,7 @@ export interface UserGivingsHistoryModel {
   badgeCount?: Scalars['Int']['output'];
   coalitionPoints?: Scalars['Int']['output'];
   coinsCount?: Scalars['Int']['output'];
-  givings?: Maybe<Array<Giving>>;
+  givings?: Maybe<Giving[]>;
   givingsTotalCount?: Scalars['Int']['output'];
   login?: Scalars['String']['output'];
   userId?: Scalars['UUID']['output'];
@@ -54060,7 +53889,7 @@ export interface UserGroup {
   groupId?: Scalars['ID']['output'];
   name?: Scalars['String']['output'];
   schoolId?: Maybe<Scalars['UUID']['output']>;
-  users?: Maybe<Array<User>>;
+  users?: Maybe<User[]>;
 }
 
 export interface UserInfo {
@@ -54081,8 +53910,8 @@ export interface UserLastGiving {
 
 export interface UserLastGivingsResponse {
   __typename?: 'UserLastGivingsResponse';
-  allLastGivings: Array<UserLastGiving>;
-  nonAwardedLogins?: Array<Scalars['String']['output']>;
+  allLastGivings: UserLastGiving[];
+  nonAwardedLogins?: Scalars['String']['output'][];
   studentsForCoalitionPointsCount?: Scalars['Int']['output'];
 }
 
@@ -54107,11 +53936,11 @@ export interface UserModuleAward {
 export interface UserMutations {
   __typename?: 'UserMutations';
   assignBtcTagsToEntity: (args: {
-    allTagIdsToAssign?: Maybe<Array<Scalars['ID']['input']>>;
+    allTagIdsToAssign?: Maybe<Scalars['ID']['input'][]>;
     entityId: Scalars['ID']['input'];
     entityType: BtcTagsEntityTypeModel;
-  }) => Array<BtcTagModel>;
-  changeUsersActiveStatus: (args: { userIds: Array<Scalars['UUID']['input']>; userStatus: UserStatus }) => Scalars['String']['output'];
+  }) => BtcTagModel[];
+  changeUsersActiveStatus: (args: { userIds: Scalars['UUID']['input'][]; userStatus: UserStatus }) => Scalars['String']['output'];
   clearOtherUserQuickLogins: UserLoginSettings;
   createComplaint: (args: { complaint: ComplaintInput }) => Scalars['Boolean']['output'];
   createComplaintBTC: (args: { complaint: ComplaintInput }) => Scalars['Boolean']['output'];
@@ -54122,21 +53951,21 @@ export interface UserMutations {
   editMobile: (args: { newMobileNumber: Scalars['String']['input'] }) => Scalars['Int']['output'];
   finishOnboarding: (args: { onboardingType: OnboardingType }) => Maybe<Scalars['Boolean']['output']>;
   resetOnboarding: (args: { onboardingType: OnboardingType }) => Maybe<Scalars['Boolean']['output']>;
-  saveAndUpdateBtcTags: (args: { btcTags: Array<BtcTagInputModel> }) => Array<BtcTagModel>;
+  saveAndUpdateBtcTags: (args: { btcTags: BtcTagInputModel[] }) => BtcTagModel[];
   /**
    * @deprecated A new implementation was created. Use the saveAndUpdateBtcTags mutation
    */
-  saveBtcTag: (args: { btcTagsToSave: Array<BtcTagInputModel>; btcTagsToUpdate: Array<BtcTagInputModel> }) => Array<BtcTagModel>;
-  saveBtcTagForUser: (args: { tagIds: Array<Scalars['ID']['input']>; userId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
-  saveBtcTags: (args: { btcTags: Array<BtcTagInputModel> }) => Array<BtcTagModel>;
+  saveBtcTag: (args: { btcTagsToSave: BtcTagInputModel[]; btcTagsToUpdate: BtcTagInputModel[] }) => BtcTagModel[];
+  saveBtcTagForUser: (args: { tagIds: Scalars['ID']['input'][]; userId: Scalars['UUID']['input'] }) => Scalars['Boolean']['output'];
+  saveBtcTags: (args: { btcTags: BtcTagInputModel[] }) => BtcTagModel[];
   /**
    * @deprecated A new implementation was created. Use the assignBtcTagsToEntity mutation
    */
   saveBtcTagsForEntity: (args: {
-    btcTagInputModels: Array<BtcTagInputModel>;
+    btcTagInputModels: BtcTagInputModel[];
     entityId: Scalars['ID']['input'];
     entityType: BtcTagsEntityTypeModel;
-  }) => Array<BtcTagModel>;
+  }) => BtcTagModel[];
   saveFeedback: (args: { feedback: FeedbackInput }) => Scalars['Boolean']['output'];
   saveFeedbackBTC: (args: { feedback: FeedbackInput }) => Scalars['Boolean']['output'];
   setCurrentOnboardingStep: (args: {
@@ -54147,10 +53976,10 @@ export interface UserMutations {
   }) => Scalars['ID']['output'];
   setPassword: (args: { newPassword: Scalars['String']['input']; oldPassword: Scalars['String']['input'] }) => Maybe<User>;
   setTemporaryPasswords: (args: {
-    userIds: Array<Scalars['ID']['input']>;
+    userIds: Scalars['ID']['input'][];
     userLocalDateTime: Scalars['DateTime']['input'];
   }) => Scalars['String']['output'];
-  setTemporaryPasswordsAndReturnPairs: (args: { userIds: Array<Scalars['ID']['input']> }) => Array<Maybe<LogoPass>>;
+  setTemporaryPasswordsAndReturnPairs: (args: { userIds: Scalars['ID']['input'][] }) => Maybe<LogoPass>[];
   setUserLocale: (args: { locale: Scalars['String']['input'] }) => Scalars['String']['output'];
   /**
    * @deprecated No longer supported
@@ -54169,7 +53998,7 @@ export interface UserMutations {
     status: ComplaintAndSystemErrorStatus;
   }) => Scalars['Boolean']['output'];
   updateComplaintsStatusBTC: (args: {
-    complaintIds: Array<Scalars['ID']['input']>;
+    complaintIds: Scalars['ID']['input'][];
     status: ComplaintAndSystemErrorStatus;
   }) => Scalars['Boolean']['output'];
   updateFullName: (args: {
@@ -54182,10 +54011,7 @@ export interface UserMutations {
     misprintId: Scalars['ID']['input'];
     status: ComplaintAndSystemErrorStatus;
   }) => Scalars['Boolean']['output'];
-  updateMisprintsStatusBTC: (args: {
-    misprintIds: Array<Scalars['ID']['input']>;
-    status: ComplaintAndSystemErrorStatus;
-  }) => Scalars['Boolean']['output'];
+  updateMisprintsStatusBTC: (args: { misprintIds: Scalars['ID']['input'][]; status: ComplaintAndSystemErrorStatus }) => Scalars['Boolean']['output'];
   updateProfile: (args?: {
     avatarUrl?: Maybe<Scalars['String']['input']>;
     birthDate?: Maybe<Scalars['String']['input']>;
@@ -54213,12 +54039,12 @@ export interface UserNameView {
 export interface UserPermission {
   __typename?: 'UserPermission';
   orgUnitId?: Maybe<Scalars['UUID']['output']>;
-  permissions?: Array<Scalars['String']['output']>;
+  permissions?: Scalars['String']['output'][];
 }
 
 export interface UserPortfolioBadges {
   __typename?: 'UserPortfolioBadges';
-  portfolioBadges: Array<Maybe<PortfolioBadge>>;
+  portfolioBadges: Maybe<PortfolioBadge>[];
   userId?: Scalars['UUID']['output'];
 }
 
@@ -54247,9 +54073,9 @@ export interface UserPositionOrganization {
 export interface UserProfile {
   __typename?: 'UserProfile';
   avatar: Avatar;
-  equipments: Array<UserEquipmentAward>;
+  equipments: UserEquipmentAward[];
   meta: UserProfileMeta;
-  softSkills: Array<UserSoftSkillPercentage>;
+  softSkills: UserSoftSkillPercentage[];
 }
 
 export interface UserProfileMeta {
@@ -54258,12 +54084,12 @@ export interface UserProfileMeta {
   favoriteArtists?: Scalars['String']['output'];
   favoriteBooks?: Scalars['String']['output'];
   favoriteFilms?: Scalars['String']['output'];
-  favoriteSportKinds?: Array<Scalars['String']['output']>;
-  favoriteSubjects: Array<FavoriteSubject>;
-  favoriteTaskFormats?: Array<Scalars['String']['output']>;
-  favoriteWorkForms?: Array<Scalars['String']['output']>;
+  favoriteSportKinds?: Scalars['String']['output'][];
+  favoriteSubjects: FavoriteSubject[];
+  favoriteTaskFormats?: Scalars['String']['output'][];
+  favoriteWorkForms?: Scalars['String']['output'][];
   gender?: Scalars['String']['output'];
-  interests?: Maybe<Array<Scalars['String']['output']>>;
+  interests?: Maybe<Scalars['String']['output'][]>;
   interestsHobbies?: Scalars['String']['output'];
   showBirthYear?: Maybe<Scalars['Boolean']['output']>;
   showContacts?: Maybe<Scalars['Boolean']['output']>;
@@ -54284,13 +54110,13 @@ export interface UserProfileMutations {
 export interface UserProfileQueries {
   __typename?: 'UserProfileQueries';
   getAdminBusinessPublicProfile: (args: { adminBusinessId: Scalars['UUID']['input'] }) => AdminBusinessPublicProfile;
-  getAllFavoriteSubjects: Array<FavoriteSubject>;
+  getAllFavoriteSubjects: FavoriteSubject[];
   getBasePublicProfile: (args: { userId: Scalars['UUID']['input'] }) => BasePublicProfile;
-  getCoverUrls?: Maybe<Array<ProfileCover>>;
+  getCoverUrls?: Maybe<ProfileCover[]>;
   getParentPublicProfile: (args: { parentId: Scalars['UUID']['input'] }) => ParentPublicProfile;
-  getPortfolioReactions: Array<PortfolioReaction>;
+  getPortfolioReactions: PortfolioReaction[];
   getProfileCoversUser: (args?: { userId?: Maybe<Scalars['UUID']['input']> }) => Maybe<ProfileCoverUser>;
-  getSoftSkillTypeProgress: (args: { softSkillTypeId: Scalars['ID']['input'] }) => Array<UserSoftSkillTypeProgress>;
+  getSoftSkillTypeProgress: (args: { softSkillTypeId: Scalars['ID']['input'] }) => UserSoftSkillTypeProgress[];
   getStudentPublicProfile: (args: { studentId: Scalars['UUID']['input'] }) => StudentPublicProfile;
   getTeacherPublicProfile: (args: { teacherId: Scalars['UUID']['input'] }) => TeacherPublicProfile;
 }
@@ -54304,7 +54130,7 @@ export interface UserQueries {
   countComplaints: (args?: {
     dateFrom?: Maybe<Scalars['DateTime']['input']>;
     dateTo?: Maybe<Scalars['DateTime']['input']>;
-    filterReasons?: Maybe<Array<Scalars['ID']['input']>>;
+    filterReasons?: Maybe<Scalars['ID']['input'][]>;
     filterStatus?: Maybe<ComplaintAndSystemErrorStatus>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
@@ -54323,172 +54149,163 @@ export interface UserQueries {
   exportFeedbackReport: (args?: { filter?: Maybe<FeedbackFilterInputModel> }) => ReportExcelFile;
   exportMisprintReportsBTC: (args: { misprintFilter: MisprintExportFilterInput }) => ReportExcelFile;
   exportStudentReducedProgressBTC: (args: { filter: StudentReducedProgressFilterBTCInputModel }) => ReportExcelFile;
-  findAuditOperationTypesByCriteria: (args: { criteria: AuditTypeSearchCriteriaInput }) => Array<AuditOperationType>;
+  findAuditOperationTypesByCriteria: (args: { criteria: AuditTypeSearchCriteriaInput }) => AuditOperationType[];
   /**
    * @deprecated No longer supported
    */
   generateUserLogin: (args?: { user?: Maybe<UserInput> }) => Scalars['String']['output'];
-  getAccessTagsByEntityId: (args: { entityId: Scalars['ID']['input']; entityType: BtcAccessTagsEntityTypeModel }) => Array<BtcAccessTagModel>;
+  getAccessTagsByEntityId: (args: { entityId: Scalars['ID']['input']; entityType: BtcAccessTagsEntityTypeModel }) => BtcAccessTagModel[];
   /**
    * @deprecated Switched to REST API
    */
-  getAllAuditableEntityTypes: Array<AuditableEntityType>;
+  getAllAuditableEntityTypes: AuditableEntityType[];
   /**
    * @deprecated Have to be removed after ui for parameters with tariff. Remove after a new API version is rolled out that takes into account the Product configurations
    */
-  getAllBackendConfigurations: (args: { entityIdList: Array<Scalars['ID']['input']> }) => Array<Configuration>;
+  getAllBackendConfigurations: (args: { entityIdList: Scalars['ID']['input'][] }) => Configuration[];
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
-  getAllBackendConfigurationsByTariff: (args: { entityIdList: Array<Scalars['ID']['input']> }) => Array<ConfigurationByTariff>;
-  getAllBackendConfigurationsByTariffV2: (args: { entityId: Scalars['String']['input'] }) => Array<ConfigurationByTariff>;
+  getAllBackendConfigurationsByTariff: (args: { entityIdList: Scalars['ID']['input'][] }) => ConfigurationByTariff[];
+  getAllBackendConfigurationsByTariffV2: (args: { entityId: Scalars['String']['input'] }) => ConfigurationByTariff[];
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
-  getAllBackendConfigurationsTariffCompatible: (args: { entityIdList: Array<Scalars['ID']['input']> }) => Array<Configuration>;
-  getAllBackendConfigurationsTariffCompatibleV2: (args: { entityId: Scalars['String']['input'] }) => Array<Configuration>;
-  getAllBackendConfigurationsV2: (args: { entityId: Scalars['String']['input'] }) => Array<Configuration>;
-  getAllCountries: Array<Country>;
+  getAllBackendConfigurationsTariffCompatible: (args: { entityIdList: Scalars['ID']['input'][] }) => Configuration[];
+  getAllBackendConfigurationsTariffCompatibleV2: (args: { entityId: Scalars['String']['input'] }) => Configuration[];
+  getAllBackendConfigurationsV2: (args: { entityId: Scalars['String']['input'] }) => Configuration[];
+  getAllCountries: Country[];
   getAllEntitiesSpecifiedUserHasAccessTo: (args: {
     entityType: BtcTagsEntityTypeModel;
     userId: Scalars['UUID']['input'];
-  }) => Array<Scalars['ID']['output']>;
-  getAllEntitiesUserHasAccessTo: (args: { entityType: BtcTagsEntityTypeModel }) => Array<Scalars['ID']['output']>;
-  getAllEntityTags: (args: { entityId: Scalars['ID']['input']; entityType: BtcTagsEntityTypeModel }) => Array<BtcTagToEntityModel>;
-  getAllRegions: Array<Region>;
-  getAllStagesTenantAware: Array<Stage>;
-  getAllSubjectsByOrgConfiguration?: Maybe<Array<Subject>>;
-  getAllTagsBtc: (args: { filter: ContentEntityTagFilterInputModel }) => Array<BtcTagModel>;
-  getApplicationBuildInfos: Array<ApplicationInfo>;
+  }) => Scalars['ID']['output'][];
+  getAllEntitiesUserHasAccessTo: (args: { entityType: BtcTagsEntityTypeModel }) => Scalars['ID']['output'][];
+  getAllEntityTags: (args: { entityId: Scalars['ID']['input']; entityType: BtcTagsEntityTypeModel }) => BtcTagToEntityModel[];
+  getAllRegions: Region[];
+  getAllStagesTenantAware: Stage[];
+  getAllSubjectsByOrgConfiguration?: Maybe<Subject[]>;
+  getAllTagsBtc: (args: { filter: ContentEntityTagFilterInputModel }) => BtcTagModel[];
+  getApplicationBuildInfos: ApplicationInfo[];
   /**
    * @deprecated Switched to REST API
    */
-  getAuditOperationTypeByEntityType: (args?: { entityTypeCode?: Maybe<Scalars['String']['input']> }) => Array<AuditOperationType>;
+  getAuditOperationTypeByEntityType: (args?: { entityTypeCode?: Maybe<Scalars['String']['input']> }) => AuditOperationType[];
   /**
    * @deprecated Switched to REST API
    */
   getAuditRecords: (args: {
     action?: Maybe<AuditOperationAction>;
-    auditOperationCodes: Array<Scalars['String']['input']>;
+    auditOperationCodes: Scalars['String']['input'][];
     dateFrom: Scalars['DateTime']['input'];
     dateTo: Scalars['DateTime']['input'];
     entityId?: Maybe<Scalars['ID']['input']>;
     entityTypeCode?: Maybe<Scalars['String']['input']>;
     paging: PagingInput;
-    schoolIds: Array<Scalars['UUID']['input']>;
+    schoolIds: Scalars['UUID']['input'][];
     textSearch?: Maybe<Scalars['String']['input']>;
-    userIds: Array<Scalars['UUID']['input']>;
+    userIds: Scalars['UUID']['input'][];
   }) => AuditRecordsResponse;
-  getAvailableFroleSets: (args: { orgUnitId: Scalars['UUID']['input'] }) => Array<FunctionalRoleSet>;
-  getAvailableTimeZones: Array<AvailableTimeZone>;
-  getAvatarUrls?: Array<Scalars['String']['output']>;
-  getBTCStudentCities?: Array<Scalars['String']['output']>;
-  getBootcampMastersList: Array<BootcampMasterModel>;
-  getComplaintReasons: (args?: { filterSystemComplaints?: Maybe<Scalars['Boolean']['input']> }) => Array<ComplaintReason>;
-  getComplaintReasonsBTC: Array<ComplaintReason>;
+  getAvailableFroleSets: (args: { orgUnitId: Scalars['UUID']['input'] }) => FunctionalRoleSet[];
+  getAvailableTimeZones: AvailableTimeZone[];
+  getAvatarUrls?: Scalars['String']['output'][];
+  getBTCStudentCities?: Scalars['String']['output'][];
+  getBootcampMastersList: BootcampMasterModel[];
+  getComplaintReasons: (args?: { filterSystemComplaints?: Maybe<Scalars['Boolean']['input']> }) => ComplaintReason[];
+  getComplaintReasonsBTC: ComplaintReason[];
   getComplaints: (args?: {
     dateFrom?: Maybe<Scalars['DateTime']['input']>;
     dateTo?: Maybe<Scalars['DateTime']['input']>;
-    filterReasons?: Maybe<Array<Scalars['ID']['input']>>;
+    filterReasons?: Maybe<Scalars['ID']['input'][]>;
     filterStatus?: Maybe<ComplaintAndSystemErrorStatus>;
     paging?: Maybe<PagingInput>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Complaint>;
-  getComplaintsBTC: (args: { complaintFilter: ComplaintFilterInput }) => Array<Complaint>;
-  getComplaintsFilterBtc: Array<Task>;
+  }) => Complaint[];
+  getComplaintsBTC: (args: { complaintFilter: ComplaintFilterInput }) => Complaint[];
+  getComplaintsFilterBtc: Task[];
   /**
    * @deprecated Have to be removed after ui for parameters with tariff. Remove after a new API version is rolled out that takes into account the Product configurations
    */
-  getConfigurations: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
-    frontConfigurationInput: Array<FrontConfigurationInput>;
-  }) => Array<Configuration>;
+  getConfigurations: (args: { entityIdList: Scalars['ID']['input'][]; frontConfigurationInput: FrontConfigurationInput[] }) => Configuration[];
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
   getConfigurationsByTariff: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
-    frontConfigurationInput: Array<FrontConfigurationInput>;
-  }) => Array<ConfigurationByTariff>;
+    entityIdList: Scalars['ID']['input'][];
+    frontConfigurationInput: FrontConfigurationInput[];
+  }) => ConfigurationByTariff[];
   getConfigurationsByTariffV2: (args: {
     entityId: Scalars['String']['input'];
-    frontConfigurationInput: Array<FrontConfigurationInput>;
-  }) => Array<ConfigurationByTariff>;
+    frontConfigurationInput: FrontConfigurationInput[];
+  }) => ConfigurationByTariff[];
   /**
    * @deprecated Remove after a new API version is rolled out that takes into account the Product configurations
    */
   getConfigurationsTariffCompatible: (args: {
-    entityIdList: Array<Scalars['ID']['input']>;
-    frontConfigurationInput: Array<FrontConfigurationInput>;
-  }) => Array<Configuration>;
+    entityIdList: Scalars['ID']['input'][];
+    frontConfigurationInput: FrontConfigurationInput[];
+  }) => Configuration[];
   getConfigurationsTariffCompatibleV2: (args: {
     entityId: Scalars['String']['input'];
-    frontConfigurationInput: Array<FrontConfigurationInput>;
-  }) => Array<Configuration>;
-  getConfigurationsV2: (args: {
-    entityId: Scalars['String']['input'];
-    frontConfigurationInput: Array<FrontConfigurationInput>;
-  }) => Array<Configuration>;
+    frontConfigurationInput: FrontConfigurationInput[];
+  }) => Configuration[];
+  getConfigurationsV2: (args: { entityId: Scalars['String']['input']; frontConfigurationInput: FrontConfigurationInput[] }) => Configuration[];
   getCurrentUser: User;
-  getCurrentUserRoles: Array<UserRole>;
+  getCurrentUserRoles: UserRole[];
   /**
    * @deprecated Use getCurrentUserRoles
    */
-  getCurrentUserSchoolRoles: Array<UserSchoolRole>;
-  getEntitiesByAccessTagIds: (args: {
-    entityType: BtcAccessTagsEntityTypeModel;
-    tagId: Array<Scalars['ID']['input']>;
-  }) => Array<Scalars['ID']['output']>;
-  getEntitiesByTagId: (args: { entityType: BtcTagsEntityTypeModel; tagId: Scalars['ID']['input'] }) => Array<Scalars['ID']['output']>;
+  getCurrentUserSchoolRoles: UserSchoolRole[];
+  getEntitiesByAccessTagIds: (args: { entityType: BtcAccessTagsEntityTypeModel; tagId: Scalars['ID']['input'][] }) => Scalars['ID']['output'][];
+  getEntitiesByTagId: (args: { entityType: BtcTagsEntityTypeModel; tagId: Scalars['ID']['input'] }) => Scalars['ID']['output'][];
   getFeedback: (args: { taskId: Scalars['ID']['input'] }) => Maybe<Feedback>;
   getFeedbackBTC: (args: { taskId: Scalars['ID']['input'] }) => Maybe<Feedback>;
-  getFeedbackReport: (args?: { filter?: Maybe<FeedbackFilterInputModel> }) => Array<FeedbackReportBTC>;
+  getFeedbackReport: (args?: { filter?: Maybe<FeedbackFilterInputModel> }) => FeedbackReportBTC[];
   getFeedbackReportById: (args: { feedbackId: Scalars['ID']['input'] }) => FeedbackReportBTC;
-  getFeedbackReportFilter: Array<Task>;
+  getFeedbackReportFilter: Task[];
   getFeedbackStatistics: (args: { taskId: Scalars['ID']['input'] }) => FeedbackStatistics;
-  getFeedbackSubjects: Array<FeedbackSubject>;
+  getFeedbackSubjects: FeedbackSubject[];
   getFeedbacks: (args?: {
     paging?: Maybe<PagingInput>;
     taskId?: Maybe<Scalars['ID']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Feedback>;
+  }) => Feedback[];
   getFormMasterStageGroups: (args: {
     classTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    filterStages: Array<Scalars['ID']['input']>;
+    filterStages: Scalars['ID']['input'][];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<StageGroup>;
+  }) => StageGroup[];
   /**
    * @deprecated No longer supported
    */
   getFormMasterStageGroupsWithPerformance: (args: {
     classTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    filterStages: Array<Scalars['ID']['input']>;
+    filterStages: Scalars['ID']['input'][];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<StageGroup>;
+  }) => StageGroup[];
   getFormMasterStageGroupsWithPerformanceV4: (args: {
     classTitleTextSearch?: Maybe<Scalars['String']['input']>;
-    filterStages: Array<Scalars['ID']['input']>;
+    filterStages: Scalars['ID']['input'][];
     userId?: Maybe<Scalars['ID']['input']>;
-  }) => Array<StageGroupAggregated>;
+  }) => StageGroupAggregated[];
   getGoalInfo: (args: { childUserId?: Maybe<Scalars['UUID']['input']>; goalId: Scalars['ID']['input'] }) => GoalInfo;
-  getHolidayBanners: (args: { date: Scalars['Date']['input'] }) => Array<Maybe<HolidayBanner>>;
-  getHolidayStickerPacks: (args: { date: Scalars['Date']['input'] }) => Array<Maybe<HolidayStickerPackGroup>>;
-  getHolidayWelcomePages: (args: { date: Scalars['Date']['input'] }) => Array<Maybe<HolidayWelcomePage>>;
-  getMisprintFilterBtc: Array<Task>;
-  getMisprintReasons: Array<MisprintReason>;
+  getHolidayBanners: (args: { date: Scalars['Date']['input'] }) => Maybe<HolidayBanner>[];
+  getHolidayStickerPacks: (args: { date: Scalars['Date']['input'] }) => Maybe<HolidayStickerPackGroup>[];
+  getHolidayWelcomePages: (args: { date: Scalars['Date']['input'] }) => Maybe<HolidayWelcomePage>[];
+  getMisprintFilterBtc: Task[];
+  getMisprintReasons: MisprintReason[];
   getMisprintReports: (args?: {
     dateFrom?: Maybe<Scalars['DateTime']['input']>;
     dateTo?: Maybe<Scalars['DateTime']['input']>;
-    filterReasons?: Maybe<Array<Scalars['ID']['input']>>;
+    filterReasons?: Maybe<Scalars['ID']['input'][]>;
     filterStatus?: Maybe<ComplaintAndSystemErrorStatus>;
     paging?: Maybe<PagingInput>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<MisprintReport>;
-  getMisprintReportsBTC: (args: { misprintFilter: MisprintFilterInput }) => Array<MisprintReportBTC>;
+  }) => MisprintReport[];
+  getMisprintReportsBTC: (args: { misprintFilter: MisprintFilterInput }) => MisprintReportBTC[];
   getMisprintReportsCount: (args?: {
     dateFrom?: Maybe<Scalars['DateTime']['input']>;
     dateTo?: Maybe<Scalars['DateTime']['input']>;
-    filterReasons?: Maybe<Array<Scalars['ID']['input']>>;
+    filterReasons?: Maybe<Scalars['ID']['input'][]>;
     filterStatus?: Maybe<ComplaintAndSystemErrorStatus>;
     textSearch?: Maybe<Scalars['String']['input']>;
   }) => Scalars['Int']['output'];
@@ -54497,39 +54314,39 @@ export interface UserQueries {
     paging?: Maybe<PagingInput>;
     taskId?: Maybe<Scalars['ID']['input']>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<Feedback>;
-  getMyMisprintReports: Array<MisprintReport>;
+  }) => Feedback[];
+  getMyMisprintReports: MisprintReport[];
   getOrganizationUnit: (args: { orgUnitId: Scalars['UUID']['input'] }) => OrganizationUnit;
   getOrganizationUnits: (args: {
     filterProduct?: Maybe<Scalars['UUID']['input']>;
     paging?: Maybe<PagingInput>;
-    sortingFields?: Maybe<Array<Maybe<SortingField>>>;
+    sortingFields?: Maybe<Maybe<SortingField>[]>;
     textSearch?: Maybe<Scalars['String']['input']>;
     type: OrganizationUnitType;
-  }) => Array<OrganizationUnit>;
-  getOwnTagsByUserId: Array<BtcTagToUserModel>;
+  }) => OrganizationUnit[];
+  getOwnTagsByUserId: BtcTagToUserModel[];
   getSchool: (args: { schoolId: Scalars['UUID']['input'] }) => SafeSchool;
-  getStudentsReducedProgressForBTC: (args: { filter: StudentReducedProgressFilterBTCInputModel }) => Array<StudentReducedProgressForBtcModel>;
+  getStudentsReducedProgressForBTC: (args: { filter: StudentReducedProgressFilterBTCInputModel }) => StudentReducedProgressForBtcModel[];
   getSystemError: (args?: {
     dateFrom?: Maybe<Scalars['DateTime']['input']>;
     dateTo?: Maybe<Scalars['DateTime']['input']>;
     filterStatus?: Maybe<ComplaintAndSystemErrorStatus>;
     paging?: Maybe<PagingInput>;
     textSearch?: Maybe<Scalars['String']['input']>;
-  }) => Array<SystemError>;
-  getTagsByUserId: (args: { userId: Scalars['UUID']['input'] }) => Array<BtcTagToUserModel>;
+  }) => SystemError[];
+  getTagsByUserId: (args: { userId: Scalars['UUID']['input'] }) => BtcTagToUserModel[];
   getTaskInfo: (args: {
     checkBucketId?: Maybe<Scalars['ID']['input']>;
     childUserId?: Maybe<Scalars['UUID']['input']>;
     taskId: Scalars['ID']['input'];
   }) => TaskInfo;
   getTenant?: Maybe<School>;
-  getTypedUserGroups: (args: { groupType: UserGroupTypeEnum; userId: Scalars['UUID']['input'] }) => Array<TypedUserGroup>;
+  getTypedUserGroups: (args: { groupType: UserGroupTypeEnum; userId: Scalars['UUID']['input'] }) => TypedUserGroup[];
   getUserLocale?: Maybe<Scalars['String']['output']>;
   getUserLoginSettings: UserLoginSettings;
-  getUserOnboardingsByScriptId: (args: { scriptId: Scalars['String']['input'] }) => Array<Onboarding>;
-  getUserOnboardingsByScriptIds: (args: { scriptIds: Array<Maybe<Scalars['String']['input']>> }) => Array<Onboarding>;
-  getUserOrgUnits: (args: { userId: Scalars['UUID']['input'] }) => Array<OrganizationUnit>;
+  getUserOnboardingsByScriptId: (args: { scriptId: Scalars['String']['input'] }) => Onboarding[];
+  getUserOnboardingsByScriptIds: (args: { scriptIds: Maybe<Scalars['String']['input']>[] }) => Onboarding[];
+  getUserOrgUnits: (args: { userId: Scalars['UUID']['input'] }) => OrganizationUnit[];
   getUserViewSettings: (args: { userId: Scalars['UUID']['input'] }) => UserViewSettings;
   getVCToken: (args: { onlineLessonId: Scalars['ID']['input']; role: VCUserRole }) => Scalars['String']['output'];
   getVCTokenV2: (args: { lessonPlanId: Scalars['ID']['input']; role: VCUserRole }) => Scalars['String']['output'];
@@ -54566,14 +54383,14 @@ export interface UserRole {
 
 export interface UserSchoolPermission {
   __typename?: 'UserSchoolPermission';
-  permissions?: Array<Scalars['String']['output']>;
+  permissions?: Scalars['String']['output'][];
   schoolId?: Maybe<Scalars['UUID']['output']>;
 }
 
 export interface UserSchoolRole {
   __typename?: 'UserSchoolRole';
   displayableName?: Scalars['String']['output'];
-  onboardings: Array<Onboarding>;
+  onboardings: Onboarding[];
   organizationType?: Maybe<OrganizationType>;
   region?: Maybe<Region>;
   roleCode?: Scalars['String']['output'];
@@ -54646,7 +54463,7 @@ export interface UserTournamentResult {
 export interface UserTournamentWidget {
   __typename?: 'UserTournamentWidget';
   coalitionMember?: Maybe<CoalitionMember>;
-  getMyCoalitionMembers: (args?: { page?: Maybe<PagingInput> }) => Array<CoalitionMember>;
+  getMyCoalitionMembers: (args?: { page?: Maybe<PagingInput> }) => CoalitionMember[];
   /**
    * @deprecated Вынесено в StudentQueries из-за проблем с кэшированием
    */
@@ -54683,8 +54500,8 @@ export interface UserWithDeletedRole {
 
 export interface UsersActivity {
   __typename?: 'UsersActivity';
-  items: Array<UsersActivityItem>;
-  parameters: Array<ParamValue>;
+  items: UsersActivityItem[];
+  parameters: ParamValue[];
 }
 
 export interface UsersActivityItem {
@@ -54733,13 +54550,13 @@ export interface VCLink {
 export interface ValidatedSchool {
   __typename?: 'ValidatedSchool';
   school?: Maybe<School>;
-  validationErrors: Array<FieldValidationError>;
+  validationErrors: FieldValidationError[];
 }
 
 export interface VerifiableInfo {
   __typename?: 'VerifiableInfo';
   team?: Maybe<Team>;
-  verifiableStudents: Array<VerifiableStudent>;
+  verifiableStudents: VerifiableStudent[];
 }
 
 export interface VerifiableStudent {
@@ -54804,15 +54621,15 @@ export interface VisitJournalMutations {
   __typename?: 'VisitJournalMutations';
   addVisitJournalRule: (args: {
     comment?: Maybe<Scalars['String']['input']>;
-    daysOfWeek?: Maybe<Array<Scalars['Int']['input']>>;
+    daysOfWeek?: Maybe<Scalars['Int']['input'][]>;
     endDate: Scalars['Date']['input'];
     skipCheck?: Maybe<Scalars['Boolean']['input']>;
     startDate: Scalars['Date']['input'];
     studentId: Scalars['UUID']['input'];
-    timeSlotIds?: Maybe<Array<Scalars['ID']['input']>>;
+    timeSlotIds?: Maybe<Scalars['ID']['input'][]>;
     value: VisitJournalCellValueEnum;
   }) => Scalars['Boolean']['output'];
-  editVisitJournalCells: (args: { cells: Array<EditVisitJournalCellInput> }) => Scalars['Boolean']['output'];
+  editVisitJournalCells: (args: { cells: EditVisitJournalCellInput[] }) => Scalars['Boolean']['output'];
   removeVisitJournalRule: (args: { visitJournalRuleId: Scalars['ID']['input'] }) => Scalars['Boolean']['output'];
 }
 
@@ -54824,13 +54641,13 @@ export interface VisitJournalQueries {
     stageGroupId: Scalars['ID']['input'];
     startDate?: Maybe<Scalars['DateTime']['input']>;
     subjectId?: Maybe<Scalars['ID']['input']>;
-    visitJournalCellValues?: Maybe<Array<VisitJournalCellValueEnum>>;
-  }) => Maybe<Array<Maybe<GetVisitJournalRulesResponse>>>;
+    visitJournalCellValues?: Maybe<VisitJournalCellValueEnum[]>;
+  }) => Maybe<Maybe<GetVisitJournalRulesResponse>[]>;
 }
 
 export interface VisitJournalRow {
   __typename?: 'VisitJournalRow';
-  cells: Array<VisitJournalCell>;
+  cells: VisitJournalCell[];
   student: Student;
 }
 
@@ -54840,11 +54657,11 @@ export interface VisitJournalRule {
   endDate?: Scalars['DateTime']['output'];
   startDate?: Scalars['DateTime']['output'];
   studentId?: Scalars['ID']['output'];
-  subjects?: Maybe<Array<Scalars['ID']['output']>>;
-  timeslotIds?: Maybe<Array<Scalars['ID']['output']>>;
+  subjects?: Maybe<Scalars['ID']['output'][]>;
+  timeslotIds?: Maybe<Scalars['ID']['output'][]>;
   visitJournalCellValue?: VisitJournalCellValueEnum;
   visitJournalRuleId?: Scalars['ID']['output'];
-  weekDays?: Maybe<Array<Scalars['ID']['output']>>;
+  weekDays?: Maybe<Scalars['ID']['output'][]>;
 }
 
 export interface VisitLessonInfo {
@@ -54865,7 +54682,7 @@ export interface VisitLessonPeriod {
 export interface VisitLessonStatData {
   __typename?: 'VisitLessonStatData';
   count?: Scalars['Int']['output'];
-  studentsStat: Array<VisitLessonStudentStat>;
+  studentsStat: VisitLessonStudentStat[];
 }
 
 export interface VisitLessonStatError {
@@ -54875,11 +54692,11 @@ export interface VisitLessonStatError {
 
 export interface VisitLessonStatQueries {
   __typename?: 'VisitLessonStatQueries';
-  getAcademicYears: Array<AcademicYear>;
-  getLessonsInfo: (args: { lessonIds: Array<Scalars['ID']['input']> }) => Array<VisitLessonInfo>;
+  getAcademicYears: AcademicYear[];
+  getLessonsInfo: (args: { lessonIds: Scalars['ID']['input'][] }) => VisitLessonInfo[];
   getPeriod: (args: { stageGroupId: Scalars['ID']['input']; stageSubjectId?: Maybe<Scalars['ID']['input']> }) => AttestationPeriodDatesResponse;
-  getStageGroups: (args: { academicYearId: Scalars['ID']['input'] }) => Array<StageGroup>;
-  getSubjects: (args: { stageGroupId: Scalars['ID']['input'] }) => Array<StageSubject>;
+  getStageGroups: (args: { academicYearId: Scalars['ID']['input'] }) => StageGroup[];
+  getSubjects: (args: { stageGroupId: Scalars['ID']['input'] }) => StageSubject[];
   getVisitLessonStat: (args: { visitLessonStatRequest: VisitLessonStatRequest }) => VisitLessonStatResponse;
 }
 
@@ -54894,14 +54711,14 @@ export interface VisitLessonStudentStat {
   __typename?: 'VisitLessonStudentStat';
   overallVisitStat: OverallVisitStat;
   student: StudentWithUser;
-  visitsByDate: Array<VisitStatByDate>;
+  visitsByDate: VisitStatByDate[];
 }
 
 export interface VisitStatByDate {
   __typename?: 'VisitStatByDate';
   date?: Scalars['Date']['output'];
   isStudentExistedInGroup?: Scalars['Boolean']['output'];
-  missedLessonIds?: Array<Scalars['ID']['output']>;
+  missedLessonIds?: Scalars['ID']['output'][];
   missedLessons?: Scalars['Int']['output'];
 }
 
@@ -54917,13 +54734,13 @@ export interface WeekSubjectPlan {
   isMotivationBlockPresent?: Maybe<Scalars['Boolean']['output']>;
   nearestGoalId?: Maybe<Scalars['ID']['output']>;
   startDate?: Scalars['DateTime']['output'];
-  tasks?: Maybe<Array<SubjectTask>>;
+  tasks?: Maybe<SubjectTask[]>;
 }
 
 export interface WelcomePackFilterParamsModel {
   __typename?: 'WelcomePackFilterParamsModel';
-  allCities: Array<Maybe<CityModel>>;
-  masters: Array<Maybe<SimpleUserInfoModel>>;
+  allCities: Maybe<CityModel>[];
+  masters: Maybe<SimpleUserInfoModel>[];
 }
 
 export interface WelcomePackModel {
@@ -55006,7 +54823,7 @@ export interface WidgetAudioCover {
 export interface WidgetAudioList {
   __typename?: 'WidgetAudioList';
   cover?: Maybe<WidgetAudioCover>;
-  tracks: Array<WidgetAudio>;
+  tracks: WidgetAudio[];
 }
 
 export interface WidgetBody {
@@ -55065,7 +54882,7 @@ export interface WidgetDoc {
 export interface WidgetDocList {
   __typename?: 'WidgetDocList';
   description?: Maybe<Scalars['String']['output']>;
-  uploadedDocuments?: Maybe<Array<WidgetDoc>>;
+  uploadedDocuments?: Maybe<WidgetDoc[]>;
 }
 
 export interface WidgetExternalTaskLink {
@@ -55076,10 +54893,10 @@ export interface WidgetExternalTaskLink {
 
 export interface WidgetFillingGap {
   __typename?: 'WidgetFillingGap';
-  cards?: Maybe<Array<WidgetFillingGapCard>>;
+  cards?: Maybe<WidgetFillingGapCard[]>;
   caseSensitive?: Scalars['Boolean']['output'];
   content?: Scalars['String']['output'];
-  correctAnswers: Array<WidgetFillingGapAnswerPair>;
+  correctAnswers: WidgetFillingGapAnswerPair[];
   correctHint?: Maybe<Scalars['String']['output']>;
   description?: Scalars['String']['output'];
   imgUrl?: Scalars['String']['output'];
@@ -55089,9 +54906,9 @@ export interface WidgetFillingGap {
 
 export interface WidgetFillingGapAnswerPair {
   __typename?: 'WidgetFillingGapAnswerPair';
-  dropDownChoices?: Maybe<Array<WidgetFillingGapAnswerPairChoice>>;
+  dropDownChoices?: Maybe<WidgetFillingGapAnswerPairChoice[]>;
   gapId?: Scalars['ID']['output'];
-  inputChoices?: Maybe<Array<Scalars['String']['output']>>;
+  inputChoices?: Maybe<Scalars['String']['output'][]>;
   mode?: Maybe<GapMode>;
   value?: Scalars['String']['output'];
 }
@@ -55108,7 +54925,7 @@ export interface WidgetFillingGapCard {
   cardId?: Maybe<Scalars['ID']['output']>;
   content?: Maybe<Scalars['String']['output']>;
   gapId?: Maybe<Scalars['ID']['output']>;
-  siblingCardIds?: Maybe<Array<Scalars['ID']['output']>>;
+  siblingCardIds?: Maybe<Scalars['ID']['output'][]>;
 }
 
 export interface WidgetFullAnswer {
@@ -55120,7 +54937,7 @@ export interface WidgetFullAnswer {
 
 export interface WidgetGallery {
   __typename?: 'WidgetGallery';
-  images: Array<WidgetGalleryImage>;
+  images: WidgetGalleryImage[];
   mode?: Maybe<Scalars['String']['output']>;
 }
 
@@ -55151,8 +54968,8 @@ export interface WidgetLineConnector {
   description?: Scalars['String']['output'];
   imgUrl?: Scalars['String']['output'];
   incorrectHint?: Maybe<Scalars['String']['output']>;
-  leftCards: Array<WidgetLineConnectorCard>;
-  rightCards: Array<WidgetLineConnectorCard>;
+  leftCards: WidgetLineConnectorCard[];
+  rightCards: WidgetLineConnectorCard[];
   title?: Scalars['String']['output'];
 }
 
@@ -55181,7 +54998,7 @@ export interface WidgetMatrixDropdown {
 
 export interface WidgetMiniTest {
   __typename?: 'WidgetMiniTest';
-  choices?: Maybe<Array<WidgetMiniTestChoice>>;
+  choices?: Maybe<WidgetMiniTestChoice[]>;
   description?: Maybe<Scalars['String']['output']>;
   imgUrl?: Maybe<Scalars['String']['output']>;
   rightAnswerDescription?: Maybe<Scalars['String']['output']>;
@@ -55214,7 +55031,7 @@ export interface WidgetScorm {
 export interface WidgetSimpleAnswer {
   __typename?: 'WidgetSimpleAnswer';
   caseSensitive?: Scalars['Boolean']['output'];
-  correctAnswers?: Array<Scalars['String']['output']>;
+  correctAnswers?: Scalars['String']['output'][];
   correctHint?: Maybe<Scalars['String']['output']>;
   defaultValue?: Maybe<Scalars['String']['output']>;
   description?: Scalars['String']['output'];
@@ -55226,10 +55043,10 @@ export interface WidgetSimpleAnswer {
 
 export interface WidgetSortable {
   __typename?: 'WidgetSortable';
-  cards: Array<WidgetSortableCard>;
+  cards: WidgetSortableCard[];
   correctHint?: Maybe<Scalars['String']['output']>;
   description?: Scalars['String']['output'];
-  groups: Array<WidgetSortableCardGroup>;
+  groups: WidgetSortableCardGroup[];
   imgUrl?: Scalars['String']['output'];
   incorrectHint?: Maybe<Scalars['String']['output']>;
   orderSensitive?: Scalars['Boolean']['output'];
@@ -55243,7 +55060,7 @@ export interface WidgetSortableCard {
   groupId?: Maybe<Scalars['ID']['output']>;
   groupOrder?: Maybe<Scalars['Int']['output']>;
   imgUrl?: Scalars['String']['output'];
-  siblingCardIds?: Array<Scalars['ID']['output']>;
+  siblingCardIds?: Scalars['ID']['output'][];
 }
 
 export interface WidgetSortableCardGroup {
@@ -55254,7 +55071,7 @@ export interface WidgetSortableCardGroup {
 
 export interface WidgetTest {
   __typename?: 'WidgetTest';
-  choices: Array<WidgetTestChoice>;
+  choices: WidgetTestChoice[];
   defaultValue?: Maybe<Scalars['String']['output']>;
   description?: Scalars['String']['output'];
   imgUrl?: Scalars['String']['output'];
@@ -55292,7 +55109,7 @@ export interface WidgetVariationMeta {
   __typename?: 'WidgetVariationMeta';
   numberOfSuccessfulPasses?: Maybe<Scalars['Int']['output']>;
   variantCount?: Maybe<Scalars['Int']['output']>;
-  variants: Array<WidgetVariant>;
+  variants: WidgetVariant[];
   variationFilePath?: Maybe<Scalars['String']['output']>;
   variationMode?: WidgetVariationModeEnum;
 }
@@ -55304,7 +55121,7 @@ export interface WidgetVideo {
   expandedCoverLink?: Scalars['String']['output'];
   originalCoverLink?: Scalars['String']['output'];
   subtitleLink?: Maybe<Scalars['String']['output']>;
-  subtitleLinks?: Maybe<Array<SubtitleLinkForLanguage>>;
+  subtitleLinks?: Maybe<SubtitleLinkForLanguage[]>;
   title?: Scalars['String']['output'];
   uploadedFromLocalDevice?: Scalars['Boolean']['output'];
   videoId?: Maybe<Scalars['ID']['output']>;
@@ -55316,8 +55133,8 @@ export interface WorkWithTasks {
   __typename?: 'WorkWithTasks';
   answers?: Scalars['Int']['output'];
   comments?: Scalars['Int']['output'];
-  simpleTeachers: Array<WorkWithTasksSimpleTeacher>;
-  teachers: Array<WorkWithTasksTeacher>;
+  simpleTeachers: WorkWithTasksSimpleTeacher[];
+  teachers: WorkWithTasksTeacher[];
   totalTeachers?: Scalars['Int']['output'];
 }
 
@@ -55342,7 +55159,7 @@ export interface WorkWithTasksTeacher {
   fullName?: Maybe<Scalars['String']['output']>;
   stageGroups?: Scalars['Int']['output'];
   students?: Scalars['Int']['output'];
-  subjects: Array<WorkWithTasksSubject>;
+  subjects: WorkWithTasksSubject[];
   teacherId?: Scalars['UUID']['output'];
 }
 
@@ -55394,10 +55211,10 @@ export interface WorkshopMutations {
     taskMeta?: Maybe<TaskMetaInput>;
   }) => Task;
   setContentTags: (args: {
-    contentTags: Array<ContentTagInput>;
+    contentTags: ContentTagInput[];
     entityId: Scalars['ID']['input'];
     taggedEntityType: TaggedEntityTypeEnum;
-  }) => Array<ContentTag>;
+  }) => ContentTag[];
 }
 
 export interface WorkstationModel {
@@ -55595,7 +55412,7 @@ export interface s21InternshipQueries {
 export interface schoolMarkSet {
   __typename?: 'schoolMarkSet';
   markType?: Maybe<Scalars['String']['output']>;
-  schoolMarks: Array<SchoolMark>;
+  schoolMarks: SchoolMark[];
 }
 
 export interface Subscription {
