@@ -15,7 +15,7 @@
     "allowSyntheticDefaultImports": true
   },
   "include": [
-    "graphql",
+    "utils/graphql",
     "tests-ui",
     "tests-api",
     ".eslintrc.js",

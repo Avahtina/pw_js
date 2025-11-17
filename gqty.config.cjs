@@ -12,12 +12,12 @@ const config = {
     Float: 'number',
     Boolean: 'boolean',
   },
-  preImport:  '/* eslint-disable */',
+  preImport: '/* eslint-disable */',
   introspection: {
-    endpoint: './utils/gql-shemas/schema.gql',
+    endpoint: './utils/graphql/shemas/schema.gql',
     headers: {},
   },
-  destination: '../utils/gql-shemas/generated/schema.generated.ts',
+  destination: './utils/graphql/generated/schema.generated.ts',
   subscriptions: false,
   javascriptOutput: false,
 };

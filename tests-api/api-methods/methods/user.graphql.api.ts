@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { GraphQLClient } from '../graphql-client';
-import { LogoPass } from '../../gql-shemas/generated/graphql-types';
+import { LogoPass } from '../../../utils/graphql/generated/schema.generated';
 
 export class UserGraphqlApi extends GraphQLClient {
   /**

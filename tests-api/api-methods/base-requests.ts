@@ -164,36 +164,6 @@ export abstract class BaseRequests {
     }
   }
 
-  async graphql<T>(
-    query: string,
-    variables?: Record<string, unknown>,
-    headers: Record<string, string> = DEFAULT_HEADERS,
-    operationName?: string,
-  ): Promise<BaseActionsApi<T>> {
-    const payload = { query, variables, operationName };
-
-    try {
-      const response = await this.context.post(this.baseURL, { headers, data: payload });
-      const responseBody = await this.tryParseResponseBody<{ data: T }>(response);
-
-      return new BaseActionsApi<T>({
-        status: response.status(),
-        body: responseBody?.data as T,
-        headers: response.headers(),
-        cookies: this.parseCookies(response.headers()['set-cookie'] || []),
-      });
-    } catch (error) {
-      const responseBody = await this.tryParseErrorResponse(error);
-
-      return new BaseActionsApi<T>({
-        status: error instanceof Response ? error.status : 0,
-        body: responseBody as T,
-        headers: {},
-        cookies: error instanceof Response ? this.parseCookies(error.headers.get('set-cookie')?.split(',') || []) : {},
-      });
-    }
-  }
-
   async head<T>(endpoint: string, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
       const response = await this.context.head(`${this.baseURL}${endpoint}`, {

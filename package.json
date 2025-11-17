@@ -40,8 +40,6 @@
     "eslint:check": "eslint 'tests-*/**' --cache --ext .js,.jsx,.ts,.tsx tests-ui",
     "prettier:check": "prettier tests-*/** --check",
     "prettier:fix": "prettier tests-*/** --write",
-    "codegen": "graphql-codegen",
-    "generate": "gqty generate",
     "generate-client": "sh ./scripts/generate_schema.sh",
     "postinstall": "husky"
   },
