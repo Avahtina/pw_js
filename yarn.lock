@@ -93,6 +93,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@back/gql-shema@npm:^80.0.2-59c61645":
+  version: 80.0.2-59c61645
+  resolution: "@back/gql-shema@npm:80.0.2-59c61645"
+  checksum: e9246213a0d622be6e2dd9ef3b87814c85c114f41da0a714d9cf11740a4291b7af314058f44599996db199ddc64850a4ecb77f2676d2373682ac68785df604de
+  languageName: node
+  linkType: hard
+
 "@commander-js/extra-typings@npm:^13.1.0":
   version: 13.1.0
   resolution: "@commander-js/extra-typings@npm:13.1.0"
@@ -4782,6 +4789,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
+    "@back/gql-shema": ^80.0.2-59c61645
     "@faker-js/faker": ^7.6.0
     "@gqty/cli": ^5.0.0
     "@playwright/test": 1.53.0

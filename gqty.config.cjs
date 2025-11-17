@@ -12,7 +12,7 @@ const config = {
     Float: 'number',
     Boolean: 'boolean',
   },
-  preImport: ``,
+  preImport:  '/* eslint-disable */',
   introspection: {
     endpoint: './graphql/shemas/schema.gql',
     headers: {},

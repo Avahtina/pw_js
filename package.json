@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "@back/gql-shema": "80.0.2-59c61645",
     "@faker-js/faker": "^7.6.0",
     "@gqty/cli": "^5.0.0",
     "@playwright/test": "1.53.0",
@@ -41,6 +42,7 @@
     "prettier:fix": "prettier tests-*/** --write",
     "codegen": "graphql-codegen",
     "generate": "gqty generate",
+    "generate-client": "sh ./scripts/generate_schema.sh",
     "postinstall": "husky"
   },
   "packageManager": "yarn@3.2.0"
