@@ -72,13 +72,13 @@ test.describe('Авторизация', () => {
     await authPage.doneButton.click();
     await expect(authPage.page).toHaveURL(`${authPage.baseURL}/admin/`);
 
-    await apiHelper.user.useCookiesFromBrowser(authPage.context, {
-      'x-edu-org-unit-id': '96098f4b-5708-4c42-a62c-6893419169b3',
-      'x-edu-product-id': '96098f4b-5708-4c42-a62c-6893419169b3',
-    });
+    // await apiHelper.user.useCookiesFromBrowser(authPage.context, {
+    //   'x-edu-org-unit-id': '96098f4b-5708-4c42-a62c-6893419169b3',
+    //   'x-edu-product-id': '96098f4b-5708-4c42-a62c-6893419169b3',
+    // });
 
-    const userData = await apiHelper.user.getCurrentUser({});
-    console.log(userData.getBody.user?.getCurrentUser.id);
+    const userData = await apiHelper.user.getCurrentUser();
+    console.log(userData.email);
 
     await authPage.openAuth();
   });

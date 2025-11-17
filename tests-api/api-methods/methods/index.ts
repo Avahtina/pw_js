@@ -1,2 +1,1 @@
-export * from './user.api';
-export * from './system-admin.api';
+export * from './user.graphql.api';

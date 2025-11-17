@@ -14,10 +14,10 @@ const config = {
   },
   preImport:  '/* eslint-disable */',
   introspection: {
-    endpoint: './graphql/shemas/schema.gql',
+    endpoint: './utils/gql-shemas/schema.gql',
     headers: {},
   },
-  destination: './graphql/generated/gqty-client.ts',
+  destination: '../utils/gql-shemas/generated/schema.generated.ts',
   subscriptions: false,
   javascriptOutput: false,
 };

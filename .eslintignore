@@ -6,6 +6,7 @@ tests/test-attachments/*
 *.json
 
 # GraphQL
+*.gql
 *.graphql
 *.graphqls
-graphql-types.ts
+schema.generated.ts

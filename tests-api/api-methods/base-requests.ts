@@ -31,9 +31,9 @@ export abstract class BaseRequests {
   baseURL: string;
   context: APIRequestContext;
 
-  protected constructor(baseURL: string, context: APIRequestContext) {
-    this.baseURL = baseURL;
+  protected constructor(context: APIRequestContext, baseURL: string) {
     this.context = context;
+    this.baseURL = baseURL;
   }
 
   async post<T>(endpoint: string, data: Object, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
