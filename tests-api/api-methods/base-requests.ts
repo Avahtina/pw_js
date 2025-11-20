@@ -1,11 +1,12 @@
-import { APIRequestContext, APIResponse } from '@playwright/test';
+/* eslint-disable @typescript-eslint/no-redundant-type-constituents */
+import { APIResponse } from '@playwright/test';
 import { BaseActionsApi } from './base-actions.api';
+import { ContextContainer } from '../../utils/context/default.context';
 
 const DEFAULT_HEADERS = { 'Content-Type': 'application/json' };
 
 export interface ResponseData<T> {
   status: number;
-  // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
   body?: T | unknown;
   headers: Record<string, string>;
   cookies: { [key: string]: string };
@@ -29,16 +30,16 @@ export interface GraphQLServerResponse<Data> {
 
 export abstract class BaseRequests {
   baseURL: string;
-  context: APIRequestContext;
+  container: ContextContainer;
 
-  protected constructor(context: APIRequestContext, baseURL: string) {
-    this.context = context;
+  protected constructor(context: ContextContainer, baseURL: string) {
+    this.container = context;
     this.baseURL = baseURL;
   }
 
   async post<T>(endpoint: string, data: Object, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
-      const response = await this.context.post(`${this.baseURL}${endpoint}`, {
+      const response = await this.container.context.post(`${this.baseURL}${endpoint}`, {
         data: data,
         headers: headers,
       });
@@ -65,7 +66,7 @@ export abstract class BaseRequests {
 
   async get<T>(endpoint: string, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
-      const response = await this.context.get(`${this.baseURL}${endpoint}`, {
+      const response = await this.container.context.get(`${this.baseURL}${endpoint}`, {
         headers: headers,
       });
 
@@ -91,7 +92,7 @@ export abstract class BaseRequests {
 
   async put<T>(endpoint: string, data: Object, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
-      const response = await this.context.put(`${this.baseURL}${endpoint}`, {
+      const response = await this.container.context.put(`${this.baseURL}${endpoint}`, {
         data: data,
         headers: headers,
       });
@@ -117,7 +118,7 @@ export abstract class BaseRequests {
 
   async delete<T>(endpoint: string, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
-      const response = await this.context.delete(`${this.baseURL}${endpoint}`, {
+      const response = await this.container.context.delete(`${this.baseURL}${endpoint}`, {
         headers: headers,
       });
       const responseCookies = this.parseCookies(response.headers()['set-cookie'] || []);
@@ -139,7 +140,7 @@ export abstract class BaseRequests {
 
   async patch<T>(endpoint: string, data: Object, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
-      const response = await this.context.patch(`${this.baseURL}${endpoint}`, {
+      const response = await this.container.context.patch(`${this.baseURL}${endpoint}`, {
         data: data,
         headers: headers,
       });
@@ -166,7 +167,7 @@ export abstract class BaseRequests {
 
   async head<T>(endpoint: string, headers: Record<string, string> = DEFAULT_HEADERS): Promise<BaseActionsApi<T>> {
     try {
-      const response = await this.context.head(`${this.baseURL}${endpoint}`, {
+      const response = await this.container.context.head(`${this.baseURL}${endpoint}`, {
         headers: headers,
       });
       const responseCookies = this.parseCookies(response.headers()['set-cookie'] || []);

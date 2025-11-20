@@ -24,10 +24,10 @@ variables:
   ENV:
     value: "dev"
     options:
-      - "dev"
-      - "qa"
-      - "stage"
-    description: "Окружение для запуска тестов (dev | qa | stage)"
+      - "sd01"
+      - "sd02"
+      - "sd03"
+    description: "Окружение для запуска тестов (sd01 | sd02 | sd03)"
   THREADS:
     value: '2'
     description: 'Количество потоков для запуска, умножается на количество шардов(8)'

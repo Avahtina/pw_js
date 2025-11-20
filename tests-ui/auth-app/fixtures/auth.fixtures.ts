@@ -26,7 +26,7 @@ export const test = base.extend<AuthFixtures>({
   },
 
   apiHelper: async ({ authAppInit }, use) => {
-    await use(new ApiHelper(authAppInit.requestContext, ENV.PLATFORM_URL));
+    await use(new ApiHelper(authAppInit.contextContainer, ENV.PLATFORM_URL));
   },
 });
 
