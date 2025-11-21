@@ -36,35 +36,17 @@ export class KeycloakApi extends BaseRequests {
           {
             name: 'tokenId',
             value: response.getBody.access_token,
-            domain: 'sd01-platform.sdp.21-school.ru',
             path: '/',
             httpOnly: true,
             secure: true,
             sameSite: 'Lax',
+            domain: new URL(ENV.PLATFORM_URL).hostname,
             expires: Math.floor(Date.now() / 1000) + 3600,
           },
         ],
         origins: [],
       },
     });
-
-    return response;
-  }
-
-  async resetPassword(username: string, newPassword: string): Promise<BaseActionsApi<TokenResponse>> {
-    const headers = {
-      'Content-Type': 'application/x-www-form-urlencoded',
-    };
-
-    const params = new URLSearchParams({
-      client_id: 'school21',
-      execution: 'UPDATE_PASSWORD',
-    }).toString();
-
-    const data = { 'password-new': newPassword, 'password-confirm': newPassword, username: username };
-
-    const response = await this.post<TokenResponse>(`/login-actions/required-action?${params}`, data, headers);
-    expect(response.getStatus, 'Произошла ошибки при смене пароля пользователя').toBe(200);
 
     return response;
   }
