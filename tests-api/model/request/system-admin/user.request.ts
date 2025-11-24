@@ -7,12 +7,13 @@ export class UserModel {
   firstName: string;
   lastName: string;
   middleName?: string;
+  userFroleSets?: schema.UserFroleSetInput[];
+  businessAdminRoles?: schema.BusinessAdminRoleInput[];
   deletedFunctionalRoles: schema.FunctionalRoleInput[];
   newAndUpdatedFunctionalRoles: schema.FunctionalRoleInput[];
 
   constructor(
     input: Partial<schema.UserInput> & {
-      deletedFunctionalRoles: schema.FunctionalRoleInput[];
       newAndUpdatedFunctionalRoles: schema.FunctionalRoleInput[];
     },
   ) {
@@ -21,7 +22,9 @@ export class UserModel {
     this.firstName = input.firstName ?? GeneratorHelper.firstName();
     this.lastName = input.lastName ?? GeneratorHelper.lastName();
     this.middleName = input.middleName ?? GeneratorHelper.middleName();
-    this.deletedFunctionalRoles = input.deletedFunctionalRoles;
+    this.deletedFunctionalRoles = input.deletedFunctionalRoles ?? [];
+    this.userFroleSets = input.userFroleSets ?? [];
+    this.businessAdminRoles = input.businessAdminRoles ?? [];
     this.newAndUpdatedFunctionalRoles = input.newAndUpdatedFunctionalRoles;
   }
 }

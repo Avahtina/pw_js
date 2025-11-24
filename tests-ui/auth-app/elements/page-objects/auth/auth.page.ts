@@ -1,20 +1,18 @@
-import { BrowserContext, Page } from '@playwright/test';
+import { APIRequestContext, BrowserContext, Page } from '@playwright/test';
 import { Block, Button, Input } from 'base/locators';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { TokenResponse } from '../../../../../tests-api/model/response/keycloak/token.response';
-import ENV from '../../../../../utils/ENV';
 
 export class AuthPage extends BasePage {
   baseURL: string;
   base: BaseElement;
-  context: BrowserContext;
+  browserContext: BrowserContext;
 
   constructor(page: Page, context: BrowserContext, baseURL: string) {
     super(page);
     this.baseURL = baseURL;
-    this.context = context;
+    this.browserContext = context;
     this.base = new BaseElement(page);
   }
 
@@ -58,24 +56,9 @@ export class AuthPage extends BasePage {
     return new Button(this.page.locator('[type="submit"]'), 'Подтвердить');
   }
 
-  async setAuthCookieContext(token: TokenResponse): Promise<void> {
-    if (!token.access_token) {
-      console.warn('Token не определен. Пропуск установки cookie аутентификации.');
-      return;
-    }
-
-    const cookies = [{ name: 'tokenId', value: token.access_token }];
-
-    await this.context.addCookies(
-      cookies.map((cookie) => ({
-        ...cookie,
-        path: '/',
-        httpOnly: true,
-        secure: true,
-        sameSite: 'Lax',
-        domain: new URL(ENV.PLATFORM_URL).hostname,
-      })),
-    );
+  async setAuthCookieContext(apiContext: APIRequestContext): Promise<void> {
+    const storageState = await apiContext.storageState();
+    await this.browserContext.addCookies(storageState.cookies);
   }
 
   async openAuth(): Promise<void> {

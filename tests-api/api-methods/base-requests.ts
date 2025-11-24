@@ -8,6 +8,7 @@ const DEFAULT_HEADERS = { 'Content-Type': 'application/json' };
 export interface ResponseData<T> {
   status: number;
   body?: T | unknown;
+  text?: T | unknown;
   headers: Record<string, string>;
   cookies: { [key: string]: string };
 }
@@ -72,9 +73,12 @@ export abstract class BaseRequests {
 
       const responseCookies = this.parseCookies(response.headers()['set-cookie'] || []);
       const responseBody: T | undefined = await this.tryParseResponseBody<T>(response);
+      const responseText: string | undefined = await this.tryParseResponseText(response);
+
       return new BaseActionsApi<T>({
         status: response.status(),
         body: responseBody,
+        text: responseText,
         headers: response.headers(),
         cookies: responseCookies,
       });
@@ -205,6 +209,14 @@ export abstract class BaseRequests {
     try {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-return
       return await response.json();
+    } catch (error) {
+      return undefined;
+    }
+  }
+
+  private async tryParseResponseText(response: APIResponse): Promise<string | undefined> {
+    try {
+      return await response.text();
     } catch (error) {
       return undefined;
     }
