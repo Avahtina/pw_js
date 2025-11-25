@@ -1,3 +1,4 @@
+import ENV from '../../../../utils/ENV';
 import { GeneratorHelper } from '../../../../utils/helpers';
 import * as schema from '../../../../utils/graphql/generated/schema.generated';
 
@@ -24,7 +25,9 @@ export class UserModel {
     this.middleName = input.middleName ?? GeneratorHelper.middleName();
     this.deletedFunctionalRoles = input.deletedFunctionalRoles ?? [];
     this.userFroleSets = input.userFroleSets ?? [];
-    this.businessAdminRoles = input.businessAdminRoles ?? [];
     this.newAndUpdatedFunctionalRoles = input.newAndUpdatedFunctionalRoles;
+    this.businessAdminRoles = input.businessAdminRoles ?? [
+      { productId: ENV.PLATFORM_PRODUCT_ID, schoolId: ENV.PLATFORM_ORG_UNIT_ID, status: schema.RoleStatus.ACTIVE },
+    ];
   }
 }

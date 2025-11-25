@@ -200,6 +200,8 @@ export class KeycloakApi extends BaseRequests {
       response_mode: 'fragment',
       response_type: 'code',
       scope: 'openid',
+      state: crypto.randomUUID(),
+      nonce: crypto.randomUUID(),
     }).toString();
 
     const response = await this.get<string>(`/protocol/openid-connect/auth?${params}`);
