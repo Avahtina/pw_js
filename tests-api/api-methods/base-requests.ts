@@ -47,9 +47,12 @@ export abstract class BaseRequests {
 
       const responseBody: T | undefined = await this.tryParseResponseBody<T>(response);
       const responseCookies = this.parseCookies(response.headers()['set-cookie'] || []);
+      const responseText: string | undefined = await this.tryParseResponseText(response);
+
       return new BaseActionsApi<T>({
         status: response.status(),
         body: responseBody,
+        text: responseText,
         headers: response.headers(),
         cookies: responseCookies,
       });
