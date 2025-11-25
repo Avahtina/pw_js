@@ -1,6 +1,5 @@
 {
   "devDependencies": {
-    "@back/gql-shema": "80.0.2-59c61645",
     "@faker-js/faker": "^7.6.0",
     "@gqty/cli": "^5.0.0",
     "@playwright/test": "1.53.0",
