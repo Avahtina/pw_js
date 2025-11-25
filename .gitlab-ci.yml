@@ -22,7 +22,7 @@ variables:
     value: ''
     description: 'Сьют для запуска авто-тестов API (--project=projectName)'
   ENV:
-    value: "dev"
+    value: "sd01"
     options:
       - "sd01"
       - "sd02"
