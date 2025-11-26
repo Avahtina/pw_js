@@ -58,25 +58,25 @@ export class ApiHelper {
   async registerEmployee(model: UserModel, isResetTempPassword = true): Promise<{ login: string; password: string; otpCode: string }> {
     const userData = await this.systemAdmin.saveUser(model);
     const tempPasswords = await this.user.setTemporaryPasswordsAndReturnPairs([userData.id]);
-    const creeds = { login: tempPasswords[0].login!, password: tempPasswords[0].password!, otpCode: '' };
+    const credentialsWithOTP = { login: tempPasswords[0].login!, password: tempPasswords[0].password!, otpCode: '' };
 
     if (isResetTempPassword) {
       const baseUrl = await this.keycloak.getOpenIdConnectAuth();
       const tabId = baseUrl.searchParams.get('tab_id')!;
 
-      await this.keycloak.postLoginActionsAuthenticateLogin(baseUrl, creeds.login, creeds.password);
+      await this.keycloak.postLoginActionsAuthenticateLogin(baseUrl, credentialsWithOTP.login, credentialsWithOTP.password);
 
       const updatePasswordUrl = await this.keycloak.getLoginActionsUpdatePassword(tabId);
-      const otpData = await this.keycloak.postLoginActionsUpdatePassword(updatePasswordUrl, creeds.login, AUTH_DATA.DEFAULT_PASSWORD);
-      creeds.password = AUTH_DATA.DEFAULT_PASSWORD;
+      const otpData = await this.keycloak.postLoginActionsUpdatePassword(updatePasswordUrl, credentialsWithOTP.login, AUTH_DATA.DEFAULT_PASSWORD);
+      credentialsWithOTP.password = AUTH_DATA.DEFAULT_PASSWORD;
 
       if (otpData) {
         const otpCode = OtpHelper.generateCode(otpData.authCode);
         await this.keycloak.postLoginActionsConfigureTotpEdu(otpData.otpAction, otpCode, otpData.totpSecret);
-        creeds.otpCode = otpCode;
+        credentialsWithOTP.otpCode = otpCode;
       }
     }
 
-    return creeds;
+    return credentialsWithOTP;
   }
 }
