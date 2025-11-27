@@ -40,6 +40,7 @@ variables:
   # Шаблон для установки зависимостей
   install_deps:
     - yarn install
+    - yarn generate-client
   # Шаблон для извлечения переменных из $TRIGGER_PAYLOAD для работы TestIt
   extract_payload:
     - |
