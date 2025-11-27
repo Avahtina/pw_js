@@ -106,6 +106,7 @@ test:
     - .common_rules
   script:
     - yarn install --silent
+    - yarn generate-client
 
     # Запуск API тестов
     - |
