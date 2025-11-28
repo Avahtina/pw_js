@@ -11,6 +11,10 @@ export class BaseActionsApi<T> {
     return this.response.body as T;
   }
 
+  get getText(): T {
+    return this.response.text as T;
+  }
+
   get getStatus(): number {
     return this.response.status;
   }

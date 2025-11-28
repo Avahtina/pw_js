@@ -1,26 +1,26 @@
-import { APIRequestContext } from '@playwright/test';
-import { expect, test as base } from '../../tests-ui/base/fixtures/base.fixtures';
-import { ApiInit } from '../contexts/api.init';
-import { GraphQLApi } from '../api-methods/methods/graphql.api';
 import ENV from '../../utils/ENV';
 
+import { expect, test as base } from '../../tests-ui/base/fixtures/base.fixtures';
+import { ApiInit } from '../contexts/api.init';
+import { ApiHelper } from '../../utils/helpers';
+
 export interface ApiFixtures {
-  apiInit: APIRequestContext;
-  gqlMethods: GraphQLApi;
+  apiInit: ApiInit;
+  apiHelper: ApiHelper;
 }
 
 export const test = base.extend<ApiFixtures>({
   apiInit: [
     async ({}, use): Promise<void> => {
-      const context = await ApiInit.create();
-      await use(context.currentContext);
-      await context.requestContext.dispose();
+      const apiInit = await ApiInit.create();
+      await use(apiInit);
+      await apiInit.contextContainer.context.dispose();
     },
     { auto: true },
   ],
 
-  gqlMethods: async ({ apiInit }, use): Promise<void> => {
-    await use(new GraphQLApi(ENV.PLATFORM_URL, apiInit));
+  apiHelper: async ({ apiInit }, use): Promise<void> => {
+    await use(new ApiHelper(apiInit.contextContainer, ENV.PLATFORM_URL));
   },
 });
 

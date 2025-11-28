@@ -22,12 +22,12 @@ variables:
     value: ''
     description: 'Сьют для запуска авто-тестов API (--project=projectName)'
   ENV:
-    value: "dev"
+    value: "sd01"
     options:
-      - "dev"
-      - "qa"
-      - "stage"
-    description: "Окружение для запуска тестов (dev | qa | stage)"
+      - "sd01"
+      - "sd02"
+      - "sd03"
+    description: "Окружение для запуска тестов (sd01 | sd02 | sd03)"
   THREADS:
     value: '2'
     description: 'Количество потоков для запуска, умножается на количество шардов(8)'
@@ -40,6 +40,7 @@ variables:
   # Шаблон для установки зависимостей
   install_deps:
     - yarn install
+    - yarn generate-client
   # Шаблон для извлечения переменных из $TRIGGER_PAYLOAD для работы TestIt
   extract_payload:
     - |
@@ -106,6 +107,7 @@ test:
     - .common_rules
   script:
     - yarn install --silent
+    - yarn generate-client
 
     # Запуск API тестов
     - |

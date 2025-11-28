@@ -1,12 +1,82 @@
+import { AUTH_DATA } from '../data';
 import { APIRequestContext } from '@playwright/test';
+import { ContextContainer } from '../context/default.context';
+
 import * as Methods from '../../tests-api/api-methods/methods';
+import { UserModel } from '../../tests-api/model/request/system-admin/user.request';
+import { OtpHelper } from './otp.helper';
 
 export class ApiHelper {
-  user: Methods.UserApi;
-  systemAdmin: Methods.SystemAdminApi;
+  user: Methods.UserGraphqlApi;
+  keycloak: Methods.KeycloakApi;
+  school21: Methods.School21GraphqlApi;
+  systemAdmin: Methods.SystemAdminGraphqlApi;
 
-  constructor(baseUrl: string, context: APIRequestContext) {
-    this.user = new Methods.UserApi(baseUrl, context);
-    this.systemAdmin = new Methods.SystemAdminApi(baseUrl, context);
+  constructor(context: ContextContainer, baseUrl: string) {
+    this.user = new Methods.UserGraphqlApi(context, baseUrl);
+    this.keycloak = new Methods.KeycloakApi(context, baseUrl);
+    this.school21 = new Methods.School21GraphqlApi(context, baseUrl);
+    this.systemAdmin = new Methods.SystemAdminGraphqlApi(context, baseUrl);
+  }
+
+  /**
+   * Выполняет полный процесс авторизации пользователя в Keycloak:
+   * 1) инициирует OIDC-flow и получает tabId
+   * 2) проходит шаг аутентификации по логину и паролю
+   * 3) при наличии otpSecret — подтверждает OTP
+   * 4) выполняет обязательную проверку EDU-consistency
+   * 5) получает access_token и обновляет контекст
+   *
+   * @param username - логин пользователя
+   * @param password - пароль пользователя
+   * @param otpSecret - одноразовый код (необязателен для пользователей без 2FA)
+   * @returns обновлённый APIRequestContext с установленными cookies
+   */
+  async login(username: string, password: string, otpSecret?: string): Promise<APIRequestContext> {
+    const authUrl = await this.keycloak.getOpenIdConnectAuth();
+    let tabId = authUrl.searchParams.get('tab_id')!;
+
+    const otpActionUrl = await this.keycloak.postLoginActionsAuthenticateLogin(authUrl, username, password);
+
+    if (otpSecret && otpActionUrl) {
+      tabId = await this.keycloak.postLoginActionsAuthenticateOtp(otpActionUrl, otpSecret);
+    }
+
+    await this.keycloak.getLoginActionsEduConsistencyCheck(tabId);
+    await this.keycloak.postOpenIdConnectToken(username, password);
+    return this.keycloak.container.context;
+  }
+
+  /**
+   * Регистрирует нового сотрудника и при необходимости
+   * автоматически сбрасывает временный пароль и настраивает OTP.
+   *
+   * @param model - данные пользователя для создания
+   * @param isResetTempPassword - нужно ли сразу обновить временный пароль и настроить OTP
+   * @returns логин, итоговый пароль и одноразовый OTP-код (если был настроен)
+   */
+  async registerEmployee(model: UserModel, isResetTempPassword = true): Promise<{ login: string; password: string; otpCode: string }> {
+    const userData = await this.systemAdmin.saveUser(model);
+    const tempPasswords = await this.user.setTemporaryPasswordsAndReturnPairs([userData.id]);
+    const credentialsWithOTP = { login: tempPasswords[0].login!, password: tempPasswords[0].password!, otpCode: '' };
+
+    if (isResetTempPassword) {
+      const baseUrl = await this.keycloak.getOpenIdConnectAuth();
+      const tabId = baseUrl.searchParams.get('tab_id')!;
+
+      await this.keycloak.postLoginActionsAuthenticateLogin(baseUrl, credentialsWithOTP.login, credentialsWithOTP.password);
+
+      const updatePasswordUrl = await this.keycloak.getLoginActionsUpdatePassword(tabId);
+      const otpData = await this.keycloak.postLoginActionsUpdatePassword(updatePasswordUrl, credentialsWithOTP.login, AUTH_DATA.DEFAULT_PASSWORD);
+      credentialsWithOTP.password = AUTH_DATA.DEFAULT_PASSWORD;
+
+      if (otpData) {
+        const otpCode = OtpHelper.generateCode(otpData.authCode);
+        await this.keycloak.postLoginActionsConfigureTotpEdu(otpData.otpAction, otpCode, otpData.totpSecret);
+        credentialsWithOTP.otpCode = otpCode;
+      }
+    }
+
+    return credentialsWithOTP;
   }
 }

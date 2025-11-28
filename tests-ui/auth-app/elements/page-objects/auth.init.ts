@@ -1,15 +1,15 @@
-import { APIRequestContext, Browser, BrowserContext, Page } from '@playwright/test';
+import { Browser, BrowserContext, Page } from '@playwright/test';
 import { BasePage } from '../../../base/elements/page-objects/base-page';
-import { createNewAPIContext } from '../../../../utils/context/default.context';
+import { ContextContainer, createNewAPIContext } from '../../../../utils/context/default.context';
 
 export class AuthInit extends BasePage {
   context: BrowserContext;
-  requestContext: APIRequestContext;
+  contextContainer: ContextContainer;
 
-  constructor(page: Page, context: BrowserContext, requestContext: APIRequestContext) {
+  constructor(page: Page, context: BrowserContext, contextContainer: ContextContainer) {
     super(page);
     this.context = context;
-    this.requestContext = requestContext;
+    this.contextContainer = contextContainer;
   }
 
   get currentContext(): BrowserContext {

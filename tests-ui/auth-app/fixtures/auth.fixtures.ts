@@ -7,9 +7,8 @@ import { ApiHelper } from '../../../utils/helpers';
 
 interface AuthFixtures {
   authAppInit: AuthInit;
-  apiHelper: ApiHelper;
-
   authPage: AuthPage;
+  apiHelper: ApiHelper;
 }
 
 export const test = base.extend<AuthFixtures>({
@@ -27,7 +26,7 @@ export const test = base.extend<AuthFixtures>({
   },
 
   apiHelper: async ({ authAppInit }, use) => {
-    await use(new ApiHelper(ENV.PLATFORM_URL, authAppInit.requestContext));
+    await use(new ApiHelper(authAppInit.contextContainer, ENV.PLATFORM_URL));
   },
 });
 

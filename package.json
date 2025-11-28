@@ -1,11 +1,11 @@
 {
   "devDependencies": {
+    "@back/gql-shema": "80.0.2-59c61645",
     "@faker-js/faker": "^7.6.0",
-    "@graphql-codegen/cli": "^6.0.0",
-    "@graphql-codegen/typescript": "^5.0.0",
-    "@graphql-codegen/typescript-generic-sdk": "^4.0.2",
-    "@graphql-codegen/typescript-graphql-request": "^6.3.0",
-    "@graphql-codegen/typescript-operations": "^5.0.0",
+    "@gqty/cli": "^5.0.0",
+    "@graphql-tools/load-files": "^7.0.1",
+    "@graphql-tools/merge": "^9.1.5",
+    "@graphql-tools/schema": "^10.0.29",
     "@playwright/test": "1.53.0",
     "@types/lodash": "^4.17.0",
     "@types/node": "^20.11.29",
@@ -21,7 +21,8 @@
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-playwright": "^1.5.2",
     "eslint-plugin-prefer-arrow": "^1.2.3",
-    "graphql": "^16.11.0",
+    "gqty": "^3.6.0",
+    "graphql": "^16.12.0",
     "husky": "9.1.7",
     "junit-report-merger": "^6.0.3",
     "jwt-decode": "^4.0.0",
@@ -35,7 +36,6 @@
   },
   "scripts": {
     "schema:merge": "ts-node scripts/merge-schemas.ts",
-    "generate:types": "graphql-codegen",
     "test-ui": "cross-env ENV=dev npx playwright test --config=tests-ui/playwright.config.ts",
     "test-api": "cross-env ENV=dev npx playwright test --config=tests-api/playwright.config.ts",
     "test-all": "npm run test-api && npm run test-ui",
@@ -43,7 +43,7 @@
     "eslint:check": "eslint 'tests-*/**' --cache --ext .js,.jsx,.ts,.tsx tests-ui",
     "prettier:check": "prettier tests-*/** --check",
     "prettier:fix": "prettier tests-*/** --write",
-    "codegen": "graphql-codegen",
+    "generate-client": "sh ./scripts/generate_schema.sh",
     "postinstall": "husky"
   },
   "packageManager": "yarn@3.2.0"

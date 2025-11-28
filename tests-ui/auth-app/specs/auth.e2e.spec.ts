@@ -1,49 +1,52 @@
-import { test, expect } from '../fixtures/auth.fixtures';
+import { expect, test } from '../fixtures/auth.fixtures';
 
-import { USERS } from '../../../utils/data';
-import { OtpHelper } from '../../../utils/helpers';
+import { AUTH_DATA } from '../../../utils/data';
+import { UserModel } from '../../../tests-api/model/request/system-admin/user.request';
+import { ROLES } from '../../../utils/graphql/generated/schema.generated';
+import { DataHelper, GeneratorHelper, OtpHelper } from '../../../utils/helpers';
 
 test.describe('Авторизация', () => {
   test('#ID-88047 Войти под студентом', async ({ authPage }) => {
     await authPage.openAuth();
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
 
-    await authPage.usernameField.fill(USERS.student1.username);
-    await authPage.passwordField.fill(USERS.student1.password);
+    await authPage.usernameField.fill(AUTH_DATA.STUDENT.USERNAME);
+    await authPage.passwordField.fill(AUTH_DATA.STUDENT.PASSWORD);
 
-    await authPage.loginButton.click();
+    await authPage.logInButton.click();
     await expect(authPage.page).toHaveURL(authPage.baseURL);
   });
 
-  test('#ID-88052 Войти под ребенком', async ({ authPage }) => {
+  test('#ID-88053 Войти под сотрудником', async ({ authPage, apiHelper }) => {
+    await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+    const roles = await apiHelper.school21.getAvailableFroleSetsWithRole(ROLES.BUSINESS_ADM);
+
+    const role = DataHelper.getRandomElement(roles);
+    const userFroleSets = [{ functionalRoleSetId: role.functionalRoleSetId, orgUnitId: role.orgUnitId }];
+
+    const userModel = new UserModel({ userFroleSets: userFroleSets, newAndUpdatedFunctionalRoles: role.functionalRoles });
+    const userData = await apiHelper.registerEmployee(userModel);
+
     await authPage.openAuth();
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
 
-    await authPage.usernameField.fill(USERS.kid1.username);
-    await authPage.passwordField.fill(USERS.kid1.password);
+    await authPage.usernameField.fill(userData.login);
+    await authPage.passwordField.fill(userData.password);
 
-    await authPage.loginButton.click();
-    await expect(authPage.page).toHaveURL(`${authPage.baseURL}/start/`);
-  });
-
-  test('#ID-88053 Войти под сотрудником', async ({ authPage }) => {
-    await authPage.openAuth();
-    await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
-
-    await authPage.usernameField.fill(USERS.admin.username);
-    await authPage.passwordField.fill(USERS.admin.password);
-
-    await authPage.loginButton.click();
+    await authPage.logInButton.click();
     await expect(authPage.enterCodeHeaderBlock.getLocator).toBeVisible();
 
-    const otpSecret = OtpHelper.generateCode(USERS.admin.otpSecret);
-    await authPage.otpField.fill(otpSecret);
-
-    await authPage.doneButton.click();
+    await authPage.otpField.fill(userData.otpCode);
+    await authPage.loginButton.click();
     await expect(authPage.page).toHaveURL(`${authPage.baseURL}/admin/`);
   });
 
-  test('#ID-88055 Восстановить пароль пользователю', async ({ authPage }) => {
+  test('#ID-88055 Восстановить пароль пользователю', async ({ authPage, apiHelper }) => {
+    await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+
+    const userModel = new UserModel({ deletedFunctionalRoles: [], newAndUpdatedFunctionalRoles: [] });
+    const userData = await apiHelper.systemAdmin.saveUser(userModel);
+
     await authPage.openAuth();
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
 
@@ -51,7 +54,7 @@ test.describe('Авторизация', () => {
     await expect(authPage.restoreYourPasswordHeaderBlock.getLocator).toBeVisible();
     await expect(authPage.sendLetterButton.getLocator).toBeDisabled();
 
-    await authPage.usernameField.fill(USERS.student1.username);
+    await authPage.usernameField.fill(userData.login);
     await expect(authPage.sendLetterButton.getLocator).toBeEnabled();
 
     await authPage.sendLetterButton.click();
@@ -62,23 +65,60 @@ test.describe('Авторизация', () => {
     await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
   });
 
-  test('#ID-XXXX API', async ({ authPage, apiHelper }) => {
-    await authPage.openAuth();
-    await authPage.usernameField.fill(USERS.admin.username);
-    await authPage.passwordField.fill(USERS.admin.password);
-    await authPage.loginButton.click();
+  test('#ID-88057 Войти под сотрудником с временным паролем', async ({ authPage, apiHelper }) => {
+    await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+    const roles = await apiHelper.school21.getAvailableFroleSetsWithRole(ROLES.BUSINESS_ADM);
 
-    await authPage.otpField.fill(OtpHelper.generateCode(USERS.admin.otpSecret));
+    const role = DataHelper.getRandomElement(roles);
+    const userFroleSets = [{ functionalRoleSetId: role.functionalRoleSetId, orgUnitId: role.orgUnitId }];
+
+    const userModel = new UserModel({ userFroleSets: userFroleSets, newAndUpdatedFunctionalRoles: role.functionalRoles });
+    const userData = await apiHelper.registerEmployee(userModel, false);
+
+    await authPage.openAuth();
+    await expect(authPage.welcomeHeaderBlock.getLocator).toBeVisible();
+
+    await authPage.usernameField.fill(userData.login);
+    await authPage.passwordField.fill(userData.password);
+
+    await authPage.logInButton.click();
+    await expect(authPage.restoreYourPasswordHeaderBlock.getLocator).toBeVisible();
+
+    const newPassword = GeneratorHelper.password();
+    await authPage.newPasswordField.fill(newPassword);
+    await authPage.confirmPasswordField.fill(newPassword);
+
+    await authPage.nextButton.click();
+    await expect(authPage.firstStepHeaderBlock.getLocator).toBeVisible();
+
+    await authPage.nextStepButton.click();
+    await expect(authPage.secondStepHeaderBlock.getLocator).toBeVisible();
+
+    await authPage.showCodeButton.click();
+    const otpSecret = (await authPage.otpCode.getText()).trim();
+    const otpCode = OtpHelper.generateCode(otpSecret);
+
+    await authPage.nextStepButton.click();
+    await expect(authPage.thirdStepHeaderBlock.getLocator).toBeVisible();
+
+    await authPage.totpField.fill(otpCode);
     await authPage.doneButton.click();
     await expect(authPage.page).toHaveURL(`${authPage.baseURL}/admin/`);
+  });
 
-    await apiHelper.user.useCookiesFromBrowser(authPage.context, {
-      'x-edu-org-unit-id': '96098f4b-5708-4c42-a62c-6893419169b3',
-      'x-edu-product-id': '96098f4b-5708-4c42-a62c-6893419169b3',
-    });
+  // eslint-disable-next-line playwright/expect-expect
+  test('#ID-XXX Пример кейса для захода под новым пользователем', async ({ authPage, apiHelper }) => {
+    await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+    const roles = await apiHelper.school21.getAvailableFroleSetsWithRole(ROLES.BUSINESS_ADM);
 
-    const userData = await apiHelper.user.getCurrentUser({});
-    console.log(userData.getBody.user?.getCurrentUser.id);
+    const role = DataHelper.getRandomElement(roles);
+    const userFroleSets = [{ functionalRoleSetId: role.functionalRoleSetId, orgUnitId: role.orgUnitId }];
+
+    const userModel = new UserModel({ userFroleSets: userFroleSets, newAndUpdatedFunctionalRoles: role.functionalRoles });
+    const userData = await apiHelper.registerEmployee(userModel);
+
+    const employeeContext = await apiHelper.login(userData.login, userData.password, userData.otpCode);
+    await authPage.setAuthCookieContext(employeeContext);
 
     await authPage.openAuth();
   });

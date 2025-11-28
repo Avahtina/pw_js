@@ -61,3 +61,4 @@ Temporary Items
 !.yarn/plugins
 !.yarn/sdks
 !.yarn/versions
+utils/graphql/shemas/*

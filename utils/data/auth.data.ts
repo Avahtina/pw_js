@@ -1,25 +1,11 @@
-export interface AuthUser {
-  username: string;
-  password: string;
-  otpSecret?: string;
-}
-
-export const USERS = {
-  student1: {
-    username: 'capitalv',
-    password: 'uqKu$PWNs5',
+export const AUTH_DATA = {
+  ADMIN: {
+    USERNAME: 'badmin-school21',
+    PASSWORD: 'uqKu$PWNs5',
   },
-  admin: {
-    username: 'danil.krasiuk',
-    otpSecret: 'MNDVMS3IJBIWOYLHNU2XKMBVMV3TKTTI',
-    password: 'Whoi@3333!01',
+  STUDENT: {
+    USERNAME: 'akhmatov-ignat',
+    PASSWORD: 'uqKu$PWNs5',
   },
-  student2: {
-    username: 'josiesho',
-    password: 'uqKu$PWNs5',
-  },
-  kid1: {
-    username: 'melleida',
-    password: 'School123$',
-  },
-} as const;
+  DEFAULT_PASSWORD: 'uqKu$PWNs5',
+};

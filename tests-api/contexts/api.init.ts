@@ -1,19 +1,18 @@
-import { APIRequestContext } from '@playwright/test';
-import { createNewAPIContext } from '../../utils/context/default.context';
+import { ContextContainer, createNewAPIContext } from '../../utils/context/default.context';
 
 export class ApiInit {
-  requestContext: APIRequestContext;
+  contextContainer: ContextContainer;
 
-  constructor(requestContext: APIRequestContext) {
-    this.requestContext = requestContext;
+  constructor(requestContext: ContextContainer) {
+    this.contextContainer = requestContext;
   }
 
-  get currentContext(): APIRequestContext {
-    return this.requestContext;
+  get currentContext(): ContextContainer {
+    return this.contextContainer;
   }
 
   static async create(): Promise<ApiInit> {
-    const requestContext = await createNewAPIContext();
-    return new ApiInit(requestContext);
+    const contextContainer = await createNewAPIContext();
+    return new ApiInit(contextContainer);
   }
 }
