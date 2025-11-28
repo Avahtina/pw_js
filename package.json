@@ -43,7 +43,7 @@
     "eslint:check": "eslint 'tests-*/**' --cache --ext .js,.jsx,.ts,.tsx tests-ui",
     "prettier:check": "prettier tests-*/** --check",
     "prettier:fix": "prettier tests-*/** --write",
-    "generate-client": "sh ./scripts/generate_schema.sh",
+    "generate-schema": "sh ./scripts/generate_schema.sh",
     "postinstall": "husky"
   },
   "packageManager": "yarn@3.2.0"
