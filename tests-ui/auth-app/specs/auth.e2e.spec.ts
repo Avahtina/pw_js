@@ -1,7 +1,7 @@
 import { expect, test } from '../fixtures/auth.fixtures';
 
 import { AUTH_DATA } from '../../../utils/data';
-import { UserModel } from '../../../tests-api/model/request/system-admin/user.request';
+import { UserModel } from '../../../tests-api/model/request/system-admin/user/user.request';
 import { ROLES } from '../../../utils/graphql/generated/schema.generated';
 import { DataHelper, GeneratorHelper, OtpHelper } from '../../../utils/helpers';
 

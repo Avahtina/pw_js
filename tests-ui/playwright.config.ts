@@ -64,6 +64,10 @@ const config: PlaywrightTestConfig = {
       testDir: 'auth-app/specs',
     },
     {
+      name: 'AdminApp',
+      testDir: 'admin-app/specs',
+    },
+    {
       name: 'firefox',
       testDir: process.env.NEW_TESTS ? 'no_tests' : 'tests/specs/',
       grep: RegExp('@CrossBrowser'),

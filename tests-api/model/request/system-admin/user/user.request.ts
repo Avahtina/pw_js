@@ -1,6 +1,6 @@
-import ENV from '../../../../utils/ENV';
-import { GeneratorHelper } from '../../../../utils/helpers';
-import * as schema from '../../../../utils/graphql/generated/schema.generated';
+import ENV from '../../../../../utils/ENV';
+import { GeneratorHelper } from '../../../../../utils/helpers';
+import * as schema from '../../../../../utils/graphql/generated/schema.generated';
 
 export class UserModel {
   email?: string;

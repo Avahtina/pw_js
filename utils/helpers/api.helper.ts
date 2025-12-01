@@ -3,7 +3,7 @@ import { APIRequestContext } from '@playwright/test';
 import { ContextContainer } from '../context/default.context';
 
 import * as Methods from '../../tests-api/api-methods/methods';
-import { UserModel } from '../../tests-api/model/request/system-admin/user.request';
+import { UserModel } from '../../tests-api/model/request/system-admin/user/user.request';
 import { OtpHelper } from './otp.helper';
 
 export class ApiHelper {
