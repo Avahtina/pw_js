@@ -90,4 +90,53 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
       };
     });
   }
+
+  /**
+   * Мутация: PublishGitlabContent
+   * Описание: Опубликовать задание с контентом вида «GitLab»
+   */
+  async publishGitlabContent(
+    taskId: string,
+    dockerImageName: string,
+    ref: string,
+    languages: string[],
+  ): Promise<{ result: string; report: string[] }> {
+    return this.mutation((mutation) => {
+      const response = mutation.systemAdmin!.publishGitlabContent({ taskId, ref, languages, dockerImageName });
+      return {
+        result: response.result!,
+        report: response.report!,
+      };
+    });
+  }
+
+  /**
+   * Запрос: GetGitlabRepositoryTags
+   * Описание: Получить теги для контента вида «GitLab»
+   */
+  async getGitlabRepositoryTags(taskId: string): Promise<{ release: string; name: string }[]> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getGitlabRepositoryTags({ taskId });
+      return response.map((tag) => ({ release: tag.release!, name: tag.name! }));
+    });
+  }
+
+  /**
+   * Запрос: GetGitlabDockerImagesForAutoQA
+   * Описание: Получить образы для контента вида «GitLab»
+   */
+  async getGitlabDockerImagesForAutoQA(): Promise<{ id: string; name: string }[]> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getGitlabDockerImagesForAutoQA;
+      return response.map((image) => ({ id: image.id!, name: image.name! }));
+    });
+  }
+
+  /**
+   * Запрос: GetGitlabLanguagesToPublish
+   * Описание: Получить языки для контента вида «GitLab»
+   */
+  async getGitlabLanguagesToPublish(taskId: string, ref: string): Promise<string[]> {
+    return this.query((query) => query.systemAdmin!.getGitlabLanguagesToPublish({ taskId, ref }));
+  }
 }

@@ -3,18 +3,22 @@ import { APIRequestContext } from '@playwright/test';
 import { ContextContainer } from '../context/default.context';
 
 import * as Methods from '../../tests-api/api-methods/methods';
-import { UserModel } from '../../tests-api/model/request/system-admin/user/user.request';
+import { UserModel } from '../../tests-api/model/request';
 import { OtpHelper } from './otp.helper';
 
 export class ApiHelper {
   user: Methods.UserGraphqlApi;
   keycloak: Methods.KeycloakApi;
+  teacher: Methods.TeacherGraphqlApi;
+  workshop: Methods.WorkshopGraphqlApi;
   school21: Methods.School21GraphqlApi;
   systemAdmin: Methods.SystemAdminGraphqlApi;
 
   constructor(context: ContextContainer, baseUrl: string) {
     this.user = new Methods.UserGraphqlApi(context, baseUrl);
     this.keycloak = new Methods.KeycloakApi(context, baseUrl);
+    this.teacher = new Methods.TeacherGraphqlApi(context, baseUrl);
+    this.workshop = new Methods.WorkshopGraphqlApi(context, baseUrl);
     this.school21 = new Methods.School21GraphqlApi(context, baseUrl);
     this.systemAdmin = new Methods.SystemAdminGraphqlApi(context, baseUrl);
   }

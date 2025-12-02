@@ -1,4 +1,4 @@
-import { GeneratorHelper } from '../../../../../utils/helpers';
+import { CommonHelper, GeneratorHelper } from '../../../../../utils/helpers';
 import * as schema from '../../../../../utils/graphql/generated/schema.generated';
 
 export class CourseMetaRequest {
@@ -23,7 +23,7 @@ export class CourseMetaRequest {
     this.tags = input.tags ?? [];
     this.courseType = input.courseType;
     this.contentTags = input.contentTags ?? [];
-    this.name = input.name ?? GeneratorHelper.productName();
+    this.name = input.name ?? CommonHelper.getUnique(GeneratorHelper.productName());
     this.isUnlimitedAttempts = input.isUnlimitedAttempts ?? false;
     this.description = input.description ?? GeneratorHelper.paragraph();
     this.experience = input.experience ?? GeneratorHelper.rangeNumber(1, 100);

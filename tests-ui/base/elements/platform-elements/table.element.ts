@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../page-objects/base-page';
-import { Block, Button, Table } from '../../locators';
+import { Block, Button, Input, Table } from '../../locators';
 
 export class TableElement extends BasePage {
   protected table: Locator;
@@ -10,19 +10,30 @@ export class TableElement extends BasePage {
     this.table = this.page.locator('table');
   }
 
-  rowBlock(title: string): Block {
-    return new Block(this.table.locator(`tr:has-text("${title}")`), `Строка со значением «${title}»`);
+  get emptyResultBlock(): Block {
+    return new Block(this.page.getByTestId('Components.Empty'), 'Ничего не найдено');
   }
 
-  rowCellBlock(title: string, cell: string): Block {
-    return new Block(this.rowBlock(title).getLocator.locator(`td:has-text("${cell}")`), `Ячейка со значением «${title}»`);
+  rowBlock(rowTitle: string): Block {
+    return new Block(this.table.locator(`tr:has-text("${rowTitle}")`), `Строка «${rowTitle}»`);
   }
 
-  rowValues(title: string): Table {
-    return new Table(this.rowBlock(title).getLocator.locator('td'), `Значения записи «${title}»`);
+  rowCellActiveField(rowTitle: string): Input {
+    return new Input(this.rowBlock(rowTitle).getLocator.getByRole('textbox'), `Активная ячейка в строке «${rowTitle}»`);
   }
 
-  rowDeleteIconButton(title: string): Button {
-    return new Button(this.rowBlock(title).getLocator.locator('[class*="deleteIcon"]'), `Удалить «${title}»`);
+  rowValues(rowTitle: string): Table {
+    return new Table(this.rowBlock(rowTitle).getLocator.locator('td'), `Значения записи «${rowTitle}»`);
+  }
+
+  rowDeleteIconButton(rowTitle: string): Button {
+    return new Button(this.rowBlock(rowTitle).getLocator.locator('[class*="deleteIcon"]'), `Удалить «${rowTitle}»`);
+  }
+
+  rowCellBlock(rowTitle: string, cellTitle: string): Block {
+    return new Block(
+      this.rowBlock(rowTitle).getLocator.locator('td').getByText(cellTitle, { exact: true }),
+      `Ячейка «${cellTitle}» в строке «${rowTitle}»`,
+    );
   }
 }

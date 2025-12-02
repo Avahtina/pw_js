@@ -7,6 +7,10 @@ export class BaseElement extends BasePage {
     super(page);
   }
 
+  get saveButton(): Button {
+    return new Button(this.page.locator('button:has-text("Сохранить")'), 'Сохранить');
+  }
+
   get filterBlock(): Block {
     return new Block(this.page.getByTestId('uiKit.filter'), 'Строка поиска');
   }

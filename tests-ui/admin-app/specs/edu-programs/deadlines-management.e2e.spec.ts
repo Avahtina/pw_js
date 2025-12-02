@@ -1,16 +1,16 @@
 import { expect, test } from '../../fixtures/employee.fixtures';
 import { AUTH_DATA } from '../../../../utils/data';
 
+import { DataHelper, GeneratorHelper } from '../../../../utils/helpers';
 import * as Model from '../../../../tests-api/model/request';
 import { CourseType, DeadlineType } from '../../../../utils/graphql/generated/schema.generated';
-import { DataHelper, GeneratorHelper } from '../../../../utils/helpers';
 
 let courseData: { courseId: string; name: string };
 
 const deadlineTypeLabels: Record<DeadlineType, string> = {
   [DeadlineType.COURSE]: 'Курс',
   [DeadlineType.PROJECT]: 'Проект',
-  [DeadlineType.NO_DEADLINE]: 'Без дедлайна',
+  [DeadlineType.NO_DEADLINE]: '',
 };
 const deadlineType = DataHelper.getRandomEnumValue(DeadlineType, [DeadlineType.NO_DEADLINE]);
 
@@ -19,10 +19,35 @@ test.describe('Администратор продукта → Учебные а
     const programAdminContext = await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
     await authPage.setAuthCookieContext(programAdminContext);
 
+    const taskModel = new Model.TaskMetaRequest();
+    const contentModel = new Model.TaskContentRequest();
+    const taskData = await apiHelper.workshop.saveTask(taskModel, contentModel);
+
+    const refs = await apiHelper.systemAdmin.getGitlabRepositoryTags(taskData.id);
+    const ref = DataHelper.getRandomElement(refs);
+
+    const images = await apiHelper.systemAdmin.getGitlabDockerImagesForAutoQA();
+    const image = DataHelper.getRandomElement(images);
+
+    const languages = await apiHelper.systemAdmin.getGitlabLanguagesToPublish(taskData.id, ref.release);
+    await apiHelper.systemAdmin.publishGitlabContent(taskData.id, image.name, ref.release, languages);
+
+    const moduleMetaModel = new Model.ModuleMetaRequest();
+    const moduleLevelModel = new Model.ModuleLevelRequest();
+    const projectData = await apiHelper.teacher.saveModule(moduleMetaModel, [moduleLevelModel]);
+
+    const taskSet = DataHelper.getRandomElement(projectData.taskSets);
+    const slot = DataHelper.getElementByProperty(taskSet.slots, 'isCheck', true);
+
+    const taskInfoModel = new Model.TaskIntoSlotRequest({ taskId: taskData.id });
+    const taskSetSlotModel = new Model.TaskSetSlotRequest({ tasks: [taskInfoModel], goalElementId: slot.goalElementId });
+    const taskSetSlotsModel = new Model.TaskSetSlotsRequest({ taskSetId: taskSet.taskSetId, slots: [taskSetSlotModel] });
+    await apiHelper.teacher.changeTaskSetSlots(taskSetSlotsModel);
+
     const courseModel = new Model.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     courseData = await apiHelper.systemAdmin.saveCourseMeta(courseModel);
 
-    const courseGoalModel = new Model.CourseGoalRequest({ goalId: '21392' });
+    const courseGoalModel = new Model.CourseGoalRequest({ goalId: projectData.id });
     await apiHelper.systemAdmin.saveGlobalCourse(courseData.courseId, deadlineType, [courseGoalModel]);
     await apiHelper.systemAdmin.publishGlobalCourse(courseData.courseId, [courseGoalModel]);
   });
@@ -43,6 +68,8 @@ test.describe('Администратор продукта → Учебные а
   });
 
   test('#ID-66551 Отфильтровать дедлайны', async ({ deadlinesManagementPage }) => {
+    const otherDeadlineType = DataHelper.getRandomEnumValue(DeadlineType, [DeadlineType.NO_DEADLINE, deadlineType]);
+
     await deadlinesManagementPage.openDeadlinesManagement();
     await expect(deadlinesManagementPage.deadlinesManagementHeader.getLocator).toBeVisible();
 
@@ -55,7 +82,45 @@ test.describe('Администратор продукта → Учебные а
     await deadlinesManagementPage.entityTypeFilterSelect.chooseOption(deadlineTypeLabels[deadlineType]);
     await expect(deadlinesManagementPage.table.rowBlock(courseData.name).getLocator).toBeVisible();
 
-    await deadlinesManagementPage.base.filterSearchBarField.fill(GeneratorHelper.words(3));
-    // TODO Доделать завтра
+    await deadlinesManagementPage.entityTypeFilterSelect.chooseOption(deadlineTypeLabels[otherDeadlineType]);
+    await expect(deadlinesManagementPage.table.emptyResultBlock.getLocator).toBeVisible();
+
+    await deadlinesManagementPage.entityTypeFilterSelect.chooseOption(deadlineTypeLabels[deadlineType]);
+    await expect(deadlinesManagementPage.table.rowBlock(courseData.name).getLocator).toBeVisible();
+  });
+
+  test('#ID-66034 Изменить период выполнения', async ({ deadlinesManagementPage }) => {
+    const newCompletionDays = String(GeneratorHelper.rangeNumber(4 + 1, 100));
+
+    await deadlinesManagementPage.openDeadlinesManagement();
+    await expect(deadlinesManagementPage.deadlinesManagementHeader.getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeDisabled();
+
+    await deadlinesManagementPage.base.filterSearchBarField.fill(courseData.name);
+    await expect(deadlinesManagementPage.table.rowBlock(courseData.name).getLocator).toBeVisible();
+
+    let deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.name).getAllCells();
+    expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.name);
+    expect.soft(deadlineCells[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabels[deadlineType]);
+    expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual('4'); // TODO Узнать откуда рассчитывается поле
+    expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual('1'); // TODO Узнать откуда рассчитывается поле
+
+    await deadlinesManagementPage.table.rowCellBlock(courseData.name, '4').setFocus();
+    await deadlinesManagementPage.table.rowCellActiveField(courseData.name).fill(newCompletionDays);
+
+    await deadlinesManagementPage.base.filterSearchBarField.setFocus();
+    await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeEnabled();
+
+    await deadlinesManagementPage.base.saveButton.click();
+    await expect(deadlinesManagementPage.modal.saveChangeHeaderBlock.getLocator).toBeVisible();
+
+    await deadlinesManagementPage.modal.yesSaveButton.click();
+    await expect(deadlinesManagementPage.base.toastMessageBlock('Новый период выполнения сохранен').getLocator).toBeVisible();
+
+    deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.name).getAllCells();
+    expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.name);
+    expect.soft(deadlineCells[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabels[deadlineType]);
+    expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual(newCompletionDays);
+    expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual('1');
   });
 });

@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../page-objects/base-page';
-import { Block } from '../../locators';
+import { Block, Button } from '../../locators';
 
 export class ModalElement extends BasePage {
   protected modal: Locator;
@@ -12,6 +12,14 @@ export class ModalElement extends BasePage {
 
   get block(): Block {
     return new Block(this.modal, 'Модальное окно');
+  }
+
+  get yesSaveButton(): Button {
+    return new Button(this.modal.locator('button:has-text("Да, сохранить")'), 'Да, сохранить');
+  }
+
+  get saveChangeHeaderBlock(): Block {
+    return this.headerBlock('Вы уверены, что хотите сохранить изменения?');
   }
 
   headerBlock(header: string): Block {
