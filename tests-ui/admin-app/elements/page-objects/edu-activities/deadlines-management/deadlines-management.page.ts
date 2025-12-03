@@ -24,7 +24,7 @@ export class DeadlinesManagementPage extends BasePage {
   }
 
   get entityTypeFilterSelect(): Select {
-    return new Select(this.page.getByTestId('DeadlineManagement.DeadlineManagementFilter.entityTypeFilter'), 'Тип');
+    return new Select(this.page.getByTestId('DeadlineManagement.DeadlineManagementFilter.entityTypeFilter'), 'Фильтры - Тип');
   }
 
   async openDeadlinesManagement(): Promise<void> {

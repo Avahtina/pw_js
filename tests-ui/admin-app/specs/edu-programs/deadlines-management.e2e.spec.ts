@@ -1,10 +1,12 @@
 import { expect, test } from '../../fixtures/employee.fixtures';
 import { AUTH_DATA } from '../../../../utils/data';
 
-import { DataHelper, GeneratorHelper } from '../../../../utils/helpers';
+import { DeadlineHelper, DataHelper, GeneratorHelper } from '../../../../utils/helpers';
 import * as Model from '../../../../tests-api/model/request';
 import { CourseType, DeadlineType } from '../../../../utils/graphql/generated/schema.generated';
 
+let taskModel: Model.TaskMetaRequest;
+let courseGoalModel: Model.CourseGoalRequest;
 let courseData: { courseId: string; name: string };
 
 const deadlineTypeLabels: Record<DeadlineType, string> = {
@@ -19,7 +21,7 @@ test.describe('Администратор продукта → Учебные а
     const programAdminContext = await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
     await authPage.setAuthCookieContext(programAdminContext);
 
-    const taskModel = new Model.TaskMetaRequest();
+    taskModel = new Model.TaskMetaRequest();
     const contentModel = new Model.TaskContentRequest();
     const taskData = await apiHelper.workshop.saveTask(taskModel, contentModel);
 
@@ -47,7 +49,7 @@ test.describe('Администратор продукта → Учебные а
     const courseModel = new Model.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     courseData = await apiHelper.systemAdmin.saveCourseMeta(courseModel);
 
-    const courseGoalModel = new Model.CourseGoalRequest({ goalId: projectData.id });
+    courseGoalModel = new Model.CourseGoalRequest({ goalId: projectData.id });
     await apiHelper.systemAdmin.saveGlobalCourse(courseData.courseId, deadlineType, [courseGoalModel]);
     await apiHelper.systemAdmin.publishGlobalCourse(courseData.courseId, [courseGoalModel]);
   });
@@ -89,8 +91,9 @@ test.describe('Администратор продукта → Учебные а
     await expect(deadlinesManagementPage.table.rowBlock(courseData.name).getLocator).toBeVisible();
   });
 
-  test('#ID-66034 Изменить период выполнения', async ({ deadlinesManagementPage }) => {
-    const newCompletionDays = String(GeneratorHelper.rangeNumber(4 + 1, 100));
+  test.fail('#ID-66034 Изменить период выполнения [https://jira.21-school.ru/browse/PFE-615]', async ({ deadlinesManagementPage }) => {
+    let completionDays = DeadlineHelper.getCourseDeadlineDays(courseGoalModel, [taskModel]);
+    let shiftDays = DeadlineHelper.getDeadlineShiftDays(completionDays);
 
     await deadlinesManagementPage.openDeadlinesManagement();
     await expect(deadlinesManagementPage.deadlinesManagementHeader.getLocator).toBeVisible();
@@ -102,11 +105,14 @@ test.describe('Администратор продукта → Учебные а
     let deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.name).getAllCells();
     expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.name);
     expect.soft(deadlineCells[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabels[deadlineType]);
-    expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual('4'); // TODO Узнать откуда рассчитывается поле
-    expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual('1'); // TODO Узнать откуда рассчитывается поле
+    expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual(completionDays);
+    expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual(shiftDays);
+
+    completionDays = GeneratorHelper.rangeNumber(completionDays + 1, 100);
+    shiftDays = DeadlineHelper.getDeadlineShiftDays(completionDays);
 
     await deadlinesManagementPage.table.rowCellBlock(courseData.name, '4').setFocus();
-    await deadlinesManagementPage.table.rowCellActiveField(courseData.name).fill(newCompletionDays);
+    await deadlinesManagementPage.table.rowCellActiveField(courseData.name).fill(String(completionDays));
 
     await deadlinesManagementPage.base.filterSearchBarField.setFocus();
     await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeEnabled();
@@ -120,7 +126,7 @@ test.describe('Администратор продукта → Учебные а
     deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.name).getAllCells();
     expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.name);
     expect.soft(deadlineCells[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabels[deadlineType]);
-    expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual(newCompletionDays);
-    expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual('1');
+    expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual(completionDays);
+    expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual(shiftDays);
   });
 });

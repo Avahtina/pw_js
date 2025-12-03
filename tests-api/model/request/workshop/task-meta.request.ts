@@ -44,7 +44,7 @@ export class TaskMetaRequest {
     this.infoAttachmentFiles = input.infoAttachmentFiles ?? [];
     this.taskCriteriaInput = input.taskCriteriaInput ?? [];
     this.coAuthorIds = input.coAuthorIds ?? [];
-    this.laboriousness = input.laboriousness ?? 3;
+    this.laboriousness = input.laboriousness ?? GeneratorHelper.rangeNumber(1, 10);
     this.code = input.code ?? '';
     this.licenseId = input.licenseId ?? '1';
     this.archived = input.archived ?? false;

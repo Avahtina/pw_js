@@ -1,0 +1,39 @@
+import { GlobalCourseGoalInput, TaskMetaInput } from '../graphql/generated/schema.generated';
+
+/**
+ * Методика расчета параметров дедлайна
+ * https://confluence.21-school.ru/pages/viewpage.action?pageId=371187606
+ */
+export class DeadlineHelper {
+  /**
+   * Метод для расчета периода выполнения дедлайна на проект
+   */
+  static getProjectDeadlineDays(globalCourseGoal: GlobalCourseGoalInput, tasksMeta: TaskMetaInput): number {
+    // A = Либо значение в ячейке "Время на регистрацию в днях", либо 1 день, если поле не заполнено.
+    const A = globalCourseGoal.signUpFrom == null ? 1 : globalCourseGoal.signUpFrom;
+    // B = Либо значение в ячейке "Время на начало выполнения в днях", либо 0 дней, если поле не заполнено.
+    const B = globalCourseGoal.beginFrom == null ? 0 : globalCourseGoal.beginFrom;
+    // C = Либо значение в ячейке "Время на проверку в днях", либо 2 дня, если поле не заполнено.
+    const C = globalCourseGoal.checkFrom == null ? 2 : globalCourseGoal.checkFrom;
+    // H = Либо значение в ячейке "Время выполнения в часах", либо значение из трудозатрат на проект, если поле не заполнено.
+    const H = globalCourseGoal.projectHours == null ? tasksMeta.laboriousness : globalCourseGoal.projectHours;
+
+    // X = A+B+C+(H*0,34); (H*0,34) - результат округлить до целого числа в большую сторону.
+    return Math.ceil(A + B + C + H * 0.34);
+  }
+
+  /**
+   * Метод для расчета периода выполнения дедлайна на курс
+   */
+  static getCourseDeadlineDays(globalCourseGoal: GlobalCourseGoalInput, tasksMeta: TaskMetaInput[]): number {
+    return Math.ceil(tasksMeta.reduce((sum, task) => sum + this.getProjectDeadlineDays(globalCourseGoal, task), 0));
+  }
+
+  /**
+   * Метод для расчета дней продления дедлайна
+   */
+  static getDeadlineShiftDays(deadlineDays: number): number {
+    // 10% от X c округлением в большую сторону до целого дня
+    return Math.ceil(deadlineDays / 10);
+  }
+}

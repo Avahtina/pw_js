@@ -1,11 +1,12 @@
 import * as schema from '../../../../../utils/graphql/generated/schema.generated';
+import { GeneratorHelper } from '../../../../../utils/helpers';
 
 export class CourseGoalRequest {
   goalId: string;
   order: number;
-  checkFrom: number;
-  beginFrom: number;
-  signUpFrom: number;
+  checkFrom: number | null;
+  beginFrom: number | null;
+  signUpFrom: number | null;
   projectHours: number;
   globalCourseGoalId: string;
   isContentAvailable: boolean;
@@ -17,11 +18,11 @@ export class CourseGoalRequest {
     },
   ) {
     this.goalId = input.goalId;
-    this.order = input.checkFrom ?? 0;
-    this.checkFrom = input.checkFrom ?? 1;
-    this.beginFrom = input.beginFrom ?? 1;
-    this.signUpFrom = input.signUpFrom ?? 1;
-    this.projectHours = input.beginFrom ?? 24;
+    this.order = input.order ?? 0;
+    this.checkFrom = input.checkFrom ?? GeneratorHelper.rangeNumber(1, 10);
+    this.beginFrom = input.beginFrom ?? GeneratorHelper.rangeNumber(1, 10);
+    this.signUpFrom = input.signUpFrom ?? GeneratorHelper.rangeNumber(1, 10);
+    this.projectHours = input.projectHours ?? GeneratorHelper.rangeNumber(10, 24);
     this.globalCourseGoalId = input.globalCourseGoalId ?? '';
     this.isContentAvailable = input.isContentAvailable ?? true;
     this.periodSettings = input.periodSettings ?? schema.PeriodSettings.ON;
