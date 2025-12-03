@@ -56,7 +56,7 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
 
   /**
    * Мутация: SaveGlobalCourse
-   * Описание: Добавление проектов на глобальный курс
+   * Описание: Добавить проекты на глобальный курс
    */
   async saveGlobalCourse(
     courseId: string,
