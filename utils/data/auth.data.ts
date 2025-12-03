@@ -1,6 +1,6 @@
 export const AUTH_DATA = {
   ADMIN: {
-    USERNAME: 'sa-deadline',
+    USERNAME: 'product-school21',
     PASSWORD: 'uqKu$PWNs5',
   },
   STUDENT: {
