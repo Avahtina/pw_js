@@ -40,7 +40,7 @@ variables:
   # Шаблон для установки зависимостей
   install_deps:
     - yarn install
-    - yarn generate-client
+    - yarn generate-schema
   # Шаблон для извлечения переменных из $TRIGGER_PAYLOAD для работы TestIt
   extract_payload:
     - |
@@ -107,7 +107,7 @@ test:
     - .common_rules
   script:
     - yarn install --silent
-    - yarn generate-client
+    - yarn generate-schema
 
     # Запуск API тестов
     - |
