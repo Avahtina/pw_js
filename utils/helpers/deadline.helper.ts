@@ -1,4 +1,4 @@
-import { GlobalCourseGoalInput, TaskMetaInput } from '../graphql/generated/schema.generated';
+import { DeadlineType, GlobalCourseGoalInput, TaskMetaInput } from '../graphql/generated/schema.generated';
 
 /**
  * Методика расчета параметров дедлайна
@@ -25,8 +25,8 @@ export class DeadlineHelper {
   /**
    * Метод для расчета периода выполнения дедлайна на курс
    */
-  static getCourseDeadlineDays(globalCourseGoal: GlobalCourseGoalInput, tasksMeta: TaskMetaInput[]): number {
-    return Math.ceil(tasksMeta.reduce((sum, task) => sum + this.getProjectDeadlineDays(globalCourseGoal, task), 0));
+  static getCourseDeadlineDays(pairs: { project: GlobalCourseGoalInput; task: TaskMetaInput }[]): number {
+    return Math.ceil(pairs.reduce((totalSum, { project, task }) => totalSum + this.getProjectDeadlineDays(project, task), 0));
   }
 
   /**
@@ -35,5 +35,18 @@ export class DeadlineHelper {
   static getDeadlineShiftDays(deadlineDays: number): number {
     // 10% от X c округлением в большую сторону до целого дня
     return Math.ceil(deadlineDays / 10);
+  }
+
+  /**
+   * Метод для получения лейбла по DeadlineType
+   */
+  static getTypeLabel(type: DeadlineType): string {
+    const deadlineTypeLabels: Record<DeadlineType, string> = {
+      [DeadlineType.COURSE]: 'Курс',
+      [DeadlineType.PROJECT]: 'Проект',
+      [DeadlineType.NO_DEADLINE]: '',
+    };
+
+    return deadlineTypeLabels[type];
   }
 }

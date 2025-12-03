@@ -29,7 +29,7 @@
 Пример:
 
 - MacOS: `ENV=qa1 npx playwright test --config=tests-ui/playwright.config.ts`;
-- Windows: `.\ ode_modules\.bin\\cross-env ENV=qa1 npx playwright test --config=tests-ui/playwright.config.ts`.
+- Windows: `.\\node_modules\.bin\\cross-env ENV=qa1 npx playwright test --config=tests-ui/playwright.config.ts`.
 
 ## Добавление новых окружений
 

@@ -1,4 +1,4 @@
-import * as schema from '../../../../utils/graphql/generated/schema.generated';
+import * as schema from '../../../../../utils/graphql/generated/schema.generated';
 
 export class TaskContentRequest {
   contentType: schema.ContentTypeEnum;

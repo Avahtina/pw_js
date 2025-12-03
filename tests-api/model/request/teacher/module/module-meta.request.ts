@@ -1,5 +1,5 @@
-import * as schema from '../../../../utils/graphql/generated/schema.generated';
-import { CommonHelper, GeneratorHelper } from '../../../../utils/helpers';
+import * as schema from '../../../../../utils/graphql/generated/schema.generated';
+import { CommonHelper, GeneratorHelper } from '../../../../../utils/helpers';
 
 export class ModuleMetaRequest {
   title: string;

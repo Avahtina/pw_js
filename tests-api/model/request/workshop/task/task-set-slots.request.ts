@@ -1,4 +1,4 @@
-import { ChangeTaskSetSlotsRequest, PlaylistType, TaskSetSlotInput } from '../../../../utils/graphql/generated/schema.generated';
+import { ChangeTaskSetSlotsRequest, PlaylistType, TaskSetSlotInput } from '../../../../../utils/graphql/generated/schema.generated';
 
 export class TaskSetSlotsRequest {
   taskSetId: string;

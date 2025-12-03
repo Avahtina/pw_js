@@ -1,4 +1,4 @@
-import { TaskIntoSlotInput } from '../../../../utils/graphql/generated/schema.generated';
+import { TaskIntoSlotInput } from '../../../../../utils/graphql/generated/schema.generated';
 
 export class TaskIntoSlotRequest {
   mandatory: boolean;

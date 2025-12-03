@@ -36,8 +36,8 @@
   },
   "scripts": {
     "schema:merge": "ts-node scripts/merge-schemas.ts",
-    "test-ui": "cross-env ENV=dev npx playwright test --config=tests-ui/playwright.config.ts",
-    "test-api": "cross-env ENV=dev npx playwright test --config=tests-api/playwright.config.ts",
+    "test-ui": "cross-env ENV=sd01 npx playwright test --config=tests-ui/playwright.config.ts",
+    "test-api": "cross-env ENV=sd01 npx playwright test --config=tests-api/playwright.config.ts",
     "test-all": "npm run test-api && npm run test-ui",
     "eslint:fix": "eslint 'tests-*/**' --cache --ext .js,.jsx,.ts,.tsx tests-ui --fix",
     "eslint:check": "eslint 'tests-*/**' --cache --ext .js,.jsx,.ts,.tsx tests-ui",

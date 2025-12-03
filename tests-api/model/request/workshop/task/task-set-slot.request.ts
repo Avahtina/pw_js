@@ -1,4 +1,4 @@
-import { TaskIntoSlotInput, TaskSetSlotInput } from '../../../../utils/graphql/generated/schema.generated';
+import { TaskIntoSlotInput, TaskSetSlotInput } from '../../../../../utils/graphql/generated/schema.generated';
 
 export class TaskSetSlotRequest {
   check: boolean;

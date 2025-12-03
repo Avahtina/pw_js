@@ -1,5 +1,5 @@
-import * as schema from '../../../../utils/graphql/generated/schema.generated';
-import { CommonHelper, GeneratorHelper } from '../../../../utils/helpers';
+import * as schema from '../../../../../utils/graphql/generated/schema.generated';
+import { CommonHelper, GeneratorHelper } from '../../../../../utils/helpers';
 
 export class TaskMetaRequest {
   type: schema.TaskTypeEnum;
@@ -44,7 +44,7 @@ export class TaskMetaRequest {
     this.infoAttachmentFiles = input.infoAttachmentFiles ?? [];
     this.taskCriteriaInput = input.taskCriteriaInput ?? [];
     this.coAuthorIds = input.coAuthorIds ?? [];
-    this.laboriousness = input.laboriousness ?? GeneratorHelper.rangeNumber(1, 10);
+    this.laboriousness = input.laboriousness ?? GeneratorHelper.rangeNumber(3, 100);
     this.code = input.code ?? '';
     this.licenseId = input.licenseId ?? '1';
     this.archived = input.archived ?? false;

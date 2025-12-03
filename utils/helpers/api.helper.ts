@@ -3,8 +3,9 @@ import { APIRequestContext } from '@playwright/test';
 import { ContextContainer } from '../context/default.context';
 
 import * as Methods from '../../tests-api/api-methods/methods';
-import { UserModel } from '../../tests-api/model/request';
+import * as Models from '../../tests-api/model/request';
 import { OtpHelper } from './otp.helper';
+import { DataHelper } from './data.helper';
 
 export class ApiHelper {
   user: Methods.UserGraphqlApi;
@@ -59,7 +60,7 @@ export class ApiHelper {
    * @param isResetTempPassword - нужно ли сразу обновить временный пароль и настроить OTP
    * @returns логин, итоговый пароль и одноразовый OTP-код (если был настроен)
    */
-  async registerEmployee(model: UserModel, isResetTempPassword = true): Promise<{ login: string; password: string; otpCode: string }> {
+  async registerEmployee(model: Models.UserModel, isResetTempPassword = true): Promise<{ login: string; password: string; otpCode: string }> {
     const userData = await this.systemAdmin.saveUser(model);
     const tempPasswords = await this.user.setTemporaryPasswordsAndReturnPairs([userData.id]);
     const credentialsWithOTP = { login: tempPasswords[0].login!, password: tempPasswords[0].password!, otpCode: '' };
@@ -82,5 +83,49 @@ export class ApiHelper {
     }
 
     return credentialsWithOTP;
+  }
+
+  /**
+   * Создает задачу в GitLab с автоматической публикацией контента.
+   *
+   * @param {TaskMetaRequest} task - Метаданные задачи (по умолчанию: новый экземпляр TaskMetaRequest)
+   * @param {TaskContentRequest} content - Контент задачи (по умолчанию: новый экземпляр TaskContentRequest)
+   * @returns {Promise<{id: string, title: string}>} Объект с идентификатором и названием задания
+   */
+  async createGitLabTask(task = new Models.TaskMetaRequest(), content = new Models.TaskContentRequest()): Promise<{ id: string; title: string }> {
+    const images = await this.systemAdmin.getGitlabDockerImagesForAutoQA();
+    const image = DataHelper.getRandomElement(images);
+
+    const taskData = await this.workshop.saveTask(task, content);
+    const refs = await this.systemAdmin.getGitlabRepositoryTags(taskData.id);
+    const ref = DataHelper.getRandomElement(refs);
+
+    const languages = await this.systemAdmin.getGitlabLanguagesToPublish(taskData.id, ref.release);
+    await this.systemAdmin.publishGitlabContent(taskData.id, image.name, ref.release, languages);
+
+    return taskData;
+  }
+
+  /**
+   * Создает учебный модуль (проект) и добавляет в него задачи.
+   *
+   * @param {string[]} taskIds - Массив ID задач для добавления в модуль
+   * @param {ModuleMetaRequest} meta - Метаданные модуля (по умолчанию: новый экземпляр ModuleMetaRequest)
+   * @returns {Promise<{id: string, title: string}>} Объект с идентификатором и названием проекта
+   */
+  async createProject(taskIds: string[], meta = new Models.ModuleMetaRequest()): Promise<{ id: string; title: string }> {
+    const moduleLevelModel = new Models.ModuleLevelRequest();
+    const projectData = await this.teacher.saveModule(meta, [moduleLevelModel]);
+
+    const taskSet = DataHelper.getRandomElement(projectData.taskSets);
+    const slot = DataHelper.getElementByProperty(taskSet.slots, 'isCheck', true);
+
+    const taskInfoModels = taskIds.map((taskId) => new Models.TaskIntoSlotRequest({ taskId }));
+    const taskSetSlotModel = new Models.TaskSetSlotRequest({ tasks: taskInfoModels, goalElementId: slot.goalElementId });
+
+    const taskSetSlotsModel = new Models.TaskSetSlotsRequest({ taskSetId: taskSet.taskSetId, slots: [taskSetSlotModel] });
+    await this.teacher.changeTaskSetSlots(taskSetSlotsModel);
+
+    return projectData;
   }
 }
