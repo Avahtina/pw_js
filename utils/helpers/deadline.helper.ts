@@ -26,6 +26,7 @@ export class DeadlineHelper {
    * Метод для расчета периода выполнения дедлайна на курс
    */
   static getCourseDeadlineDays(pairs: { project: GlobalCourseGoalInput; task: TaskMetaInput }[]): number {
+    // Z = X(1)+X(2)+X(3)+.....X(n), то есть сумма всех дней по проектам внутри курса
     return Math.ceil(pairs.reduce((totalSum, { project, task }) => totalSum + this.getProjectDeadlineDays(project, task), 0));
   }
 
