@@ -56,7 +56,6 @@ yarn && yarn generate-schema
     📁 tests-ui            - UI тесты
     📁 tests-api           - API тесты
     📁 scripts             - скрипты для сборки схемы и генерации типов
-    📁 helpers             - вспомогательные утилиты
     📁 utils
         └── envs           - конфигурации окружений (.env.sd01 и др.)
         └── graphql        - автогенерируемые схемы и типы для работы с GraphQL
