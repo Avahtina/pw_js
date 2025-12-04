@@ -152,7 +152,7 @@ ENV={название} yarn npx playwright test --config=tests-ui/playwright.con
 
 `File → Settings → Editor → General → Auto Save`
 
-- Save files on frame deactivation\
+- Save files on frame deactivation
 - Trigger autosave → 1000ms
 
 ---
