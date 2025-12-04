@@ -12,7 +12,7 @@
 6.  [Работа с окружениями](#работа-с-окружениями)
 7.  [Добавление новых окружений](#добавление-новых-окружений)
 8.  [CI запуск тестов в GitLab Pipeline](#ci-запуск-тестов-в-gitlab-pipeline)
-9.  [Настройка ESLint и Prettier в WebStorm](#настройка-eslint-и-prettier-в-webstorm)
+9.  [Настройка ESLint и Prettier](#настройка-eslint-и-prettier)
 10. [Полезные ссылки](#полезные-ссылки)
 
 ---
@@ -131,23 +131,25 @@ ENV={название} yarn npx playwright test --config=tests-ui/playwright.con
 
 ---
 
-# Настройка ESLint и Prettier в WebStorm
+# Настройка ESLint и Prettier
 
-## ESLint
+## WebStorm
+
+### ESLint
 
 `File → Settings → Languages & Frameworks → JavaScript → Code Quality Tools → ESLint`
 
 - Включить **Automatic ESLint configuration**
 - Указать путь к `.eslintrc.js`
 
-## Prettier
+### Prettier
 
 `File → Settings → Editor → Code Style → Prettier`
 
 - Включить **Enable**
 - Указать путь к `.prettierrc.js`
 
-## Автоформатирование
+### Автоформатирование
 
 `File → Settings → Editor → General → Auto Save`
 
