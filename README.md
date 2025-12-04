@@ -1,101 +1,166 @@
-# E2E Playwright [![Team: QA](https://img.shields.io/static/v1?label=Team:&message=QA&color=blue)](https://git.sbereducation.site/sbo/e2e-tests)
+# E2E Tests with Playwright [![Team: QA](https://img.shields.io/static/v1?label=Team:&message=QA&color=blue)](https://gitlab.sdp.21-school.ru/s21_qa/s21-platform-tests)
 
-## Установка и запуск тестов
+---
 
-1. [Настройте Git и Teleport](https://confluence.pcbltools.ru/confluence/pages/viewpage.action?spaceKey=~a.lazarev&title=Gitlab)
-   для возможности работы с кодом.
-2. Склонируйте репозиторий на свой локальный компьютер командой `git clone git@git.sbereducation.site:automation/platform-e2e-tests.git`
-3. Установите Node.js 18 и yarn, если они еще не установлены. Рекомендуется использовать NVM.
-4. Установите зависимости командой `yarn install`.
-5. Запустите тесты:
-   -  `yarn test-all` для запуска всех тестов;
-   -  `yarn test-api` для запуска API тестов;
-   -  `yarn test-ui` для запуска UI тестов.
+# Оглавление
 
-[Дополнительные команды можно посмотреть здесь](https://confluence.pcbltools.ru/confluence/pages/viewpage.action?pageId=62725244)
+1.  [Введение](#введение)
+2.  [Требования](#требования)
+3.  [Установка и подготовка окружения](#установка-и-подготовка-окружения)
+4.  [Структура проекта](#структура-проекта)
+5.  [Запуск тестов](#запуск-тестов)
+6.  [Работа с окружениями](#работа-с-окружениями)
+7.  [Добавление новых окружений](#добавление-новых-окружений)
+8.  [CI запуск тестов в GitLab Pipeline](#ci-запуск-тестов-в-gitlab-pipeline)
+9.  [Настройка ESLint и Prettier в WebStorm](#настройка-eslint-и-prettier-в-webstorm)
+10. [Полезные ссылки](#полезные-ссылки)
 
-Прежде чем приступать к работе с кодом необходимо ознакомиться
-с [Тех. Соглашениями](https://confluence.pcbltools.ru/confluence/pages/viewpage.action?pageId=62724847)
+---
 
-## Поддерживаемые окружения
+# Введение
 
-В данный момент набор тестов поддерживает следующие окружения:
-- DEV;
-- QA1 | QA2 | QA3;
-- STAGE.
+Перед началом работы с проектом необходимо ознакомиться с [Техническими соглашениями](https://confluence.21-school.ru/pages/viewpage.action?pageId=384120505).
 
-Для переключения используется переменная окружения ENV.
-Пример:
-- MacOS: `ENV=qa1 npx playwright test --config=tests-ui/playwright.config.ts`;
-- Windows: `.\\node_modules\.bin\\cross-env ENV=qa1 npx playwright test --config=tests-ui/playwright.config.ts`.
+Проект включает автоматизацию **UI** и **API** тестирования с использованием **Playwright**.
 
-## Добавление новых окружений
+---
 
-Для добавления новых окружений необходимо выполнить следующие шаги:
+# Требования
 
-1. Добавить новую конфигурацию в файл `.env.{название окружения}`, заполнить его по аналогии ссылками на других
-   окружениях.
-2. Выполнять запуск тест с использованием переменной окружения `ENV={название окружения}`.
+- **Git** - [Скачать](https://git-scm.com/downloads)
+- **Yarn** - [Инструкция по установке](https://yarnpkg.com/getting-started/install)
+- **NVM (рекомендуется)** - [Репозиторий](https://github.com/nvm-sh/nvm)
+- **WebStorm или другая IDE** - [Скачать WebStorm](https://www.jetbrains.com/webstorm/download/)
+- **Node.js 18+** - [Скачать](https://nodejs.org/) или [установить через NVM](https://github.com/nvm-sh/nvm)
 
-## Запуск тестов на CI/CD системе
+---
 
-Для запуска тестов на CI/CD системе необходимо выполнить следующие шаги:
+# Установка и подготовка окружения
 
-1. Для прогона тестов в CI используется [оркестратор Moon](https://aerokube.com/moon/latest/).
-2. Открыть [страницу Pipeline](https://git.sbereducation.site/sbo/e2e-tests/-/pipelines) репозитория в GitLab.
-3. Нажать Run pipeline.
-4. Заполнить переменные запуска (переменные окружения) или оставить по умолчанию для полного прогона на QA.
-5. Нажать Run pipeline в нижней части страницы.
+### 1. Клонирование репозитория
 
-## Ссылки
+```bash
+git clone https://gitlab.sdp.21-school.ru/s21_qa/s21-platform-tests.git
+```
 
-- [Playwright](https://playwright.dev/)
-- [Confluence QAA](https://confluence.pcbltools.ru/confluence/pages/viewpage.action?pageId=62724839)
-- [Чат QAA по всем вопросам](https://mm.pcbltools.ru/slack-export/channels/sbo-qaa)
+### 2. Установка зависимостей
 
-## Настройка ESlint и Prettier в WebStorm
+```bash
+yarn && yarn generate-schema
+```
 
-Для использования ESlint и Prettier в WebStorm необходимо выполнить следующие действия:
+---
 
-1. Установить плагины ESlint и Prettier в WebStorm.
-2. Настроить ESlint и Prettier в WebStorm.
-3. Включить форматирование по сохранению.
-4. Убедиться, что выбранный проект использует Node.js.
+# Структура проекта
 
-### Настройка ESlint и Prettier
+    📁 tests-ui            - UI тесты
+    📁 tests-api           - API тесты
+    📁 scripts             - скрипты для сборки схемы и генерации типов
+    📁 helpers             - вспомогательные утилиты
+    📁 utils
+        └── envs           - конфигурации окружений (.env.sd01 и др.)
+        └── graphql        - автогенерируемые схемы и типы для работы с GraphQL
+        └── helpers        - набор утилит для генерации данных, работы с API, и тд.
 
-Для настройки ESlint и Prettier в WebStorm необходимо выполнить следующие действия:
+Основные стандарты оформления и структуры завязаны на соглашениях QA и правилах общего стиля для школы 21.
 
-1. Открыть WebStorm.
-2. Перейти в
-   раздел `File` -> `Settings` -> `Languages & Frameworks` -> `JavaScript` -> `Code Quality Tools` -> `ESLint`.
-3. Включить опцию `Automatic ESLint configuration`.
-4. В поле `ESLint package` указать путь к установленному модулю ESlint.
-5. В поле `Path to ESLint configuration file` указать путь к конфигурационному файлу `.eslintrc.js`, который находится в
-   корневой директории проекта.
-6. Перейти в раздел `File` -> `Settings` -> `Editor` -> `Code Style` -> `Prettier`.
-7. Включить опцию `Enable`.
-8. В поле `Prettier package` указать путь к установленному модулю Prettier.
-9. В поле `Configuration file` указать путь к конфигурационному файлу `.prettierrc.js`, который находится в корневой
-   директории проекта.
+---
 
-### Включение форматирования по сохранению
+# Запуск тестов
 
-Чтобы включить форматирование по сохранению в WebStorm, необходимо выполнить следующие действия:
+### Запустить все тесты:
 
-1. Открыть WebStorm.
-2. Перейти в раздел `File` -> `Settings` -> `Editor` -> `General` -> `Auto Save`.
-3. Включить опцию `Save files on frame deactivation` и `Trigger autosave in...` и выбрать `1000ms`.
-4. Перейти в раздел `File` -> `Settings` -> `Appearance & Behavior` -> `System Settings`.
-5. Включить опцию `Synchronize files on frame or editor tab activation`.
+```bash
+yarn test-all
+```
 
-### Установка и использование Node.js
+### Только API:
 
-Для работы ESlint и Prettier необходимо, чтобы выбранный проект использовал Node.js.
+```bash
+yarn test-api
+```
 
-1. Установить Node.js 16.15 на свой компьютер. (рекомендуется NVM)
-2. Открыть WebStorm.
-3. Перейти в раздел `File` -> `Settings` -> `Languages & Frameworks` -> `Node.js and NPM`.
-4. Выбрать установленную версию Node.js в списке `Node interpreter`.
+### Только UI:
 
-Теперь ESlint и Prettier будут работать в WebStorm, и код будет автоматически форматироваться при сохранении.
+```bash
+yarn test-ui
+```
+
+---
+
+# Работа с окружениями
+
+На текущий момент поддерживаются следующие окружения: **sd01 - sd07**
+
+Для переключения используется переменная окружения **ENV**.
+
+### Примеры:
+
+**macOS:**
+
+```bash
+ENV=sd01 yarn playwright test --config=tests-ui/playwright.config.ts
+```
+
+**Windows:**
+
+```bash
+.\\node_modules\.bin\\cross-env ENV=sd01 yarn playwright test --config=tests-ui/playwright.config.ts`
+```
+
+---
+
+# Добавление новых окружений
+
+1.  Перейдите в `utils/envs`
+2.  Создайте файл `.env.{название}`
+3.  Заполните по аналогии с существующими
+4.  Запуск:
+
+```bash
+ENV={название} yarn npx playwright test --config=tests-ui/playwright.config.ts
+```
+
+---
+
+# CI запуск тестов в GitLab Pipeline
+
+1.  Откройте страницу **Pipelines**
+2.  Нажмите **New pipeline**
+3.  Укажите переменные окружения (или оставьте по умолчанию)
+4.  Запустите
+
+---
+
+# Настройка ESLint и Prettier в WebStorm
+
+## ESLint
+
+`File → Settings → Languages & Frameworks → JavaScript → Code Quality Tools → ESLint`
+
+- Включить **Automatic ESLint configuration**
+- Указать путь к `.eslintrc.js`
+
+## Prettier
+
+`File → Settings → Editor → Code Style → Prettier`
+
+- Включить **Enable**
+- Указать путь к `.prettierrc.js`
+
+## Автоформатирование
+
+`File → Settings → Editor → General → Auto Save`
+
+- Save files on frame deactivation\
+- Trigger autosave → 1000ms
+
+---
+
+# Полезные ссылки
+
+- [Playwright Docs](https://playwright.dev/)
+- [Confluence QAA](https://confluence.21-school.ru/pages/viewpage.action?pageId=384120486)
+- [Чат QA Community](https://rocketchat-staff.21-school.ru/group/QA-Community)
+
+---
