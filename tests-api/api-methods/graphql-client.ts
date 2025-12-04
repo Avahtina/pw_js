@@ -27,7 +27,7 @@ export class GraphQLClient extends BaseRequests {
    * @param buildQuery — функция, получающая query-конструктор
    * @returns результат, типизированный на основании схемы
    */
-  async query<T>(buildQuery: (query: typeof this.graphqlClient.query) => T): Promise<T> {
+  protected async query<T>(buildQuery: (query: typeof this.graphqlClient.query) => T): Promise<T> {
     return await this.graphqlClient.resolve(({ query }) => buildQuery(query));
   }
 
@@ -37,7 +37,7 @@ export class GraphQLClient extends BaseRequests {
    * @param buildQuery - функция, получающая mutation-конструктор
    * @returns результат, типизированный по возвращаемым данным
    */
-  async mutation<T>(buildQuery: (mutation: typeof this.graphqlClient.mutation) => T): Promise<T> {
+  protected async mutation<T>(buildQuery: (mutation: typeof this.graphqlClient.mutation) => T): Promise<T> {
     return await this.graphqlClient.resolve(({ mutation }) => buildQuery(mutation));
   }
 

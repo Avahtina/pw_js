@@ -3,17 +3,17 @@ import { BasePage } from '../../../base/elements/page-objects/base-page';
 import { ContextContainer, createNewAPIContext } from '../../../../utils/context/default.context';
 
 export class AuthInit extends BasePage {
-  context: BrowserContext;
-  contextContainer: ContextContainer;
+  browserContext: BrowserContext;
+  apiContextContainer: ContextContainer;
 
   constructor(page: Page, context: BrowserContext, contextContainer: ContextContainer) {
     super(page);
-    this.context = context;
-    this.contextContainer = contextContainer;
+    this.browserContext = context;
+    this.apiContextContainer = contextContainer;
   }
 
   get currentContext(): BrowserContext {
-    return this.context;
+    return this.browserContext;
   }
 
   static async create(browser: Browser): Promise<AuthInit> {

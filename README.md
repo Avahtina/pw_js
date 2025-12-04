@@ -8,9 +8,9 @@
 3. Установите Node.js 18 и yarn, если они еще не установлены. Рекомендуется использовать NVM.
 4. Установите зависимости командой `yarn install`.
 5. Запустите тесты:
-   -  `yarn test-all` для запуска всех тестов;
-   -  `yarn test-api` для запуска API тестов;
-   -  `yarn test-ui` для запуска UI тестов.
+   - `yarn test-all` для запуска всех тестов;
+   - `yarn test-api` для запуска API тестов;
+   - `yarn test-ui` для запуска UI тестов.
 
 [Дополнительные команды можно посмотреть здесь](https://confluence.pcbltools.ru/confluence/pages/viewpage.action?pageId=62725244)
 
@@ -20,12 +20,14 @@
 ## Поддерживаемые окружения
 
 В данный момент набор тестов поддерживает следующие окружения:
+
 - DEV;
 - QA1 | QA2 | QA3;
 - STAGE.
 
 Для переключения используется переменная окружения ENV.
 Пример:
+
 - MacOS: `ENV=qa1 npx playwright test --config=tests-ui/playwright.config.ts`;
 - Windows: `.\\node_modules\.bin\\cross-env ENV=qa1 npx playwright test --config=tests-ui/playwright.config.ts`.
 

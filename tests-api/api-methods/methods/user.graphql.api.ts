@@ -19,7 +19,7 @@ export class UserGraphqlApi extends GraphQLClient {
 
   /**
    * Мутация: SetTemporaryPasswordsAndReturnPairs
-   * Описание: Устанавливает временные пароли переданным пользователям. Выдает список связок логинов паролей
+   * Описание: Установить временные пароли переданным пользователям. Выдает список связок логинов паролей
    */
   async setTemporaryPasswordsAndReturnPairs(userIds: string[]): Promise<LogoPass[]> {
     return this.mutation((mutation) => {
@@ -33,7 +33,7 @@ export class UserGraphqlApi extends GraphQLClient {
 
   /**
    * Мутация: SetPassword
-   * Описание: Метод для изменения пароля пользователя
+   * Описание: Изменить пароль авторизованному пользователя
    */
   async setPassword(oldPassword: string, newPassword = AUTH_DATA.DEFAULT_PASSWORD): Promise<{ id: string }> {
     return this.mutation((mutation) => {

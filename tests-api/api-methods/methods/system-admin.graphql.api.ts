@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { GraphQLClient } from '../graphql-client';
-import { UserInput } from '../../../utils/graphql/generated/schema.generated';
+import * as schema from '../../../utils/graphql/generated/schema.generated';
 
 export class SystemAdminGraphqlApi extends GraphQLClient {
   /**
    * Мутация: SaveUser
-   * Описание: Создание пользователя
+   * Описание: Создать пользователя
    */
-  async saveUser(user: UserInput): Promise<{ id: string; email: string; login: string }> {
+  async saveUser(user: schema.UserInput): Promise<{ id: string; email: string; login: string }> {
     return this.mutation((mutation) => {
       const response = mutation.systemAdmin!.saveUser({ user });
       return {
@@ -16,5 +16,127 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
         login: response.login!,
       };
     });
+  }
+
+  /**
+   * Запрос: GetDeadlineListGlobalAdmin
+   * Описание: Получить список дедлайнов для администратора продукта
+   */
+  async getDeadlineListGlobalAdmin(deadlineListGlobalAdminInput: schema.GetDeadlineListGlobalAdminInput): Promise<schema.DeadlineEntitiesV2DTO> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getDeadlineListGlobalAdmin({ deadlineListGlobalAdminInput });
+      return {
+        totalCount: response!.entities.totalCount!,
+        items: response!.entities.items.map((item) => ({
+          courseName: item.courseName!,
+          globalDeadlineId: item.globalDeadlineId!,
+          entityId: item.entityId!,
+          goalName: item.goalName!,
+          completionDays: item.completionDays!,
+          shiftDays: item.shiftDays!,
+          entityType: item.entityType!,
+        })),
+      };
+    });
+  }
+
+  /**
+   * Мутация: SaveCourseMeta
+   * Описание: Создать глобальный курс
+   */
+  async saveCourseMeta(courseMeta: schema.CourseMetaInput): Promise<{ id: string; title: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.systemAdmin!.saveCourseMeta({ courseMeta });
+      return {
+        id: response.courseId!,
+        title: response.name!,
+      };
+    });
+  }
+
+  /**
+   * Мутация: SaveGlobalCourse
+   * Описание: Добавить проекты на глобальный курс
+   */
+  async saveGlobalCourse(
+    courseId: string,
+    deadlineType: schema.DeadlineType,
+    courseGoalInputModels: schema.GlobalCourseGoalInput[],
+    isAutoWeightsSetting = true,
+  ): Promise<{ globalCourseId: string; courseName: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.systemAdmin!.saveGlobalCourse({ courseGoalInputModels, courseId, deadlineType, isAutoWeightsSetting });
+      return {
+        globalCourseId: response.globalCourseId!,
+        courseName: response.courseName!,
+      };
+    });
+  }
+
+  /**
+   * Мутация: PublishGlobalCourse
+   * Описание: Опубликовать глобальный курс
+   */
+  async publishGlobalCourse(
+    courseId: string,
+    courseGoalInputModels: schema.GlobalCourseGoalInput[],
+    isAutoWeightsSetting = true,
+  ): Promise<{ globalCourseId: string; courseName: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.systemAdmin!.publishGlobalCourse({ courseGoalInputModels, courseId, isAutoWeightsSetting });
+      return {
+        globalCourseId: response.globalCourseId!,
+        courseName: response.courseName!,
+      };
+    });
+  }
+
+  /**
+   * Мутация: PublishGitlabContent
+   * Описание: Опубликовать задание с контентом вида «GitLab»
+   */
+  async publishGitlabContent(
+    taskId: string,
+    dockerImageName: string,
+    ref: string,
+    languages: string[],
+  ): Promise<{ result: string; report: string[] }> {
+    return this.mutation((mutation) => {
+      const response = mutation.systemAdmin!.publishGitlabContent({ taskId, ref, languages, dockerImageName });
+      return {
+        result: response.result!,
+        report: response.report!,
+      };
+    });
+  }
+
+  /**
+   * Запрос: GetGitlabRepositoryTags
+   * Описание: Получить теги для контента вида «GitLab»
+   */
+  async getGitlabRepositoryTags(taskId: string): Promise<{ release: string; name: string }[]> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getGitlabRepositoryTags({ taskId });
+      return response.map((tag) => ({ release: tag.release!, name: tag.name! }));
+    });
+  }
+
+  /**
+   * Запрос: GetGitlabDockerImagesForAutoQA
+   * Описание: Получить образы для контента вида «GitLab»
+   */
+  async getGitlabDockerImagesForAutoQA(): Promise<{ id: string; name: string }[]> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getGitlabDockerImagesForAutoQA;
+      return response.map((image) => ({ id: image.id!, name: image.name! }));
+    });
+  }
+
+  /**
+   * Запрос: GetGitlabLanguagesToPublish
+   * Описание: Получить языки для контента вида «GitLab»
+   */
+  async getGitlabLanguagesToPublish(taskId: string, ref: string): Promise<string[]> {
+    return this.query((query) => query.systemAdmin!.getGitlabLanguagesToPublish({ taskId, ref }));
   }
 }

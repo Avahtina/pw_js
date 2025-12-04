@@ -22,11 +22,11 @@ export const test = base.extend<AuthFixtures>({
   ],
 
   authPage: async ({ authAppInit }, use) => {
-    await use(new AuthPage(authAppInit.page, authAppInit.context, ENV.PLATFORM_URL));
+    await use(new AuthPage(authAppInit.page, authAppInit.browserContext, ENV.PLATFORM_URL));
   },
 
   apiHelper: async ({ authAppInit }, use) => {
-    await use(new ApiHelper(authAppInit.contextContainer, ENV.PLATFORM_URL));
+    await use(new ApiHelper(authAppInit.apiContextContainer, ENV.PLATFORM_URL));
   },
 });
 
