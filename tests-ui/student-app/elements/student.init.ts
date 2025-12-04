@@ -1,19 +1,19 @@
 import { APIRequestContext, Browser, BrowserContext, Page } from '@playwright/test';
-import { BasePage } from '../../../base/elements/page-objects/base-page';
-import { createNewAPIContext } from '../../../../utils/context/default.context';
+import { BasePage } from '../../base/elements/page-objects/base-page';
+import { createNewAPIContext } from '../../../utils/context/default.context';
 
 export class StudentInit extends BasePage {
-  context: BrowserContext;
-  requestContext: APIRequestContext;
+  browserContext: BrowserContext;
+  apiContext: APIRequestContext;
 
   constructor(page: Page, context: BrowserContext, requestContext: APIRequestContext) {
     super(page);
-    this.context = context;
-    this.requestContext = requestContext;
+    this.browserContext = context;
+    this.apiContext = requestContext;
   }
 
   get currentContext(): BrowserContext {
-    return this.context;
+    return this.browserContext;
   }
 
   static async create(browser: Browser): Promise<StudentInit> {
@@ -23,6 +23,6 @@ export class StudentInit extends BasePage {
     const requestContext = await createNewAPIContext();
 
     const page = await context.newPage();
-    return new StudentInit(page, context, requestContext);
+    return new StudentInit(page, context, requestContext.context);
   }
 }

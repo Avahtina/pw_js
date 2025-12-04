@@ -1,0 +1,39 @@
+import { Locator, Page } from '@playwright/test';
+import { BasePage } from '../page-objects/base-page';
+import { Block, Button, Input, Table } from '../../locators';
+
+export class TableElement extends BasePage {
+  protected table: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.table = this.page.locator('table');
+  }
+
+  get emptyResultBlock(): Block {
+    return new Block(this.page.getByTestId('Components.Empty'), 'Ничего не найдено');
+  }
+
+  rowBlock(rowTitle: string): Block {
+    return new Block(this.table.locator(`tr:has-text("${rowTitle}")`), `Строка «${rowTitle}»`);
+  }
+
+  rowCellActiveField(rowTitle: string): Input {
+    return new Input(this.rowBlock(rowTitle).getLocator.getByRole('textbox'), `Активная ячейка в строке «${rowTitle}»`);
+  }
+
+  rowValues(rowTitle: string): Table {
+    return new Table(this.rowBlock(rowTitle).getLocator.locator('td'), `Значения записи «${rowTitle}»`);
+  }
+
+  rowDeleteIconButton(rowTitle: string): Button {
+    return new Button(this.rowBlock(rowTitle).getLocator.locator('[class*="deleteIcon"]'), `Удалить «${rowTitle}»`);
+  }
+
+  rowCellBlock(rowTitle: string, cellTitle: string): Block {
+    return new Block(
+      this.rowBlock(rowTitle).getLocator.locator('td').getByText(cellTitle, { exact: true }),
+      `Ячейка «${cellTitle}» в строке «${rowTitle}»`,
+    );
+  }
+}

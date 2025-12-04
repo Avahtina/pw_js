@@ -93,10 +93,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@back/gql-shema@npm:80.0.2-59c61645":
-  version: 80.0.2-59c61645
-  resolution: "@back/gql-shema@npm:80.0.2-59c61645"
-  checksum: e9246213a0d622be6e2dd9ef3b87814c85c114f41da0a714d9cf11740a4291b7af314058f44599996db199ddc64850a4ecb77f2676d2373682ac68785df604de
+"@back/gql-shema@npm:1.0.0-feat-PFE-52-deadlines":
+  version: 1.0.0-feat-PFE-52-deadlines
+  resolution: "@back/gql-shema@npm:1.0.0-feat-PFE-52-deadlines"
+  checksum: cb2a0f1658e83815c7639efdbcce59fc99a7db1a0a6cf9209e5fe0b17336de86980261bd065968ad1a4b01366336c4161392731d35d5df85d24d33908c0fbd34
   languageName: node
   linkType: hard
 
@@ -4857,7 +4857,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@back/gql-shema": 80.0.2-59c61645
+    "@back/gql-shema": 1.0.0-feat-PFE-52-deadlines
     "@faker-js/faker": ^7.6.0
     "@gqty/cli": ^5.0.0
     "@graphql-tools/load-files": ^7.0.1
