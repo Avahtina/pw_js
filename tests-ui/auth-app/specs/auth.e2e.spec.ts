@@ -1,7 +1,7 @@
 import { expect, test } from '../fixtures/auth.fixtures';
 
 import { AUTH_DATA } from '../../../utils/data';
-import { UserModel } from '../../../tests-api/model/request/system-admin/user/user.request';
+import { UserModel } from '../../../tests-api/model/request';
 import { ROLES } from '../../../utils/graphql/generated/schema.generated';
 import { DataHelper, GeneratorHelper, OtpHelper } from '../../../utils/helpers';
 
@@ -18,7 +18,7 @@ test.describe('Авторизация', () => {
   });
 
   test('#ID-88053 Войти под сотрудником', async ({ authPage, apiHelper }) => {
-    await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
     const roles = await apiHelper.school21.getAvailableFroleSetsWithRole(ROLES.BUSINESS_ADM);
 
     const role = DataHelper.getRandomElement(roles);
@@ -42,7 +42,7 @@ test.describe('Авторизация', () => {
   });
 
   test('#ID-88055 Восстановить пароль пользователю', async ({ authPage, apiHelper }) => {
-    await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
 
     const userModel = new UserModel({ deletedFunctionalRoles: [], newAndUpdatedFunctionalRoles: [] });
     const userData = await apiHelper.systemAdmin.saveUser(userModel);
@@ -66,7 +66,7 @@ test.describe('Авторизация', () => {
   });
 
   test('#ID-88057 Войти под сотрудником с временным паролем', async ({ authPage, apiHelper }) => {
-    await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
     const roles = await apiHelper.school21.getAvailableFroleSetsWithRole(ROLES.BUSINESS_ADM);
 
     const role = DataHelper.getRandomElement(roles);
@@ -108,7 +108,7 @@ test.describe('Авторизация', () => {
 
   // eslint-disable-next-line playwright/expect-expect
   test('#ID-XXX Пример кейса для захода под новым пользователем', async ({ authPage, apiHelper }) => {
-    await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
     const roles = await apiHelper.school21.getAvailableFroleSetsWithRole(ROLES.BUSINESS_ADM);
 
     const role = DataHelper.getRandomElement(roles);

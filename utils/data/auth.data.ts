@@ -1,5 +1,5 @@
 export const AUTH_DATA = {
-  ADMIN: {
+  PRODUCT_ADM: {
     USERNAME: 'product-school21',
     PASSWORD: 'uqKu$PWNs5',
   },

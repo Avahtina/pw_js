@@ -7,12 +7,22 @@ export class UserGraphqlApi extends GraphQLClient {
    * Запрос: GetCurrentUser
    * Описание: Получить данные по текущему пользователю
    */
-  async getCurrentUser(): Promise<{ id: string; email: string }> {
+  async getCurrentUser(): Promise<{
+    id: string;
+    email: string;
+    businessAdminRolesV2: { productId: string; orgUnitId: string; isDefault: boolean }[];
+  }> {
     return this.query((query) => {
       const response = query.user!.getCurrentUser;
+
       return {
         id: response.id!,
         email: response.email!,
+        businessAdminRolesV2: response.businessAdminRolesV2!.map((item) => ({
+          isDefault: item.isDefault!,
+          productId: item.productId!,
+          orgUnitId: item.orgUnitId!,
+        })),
       };
     });
   }

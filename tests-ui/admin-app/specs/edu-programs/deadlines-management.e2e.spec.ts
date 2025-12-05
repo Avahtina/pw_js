@@ -14,7 +14,7 @@ const toastMessage = { delete: 'Дедлайн удален', update: 'Новы�
 
 test.describe('Администратор продукта → Учебные активности → Управление дедлайнами', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
-    const programAdminContext = await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+    const programAdminContext = await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
     await authPage.setAuthCookieContext(programAdminContext);
 
     const taskModel1 = new Models.TaskMetaRequest();
