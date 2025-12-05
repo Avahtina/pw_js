@@ -35,7 +35,8 @@ export class ApiHelper {
    * 2) проходит шаг аутентификации по логину и паролю
    * 3) при наличии otpSecret — подтверждает OTP
    * 4) выполняет обязательную проверку EDU-consistency
-   * 5) получает access_token и обновляет контекст
+   * 5) получаем productId и orgUnitId для выставления хедеров «queryFetcher»
+   * 6) получает access_token и обновляет контекст
    *
    * @param username - логин пользователя
    * @param password - пароль пользователя
@@ -54,6 +55,12 @@ export class ApiHelper {
 
     await this.keycloak.getLoginActionsEduConsistencyCheck(tabId);
     await this.keycloak.postOpenIdConnectToken(username, password);
+
+    const userInfo = await this.user.getCurrentUser();
+    const role = userInfo.businessAdminRolesV2.find((item) => item.isDefault)!;
+    process.env.PLATFORM_PRODUCT_ID = role.productId!;
+    process.env.PLATFORM_ORG_UNIT_ID = role.orgUnitId!;
+
     return this.keycloak.container.context;
   }
 

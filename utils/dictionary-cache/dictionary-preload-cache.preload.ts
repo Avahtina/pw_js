@@ -8,7 +8,7 @@ import { DictionaryCache } from './dictionary-cache';
 import { expect, test } from '../../tests-api/fixtures/api.fixtures';
 
 test('Загрузка справочников', async ({ apiHelper }) => {
-  await apiHelper.login(AUTH_DATA.ADMIN.USERNAME, AUTH_DATA.ADMIN.PASSWORD);
+  await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
 
   const dictionaries = {
     GitlabDockerImagesForAutoQA: () => apiHelper.systemAdmin.getGitlabDockerImagesForAutoQA(),
