@@ -6,8 +6,11 @@ import * as Methods from '../../tests-api/api-methods/methods';
 import * as Models from '../../tests-api/model/request';
 import { OtpHelper } from './otp.helper';
 import { DataHelper } from './data.helper';
+import { DictionaryHelper } from './dictionary.helper';
 
 export class ApiHelper {
+  dictionary: DictionaryHelper;
+
   user: Methods.UserGraphqlApi;
   keycloak: Methods.KeycloakApi;
   teacher: Methods.TeacherGraphqlApi;
@@ -16,6 +19,8 @@ export class ApiHelper {
   systemAdmin: Methods.SystemAdminGraphqlApi;
 
   constructor(context: ContextContainer, baseUrl: string) {
+    this.dictionary = new DictionaryHelper();
+
     this.user = new Methods.UserGraphqlApi(context, baseUrl);
     this.keycloak = new Methods.KeycloakApi(context, baseUrl);
     this.teacher = new Methods.TeacherGraphqlApi(context, baseUrl);
@@ -93,7 +98,7 @@ export class ApiHelper {
    * @returns {Promise<{id: string, title: string}>} Объект с идентификатором и названием задания
    */
   async createGitLabTask(task = new Models.TaskMetaRequest(), content = new Models.TaskContentRequest()): Promise<{ id: string; title: string }> {
-    const images = await this.systemAdmin.getGitlabDockerImagesForAutoQA();
+    const images = await this.dictionary.getGitlabDockerImagesForAutoQA();
     const image = DataHelper.getRandomElement(images);
 
     const taskData = await this.workshop.saveTask(task, content);

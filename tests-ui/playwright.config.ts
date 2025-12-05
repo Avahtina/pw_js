@@ -66,6 +66,12 @@ const config: PlaywrightTestConfig = {
     {
       name: 'AdminApp',
       testDir: 'admin-app/specs',
+      dependencies: ['Preload-dictionaries'],
+    },
+    {
+      name: 'Preload-dictionaries',
+      testDir: '../utils/dictionary-cache',
+      testMatch: ['dictionary-preload-cache.preload.ts'],
     },
     {
       name: 'firefox',
