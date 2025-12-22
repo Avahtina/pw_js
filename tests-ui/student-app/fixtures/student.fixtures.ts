@@ -1,12 +1,13 @@
 import ENV from '../../../utils/ENV';
 
+import { StudentInit } from '../elements/student.init';
 import { expect, test as base } from '../../base/fixtures/base.fixtures';
-import { StudentInit } from '../../platform/elements/page-objects/student/student.init';
-import { DashboardPage } from '../../platform/elements/page-objects/student/dashboard/dashboard.page';
-import { ProjectsCurrentAboutPage } from '../../platform/elements/page-objects/student/projects/projects.current.about.page';
-import { ProjectsCurrentPage } from '../../platform/elements/page-objects/student/projects/projects.current.page';
-import { ProjectsFinishedPage } from '../../platform/elements/page-objects/student/projects/projects.finished.page';
-import { ProjectsRecommendedPage } from '../../platform/elements/page-objects/student/projects/projects.recommended.page';
+
+import { DashboardPage } from '../elements/page-objects/dashboard/dashboard.page';
+import { ProjectsCurrentPage } from '../elements/page-objects/projects/projects.current.page';
+import { ProjectsFinishedPage } from '../elements/page-objects/projects/projects.finished.page';
+import { ProjectsRecommendedPage } from '../elements/page-objects/projects/projects.recommended.page';
+import { ProjectsCurrentAboutPage } from '../elements/page-objects/projects/projects.current.about.page';
 
 interface StudentFixtures {
   studentInit: StudentInit;
