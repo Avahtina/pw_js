@@ -16,7 +16,10 @@ export class DeadlineHelper {
     // C = Либо значение в ячейке "Время на проверку в днях", либо 2 дня, если поле не заполнено.
     const C = globalCourseGoal.checkFrom == null ? 2 : globalCourseGoal.checkFrom;
     // H = Либо значение в ячейке "Время выполнения в часах", либо значение из трудозатрат на проект, если поле не заполнено.
-    const H = globalCourseGoal.projectHours == null ? tasksMeta.laboriousness : globalCourseGoal.projectHours;
+    const H =
+      globalCourseGoal.projectHours == null
+        ? this.convertHoursToDays(tasksMeta.laboriousness)
+        : this.convertHoursToDays(globalCourseGoal.projectHours);
 
     // X = A+B+C+(H*0,34); (H*0,34) - результат округлить до целого числа в большую сторону.
     return Math.ceil(A + B + C + H * 0.34);
@@ -49,5 +52,14 @@ export class DeadlineHelper {
     };
 
     return deadlineTypeLabels[type];
+  }
+
+  /**
+   * Конвертирует часы в минимальное количество полных дней.
+   * 1-24 часа = 1 день, 25-48 часов = 2 дня и т.д.
+   */
+  private static convertHoursToDays(hours: number): number {
+    const HOURS_PER_DAY = 24;
+    return Math.ceil(hours / HOURS_PER_DAY);
   }
 }

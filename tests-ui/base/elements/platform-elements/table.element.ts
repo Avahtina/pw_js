@@ -10,10 +10,6 @@ export class TableElement extends BasePage {
     this.table = this.page.locator('table');
   }
 
-  get emptyResultBlock(): Block {
-    return new Block(this.page.getByTestId('Components.Empty'), 'Ничего не найдено');
-  }
-
   rowBlock(rowTitle: string): Block {
     return new Block(this.table.locator(`tr:has-text("${rowTitle}")`), `Строка «${rowTitle}»`);
   }

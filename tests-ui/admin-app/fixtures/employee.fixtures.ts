@@ -6,7 +6,8 @@ import { EmployeeInit } from '../elements/employee.init';
 
 import { AuthPage } from '../../auth-app/elements/page-objects/auth/auth.page';
 import { CoursesPage } from '../elements/page-objects/edu-activities/plan-courses/courses.page';
-import { CoursesCreatePage } from '../elements/page-objects/edu-activities/plan-courses/courses.create.page';
+import { CoursesSetPage } from '../elements/page-objects/edu-activities/plan-courses/courses.set.page';
+import { CoursesCardPage } from '../elements/page-objects/edu-activities/plan-courses/courses.card.page';
 import { DeadlinesManagementPage } from '../elements/page-objects/edu-activities/deadlines-management/deadlines-management.page';
 
 interface EmployeeFixtures {
@@ -15,7 +16,8 @@ interface EmployeeFixtures {
 
   authPage: AuthPage;
   coursesPage: CoursesPage;
-  coursesCreatePage: CoursesCreatePage;
+  coursesSetPage: CoursesSetPage;
+  coursesCardPage: CoursesCardPage;
   deadlinesManagementPage: DeadlinesManagementPage;
 }
 
@@ -37,8 +39,12 @@ export const test = base.extend<EmployeeFixtures>({
     await use(new CoursesPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  coursesCreatePage: async ({ employeeInit }, use) => {
-    await use(new CoursesCreatePage(employeeInit.page, ENV.PLATFORM_URL));
+  coursesSetPage: async ({ employeeInit }, use) => {
+    await use(new CoursesSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  coursesCardPage: async ({ employeeInit }, use) => {
+    await use(new CoursesCardPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   deadlinesManagementPage: async ({ employeeInit }, use) => {

@@ -46,7 +46,7 @@ test.describe('Администратор продукта → Учебные а
     await expect(deadlinesManagementPage.modal.deleteDeadlineHeaderBlock.getLocator).toBeVisible();
 
     await deadlinesManagementPage.modal.yesDeleteDeadlineButton.click();
-    await expect(deadlinesManagementPage.base.toastMessageBlock(toastMessage.delete).getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.toastTitleBlock(toastMessage.delete).getLocator).toBeVisible();
     await expect(deadlinesManagementPage.table.rowBlock(courseData.title).getLocator).toBeHidden();
   });
 
@@ -88,7 +88,7 @@ test.describe('Администратор продукта → Учебные а
     await expect(deadlinesManagementPage.base.filterAdditionalContainerBlock.getLocator).toBeVisible();
 
     await deadlinesManagementPage.entityTypeFilterSelect.chooseOption(DeadlineHelper.getTypeLabel(DeadlineType.COURSE));
-    await expect(deadlinesManagementPage.table.emptyResultBlock.getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.emptyResultBlock.getLocator).toBeVisible();
 
     await deadlinesManagementPage.base.filterSearchBarField.fill(courseData.title);
     await expect(deadlinesManagementPage.table.rowBlock(courseData.title).getLocator).toBeVisible();
