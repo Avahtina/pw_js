@@ -3,14 +3,21 @@ import { expect, test as base } from '../../base/fixtures/base.fixtures';
 
 import { ApiHelper } from '../../../utils/helpers';
 import { EmployeeInit } from '../elements/employee.init';
-import { DeadlinesManagementPage } from '../elements/page-objects/edu-activities/deadlines-management/deadlines-management.page';
+
 import { AuthPage } from '../../auth-app/elements/page-objects/auth/auth.page';
+import { CoursesPage } from '../elements/page-objects/edu-activities/plan-courses/courses.page';
+import { CoursesSetPage } from '../elements/page-objects/edu-activities/plan-courses/courses.set.page';
+import { CoursesCardPage } from '../elements/page-objects/edu-activities/plan-courses/courses.card.page';
+import { DeadlinesManagementPage } from '../elements/page-objects/edu-activities/deadlines-management/deadlines-management.page';
 
 interface EmployeeFixtures {
   apiHelper: ApiHelper;
   employeeInit: EmployeeInit;
 
   authPage: AuthPage;
+  coursesPage: CoursesPage;
+  coursesSetPage: CoursesSetPage;
+  coursesCardPage: CoursesCardPage;
   deadlinesManagementPage: DeadlinesManagementPage;
 }
 
@@ -26,6 +33,18 @@ export const test = base.extend<EmployeeFixtures>({
 
   authPage: async ({ employeeInit }, use) => {
     await use(new AuthPage(employeeInit.page, employeeInit.browserContext, ENV.PLATFORM_URL));
+  },
+
+  coursesPage: async ({ employeeInit }, use) => {
+    await use(new CoursesPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  coursesSetPage: async ({ employeeInit }, use) => {
+    await use(new CoursesSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  coursesCardPage: async ({ employeeInit }, use) => {
+    await use(new CoursesCardPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   deadlinesManagementPage: async ({ employeeInit }, use) => {

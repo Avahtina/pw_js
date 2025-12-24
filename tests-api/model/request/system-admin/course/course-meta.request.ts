@@ -22,7 +22,6 @@ export class CourseMetaRequest {
     this.subjectId = input.subjectId ?? '49'; // Используется только предмет «Программирование»
     this.tags = input.tags ?? [];
     this.courseType = input.courseType;
-    this.contentTags = input.contentTags ?? [];
     this.name = input.name ?? CommonHelper.getUnique(GeneratorHelper.productName());
     this.isUnlimitedAttempts = input.isUnlimitedAttempts ?? false;
     this.description = input.description ?? GeneratorHelper.paragraph();
@@ -30,5 +29,6 @@ export class CourseMetaRequest {
     this.attemptsCount = input.attemptsCount ?? GeneratorHelper.rangeNumber(1, 4);
     this.percentageOfCompletion = input.experience ?? GeneratorHelper.rangeNumber(1, 100);
     this.attemptCountingFormula = input.attemptCountingFormula ?? schema.AttemptCountingFormulaEnum.LAST;
+    this.contentTags = input.contentTags ?? [{ tagName: GeneratorHelper.words(1), tagType: schema.ContentTagTypeEnum.CUSTOM }];
   }
 }

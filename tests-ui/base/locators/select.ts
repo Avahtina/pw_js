@@ -29,4 +29,11 @@ export class Select extends BaseElement {
       await this.locator.page().locator(`[role="listbox"] >> :text-is('${option}')`).click();
     });
   }
+
+  async fillAndChooseOption(option: string): Promise<void> {
+    await test.step(`Ввести и выбрать в списке [${this.name}] значение ${option}`, async () => {
+      await this.locator.locator('input').fill(option);
+      await this.locator.page().keyboard.press('Enter');
+    });
+  }
 }

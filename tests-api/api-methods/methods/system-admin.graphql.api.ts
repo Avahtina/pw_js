@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { GraphQLClient } from '../graphql-client';
 import * as schema from '../../../utils/graphql/generated/schema.generated';
 
@@ -138,5 +137,16 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
    */
   async getGitlabLanguagesToPublish(taskId: string, ref: string): Promise<string[]> {
     return this.query((query) => query.systemAdmin!.getGitlabLanguagesToPublish({ taskId, ref }));
+  }
+
+  /**
+   * Запрос: GetSubjects
+   * Описание: Получить предметы для создания курса
+   */
+  async getSubjects(types: schema.OrganizationHierarchyType[]): Promise<{ id: string; name: string }[]> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getSubjects({ organizationHierarchyTypes: types })!;
+      return response.map((subject) => ({ id: subject.id!, name: subject.name! }));
+    });
   }
 }

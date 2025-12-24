@@ -23,8 +23,20 @@ export class BaseElement extends BasePage {
     return new Input(this.filterBlock.getLocator.getByTestId('uiKit.filter.searchBar').locator('input'), 'Найти');
   }
 
+  get filterResetButton(): Button {
+    return new Button(this.filterBlock.getLocator.getByTestId('uiKit.filter.resetButton'), 'Сбросить фильтр');
+  }
+
+  get filterActiveIconBlock(): Block {
+    return new Block(this.filterBlock.getLocator.locator('#uiKit-tuneActiveIcon'), 'Индикатор наличия фильтров');
+  }
+
   get filterAdditionalContainerBlock(): Block {
     return new Block(this.filterBlock.getLocator.getByTestId('uiKit.filter.container'), 'Перечень доступных фильтров');
+  }
+
+  get emptyResultBlock(): Block {
+    return new Block(this.page.getByTestId('Components.Empty'), 'Ничего не найдено');
   }
 
   pageHeaderBlock(text: string): Block {
@@ -35,7 +47,11 @@ export class BaseElement extends BasePage {
     return new Block(this.page.locator(`h2:has-text("${text}")`), `Заголовок H2 «${text}»`);
   }
 
-  toastMessageBlock(text: string): Block {
+  toastTitleBlock(text: string): Block {
     return new Block(this.page.getByTestId('Snackbar.Toast.Message.title').getByText(text), `Тост «${text}»`);
+  }
+
+  toastMessageBlock(text: string): Block {
+    return new Block(this.page.getByTestId('Snackbar.Toast.Message.message').getByText(text), `Предупреждение «${text}»`);
   }
 }

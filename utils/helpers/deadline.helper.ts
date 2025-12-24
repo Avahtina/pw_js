@@ -19,7 +19,7 @@ export class DeadlineHelper {
     const H = globalCourseGoal.projectHours == null ? tasksMeta.laboriousness : globalCourseGoal.projectHours;
 
     // X = A+B+C+(H*0,34); (H*0,34) - результат округлить до целого числа в большую сторону.
-    return Math.ceil(A + B + C + H * 0.34);
+    return A + B + C + Math.ceil(H * 0.34);
   }
 
   /**
