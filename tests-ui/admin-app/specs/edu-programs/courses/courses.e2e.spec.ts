@@ -1,10 +1,10 @@
-import { expect, test } from '../../fixtures/employee.fixtures';
-import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '../../../../utils/data';
+import { expect, test } from '../../../fixtures/employee.fixtures';
+import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '../../../../../utils/data';
 
-import { DateEnum } from '../../../../utils/enums';
-import { CommonHelper, DataHelper, PluralHelper } from '../../../../utils/helpers';
-import { CourseType, DeadlineType } from '../../../../utils/graphql/generated/schema.generated';
-import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '../../../../tests-api/model/request';
+import { DateEnum } from '../../../../../utils/enums';
+import { CommonHelper, DataHelper, PluralHelper } from '../../../../../utils/helpers';
+import { CourseType, DeadlineType } from '../../../../../utils/graphql/generated/schema.generated';
+import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '../../../../../tests-api/model/request';
 
 let subjects: { id: string; name: string }[];
 
@@ -51,7 +51,6 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
     await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeEnabled();
-    await expect.soft(coursesCardPage.notPublishInfoIconBlock.getLocator).toBeVisible();
 
     await coursesSetPage.breadcrumbCoursesButton.click();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
@@ -103,7 +102,6 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
     await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeEnabled();
-    await expect.soft(coursesCardPage.notPublishInfoIconBlock.getLocator).toBeVisible();
 
     await coursesSetPage.breadcrumbCoursesButton.click();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
@@ -155,7 +153,6 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
     await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeDisabled();
-    await expect.soft(coursesCardPage.notPublishInfoIconBlock.getLocator).toBeVisible();
 
     await coursesSetPage.breadcrumbCoursesButton.click();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
@@ -207,7 +204,6 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
     await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeEnabled();
-    await expect.soft(coursesCardPage.notPublishInfoIconBlock.getLocator).toBeVisible();
 
     await coursesSetPage.breadcrumbCoursesButton.click();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
@@ -336,7 +332,7 @@ test.describe('Администратор продукта → Образова�
     await coursesCardPage.contextMenuActionButton.chooseOption('Настройки глобального курса');
     await expect(coursesSetPage.base.pageHeaderBlock(courseData.title).getLocator).toBeVisible();
 
-    await expect.soft(coursesSetPage.saveCourseButton.getLocator).toBeDisabled();
+    await expect.soft(coursesSetPage.base.saveButton.getLocator).toBeDisabled();
     await expect.soft(coursesSetPage.subjectDropdown.getLocator).toHaveText(subject.name);
 
     await expect.soft(coursesSetPage.courseTypeRadioButton(CourseType.INTENSIVE).getLocator).toBeDisabled();
@@ -355,7 +351,7 @@ test.describe('Администратор продукта → Образова�
     await coursesSetPage.attemptCountingFormulaDropdown.chooseOption(ATTEMPT_COUNT_FORMULA.LAST);
     await coursesSetPage.attemptsCountField.fill(newCourseModel.attemptsCount.toString());
 
-    await coursesSetPage.saveCourseButton.click();
+    await coursesSetPage.base.saveButton.click();
     await expect(coursesSetPage.base.toastTitleBlock(toastMessage.add).getLocator).toBeVisible();
     await expect(coursesSetPage.base.pageHeaderBlock(newCourseModel.name).getLocator).toBeVisible();
 

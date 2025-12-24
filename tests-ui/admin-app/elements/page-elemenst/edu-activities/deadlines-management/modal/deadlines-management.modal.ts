@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 import { ModalElement } from 'base/elements/platform-elements';
-import { Block, Button } from '../../../../../base/locators';
+import { Block, Button } from '../../../../../../base/locators';
 
 export class DeadlinesManagementModal extends ModalElement {
   constructor(page: Page) {

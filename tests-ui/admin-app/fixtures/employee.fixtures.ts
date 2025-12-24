@@ -5,9 +5,9 @@ import { ApiHelper } from '../../../utils/helpers';
 import { EmployeeInit } from '../elements/employee.init';
 
 import { AuthPage } from '../../auth-app/elements/page-objects/auth/auth.page';
-import { CoursesPage } from '../elements/page-objects/edu-activities/plan-courses/courses.page';
-import { CoursesSetPage } from '../elements/page-objects/edu-activities/plan-courses/courses.set.page';
-import { CoursesCardPage } from '../elements/page-objects/edu-activities/plan-courses/courses.card.page';
+import { CoursesPage } from '../elements/page-objects/edu-programs/plan-courses/courses.page';
+import { CoursesSetPage } from '../elements/page-objects/edu-programs/plan-courses/courses.set.page';
+import { CoursesCardPage } from '../elements/page-objects/edu-programs/plan-courses/courses.card.page';
 import { DeadlinesManagementPage } from '../elements/page-objects/edu-activities/deadlines-management/deadlines-management.page';
 
 interface EmployeeFixtures {

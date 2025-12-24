@@ -3,7 +3,7 @@ import { Page } from '@playwright/test';
 import { Block, Select } from '../../../../../base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement, TableElement } from 'base/elements/platform-elements';
-import { DeadlinesManagementModal } from '../../../page-elemenst/edu-activities/deadlines-management/deadlines-management.modal';
+import { DeadlinesManagementModal } from '../../../page-elemenst/edu-activities/deadlines-management/modal/deadlines-management.modal';
 
 export class DeadlinesManagementPage extends BasePage {
   baseURL: string;

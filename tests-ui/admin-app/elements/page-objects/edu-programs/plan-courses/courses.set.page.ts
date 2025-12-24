@@ -27,10 +27,6 @@ export class CoursesSetPage extends BasePage {
     return new Button(this.page.locator('[class*="breadcrumb"]:text-is("Курсы")'), 'Хлебная крошка «Курсы»');
   }
 
-  get saveCourseButton(): Button {
-    return new Button(this.page.locator('button', { hasText: 'Сохранить' }), 'Сохранить');
-  }
-
   // Общая информация
 
   get titleField(): Input {
