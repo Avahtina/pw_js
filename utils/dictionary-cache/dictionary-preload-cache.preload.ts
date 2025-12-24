@@ -6,11 +6,13 @@ import { writeFileSync } from 'node:fs';
 import { AUTH_DATA } from '../data';
 import { DictionaryCache } from './dictionary-cache';
 import { expect, test } from '../../tests-api/fixtures/api.fixtures';
+import { OrganizationHierarchyType } from '../graphql/generated/schema.generated';
 
 test('Загрузка справочников', async ({ apiHelper }) => {
   await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
 
   const dictionaries = {
+    Subjects: () => apiHelper.systemAdmin.getSubjects([OrganizationHierarchyType.GLOBAL]),
     GitlabDockerImagesForAutoQA: () => apiHelper.systemAdmin.getGitlabDockerImagesForAutoQA(),
   };
 

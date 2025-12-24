@@ -2,9 +2,9 @@ import { expect, test } from '../../fixtures/employee.fixtures';
 import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '../../../../utils/data';
 
 import { DateEnum } from '../../../../utils/enums';
-import * as Models from '../../../../tests-api/model/request';
-import { CommonHelper, DataHelper } from '../../../../utils/helpers';
-import { CourseType, DeadlineType, OrganizationHierarchyType } from '../../../../utils/graphql/generated/schema.generated';
+import { CommonHelper, DataHelper, PluralHelper } from '../../../../utils/helpers';
+import { CourseType, DeadlineType } from '../../../../utils/graphql/generated/schema.generated';
+import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '../../../../tests-api/model/request';
 
 let subjects: { id: string; name: string }[];
 
@@ -16,11 +16,14 @@ test.describe('Администратор продукта → Образова�
     const programAdminContext = await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
     await authPage.setAuthCookieContext(programAdminContext);
 
-    subjects = await apiHelper.systemAdmin.getSubjects([OrganizationHierarchyType.GLOBAL]);
+    subjects = await apiHelper.dictionary.getSubjects();
   });
 
   test('#ID-44630 Создать курс в формате «Интенсив»', async ({ coursesPage, coursesSetPage, coursesCardPage }) => {
-    const courseModel = new Models.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const projectCountLabel = PluralHelper.getProjectLabel(0);
+    const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
+
+    const courseModel = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     const subject = DataHelper.getElementByProperty(subjects, 'id', courseModel.subjectId);
 
     await coursesPage.openPlanCourses();
@@ -47,12 +50,30 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
-    await expect.soft(coursesCardPage.courseDeadlineTypeBlock.getLocator).toBeEnabled();
+    await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeEnabled();
     await expect.soft(coursesCardPage.notPublishInfoIconBlock.getLocator).toBeVisible();
+
+    await coursesSetPage.breadcrumbCoursesButton.click();
+    await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
+
+    await coursesPage.base.filterSearchBarField.fill(courseModel.name);
+    await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
+
+    const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();
+    expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual(publishStatus.unpublish);
+    expect.soft(courseCells[1], 'Проверка колонки «Курс»').toEqual(courseModel.name);
+    expect.soft(courseCells[2], 'Проверка колонки «Тип курса»').toEqual(COURSE_TYPE[courseModel.courseType]);
+    expect.soft(courseCells[3], 'Проверка колонки «Тип дедлайна»').toEqual(DEADLINE_TYPE.NO_DEADLINE);
+    expect.soft(courseCells[4], 'Проверка колонки «Количество проектов»').toEqual(projectCountLabel);
+    expect.soft(courseCells[5], 'Проверка колонки «Время последнего изменения»').toContain(currentDate);
+    expect.soft(courseCells[6], 'Проверка колонки «Теги»').toContain(courseModel.contentTags[0].tagName);
   });
 
   test('#ID-44637 Создать курс в формате «Марафон»', async ({ coursesPage, coursesSetPage, coursesCardPage }) => {
-    const courseModel = new Models.CourseMetaRequest({ courseType: CourseType.MARATHON });
+    const projectCountLabel = PluralHelper.getProjectLabel(0);
+    const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
+
+    const courseModel = new CourseMetaRequest({ courseType: CourseType.MARATHON });
     const subject = DataHelper.getElementByProperty(subjects, 'id', courseModel.subjectId);
 
     await coursesPage.openPlanCourses();
@@ -81,12 +102,30 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
-    await expect.soft(coursesCardPage.courseDeadlineTypeBlock.getLocator).toBeEnabled();
+    await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeEnabled();
     await expect.soft(coursesCardPage.notPublishInfoIconBlock.getLocator).toBeVisible();
+
+    await coursesSetPage.breadcrumbCoursesButton.click();
+    await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
+
+    await coursesPage.base.filterSearchBarField.fill(courseModel.name);
+    await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
+
+    const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();
+    expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual(publishStatus.unpublish);
+    expect.soft(courseCells[1], 'Проверка колонки «Курс»').toEqual(courseModel.name);
+    expect.soft(courseCells[2], 'Проверка колонки «Тип курса»').toEqual(COURSE_TYPE[courseModel.courseType]);
+    expect.soft(courseCells[3], 'Проверка колонки «Тип дедлайна»').toEqual(DEADLINE_TYPE.NO_DEADLINE);
+    expect.soft(courseCells[4], 'Проверка колонки «Количество проектов»').toEqual(projectCountLabel);
+    expect.soft(courseCells[5], 'Проверка колонки «Время последнего изменения»').toContain(currentDate);
+    expect.soft(courseCells[6], 'Проверка колонки «Теги»').toContain(courseModel.contentTags[0].tagName);
   });
 
   test('#ID-44641 Создать курс в формате «Модульный проект»', async ({ coursesPage, coursesSetPage, coursesCardPage }) => {
-    const courseModel = new Models.CourseMetaRequest({ courseType: CourseType.MODULE_PROJECT });
+    const projectCountLabel = PluralHelper.getProjectLabel(0);
+    const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
+
+    const courseModel = new CourseMetaRequest({ courseType: CourseType.MODULE_PROJECT });
     const subject = DataHelper.getElementByProperty(subjects, 'id', courseModel.subjectId);
 
     await coursesPage.openPlanCourses();
@@ -115,12 +154,30 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
-    await expect.soft(coursesCardPage.courseDeadlineTypeBlock.getLocator).toBeDisabled();
+    await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeDisabled();
     await expect.soft(coursesCardPage.notPublishInfoIconBlock.getLocator).toBeVisible();
+
+    await coursesSetPage.breadcrumbCoursesButton.click();
+    await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
+
+    await coursesPage.base.filterSearchBarField.fill(courseModel.name);
+    await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
+
+    const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();
+    expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual(publishStatus.unpublish);
+    expect.soft(courseCells[1], 'Проверка колонки «Курс»').toEqual(courseModel.name);
+    expect.soft(courseCells[2], 'Проверка колонки «Тип курса»').toEqual(COURSE_TYPE[courseModel.courseType]);
+    expect.soft(courseCells[3], 'Проверка колонки «Тип дедлайна»').toEqual(DEADLINE_TYPE.NO_DEADLINE);
+    expect.soft(courseCells[4], 'Проверка колонки «Количество проектов»').toEqual(projectCountLabel);
+    expect.soft(courseCells[5], 'Проверка колонки «Время последнего изменения»').toContain(currentDate);
+    expect.soft(courseCells[6], 'Проверка колонки «Теги»').toContain(courseModel.contentTags[0].tagName);
   });
 
   test('#ID-44631 Создать курс в формате «Самостоятельные проекты»', async ({ coursesPage, coursesSetPage, coursesCardPage }) => {
-    const courseModel = new Models.CourseMetaRequest({ courseType: CourseType.SEPARATE_PROJECTS });
+    const projectCountLabel = PluralHelper.getProjectLabel(0);
+    const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
+
+    const courseModel = new CourseMetaRequest({ courseType: CourseType.SEPARATE_PROJECTS });
     const subject = DataHelper.getElementByProperty(subjects, 'id', courseModel.subjectId);
 
     await coursesPage.openPlanCourses();
@@ -149,57 +206,72 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
-    await expect.soft(coursesCardPage.courseDeadlineTypeBlock.getLocator).toBeEnabled();
+    await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeEnabled();
     await expect.soft(coursesCardPage.notPublishInfoIconBlock.getLocator).toBeVisible();
+
+    await coursesSetPage.breadcrumbCoursesButton.click();
+    await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
+
+    await coursesPage.base.filterSearchBarField.fill(courseModel.name);
+    await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
+
+    const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();
+    expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual(publishStatus.unpublish);
+    expect.soft(courseCells[1], 'Проверка колонки «Курс»').toEqual(courseModel.name);
+    expect.soft(courseCells[2], 'Проверка колонки «Тип курса»').toEqual(COURSE_TYPE[courseModel.courseType]);
+    expect.soft(courseCells[3], 'Проверка колонки «Тип дедлайна»').toEqual(DEADLINE_TYPE.NO_DEADLINE);
+    expect.soft(courseCells[4], 'Проверка колонки «Количество проектов»').toEqual(projectCountLabel);
+    expect.soft(courseCells[5], 'Проверка колонки «Время последнего изменения»').toContain(currentDate);
+    expect.soft(courseCells[6], 'Проверка колонки «Теги»').toContain(courseModel.contentTags[0].tagName);
   });
 
   test('#ID-118173 Опубликовать курс без проектов', async ({ coursesPage, apiHelper }) => {
-    const courseModel = new Models.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
-    const courseData = await apiHelper.systemAdmin.saveCourseMeta(courseModel);
+    const courseModel = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    await apiHelper.systemAdmin.saveCourseMeta(courseModel);
 
     await coursesPage.openPlanCourses();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
 
-    await coursesPage.base.filterSearchBarField.fill(courseData.title);
-    await expect(coursesPage.courseItemBlock(courseData.title).getLocator).toBeVisible();
+    await coursesPage.base.filterSearchBarField.fill(courseModel.name);
+    await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
 
-    await coursesPage.courseItemContextMenuAction(courseData.title).chooseOption('Опубликовать');
+    await coursesPage.courseItemContextMenuAction(courseModel.name).chooseOption('Опубликовать');
     await expect(coursesPage.base.toastTitleBlock('Курс не опубликован').getLocator).toBeVisible();
     await expect(coursesPage.base.toastMessageBlock('Невозможно сохранить курс без проектов.').getLocator).toBeVisible();
 
-    const courseCells = await coursesPage.courseItemValuesBlock(courseData.title).getAllCells();
+    const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();
     expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual(publishStatus.unpublish);
   });
 
   test('#ID-44597 Опубликовать курс с проектами', async ({ coursesPage, apiHelper }) => {
-    const courseModel = new Models.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseModel = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     const courseData = await apiHelper.systemAdmin.saveCourseMeta(courseModel);
 
-    const taskModel = new Models.TaskMetaRequest();
+    const taskModel = new TaskMetaRequest();
     const taskData = await apiHelper.createGitLabTask(taskModel);
     const projectData = await apiHelper.createProject([taskData.id]);
 
-    const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
+    const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
     await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.COURSE, [courseGoalModel]);
 
     await coursesPage.openPlanCourses();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
 
-    await coursesPage.base.filterSearchBarField.fill(courseData.title);
-    await expect(coursesPage.courseItemBlock(courseData.title).getLocator).toBeVisible();
+    await coursesPage.base.filterSearchBarField.fill(courseModel.name);
+    await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
 
-    await coursesPage.courseItemContextMenuAction(courseData.title).chooseOption('Опубликовать');
+    await coursesPage.courseItemContextMenuAction(courseModel.name).chooseOption('Опубликовать');
     await expect(coursesPage.base.toastTitleBlock(toastMessage.publish).getLocator).toBeVisible();
 
-    const courseCells = await coursesPage.courseItemValuesBlock(courseData.title).getAllCells();
+    const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();
     expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual(publishStatus.publish);
   });
 
   test('#ID-44603 Отфильтровать курсы', async ({ coursesPage, apiHelper }) => {
-    const courseModel1 = new Models.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseModel1 = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     const courseData1 = await apiHelper.systemAdmin.saveCourseMeta(courseModel1);
 
-    const courseModel2 = new Models.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseModel2 = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     const courseData2 = await apiHelper.systemAdmin.saveCourseMeta(courseModel2);
 
     await coursesPage.openPlanCourses();
@@ -236,17 +308,18 @@ test.describe('Администратор продукта → Образова�
   });
 
   test('#ID-118174 Отредактировать курс', async ({ coursesPage, coursesCardPage, coursesSetPage, apiHelper }) => {
-    const newCourseModel = new Models.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
-    const courseModel = new Models.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseModel = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const newCourseModel = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     const courseData = await apiHelper.systemAdmin.saveCourseMeta(courseModel);
 
-    const taskModel = new Models.TaskMetaRequest();
+    const taskModel = new TaskMetaRequest();
     const taskData = await apiHelper.createGitLabTask(taskModel);
     const projectData = await apiHelper.createProject([taskData.id]);
 
-    const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
+    const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
     await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.COURSE, [courseGoalModel]);
 
+    const projectCountLabel = PluralHelper.getProjectLabel(1);
     const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
     const subject = DataHelper.getElementByProperty(subjects, 'id', courseModel.subjectId);
 
@@ -271,7 +344,7 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesSetPage.courseTypeRadioButton(CourseType.MODULE_PROJECT).getLocator).toBeDisabled();
     await expect.soft(coursesSetPage.courseTypeRadioButton(CourseType.SEPARATE_PROJECTS).getLocator).toBeDisabled();
 
-    await expect.soft(coursesSetPage.projectsInCourseCountBlock.getLocator).toHaveText('1 проект');
+    await expect.soft(coursesSetPage.projectsInCourseCountBlock.getLocator).toHaveText(projectCountLabel);
     await expect.soft(coursesSetPage.projectsInCourseErrorTextBlock.getLocator).toHaveText('Курс не опубликован');
 
     await coursesSetPage.titleField.fill(newCourseModel.name);
@@ -297,7 +370,7 @@ test.describe('Администратор продукта → Образова�
     expect.soft(courseCells[1], 'Проверка колонки «Курс»').toEqual(newCourseModel.name);
     expect.soft(courseCells[2], 'Проверка колонки «Тип курса»').toEqual(COURSE_TYPE.INTENSIVE);
     expect.soft(courseCells[3], 'Проверка колонки «Тип дедлайна»').toEqual(DEADLINE_TYPE.COURSE);
-    expect.soft(courseCells[4], 'Проверка колонки «Количество проектов»').toEqual('1 проект');
+    expect.soft(courseCells[4], 'Проверка колонки «Количество проектов»').toEqual(projectCountLabel);
     expect.soft(courseCells[5], 'Проверка колонки «Время последнего изменения»').toContain(currentDate);
     expect.soft(courseCells[6], 'Проверка колонки «Теги»').toContain(newCourseModel.contentTags[0].tagName);
   });

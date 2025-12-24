@@ -18,6 +18,10 @@ export class DictionaryHelper {
     }
   }
 
+  async getSubjects(): Promise<{ id: string; name: string }[]> {
+    return DictionaryHelper.get('Subjects');
+  }
+
   async getGitlabDockerImagesForAutoQA(): Promise<{ id: string; name: string }[]> {
     return DictionaryHelper.get('GitlabDockerImagesForAutoQA');
   }

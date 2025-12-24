@@ -22,7 +22,7 @@ export class CoursesCardPage extends BasePage {
     return new Block(this.page.locator('[class*="courseType"]'), 'Формат курса');
   }
 
-  get courseDeadlineTypeBlock(): Block {
+  get courseNoDeadlineTypeBlock(): Block {
     return new Block(this.page.locator('[value="NO_DEADLINE"]'), 'Без дедлайна');
   }
 
