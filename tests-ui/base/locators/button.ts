@@ -6,29 +6,11 @@ export class Button extends BaseElement {
     super(locator, name);
   }
 
-  async click(log = true): Promise<void> {
-    if (!log) {
-      await this.locator.click();
-      return;
-    }
+  async click(): Promise<void> {
     await test.step(
       `Нажать на кнопку [${this.name}]`,
       async () => {
         await this.locator.click();
-      },
-      { box: true },
-    );
-  }
-
-  async doubleClick(log = true): Promise<void> {
-    if (!log) {
-      await this.locator.dblclick();
-      return;
-    }
-    await test.step(
-      `Двойное нажатие на кнопку [${this.name}]`,
-      async () => {
-        await this.locator.dblclick();
       },
       { box: true },
     );

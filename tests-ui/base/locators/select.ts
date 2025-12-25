@@ -6,11 +6,7 @@ export class Select extends BaseElement {
     super(locator, name);
   }
 
-  async expandOptions(log = true): Promise<void> {
-    if (!log) {
-      await this.locator.click();
-      return;
-    }
+  async expandOptions(): Promise<void> {
     await test.step(`Раскрыть список [${this.name}]`, async () => {
       await this.locator.click();
     });
@@ -19,14 +15,14 @@ export class Select extends BaseElement {
   async chooseOption(option: string): Promise<void> {
     await test.step(`Выбрать в списке [${this.name}] значение ${option}`, async () => {
       await this.locator.click();
-      await this.locator.page().locator(`[role="listbox"] >> :text-is('${option}')`).click();
+      await this.locator.page().locator(`ul >> :text-is('${option}')`).click();
     });
   }
 
   async findAndChooseOption(option: string): Promise<void> {
     await test.step(`Найти и выбрать в списке [${this.name}] значение ${option}`, async () => {
       await this.locator.locator('input').fill(option);
-      await this.locator.page().locator(`[role="listbox"] >> :text-is('${option}')`).click();
+      await this.locator.page().locator(`ul >> :text-is('${option}')`).click();
     });
   }
 

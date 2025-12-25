@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 
-import { Block, Button, MoreActions } from '../../../../../base/locators';
+import { Block, Button, Input, MoreActions, Select, Table } from '../../../../../base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 import { CoursesCardModal } from '../../../page-elemenst/edu-programs/plan-courses/modal/courses-card.modal';
@@ -56,15 +56,71 @@ export class CoursesCardPage extends BasePage {
     return new Block(this.page.locator('[class*="projectsCountInfo"]'), 'Счетчик проектов в курсе');
   }
 
-  projectsItemBlock(title: string): Block {
+  projectItemBlock(title: string): Block {
     return new Block(
       this.projectsWrapperBlock.getLocator.locator(`[data-testid="Containers.GlobalCourse.Projects.GoalItem"]:has-text("${title}")`),
       `Проект: ${title}`,
     );
   }
 
-  projectsItemDeleteIconButton(title: string): Button {
-    return new Button(this.projectsItemBlock(title).getLocator.locator('[data-testid*="deleteCourseButtonWrapper"]'), `Удалить проект «${title}»`);
+  projectItemValuesBlock(title: string): Table {
+    return new Table(this.projectItemBlock(title).getLocator.locator('[data-testid*="GoalItem"]'), `Значения проекта «${title}»`);
+  }
+
+  projectItemOrderBlock(title: string): Block {
+    return new Block(this.projectItemBlock(title).getLocator.locator('[data-testid*="order"]'), `№ проекта «${title}»`);
+  }
+
+  projectItemDeleteIconButton(title: string): Button {
+    return new Button(this.projectItemBlock(title).getLocator.locator('[data-testid*="deleteCourseButtonWrapper"]'), `Удалить проект «${title}»`);
+  }
+
+  projectItemDragAndDropIconButton(title: string): Button {
+    return new Button(this.projectItemBlock(title).getLocator.locator('[data-testid*="drag"]'), `Проект «${title}»`);
+  }
+
+  projectItemConstructorsIconButton(title: string): Button {
+    return new Button(this.projectItemBlock(title).getLocator.locator('[data-testid*="constructors"]'), `Конструктор проекта «${title}»`);
+  }
+
+  projectItemPeriodDropdown(title: string): Select {
+    return new Select(this.projectItemBlock(title).getLocator.locator('[data-testid*="periodsCheckbox"]'), `Период проекта «${title}»`);
+  }
+
+  projectItemSignUpFromBlock(title: string): Block {
+    return new Block(this.projectItemBlock(title).getLocator.locator('[data-testid*="signUpFrom"]'), `Дни регистрации проекта «${title}»`);
+  }
+
+  projectItemSignUpFromField(title: string): Input {
+    return new Input(this.projectItemSignUpFromBlock(title).getLocator.getByRole('textbox'), `Дни регистрации проекта «${title}»`);
+  }
+
+  projectItemBeginFromBlock(title: string): Block {
+    return new Block(this.projectItemBlock(title).getLocator.locator('[data-testid*="beginFrom"]'), `Дни начала выполнения проекта «${title}»`);
+  }
+
+  projectItemBeginFromField(title: string): Input {
+    return new Input(this.projectItemBeginFromBlock(title).getLocator.getByRole('textbox'), `Дни начала выполнения проекта «${title}»`);
+  }
+
+  projectItemProjectHoursBlock(title: string): Block {
+    return new Block(this.projectItemBlock(title).getLocator.locator('[data-testid*="projectHours"]'), `Дни длительности проекта «${title}»`);
+  }
+
+  projectItemProjectHoursField(title: string): Input {
+    return new Input(this.projectItemProjectHoursBlock(title).getLocator.getByRole('textbox'), `Дни длительности проекта «${title}»`);
+  }
+
+  projectItemCheckFromBlock(title: string): Block {
+    return new Block(this.projectItemBlock(title).getLocator.locator('[data-testid*="checkFrom"]'), `Дни проверки проекта «${title}»`);
+  }
+
+  projectItemCheckFromField(title: string): Input {
+    return new Input(this.projectItemCheckFromBlock(title).getLocator.getByRole('textbox'), `Дни проверки проекта «${title}»`);
+  }
+
+  projectItemNoPeriodsTextBlock(title: string): Block {
+    return new Block(this.projectItemBlock(title).getLocator.locator(':text("Период не задан")'), `Период для проекта «${title}» не задан`);
   }
 
   async openPlanCoursesCard(globalCourseId: string): Promise<void> {

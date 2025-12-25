@@ -45,7 +45,7 @@ test.describe('Администратор продукта → Образова�
     await coursesSetPage.attemptsCountField.fill(courseModel.attemptsCount.toString());
 
     await coursesSetPage.createCourseButton.click();
-    await expect(coursesSetPage.base.toastTitleBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(coursesSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
 
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
@@ -96,7 +96,7 @@ test.describe('Администратор продукта → Образова�
     await coursesSetPage.percentageOfCompletionField.fill(courseModel.percentageOfCompletion.toString());
 
     await coursesSetPage.createCourseButton.click();
-    await expect(coursesSetPage.base.toastTitleBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(coursesSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
 
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
@@ -147,7 +147,7 @@ test.describe('Администратор продукта → Образова�
     await expect(coursesSetPage.attemptsCountField.getLocator).toBeHidden();
 
     await coursesSetPage.createCourseButton.click();
-    await expect(coursesSetPage.base.toastTitleBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(coursesSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
 
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
@@ -198,7 +198,7 @@ test.describe('Администратор продукта → Образова�
     await coursesSetPage.tagsDropdown.fillAndChooseOption(courseModel.contentTags[0].tagName);
 
     await coursesSetPage.createCourseButton.click();
-    await expect(coursesSetPage.base.toastTitleBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(coursesSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
 
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
@@ -232,8 +232,8 @@ test.describe('Администратор продукта → Образова�
     await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
 
     await coursesPage.courseItemContextMenuAction(courseModel.name).chooseOption('Опубликовать');
-    await expect(coursesPage.base.toastTitleBlock('Курс не опубликован').getLocator).toBeVisible();
-    await expect(coursesPage.base.toastMessageBlock('Невозможно сохранить курс без проектов.').getLocator).toBeVisible();
+    await expect(coursesPage.base.toastBlock('Курс не опубликован').getLocator).toBeVisible();
+    await expect(coursesPage.base.toastBlock('Невозможно сохранить курс без проектов.').getLocator).toBeVisible();
 
     const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();
     expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual(publishStatus.unpublish);
@@ -257,7 +257,7 @@ test.describe('Администратор продукта → Образова�
     await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
 
     await coursesPage.courseItemContextMenuAction(courseModel.name).chooseOption('Опубликовать');
-    await expect(coursesPage.base.toastTitleBlock(toastMessage.publish).getLocator).toBeVisible();
+    await expect(coursesPage.base.toastBlock(toastMessage.publish).getLocator).toBeVisible();
 
     const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();
     expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual(publishStatus.publish);
@@ -352,7 +352,7 @@ test.describe('Администратор продукта → Образова�
     await coursesSetPage.attemptsCountField.fill(newCourseModel.attemptsCount.toString());
 
     await coursesSetPage.base.saveButton.click();
-    await expect(coursesSetPage.base.toastTitleBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(coursesSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
     await expect(coursesSetPage.base.pageHeaderBlock(newCourseModel.name).getLocator).toBeVisible();
 
     await coursesSetPage.breadcrumbCoursesButton.click();

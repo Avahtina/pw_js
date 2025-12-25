@@ -46,7 +46,7 @@ test.describe('Администратор продукта → Учебные а
     await expect(deadlinesManagementPage.modal.deleteDeadlineHeaderBlock.getLocator).toBeVisible();
 
     await deadlinesManagementPage.modal.yesDeleteDeadlineButton.click();
-    await expect(deadlinesManagementPage.base.toastTitleBlock(toastMessage.delete).getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.toastBlock(toastMessage.delete).getLocator).toBeVisible();
     await expect(deadlinesManagementPage.table.rowBlock(courseData.title).getLocator).toBeHidden();
   });
 
@@ -65,7 +65,7 @@ test.describe('Администратор продукта → Учебные а
     await expect(deadlinesManagementPage.modal.deleteDeadlineHeaderBlock.getLocator).toBeVisible();
 
     await deadlinesManagementPage.modal.yesDeleteDeadlineButton.click();
-    await expect(deadlinesManagementPage.base.toastMessageBlock(toastMessage.delete).getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.toastBlock(toastMessage.delete).getLocator).toBeVisible();
     await expect(deadlinesManagementPage.table.rowBlock(data1.project.title).getLocator).toBeHidden();
     await expect(deadlinesManagementPage.table.rowBlock(data2.project.title).getLocator).toBeVisible();
   });
@@ -141,7 +141,7 @@ test.describe('Администратор продукта → Учебные а
       await expect(deadlinesManagementPage.modal.saveChangeHeaderBlock.getLocator).toBeVisible();
 
       await deadlinesManagementPage.modal.yesSaveButton.click();
-      await expect(deadlinesManagementPage.base.toastMessageBlock(toastMessage.update).getLocator).toBeVisible();
+      await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
 
       deadlineCells1 = await deadlinesManagementPage.table.rowValues(data1.project.title).getAllCells();
       expect.soft(deadlineCells1[0], 'Проверка колонки «Название»').toContain(data1.project.title);
@@ -198,7 +198,7 @@ test.describe('Администратор продукта → Учебные а
       await expect(deadlinesManagementPage.modal.saveChangeHeaderBlock.getLocator).toBeVisible();
 
       await deadlinesManagementPage.modal.yesSaveButton.click();
-      await expect(deadlinesManagementPage.base.toastMessageBlock(toastMessage.update).getLocator).toBeVisible();
+      await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
 
       deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.title).getAllCells();
       expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.title);
