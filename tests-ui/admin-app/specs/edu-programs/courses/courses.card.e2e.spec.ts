@@ -37,9 +37,9 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
 
     await coursesCardPage.projectItemDeleteIconButton(projectData1.title).click();
-    await expect(coursesCardPage.modal.deleteProjectHeaderBlock.getLocator).toBeVisible();
+    await expect(coursesCardPage.coursesCardModal.deleteProjectHeaderBlock.getLocator).toBeVisible();
 
-    await coursesCardPage.modal.yesDeleteProjectButton.click();
+    await coursesCardPage.coursesCardModal.yesDeleteProjectButton.click();
     await expect(coursesCardPage.projectItemBlock(projectData1.title).getLocator).toBeHidden();
     await expect(coursesCardPage.projectItemBlock(projectData2.title).getLocator).toBeVisible();
 
@@ -77,6 +77,17 @@ test.describe('Администратор продукта → Образова�
     await coursesCardPage.base.saveButton.click();
     await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
     await expect.soft(coursesCardPage.projectsCounterInfoBlock.getLocator).toHaveText(projectCountLabel(1));
+  });
+
+  test.fail('#ID-118197 Создать новый проект [https://jira.21-school.ru/browse/PFE-671]', async ({ coursesCardPage }) => {
+    await coursesCardPage.openPlanCoursesCard(courseData.id);
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
+    await expect.soft(coursesCardPage.projectsCounterInfoBlock.getLocator).toHaveText(projectCountLabel(0));
+    await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
+
+    await coursesCardPage.addProjectActionButton.chooseOption('Создать новый проект');
+    await expect(coursesCardPage.projectModal.createProjectHeaderBlock.getLocator).toBeVisible();
   });
 
   test('#ID-44715 Отредактировать период проекта', async ({ coursesCardPage, apiHelper }) => {
@@ -364,9 +375,9 @@ test.describe('Администратор продукта → Образова�
     await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
 
     await coursesCardPage.contextMenuActionButton.chooseOption('Опубликовать');
-    await expect(coursesCardPage.modal.publishCourseHeaderBlock.getLocator).toBeVisible();
+    await expect(coursesCardPage.coursesCardModal.publishCourseHeaderBlock.getLocator).toBeVisible();
 
-    await coursesCardPage.modal.yesPublishButton.click();
+    await coursesCardPage.coursesCardModal.yesPublishButton.click();
     await expect(coursesCardPage.base.toastBlock(toastMessage.publish).getLocator).toBeVisible();
     await expect(coursesCardPage.publishStatusInfoBlock.getLocator).toHaveText('Курс опубликован');
   });

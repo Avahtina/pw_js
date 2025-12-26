@@ -3,6 +3,7 @@ import { Page } from '@playwright/test';
 import { Block, Button, Input, MoreActions, Select, Switch, Table } from '../../../../../base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
+import { ProjectModal } from '../../../page-elemenst/materials/modal/project.modal';
 import { CoursesCardModal } from '../../../page-elemenst/edu-programs/plan-courses/modal/courses-card.modal';
 import { AddProjectsDrawer } from '../../../page-elemenst/edu-programs/plan-courses/drawer/add-projects.drawer';
 import { ScaleSettingDrawer } from '../../../page-elemenst/edu-programs/plan-courses/drawer/scale-setting.drawer';
@@ -10,7 +11,8 @@ import { ScaleSettingDrawer } from '../../../page-elemenst/edu-programs/plan-cou
 export class CoursesCardPage extends BasePage {
   baseURL: string;
   base: BaseElement;
-  modal: CoursesCardModal;
+  projectModal: ProjectModal;
+  coursesCardModal: CoursesCardModal;
   addProjectsDrawer: AddProjectsDrawer;
   scaleSettingDrawer: ScaleSettingDrawer;
 
@@ -18,7 +20,8 @@ export class CoursesCardPage extends BasePage {
     super(page);
     this.baseURL = baseURL;
     this.base = new BaseElement(page);
-    this.modal = new CoursesCardModal(page);
+    this.projectModal = new ProjectModal(page);
+    this.coursesCardModal = new CoursesCardModal(page);
     this.addProjectsDrawer = new AddProjectsDrawer(page);
     this.scaleSettingDrawer = new ScaleSettingDrawer(page);
   }
