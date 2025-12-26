@@ -14,7 +14,11 @@ export class DrawerElement extends BasePage {
     return new Button(this.drawer.locator('button:has-text("Добавить")'), 'Добавить');
   }
 
+  get saveButton(): Button {
+    return new Button(this.drawer.locator('button:has-text("Сохранить")'), 'Сохранить');
+  }
+
   headerBlock(text: string): Block {
-    return new Block(this.drawer.locator('[class*="header"]').getByText(text), `Заголовок «${text}»`);
+    return new Block(this.drawer.locator('h3').getByText(text), `Заголовок «${text}»`);
   }
 }

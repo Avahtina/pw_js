@@ -14,4 +14,12 @@ export class CoursesCardModal extends ModalElement {
   get yesDeleteProjectButton(): Button {
     return new Button(this.modal.locator('button:has-text("Да, удалить проект")'), 'Да, удалить проект');
   }
+
+  get publishCourseHeaderBlock(): Block {
+    return this.headerBlock('Вы уверены, что хотите опубликовать курс?');
+  }
+
+  get yesPublishButton(): Button {
+    return new Button(this.modal.locator('button:has-text("Да, опубликовать")'), 'Да, опубликовать');
+  }
 }

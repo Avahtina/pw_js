@@ -1,16 +1,18 @@
 import { Page } from '@playwright/test';
 
-import { Block, Button, Input, MoreActions, Select, Table } from '../../../../../base/locators';
+import { Block, Button, Input, MoreActions, Select, Switch, Table } from '../../../../../base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 import { CoursesCardModal } from '../../../page-elemenst/edu-programs/plan-courses/modal/courses-card.modal';
 import { AddProjectsDrawer } from '../../../page-elemenst/edu-programs/plan-courses/drawer/add-projects.drawer';
+import { ScaleSettingDrawer } from '../../../page-elemenst/edu-programs/plan-courses/drawer/scale-setting.drawer';
 
 export class CoursesCardPage extends BasePage {
   baseURL: string;
   base: BaseElement;
   modal: CoursesCardModal;
   addProjectsDrawer: AddProjectsDrawer;
+  scaleSettingDrawer: ScaleSettingDrawer;
 
   constructor(page: Page, baseURL: string) {
     super(page);
@@ -18,14 +20,26 @@ export class CoursesCardPage extends BasePage {
     this.base = new BaseElement(page);
     this.modal = new CoursesCardModal(page);
     this.addProjectsDrawer = new AddProjectsDrawer(page);
+    this.scaleSettingDrawer = new ScaleSettingDrawer(page);
   }
 
-  get addProjectButton(): MoreActions {
+  get addProjectActionButton(): MoreActions {
     return new MoreActions(this.page.locator('button:has-text("Добавить проект")'), 'Добавить проект');
+  }
+
+  get scaleSettingsButton(): Button {
+    return new Button(this.page.locator('button:has-text("Настройки весов")'), 'Настройки весов');
   }
 
   get projectsWrapperBlock(): Block {
     return new Block(this.page.locator('[class*="goalsWrapper"]'), 'Список проектов');
+  }
+
+  get autoScaleAdjustmentSwitch(): Switch {
+    return new Switch(
+      this.page.locator('[class*="switchWrapper"]:has-text("Автоматическая настройка весов")').locator('input'),
+      'Автоматическая настройка весов',
+    );
   }
 
   get courseNameHeaderBlock(): Block {
@@ -36,8 +50,8 @@ export class CoursesCardPage extends BasePage {
     return new Block(this.page.locator('[class*="courseType"]'), 'Формат курса');
   }
 
-  get courseNoDeadlineTypeBlock(): Block {
-    return new Block(this.page.locator('[value="NO_DEADLINE"]'), 'Без дедлайна');
+  get courseNoDeadlineTypeDropdown(): Select {
+    return new Select(this.page.locator('[aria-haspopup="listbox"]:text("Без дедлайна")'), 'Без дедлайна');
   }
 
   get contextMenuActionButton(): MoreActions {
@@ -49,7 +63,7 @@ export class CoursesCardPage extends BasePage {
   }
 
   get publishStatusInfoBlock(): Block {
-    return new Block(this.page.locator('[class*="publishInfo"]'), 'Статус публикации в курсе');
+    return new Block(this.page.locator('[class*="publishInfo"]').first(), 'Статус публикации в курсе');
   }
 
   get projectsCounterInfoBlock(): Block {

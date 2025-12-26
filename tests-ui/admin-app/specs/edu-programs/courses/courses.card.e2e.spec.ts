@@ -1,13 +1,13 @@
-import { AUTH_DATA } from '../../../../../utils/data';
+import { AUTH_DATA, DEADLINE_TYPE } from '../../../../../utils/data';
 import { expect, test } from '../../../fixtures/employee.fixtures';
 
 import { GeneratorHelper, PluralHelper } from '../../../../../utils/helpers';
 import { CourseType, DeadlineType, TaskCheckEnum } from '../../../../../utils/graphql/generated/schema.generated';
 import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '../../../../../tests-api/model/request';
 
-let courseData: { id: string; title: string };
+let courseData: { id: string; title: string; experience: number };
 
-const toastMessage = { add: 'Курс сохранен', publish: 'Курс опубликован' };
+const toastMessage = { add: 'Курс сохранен', publish: 'Курс опубликован', scale: 'Настройки весов сохранены' };
 const projectCountLabel = (count: number): string => PluralHelper.getProjectLabel(count);
 
 test.describe('Администратор продукта → Образовательные программы → Курсы → Страница курса', () => {
@@ -59,7 +59,7 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
     await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
 
-    await coursesCardPage.addProjectButton.chooseOption('Добавить существующий проект');
+    await coursesCardPage.addProjectActionButton.chooseOption('Добавить существующий проект');
     await expect(coursesCardPage.addProjectsDrawer.addProjectsHeaderBlock.getLocator).toBeVisible();
     await expect.soft(coursesCardPage.addProjectsDrawer.addButton.getLocator).toBeDisabled();
 
@@ -266,5 +266,108 @@ test.describe('Администратор продукта → Образова�
     await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
     await expect(coursesCardPage.projectItemOrderBlock(projectData1.title).getLocator).toHaveText('2');
     await expect(coursesCardPage.projectItemOrderBlock(projectData2.title).getLocator).toHaveText('1');
+  });
+
+  test.fail('#ID-44705 Настроить вес проектов [https://jira.21-school.ru/browse/PFE-670]', async ({ coursesCardPage, apiHelper }) => {
+    const maxSalePercent = 100;
+    const scalePercent1 = GeneratorHelper.rangeNumber(1, maxSalePercent);
+    const scalePercent2 = maxSalePercent - scalePercent1;
+
+    const taskModel1 = new TaskMetaRequest();
+    const taskData1 = await apiHelper.createGitLabTask(taskModel1);
+    const projectData1 = await apiHelper.createProject([taskData1.id]);
+
+    const taskModel2 = new TaskMetaRequest();
+    const taskData2 = await apiHelper.createGitLabTask(taskModel2);
+    const projectData2 = await apiHelper.createProject([taskData2.id]);
+
+    const courseGoalModels = [projectData1.id, projectData2.id].map((id, i) => new CourseGoalRequest({ goalId: id, order: i }));
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.NO_DEADLINE, courseGoalModels);
+
+    await coursesCardPage.openPlanCoursesCard(courseData.id);
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
+    await expect(coursesCardPage.scaleSettingsButton.getLocator).toBeDisabled();
+
+    await coursesCardPage.autoScaleAdjustmentSwitch.click();
+    await expect(coursesCardPage.scaleSettingsButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.scaleSettingsButton.click();
+    await expect(coursesCardPage.scaleSettingDrawer.scaleSettingHeaderBlock.getLocator).toBeVisible();
+
+    await coursesCardPage.scaleSettingDrawer.projectItemScaleField(projectData1.title).fill(scalePercent1.toString());
+    await coursesCardPage.scaleSettingDrawer.projectItemScaleField(projectData2.title).fill(scalePercent2.toString());
+
+    await Promise.all([
+      coursesCardPage.scaleSettingDrawer.page.waitForResponse('**/graphql*'),
+      coursesCardPage.scaleSettingDrawer.projectItemScaleField(projectData1.title).fill(scalePercent1.toString()),
+    ]);
+    await Promise.all([
+      coursesCardPage.scaleSettingDrawer.page.waitForResponse('**/graphql*'),
+      coursesCardPage.scaleSettingDrawer.projectItemScaleField(projectData2.title).fill(scalePercent2.toString()),
+    ]);
+
+    const totalScaleCells = await coursesCardPage.scaleSettingDrawer.projectItemScaleTotalCountBlock.getAllCells();
+    expect.soft(totalScaleCells[1], 'Проверка колонки «XP»').toEqual(courseData.experience.toString());
+    expect.soft(totalScaleCells[2], 'Проверка колонки «Вес»').toEqual(`${maxSalePercent}%`);
+
+    await coursesCardPage.scaleSettingDrawer.saveButton.click();
+    await expect(coursesCardPage.base.toastBlock(toastMessage.scale).getLocator).toBeVisible();
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
+  });
+
+  [
+    { ID: '44861', TYPE: DEADLINE_TYPE.COURSE },
+    { ID: '44858', TYPE: DEADLINE_TYPE.PROJECT },
+  ].forEach((obj) => {
+    test(`#ID-${obj.ID} Изменить тип дедлайна «${obj.TYPE}» в курсе с проектами`, async ({ coursesCardPage, apiHelper }) => {
+      const taskModel = new TaskMetaRequest();
+      const taskData = await apiHelper.createGitLabTask(taskModel);
+      const projectData = await apiHelper.createProject([taskData.id]);
+
+      const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
+      await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.NO_DEADLINE, [courseGoalModel]);
+
+      await coursesCardPage.openPlanCoursesCard(courseData.id);
+      await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
+      await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
+
+      await coursesCardPage.courseNoDeadlineTypeDropdown.chooseOption(obj.TYPE);
+      await coursesCardPage.base.saveButton.click();
+      await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
+    });
+  });
+
+  [
+    { ID: '118194', TYPE: DEADLINE_TYPE.COURSE },
+    { ID: '118193', TYPE: DEADLINE_TYPE.PROJECT },
+  ].forEach((obj) => {
+    test(`#ID-${obj.ID} Изменить тип дедлайна «${obj.TYPE}» в курсе без проектов`, async ({ coursesCardPage }) => {
+      await coursesCardPage.openPlanCoursesCard(courseData.id);
+      await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
+
+      await coursesCardPage.courseNoDeadlineTypeDropdown.chooseOption(obj.TYPE);
+      await coursesCardPage.base.saveButton.click();
+      await expect(coursesCardPage.base.toastBlock('Курс не сохранен').getLocator).toBeVisible();
+      await expect(coursesCardPage.base.toastBlock('Невозможно сохранить курс без проектов').getLocator).toBeVisible();
+    });
+  });
+
+  test('#ID-118195 Опубликовать курс', async ({ coursesCardPage, apiHelper }) => {
+    const taskModel = new TaskMetaRequest();
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+    const projectData = await apiHelper.createProject([taskData.id]);
+
+    const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.NO_DEADLINE, [courseGoalModel]);
+
+    await coursesCardPage.openPlanCoursesCard(courseData.id);
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
+
+    await coursesCardPage.contextMenuActionButton.chooseOption('Опубликовать');
+    await expect(coursesCardPage.modal.publishCourseHeaderBlock.getLocator).toBeVisible();
+
+    await coursesCardPage.modal.yesPublishButton.click();
+    await expect(coursesCardPage.base.toastBlock(toastMessage.publish).getLocator).toBeVisible();
+    await expect(coursesCardPage.publishStatusInfoBlock.getLocator).toHaveText('Курс опубликован');
   });
 });

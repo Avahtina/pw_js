@@ -50,7 +50,7 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
-    await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeEnabled();
+    await expect.soft(coursesCardPage.courseNoDeadlineTypeDropdown.getLocator).toBeEnabled();
 
     await coursesSetPage.breadcrumbCoursesButton.click();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
@@ -101,7 +101,7 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
-    await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeEnabled();
+    await expect.soft(coursesCardPage.courseNoDeadlineTypeDropdown.getLocator).toBeEnabled();
 
     await coursesSetPage.breadcrumbCoursesButton.click();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
@@ -152,7 +152,7 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
-    await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeDisabled();
+    await expect.soft(coursesCardPage.courseNoDeadlineTypeDropdown.getLocator).toBeDisabled();
 
     await coursesSetPage.breadcrumbCoursesButton.click();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
@@ -203,7 +203,7 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseModel.name);
     await expect.soft(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseModel.courseType]);
     await expect.soft(coursesCardPage.noProjectsHereYetStubBlock.getLocator).toBeVisible();
-    await expect.soft(coursesCardPage.courseNoDeadlineTypeBlock.getLocator).toBeEnabled();
+    await expect.soft(coursesCardPage.courseNoDeadlineTypeDropdown.getLocator).toBeEnabled();
 
     await coursesSetPage.breadcrumbCoursesButton.click();
     await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();

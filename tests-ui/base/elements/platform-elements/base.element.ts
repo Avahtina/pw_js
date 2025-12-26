@@ -48,7 +48,7 @@ export class BaseElement extends BasePage {
   }
 
   toastBlock(text: string): Block {
-    return new Block(this.page.locator(`[data-testid="Snackbar.Toast.Message"]:has-text("${text}")`), `Тост «${text}»`);
+    return new Block(this.page.locator(`[data-testid="Snackbar.Toast.Message"]:has-text("${text}")`).last(), `Тост «${text}»`);
   }
 
   toastCloseButton(text: string): Button {
