@@ -1,4 +1,6 @@
 import { Page } from '@playwright/test';
+import { StudyProgramModal } from '../../../page-elemenst/edu-programs/study-programs/modal/study-program.modal';
+import { AddCourseDrawer } from '../../../page-elemenst/edu-programs/study-programs/drawer/add-course.drawer';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
@@ -7,11 +9,15 @@ import { Block, Button, MoreActions, Table } from '../../../../../base/locators'
 export class StudyProgramsCardPage extends BasePage {
   baseURL: string;
   base: BaseElement;
+  modal: StudyProgramModal;
+  addCourseDrawer: AddCourseDrawer;
 
   constructor(page: Page, baseURL: string) {
     super(page);
     this.baseURL = baseURL;
     this.base = new BaseElement(page);
+    this.modal = new StudyProgramModal(page);
+    this.addCourseDrawer = new AddCourseDrawer(page);
   }
 
   get coursesWrapperBlock(): Block {
@@ -20,10 +26,6 @@ export class StudyProgramsCardPage extends BasePage {
 
   get addCourseButton(): Button {
     return new Button(this.page.locator('button:has-text("Добавить курс")'), 'Добавить курс');
-  }
-
-  get publishStatusInfoBlock(): Block {
-    return new Block(this.page.locator('[class*="publishInfo"]'), 'Статус публикации программы');
   }
 
   get cursesCounterInfoBlock(): Block {
@@ -38,12 +40,24 @@ export class StudyProgramsCardPage extends BasePage {
     return new MoreActions(this.page.getByTestId('Containers.StudyProgram.Header.contextMenu'), 'Контекстное меню программы');
   }
 
-  get noCoursesHereYetStubBlock(): Block {
+  get noCoursesHereYetStubTitleBlock(): Block {
     return new Block(this.page.getByTestId('Components.Empty').getByText('Здесь пока нет курсов'), 'Здесь пока нет курсов');
+  }
+
+  get noCoursesHereYetStubSubtitleBlock(): Button {
+    return new Button(this.page.getByTestId('Components.Empty.Subtitle').getByText('добавить курс'), 'Вы можете добавить курс');
   }
 
   get breadcrumbStudyProgramsButton(): Button {
     return new Button(this.page.locator('[class*="breadcrumb"]:text-is("Учебные программы")'), 'Хлебная крошка «Учебные программы»');
+  }
+
+  get publishStatusInfoBlock(): Block {
+    return new Block(this.page.locator('[class*="publishInfo"]').locator('[class*="Text"]'), 'Статус публикации программы');
+  }
+
+  get publishOptionDisabledButton(): Button {
+    return new Button(this.page.locator('li:has-text("Опубликовать")[aria-disabled="true"]'), 'Опубликовать');
   }
 
   courseItemBlock(title: string): Block {

@@ -27,7 +27,7 @@ test.describe('Администратор продукта → Образова�
     await studyProgramsPage.modal.saveButton.click();
     await expect(studyProgramsPage.base.toastBlock('Учебная программа создана').getLocator).toBeVisible();
     await expect.soft(studyProgramsCardPage.projectNameHeaderBlock.getLocator).toHaveText(studyProgramName);
-    await expect.soft(studyProgramsCardPage.noCoursesHereYetStubBlock.getLocator).toBeVisible();
+    await expect.soft(studyProgramsCardPage.noCoursesHereYetStubTitleBlock.getLocator).toBeVisible();
 
     await studyProgramsCardPage.breadcrumbStudyProgramsButton.click();
     await expect(studyProgramsPage.studyProgramsHeaderBlock.getLocator).toBeVisible();

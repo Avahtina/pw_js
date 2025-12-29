@@ -23,7 +23,15 @@ export class StudyProgramModal extends ModalElement {
     return new Button(this.modal.locator('button:has-text("Да, опубликовать")'), 'Да, опубликовать');
   }
 
+  get yesDeleteButton(): Button {
+    return new Button(this.modal.locator('button:has-text("Да, удалить")'), 'Да, удалить');
+  }
+
   get studyProgramTitleField(): Input {
     return new Input(this.modal.locator('[data-testid*="ProgramDialogInput"]').locator('input'), 'Название программы');
+  }
+
+  deleteStudyProgramHeaderBlock(courseName: string): Block {
+    return this.headerBlock(`Вы уверены, что хотите удалить курс ${courseName}?`);
   }
 }
