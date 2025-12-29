@@ -1,9 +1,9 @@
 import { Page } from '@playwright/test';
+import { SetProgramModal } from '../../../page-elemenst/edu-programs/study-programs/modal/set-program.modal';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 import { Block, Button, MoreActions, Table } from '../../../../../base/locators';
-import { SetProgramModal } from '../../../page-elemenst/edu-programs/study-programs/modal/set-program.modal';
 
 export class StudyProgramsPage extends BasePage {
   baseURL: string;
