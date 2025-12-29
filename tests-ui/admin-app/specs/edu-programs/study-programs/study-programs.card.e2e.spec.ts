@@ -179,5 +179,6 @@ test.describe('Администратор продукта → Образова�
 
     await studyProgramsCardPage.addCourseDrawer.searchCourseFilterFiled.fill(courseData.title);
     await expect(studyProgramsCardPage.addCourseDrawer.courseListItemNotPublishBlock(courseData.title).getLocator).toBeVisible();
+    await expect(studyProgramsCardPage.addCourseDrawer.courseListItemCheckbox(courseData.title).getLocator).toBeHidden();
   });
 });
