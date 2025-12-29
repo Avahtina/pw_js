@@ -370,4 +370,6 @@ test.describe('Администратор продукта → Образова�
     expect.soft(courseCells[5], 'Проверка колонки «Время последнего изменения»').toContain(currentDate);
     expect.soft(courseCells[6], 'Проверка колонки «Теги»').toContain(newCourseModel.contentTags[0].tagName);
   });
+
+  // TODO Внести правки
 });

@@ -107,4 +107,6 @@ test.describe('Администратор продукта → Образова�
     await expect(studyProgramsPage.base.toastBlock('Учебная программа опубликована').getLocator).toBeVisible();
     await expect(studyProgramsPage.programItemPublishStatusBlock(studyProgramData.name).getLocator).toHaveText(publishStatus.publish);
   });
+
+  // TODO Дописать кейс Опубликовать программу без курсов
 });

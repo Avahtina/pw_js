@@ -2,8 +2,8 @@ import { AUTH_DATA } from '../../../../../utils/data';
 import { expect, test } from '../../../fixtures/employee.fixtures';
 
 import { PluralHelper } from '../../../../../utils/helpers';
-import { CourseGoalRequest, CourseMetaRequest, StudyProgramRequest, TaskMetaRequest } from '../../../../../tests-api/model/request';
 import { CourseType, DeadlineType, S21StudyProgramCourseInput } from '../../../../../utils/graphql/generated/schema.generated';
+import { CourseGoalRequest, CourseMetaRequest, StudyProgramRequest, TaskMetaRequest } from '../../../../../tests-api/model/request';
 
 let studyProgramData: { id: string; name: string };
 
@@ -181,4 +181,6 @@ test.describe('Администратор продукта → Образова�
     await expect(studyProgramsCardPage.addCourseDrawer.courseListItemNotPublishBlock(courseData.title).getLocator).toBeVisible();
     await expect(studyProgramsCardPage.addCourseDrawer.courseListItemCheckbox(courseData.title).getLocator).toBeHidden();
   });
+
+  // TODO Дописать кейс Отфильтровать записи в форме «Добавление курсов в программу»
 });
