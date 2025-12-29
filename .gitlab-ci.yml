@@ -16,7 +16,7 @@ variables:
     value: 'SH21 E2E'
     description: 'Название Testrun в TestIt (итоговое название включает ENV)'
   SUITE:
-    value: '--project=AuthApp'
+    value: '--project=AuthApp --project=AdminApp'
     description: 'Сьют для запуска авто-тестов E2E'
   SUITE_API:
     value: ''
