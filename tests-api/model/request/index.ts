@@ -12,3 +12,5 @@ export * from './workshop/task/task-set-slot.request';
 export * from './teacher/module/module-meta.request';
 export * from './teacher/module/module-level.request';
 export * from './teacher/module/module-level.request';
+
+export * from './study-programs/programs/study-program.request';

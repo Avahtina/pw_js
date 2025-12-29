@@ -2,7 +2,7 @@ import { Page } from '@playwright/test';
 import { ModalElement } from 'base/elements/platform-elements';
 import { Block, Button, Input } from '../../../../../../base/locators';
 
-export class SetProgramModal extends ModalElement {
+export class StudyProgramModal extends ModalElement {
   constructor(page: Page) {
     super(page);
   }
@@ -11,11 +11,19 @@ export class SetProgramModal extends ModalElement {
     return this.headerBlock('Название учебной программы');
   }
 
+  get publishStudyProgramHeaderBlock(): Block {
+    return this.headerBlock('Вы уверены, что хотите опубликовать учебную программу?');
+  }
+
   get saveButton(): Button {
     return new Button(this.modal.locator('button:has-text("Сохранить")'), 'Сохранить');
   }
 
+  get yesPublishButton(): Button {
+    return new Button(this.modal.locator('button:has-text("Да, опубликовать")'), 'Да, опубликовать');
+  }
+
   get studyProgramTitleField(): Input {
-    return new Input(this.modal.locator('[data-testid*="createProgramDialogInput"]').locator('input'), 'Название программы');
+    return new Input(this.modal.locator('[data-testid*="ProgramDialogInput"]').locator('input'), 'Название программы');
   }
 }

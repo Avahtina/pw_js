@@ -42,6 +42,10 @@ export class StudyProgramsCardPage extends BasePage {
     return new Block(this.page.getByTestId('Components.Empty').getByText('Здесь пока нет курсов'), 'Здесь пока нет курсов');
   }
 
+  get breadcrumbStudyProgramsButton(): Button {
+    return new Button(this.page.locator('[class*="breadcrumb"]:text-is("Учебные программы")'), 'Хлебная крошка «Учебные программы»');
+  }
+
   courseItemBlock(title: string): Block {
     return new Block(this.coursesWrapperBlock.getLocator.locator(`[data-rbd-draggable-context-id]:has-text("${title}")`), `Курс: ${title}`);
   }

@@ -1,5 +1,5 @@
 import { Page } from '@playwright/test';
-import { SetProgramModal } from '../../../page-elemenst/edu-programs/study-programs/modal/set-program.modal';
+import { StudyProgramModal } from '../../../page-elemenst/edu-programs/study-programs/modal/study-program.modal';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
@@ -8,13 +8,13 @@ import { Block, Button, MoreActions, Table } from '../../../../../base/locators'
 export class StudyProgramsPage extends BasePage {
   baseURL: string;
   base: BaseElement;
-  modal: SetProgramModal;
+  modal: StudyProgramModal;
 
   constructor(page: Page, baseURL: string) {
     super(page);
     this.baseURL = baseURL;
     this.base = new BaseElement(page);
-    this.modal = new SetProgramModal(page);
+    this.modal = new StudyProgramModal(page);
   }
 
   get studyProgramsHeaderBlock(): Block {
@@ -30,15 +30,22 @@ export class StudyProgramsPage extends BasePage {
   }
 
   programItemBlock(title: string): Block {
-    return new Block(this.listWrapperBlock.getLocator.locator(`[data-testid*="StudyProgramItem"]:has-text("${title}")`), `Программа: ${title}`);
-  }
-
-  programItemContextMenuAction(title: string): MoreActions {
-    return new MoreActions(this.programItemBlock(title).getLocator.locator('[data-testid*="ContextMenu"]'), `Меню действий у программы «${title}»`);
+    return new Block(this.listWrapperBlock.getLocator.locator(`[class*="studyProgramsItemRow"]:has-text("${title}")`), `Программа: ${title}`);
   }
 
   programItemValuesBlock(title: string): Table {
     return new Table(this.programItemBlock(title).getLocator.locator('[data-testid*="StudyProgramItem"]'), `Значения программы «${title}»`);
+  }
+
+  programItemContextMenuAction(title: string): MoreActions {
+    return new MoreActions(
+      this.programItemBlock(title).getLocator.locator('[data-testid*="contextMenuButton"]'),
+      `Меню действий у программы «${title}»`,
+    );
+  }
+
+  programItemPublishStatusBlock(title: string): Block {
+    return new Block(this.programItemBlock(title).getLocator.locator('[data-testid*="publishStatus"]'), `Статус публикации программы «${title}»`);
   }
 
   async openStudyPrograms(): Promise<void> {
