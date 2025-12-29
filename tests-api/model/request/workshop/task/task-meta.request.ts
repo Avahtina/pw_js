@@ -36,7 +36,7 @@ export class TaskMetaRequest {
     this.info = input.info ?? 'Нет информации';
     this.softSkillTypes = input.softSkillTypes ?? [];
     this.type = input.type ?? schema.TaskTypeEnum.CHECK;
-    this.checkType = input.checkType ?? schema.TaskCheckEnum.STUDENT_BY_STUDENT;
+    this.checkType = input.checkType ?? schema.TaskCheckEnum.AUTO_CHECK;
     this.unlimitedAttempts = input.unlimitedAttempts ?? true;
     this.studentHint = input.studentHint ?? '';
     this.teacherHint = input.teacherHint ?? '';

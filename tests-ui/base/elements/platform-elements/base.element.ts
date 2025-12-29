@@ -47,11 +47,11 @@ export class BaseElement extends BasePage {
     return new Block(this.page.locator(`h2:has-text("${text}")`), `Заголовок H2 «${text}»`);
   }
 
-  toastTitleBlock(text: string): Block {
-    return new Block(this.page.getByTestId('Snackbar.Toast.Message.title').getByText(text), `Тост «${text}»`);
+  toastBlock(text: string): Block {
+    return new Block(this.page.locator(`[data-testid="Snackbar.Toast.Message"]:has-text("${text}")`).last(), `Тост «${text}»`);
   }
 
-  toastMessageBlock(text: string): Block {
-    return new Block(this.page.getByTestId('Snackbar.Toast.Message.message').getByText(text), `Предупреждение «${text}»`);
+  toastCloseButton(text: string): Button {
+    return new Button(this.toastBlock(text).getLocator.getByTestId('Snackbar.Toast.Message.closeButton'), `Закрыть тост «${text}»`);
   }
 }

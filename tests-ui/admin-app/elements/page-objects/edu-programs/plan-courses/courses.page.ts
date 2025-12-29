@@ -22,12 +22,12 @@ export class CoursesPage extends BasePage {
     return new Button(this.page.locator('button:has-text("Создать курс")'), 'Создать курс');
   }
 
-  get listWrapperBlock(): Button {
-    return new Button(this.page.locator('[data-test-id*="CourseList.listWrapper"]'), 'Список курсов');
+  get listWrapperBlock(): Block {
+    return new Block(this.page.locator('[data-test-id*="CourseList.listWrapper"]'), 'Список курсов');
   }
 
   courseItemBlock(title: string): Block {
-    return new Button(
+    return new Block(
       this.listWrapperBlock.getLocator.locator(`[data-testid="containers.PlanCourses.CourseList.CourseItem"]:has-text("${title}")`),
       `Курс: ${title}`,
     );
