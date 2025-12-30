@@ -15,14 +15,14 @@ export class Select extends BaseElement {
   async chooseOption(option: string): Promise<void> {
     await test.step(`Выбрать в списке [${this.name}] значение ${option}`, async () => {
       await this.locator.click();
-      await this.locator.page().locator('[role="listbox"]').locator(`:text-is("${option}")`).click();
+      await this.locator.page().getByRole('listbox').locator(`:text-is("${option}")`).click();
     });
   }
 
   async findAndChooseOption(option: string): Promise<void> {
     await test.step(`Найти и выбрать в списке [${this.name}] значение ${option}`, async () => {
       await this.locator.locator('input').fill(option);
-      await this.locator.page().locator('[role="listbox"]').locator(`:text-is("${option}")`).click();
+      await this.locator.page().getByRole('listbox').locator(`:text-is("${option}")`).click();
     });
   }
 
