@@ -50,7 +50,7 @@ test.describe('Администратор продукта → Учебные а
     await expect(deadlinesManagementPage.table.rowBlock(courseData.title).getLocator).toBeHidden();
   });
 
-  test.fail('#ID-88246 Удалить дедлайн на проект [https://jira.21-school.ru/browse/PFE-618]', async ({ deadlinesManagementPage, apiHelper }) => {
+  test('#ID-88246 Удалить дедлайн на проект', async ({ deadlinesManagementPage, apiHelper }) => {
     await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.PROJECT, courseGoalModels);
     await apiHelper.systemAdmin.publishGlobalCourse(courseData.id, courseGoalModels);
 

@@ -17,6 +17,7 @@ export class ApiHelper {
   workshop: Methods.WorkshopGraphqlApi;
   school21: Methods.School21GraphqlApi;
   systemAdmin: Methods.SystemAdminGraphqlApi;
+  s21StudyProgram: Methods.S21StudyProgramGraphqlApi;
 
   constructor(context: ContextContainer, baseUrl: string) {
     this.dictionary = new DictionaryHelper();
@@ -27,6 +28,7 @@ export class ApiHelper {
     this.workshop = new Methods.WorkshopGraphqlApi(context, baseUrl);
     this.school21 = new Methods.School21GraphqlApi(context, baseUrl);
     this.systemAdmin = new Methods.SystemAdminGraphqlApi(context, baseUrl);
+    this.s21StudyProgram = new Methods.S21StudyProgramGraphqlApi(context, baseUrl);
   }
 
   /**

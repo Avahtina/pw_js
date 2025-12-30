@@ -43,12 +43,16 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
    * Мутация: SaveCourseMeta
    * Описание: Создать глобальный курс
    */
-  async saveCourseMeta(courseMeta: schema.CourseMetaInput): Promise<{ id: string; title: string; experience: number }> {
+  async saveCourseMeta(
+    courseMeta: schema.CourseMetaInput,
+  ): Promise<{ id: string; title: string; experience: number; subjectId: string; courseType: schema.CourseType }> {
     return this.mutation((mutation) => {
       const response = mutation.systemAdmin!.saveCourseMeta({ courseMeta });
       return {
         id: response.courseId!,
         title: response.name!,
+        subjectId: response.subject.id!,
+        courseType: response.courseType!,
         experience: response.experience!,
       };
     });

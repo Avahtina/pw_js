@@ -1,11 +1,12 @@
-import { AUTH_DATA, DEADLINE_TYPE } from '../../../../../utils/data';
+import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '../../../../../utils/data';
 import { expect, test } from '../../../fixtures/employee.fixtures';
 
-import { GeneratorHelper, PluralHelper } from '../../../../../utils/helpers';
-import { CourseType, DeadlineType, TaskCheckEnum } from '../../../../../utils/graphql/generated/schema.generated';
+import { DateEnum } from '../../../../../utils/enums';
+import { CommonHelper, DataHelper, GeneratorHelper, PluralHelper } from '../../../../../utils/helpers';
 import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '../../../../../tests-api/model/request';
+import { CourseType, DeadlineType, TaskCheckEnum } from '../../../../../utils/graphql/generated/schema.generated';
 
-let courseData: { id: string; title: string; experience: number };
+let courseData: { id: string; title: string; experience: number; subjectId: string; courseType: CourseType };
 
 const toastMessage = { add: 'Курс сохранен', publish: 'Курс опубликован', scale: 'Настройки весов сохранены' };
 const projectCountLabel = (count: number): string => PluralHelper.getProjectLabel(count);
@@ -103,7 +104,7 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.projectItemBlock(projectData.title).getLocator).toBeVisible();
     await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
 
-    await coursesCardPage.projectItemPeriodDropdown(projectData.title).chooseOption('Выключены');
+    await coursesCardPage.projectItemPeriodActionButton(projectData.title).chooseOption('Выключены');
     await coursesCardPage.base.saveButton.click();
 
     await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
@@ -116,7 +117,7 @@ test.describe('Администратор продукта → Образова�
     await coursesCardPage.base.toastCloseButton(toastMessage.add).click();
     await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeHidden();
 
-    await coursesCardPage.projectItemPeriodDropdown(projectData.title).chooseOption('Только регистрация');
+    await coursesCardPage.projectItemPeriodActionButton(projectData.title).chooseOption('Только регистрация');
     await coursesCardPage.base.saveButton.click();
 
     await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
@@ -128,7 +129,7 @@ test.describe('Администратор продукта → Образова�
     await coursesCardPage.base.toastCloseButton(toastMessage.add).click();
     await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeHidden();
 
-    await coursesCardPage.projectItemPeriodDropdown(projectData.title).chooseOption('Включены');
+    await coursesCardPage.projectItemPeriodActionButton(projectData.title).chooseOption('Включены');
     await coursesCardPage.base.saveButton.click();
 
     await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
@@ -140,7 +141,7 @@ test.describe('Администратор продукта → Образова�
     await coursesCardPage.base.toastCloseButton(toastMessage.add).click();
     await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeHidden();
 
-    await coursesCardPage.projectItemPeriodDropdown(projectData.title).chooseOption('Начало выполнения и длительность');
+    await coursesCardPage.projectItemPeriodActionButton(projectData.title).chooseOption('Начало выполнения и длительность');
     await coursesCardPage.base.saveButton.click();
 
     await expect(coursesCardPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
@@ -148,6 +149,31 @@ test.describe('Администратор продукта → Образова�
     await expect.soft(coursesCardPage.projectItemBeginFromBlock(projectData.title).getLocator).toBeVisible();
     await expect.soft(coursesCardPage.projectItemProjectHoursBlock(projectData.title).getLocator).toBeVisible();
     await expect.soft(coursesCardPage.projectItemCheckFromBlock(projectData.title).getLocator).toBeHidden();
+  });
+
+  test('#ID-118200 Отредактировать период у индивидуального проекта с заданием без автоматической проверки', async ({
+    coursesCardPage,
+    apiHelper,
+  }) => {
+    const taskModel = new TaskMetaRequest({ checkType: TaskCheckEnum.STUDENT_BY_STUDENT });
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+
+    const projectData = await apiHelper.createProject([taskData.id]);
+    const message = `Для индивидуального проекта с периодом “Начало выполнения и длительность” в настройках задания допустимо наличие только автоматической проверки: '${projectData.title}'`;
+
+    const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.NO_DEADLINE, [courseGoalModel]);
+
+    await coursesCardPage.openPlanCoursesCard(courseData.id);
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
+    await expect.soft(coursesCardPage.projectItemBlock(projectData.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
+
+    await coursesCardPage.projectItemPeriodActionButton(projectData.title).chooseOption('Начало выполнения и длительность');
+    await coursesCardPage.base.saveButton.click();
+
+    await expect(coursesCardPage.base.toastBlock('Курс не сохранен').getLocator).toBeVisible();
+    await expect(coursesCardPage.base.toastBlock(message).getLocator).toBeVisible();
   });
 
   test('#ID-44707 Отредактировать дни регистрации проекта', async ({ coursesCardPage, apiHelper }) => {
@@ -380,5 +406,65 @@ test.describe('Администратор продукта → Образова�
     await coursesCardPage.coursesCardModal.yesPublishButton.click();
     await expect(coursesCardPage.base.toastBlock(toastMessage.publish).getLocator).toBeVisible();
     await expect(coursesCardPage.publishStatusInfoBlock.getLocator).toHaveText('Курс опубликован');
+  });
+
+  test('#ID-44633 Отредактировать курс', async ({ coursesPage, coursesCardPage, coursesSetPage, apiHelper }) => {
+    const newCourseModel = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+
+    const taskModel = new TaskMetaRequest();
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+    const projectData = await apiHelper.createProject([taskData.id]);
+
+    const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.COURSE, [courseGoalModel]);
+
+    const subjects = await apiHelper.dictionary.getSubjects();
+    const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
+    const subject = DataHelper.getElementByProperty(subjects, 'id', courseData.subjectId);
+
+    await coursesCardPage.openPlanCoursesCard(courseData.id);
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
+    await expect(coursesCardPage.courseTypeHeaderBlock.getLocator).toHaveText(COURSE_TYPE[courseData.courseType]);
+
+    await coursesCardPage.contextMenuActionButton.chooseOption('Настройки глобального курса');
+    await expect(coursesSetPage.base.pageHeaderBlock(courseData.title).getLocator).toBeVisible();
+
+    await expect.soft(coursesSetPage.base.saveButton.getLocator).toBeDisabled();
+    await expect.soft(coursesSetPage.subjectDropdown.getLocator).toHaveText(subject.name);
+
+    await expect.soft(coursesSetPage.courseTypeRadioButton(CourseType.INTENSIVE).getLocator).toBeDisabled();
+    await expect.soft(coursesSetPage.courseTypeRadioButton(CourseType.MARATHON).getLocator).toBeDisabled();
+    await expect.soft(coursesSetPage.courseTypeRadioButton(CourseType.MODULE_PROJECT).getLocator).toBeDisabled();
+    await expect.soft(coursesSetPage.courseTypeRadioButton(CourseType.SEPARATE_PROJECTS).getLocator).toBeDisabled();
+
+    await expect.soft(coursesSetPage.projectsInCourseCountBlock.getLocator).toHaveText(projectCountLabel(1));
+    await expect.soft(coursesSetPage.projectsInCourseErrorTextBlock.getLocator).toHaveText('Курс не опубликован');
+
+    await coursesSetPage.titleField.fill(newCourseModel.name);
+    await coursesSetPage.descriptionField.fill(newCourseModel.description);
+    await coursesSetPage.tagsDropdown.fillAndChooseOption(newCourseModel.contentTags[0].tagName);
+    await coursesSetPage.experienceField.fill(newCourseModel.experience.toString());
+    await coursesSetPage.percentageOfCompletionField.fill(newCourseModel.percentageOfCompletion.toString());
+    await coursesSetPage.attemptCountingFormulaDropdown.chooseOption(ATTEMPT_COUNT_FORMULA.LAST);
+    await coursesSetPage.attemptsCountField.fill(newCourseModel.attemptsCount.toString());
+
+    await coursesSetPage.base.saveButton.click();
+    await expect(coursesSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(coursesSetPage.base.pageHeaderBlock(newCourseModel.name).getLocator).toBeVisible();
+
+    await coursesSetPage.breadcrumbCoursesButton.click();
+    await expect(coursesPage.coursesHeaderBlock.getLocator).toBeVisible();
+
+    await coursesPage.base.filterSearchBarField.fill(newCourseModel.name);
+    await expect(coursesPage.courseItemBlock(newCourseModel.name).getLocator).toBeVisible();
+
+    const courseCells = await coursesPage.courseItemValuesBlock(newCourseModel.name).getAllCells();
+    expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual('Не опубликован');
+    expect.soft(courseCells[1], 'Проверка колонки «Курс»').toEqual(newCourseModel.name);
+    expect.soft(courseCells[2], 'Проверка колонки «Тип курса»').toEqual(COURSE_TYPE.INTENSIVE);
+    expect.soft(courseCells[3], 'Проверка колонки «Тип дедлайна»').toEqual(DEADLINE_TYPE.COURSE);
+    expect.soft(courseCells[4], 'Проверка колонки «Количество проектов»').toEqual(projectCountLabel(1));
+    expect.soft(courseCells[5], 'Проверка колонки «Время последнего изменения»').toContain(currentDate);
+    expect.soft(courseCells[6], 'Проверка колонки «Теги»').toContain(newCourseModel.contentTags[0].tagName);
   });
 });

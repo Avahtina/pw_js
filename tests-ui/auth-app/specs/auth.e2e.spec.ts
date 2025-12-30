@@ -105,21 +105,4 @@ test.describe('Авторизация', () => {
     await authPage.doneButton.click();
     await expect(authPage.page).toHaveURL(`${authPage.baseURL}/admin/`);
   });
-
-  // eslint-disable-next-line playwright/expect-expect
-  test('#ID-XXX Пример кейса для захода под новым пользователем', async ({ authPage, apiHelper }) => {
-    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
-    const roles = await apiHelper.school21.getAvailableFroleSetsWithRole(ROLES.BUSINESS_ADM);
-
-    const role = DataHelper.getRandomElement(roles);
-    const userFroleSets = [{ functionalRoleSetId: role.functionalRoleSetId, orgUnitId: role.orgUnitId }];
-
-    const userModel = new UserModel({ userFroleSets: userFroleSets, newAndUpdatedFunctionalRoles: role.functionalRoles });
-    const userData = await apiHelper.registerEmployee(userModel);
-
-    const employeeContext = await apiHelper.login(userData.login, userData.password, userData.otpCode);
-    await authPage.setAuthCookieContext(employeeContext);
-
-    await authPage.openAuth();
-  });
 });
