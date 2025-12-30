@@ -84,7 +84,7 @@ test.describe('Администратор продукта → Образова�
     await expect(studyProgramsPage.base.emptyResultBlock.getLocator).toBeVisible();
   });
 
-  test('#ID-111548 Опубликовать программу', async ({ studyProgramsPage, apiHelper }) => {
+  test('#ID-111548 Опубликовать программу с курсами', async ({ studyProgramsPage, apiHelper }) => {
     const courseModel = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     const courseData = await apiHelper.systemAdmin.saveCourseMeta(courseModel);
     const studyProgramData = await apiHelper.s21StudyProgram.createStudyProgram();
@@ -108,5 +108,17 @@ test.describe('Администратор продукта → Образова�
     await expect(studyProgramsPage.programItemPublishStatusBlock(studyProgramData.name).getLocator).toHaveText(publishStatus.publish);
   });
 
-  // TODO Дописать кейс Опубликовать программу без курсов
+  test('#ID-118205 Опубликовать программу без курсов', async ({ studyProgramsPage, apiHelper }) => {
+    const studyProgramData = await apiHelper.s21StudyProgram.createStudyProgram();
+
+    await studyProgramsPage.openStudyPrograms();
+    await expect(studyProgramsPage.studyProgramsHeaderBlock.getLocator).toBeVisible();
+
+    await studyProgramsPage.base.filterSearchBarField.fill(studyProgramData.name);
+    await expect(studyProgramsPage.programItemBlock(studyProgramData.name).getLocator).toBeVisible();
+    await expect(studyProgramsPage.programItemPublishStatusBlock(studyProgramData.name).getLocator).toHaveText(publishStatus.unpublish);
+
+    await studyProgramsPage.programItemContextMenuAction(studyProgramData.name).expandOptions();
+    await expect(studyProgramsPage.publishProgramActionButton.getLocator).toBeHidden();
+  });
 });

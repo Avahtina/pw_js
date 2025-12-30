@@ -1,7 +1,7 @@
-import { AUTH_DATA } from '../../../../../utils/data';
+import { AUTH_DATA, COURSE_TYPE } from '../../../../../utils/data';
 import { expect, test } from '../../../fixtures/employee.fixtures';
 
-import { PluralHelper } from '../../../../../utils/helpers';
+import { GeneratorHelper, PluralHelper } from '../../../../../utils/helpers';
 import { CourseType, DeadlineType, S21StudyProgramCourseInput } from '../../../../../utils/graphql/generated/schema.generated';
 import { CourseGoalRequest, CourseMetaRequest, StudyProgramRequest, TaskMetaRequest } from '../../../../../tests-api/model/request';
 
@@ -182,5 +182,37 @@ test.describe('Администратор продукта → Образова�
     await expect(studyProgramsCardPage.addCourseDrawer.courseListItemCheckbox(courseData.title).getLocator).toBeHidden();
   });
 
-  // TODO Дописать кейс Отфильтровать записи в форме «Добавление курсов в программу»
+  test('#ID-111499 Отфильтровать записи в форме «Добавление курсов в программу»', async ({ studyProgramsCardPage, apiHelper }) => {
+    const taskModel = new TaskMetaRequest();
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+    const projectData = await apiHelper.createProject([taskData.id]);
+
+    const courseModel = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseData = await apiHelper.systemAdmin.saveCourseMeta(courseModel);
+
+    const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    await apiHelper.systemAdmin.publishGlobalCourse(courseData.id, [courseGoalModel]);
+
+    const studyProgramModel = new StudyProgramRequest({ studyProgramId: studyProgramData.id, studyProgramCourses: [] });
+    await apiHelper.s21StudyProgram.saveStudyProgram(studyProgramModel);
+
+    await studyProgramsCardPage.openStudyProgramCard(studyProgramData.id);
+    await expect(studyProgramsCardPage.projectNameHeaderBlock.getLocator).toHaveText(studyProgramData.name);
+
+    await studyProgramsCardPage.addCourseButton.click();
+    await expect(studyProgramsCardPage.addCourseDrawer.addCoursesInProgramHeaderBlock.getLocator).toBeVisible();
+
+    await studyProgramsCardPage.addCourseDrawer.searchCourseFilterFiled.fill(courseModel.name);
+    await expect(studyProgramsCardPage.addCourseDrawer.courseListItemBlock(courseModel.name).getLocator).toBeVisible();
+
+    await studyProgramsCardPage.addCourseDrawer.tagsFilterDropdown.findAndChooseOption(courseModel.contentTags[0].tagName);
+    await expect(studyProgramsCardPage.addCourseDrawer.courseListItemBlock(courseModel.name).getLocator).toBeVisible();
+
+    await studyProgramsCardPage.addCourseDrawer.courseTypeFilterDropdown.chooseOption(COURSE_TYPE[courseModel.courseType]);
+    await expect(studyProgramsCardPage.addCourseDrawer.courseListItemBlock(courseModel.name).getLocator).toBeVisible();
+
+    await studyProgramsCardPage.addCourseDrawer.searchCourseFilterFiled.fill(GeneratorHelper.productName());
+    await expect(studyProgramsCardPage.addCourseDrawer.notFoundFilterStubBlock.getLocator).toBeVisible();
+  });
 });

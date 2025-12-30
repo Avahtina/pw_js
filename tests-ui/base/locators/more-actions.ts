@@ -6,7 +6,7 @@ export class MoreActions extends BaseElement {
   async chooseOption(option: string): Promise<void> {
     await test.step(`Выбрать в списке [${this.name}] значение ${option}`, async () => {
       await this.locator.click();
-      await this.locator.page().locator(`ul`).getByText(option).click();
+      await this.locator.page().locator(`li`).getByText(option).click();
     });
   }
 

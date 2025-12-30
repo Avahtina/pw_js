@@ -21,12 +21,16 @@ export class StudyProgramsPage extends BasePage {
     return this.base.pageHeaderBlock('Учебные программы');
   }
 
+  get listWrapperBlock(): Block {
+    return new Block(this.page.locator('[data-testid*="StudyProgramsList"]'), 'Список программ');
+  }
+
   get createProgramButton(): Button {
     return new Button(this.page.locator('button:has-text("Создать программу")'), 'Создать программу');
   }
 
-  get listWrapperBlock(): Block {
-    return new Block(this.page.locator('[data-testid*="StudyProgramsList"]'), 'Список программ');
+  get publishProgramActionButton(): Button {
+    return new Button(this.page.locator('li:has-text("Опубликовать программу")'), 'Действие «Опубликовать программу»');
   }
 
   programItemBlock(title: string): Block {
