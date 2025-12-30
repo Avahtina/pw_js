@@ -100,8 +100,8 @@ export class CoursesCardPage extends BasePage {
     return new Button(this.projectItemBlock(title).getLocator.locator('[data-testid*="constructors"]'), `Конструктор проекта «${title}»`);
   }
 
-  projectItemPeriodDropdown(title: string): Select {
-    return new Select(this.projectItemBlock(title).getLocator.locator('[data-testid*="periodsCheckbox"]'), `Период проекта «${title}»`);
+  projectItemPeriodActionButton(title: string): MoreActions {
+    return new MoreActions(this.projectItemBlock(title).getLocator.locator('[data-testid*="periodsCheckbox"]'), `Период проекта «${title}»`);
   }
 
   projectItemSignUpFromBlock(title: string): Block {
