@@ -102,21 +102,6 @@ test.describe('Администратор продукта → Кампус → 
     await expect(campusesPage.base.toastBlock(toastMessage.exist).getLocator).toBeVisible();
   });
 
-  test('#ID-46256 Найти запись', async ({ campusesPage, apiHelper }) => {
-    const notExistCampusName = GeneratorHelper.productName();
-    const campusModel = new SchoolRequest({ timeZoneId: timeZone.zoneId });
-    const campusData = await apiHelper.school21.saveSchool(campusModel);
-
-    await campusesPage.openCampuses();
-    await expect(campusesPage.campusesHeaderBlock.getLocator).toBeVisible();
-
-    await campusesPage.base.filterSearchBarField.fill(campusData.fullName);
-    await expect(campusesPage.table.rowBlock(campusData.fullName).getLocator).toBeVisible();
-
-    await campusesPage.base.filterSearchBarField.fill(notExistCampusName);
-    await expect(campusesPage.base.emptyResultBlock.getLocator).toBeVisible();
-  });
-
   test('#ID-46203 Отредактировать запись', async ({ campusesPage, campusesSetPage, apiHelper }) => {
     const campusModel = new SchoolRequest({ timeZoneId: timeZone.zoneId });
     const campusData = await apiHelper.school21.saveSchool(campusModel);
@@ -182,5 +167,20 @@ test.describe('Администратор продукта → Кампус → 
 
     await campusesSetPage.modal.yesSaveButton.click();
     await expect(campusesPage.base.toastBlock(toastMessage.exist).getLocator).toBeVisible();
+  });
+
+  test('#ID-46256 Найти запись', async ({ campusesPage, apiHelper }) => {
+    const notExistCampusName = GeneratorHelper.productName();
+    const campusModel = new SchoolRequest({ timeZoneId: timeZone.zoneId });
+    const campusData = await apiHelper.school21.saveSchool(campusModel);
+
+    await campusesPage.openCampuses();
+    await expect(campusesPage.campusesHeaderBlock.getLocator).toBeVisible();
+
+    await campusesPage.base.filterSearchBarField.fill(campusData.fullName);
+    await expect(campusesPage.table.rowBlock(campusData.fullName).getLocator).toBeVisible();
+
+    await campusesPage.base.filterSearchBarField.fill(notExistCampusName);
+    await expect(campusesPage.base.emptyResultBlock.getLocator).toBeVisible();
   });
 });
