@@ -11,6 +11,10 @@ export class CampusesModal extends ModalElement {
     return this.headerBlock('Вы уверены, что хотите создать кампус?');
   }
 
+  get editCampusHeaderBlock(): Block {
+    return this.headerBlock('Вы уверены, что хотите сохранить изменения?');
+  }
+
   get yesCreateButton(): Button {
     return new Button(this.modal.locator('button:has-text("Да, создать")'), 'Да, создать');
   }

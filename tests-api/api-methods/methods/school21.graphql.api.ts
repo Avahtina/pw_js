@@ -1,5 +1,6 @@
 import { GraphQLClient } from '../graphql-client';
 import { ROLES } from '../../../utils/graphql/generated/schema.generated';
+import { SchoolRequest } from '../../model/request';
 
 export class School21GraphqlApi extends GraphQLClient {
   /**
@@ -25,6 +26,23 @@ export class School21GraphqlApi extends GraphQLClient {
           code: role.code!,
         })),
       }));
+    });
+  }
+
+  /**
+   * Мутация: SaveSchool
+   * Описание: Добавить кампус
+   */
+  async saveSchool(school: SchoolRequest): Promise<{ id: string; fullName: string; shortName: string; email: string; examUrl: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.school21!.saveSchool({ school });
+      return {
+        id: response.school!.id!,
+        fullName: response.school!.fullName!,
+        shortName: response.school!.shortName!,
+        email: response.school!.email!,
+        examUrl: response.school!.examUrl!,
+      };
     });
   }
 }

@@ -2,7 +2,7 @@ import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { Block, Input, Select, Switch } from '../../../../../base/locators';
+import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
 import { CampusesModal } from '../../../page-elemenst/campus/campuses/modal/campuses.modal';
 
 export class CampusesSetPage extends BasePage {
@@ -42,6 +42,10 @@ export class CampusesSetPage extends BasePage {
   }
 
   get childCampusRadioButton(): Switch {
-    return new Switch(this.page.locator('[data-testid*="childCampus"]'), 'Детский кампуc');
+    return new Switch(this.page.locator('[data-testid*="childCampus"]').locator('input'), 'Детский кампуc');
+  }
+
+  get saveChangeButton(): Button {
+    return new Button(this.page.locator('button:has-text("Сохранить изменения")'), 'Сохранить изменения');
   }
 }
