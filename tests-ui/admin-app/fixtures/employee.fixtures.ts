@@ -14,6 +14,12 @@ import { CoursesConfiguratorPage } from '../elements/page-objects/edu-programs/p
 import { DeadlinesManagementPage } from '../elements/page-objects/edu-activities/deadlines-management/deadlines-management.page';
 import { StudyProgramsPage } from '../elements/page-objects/edu-programs/study-programs/study-programs.page';
 import { StudyProgramsCardPage } from '../elements/page-objects/edu-programs/study-programs/study-programs.card.page';
+import { ProjectsPage } from '../elements/page-objects/materials/projects/projects.page';
+import { ProjectsSetExamsPage } from '../elements/page-objects/materials/projects/projects.set.exams.page';
+import { ProjectsSetGenericPage } from '../elements/page-objects/materials/projects/projects.set.generic.page';
+import { ProjectsSetGroupPage } from '../elements/page-objects/materials/projects/projects.set.group.page';
+import { ProjectsSetIndividualPage } from '../elements/page-objects/materials/projects/projects.set.individual.page';
+import { ProjectsSetInternshipPage } from '../elements/page-objects/materials/projects/projects.set.internship.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -27,6 +33,13 @@ interface EmployeeFixtures {
   coursesSetPage: CoursesSetPage;
   coursesCardPage: CoursesCardPage;
   coursesConfiguratorPage: CoursesConfiguratorPage;
+
+  projectsPage: ProjectsPage;
+  projectsSetExamsPage: ProjectsSetExamsPage;
+  projectsSetGroupPage: ProjectsSetGroupPage;
+  projectsSetGenericPage: ProjectsSetGenericPage;
+  projectsSetIndividualPage: ProjectsSetIndividualPage;
+  projectsSetInternshipPage: ProjectsSetInternshipPage;
 
   studyProgramsPage: StudyProgramsPage;
   studyProgramsCardPage: StudyProgramsCardPage;
@@ -69,6 +82,30 @@ export const test = base.extend<EmployeeFixtures>({
 
   coursesConfiguratorPage: async ({ employeeInit }, use) => {
     await use(new CoursesConfiguratorPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  projectsPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  projectsSetExamsPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsSetExamsPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  projectsSetGroupPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsSetGroupPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  projectsSetGenericPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsSetGenericPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  projectsSetIndividualPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsSetIndividualPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  projectsSetInternshipPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsSetInternshipPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   studyProgramsPage: async ({ employeeInit }, use) => {
