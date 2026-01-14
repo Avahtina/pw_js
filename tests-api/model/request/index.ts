@@ -14,3 +14,5 @@ export * from './teacher/module/module-level.request';
 export * from './teacher/module/module-level.request';
 
 export * from './study-programs/programs/study-program.request';
+
+export * from './school21/school/school.request';

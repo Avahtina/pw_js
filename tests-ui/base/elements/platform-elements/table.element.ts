@@ -26,6 +26,10 @@ export class TableElement extends BasePage {
     return new Button(this.rowBlock(rowTitle).getLocator.locator('[class*="deleteIcon"]'), `Удалить «${rowTitle}»`);
   }
 
+  rowEditIconButton(rowTitle: string): Button {
+    return new Button(this.rowBlock(rowTitle).getLocator.locator('[data-testid*="editButton"]'), `Отредактировать «${rowTitle}»`);
+  }
+
   rowCellBlock(rowTitle: string, cellTitle: string): Block {
     return new Block(
       this.rowBlock(rowTitle).getLocator.locator('td').getByText(cellTitle, { exact: true }),

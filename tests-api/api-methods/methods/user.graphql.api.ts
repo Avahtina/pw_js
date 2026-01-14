@@ -53,4 +53,19 @@ export class UserGraphqlApi extends GraphQLClient {
       };
     });
   }
+
+  /**
+   * Запрос: GetAvailableTimeZones
+   * Описание: Получить список часовых поясов для пользователя
+   */
+  async getAvailableTimeZones(): Promise<{ zoneId: string; zoneName: string }[]> {
+    return this.query((query) => {
+      const response = query.user!.getAvailableTimeZones;
+
+      return response.map((item) => ({
+        zoneId: item.zoneId!,
+        zoneName: item.zoneName!,
+      }));
+    });
+  }
 }
