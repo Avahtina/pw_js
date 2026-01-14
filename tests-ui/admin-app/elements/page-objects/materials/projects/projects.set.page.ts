@@ -1,17 +1,21 @@
 import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
-import { BaseElement } from 'base/elements/platform-elements';
 import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
+
+import { BaseElement } from 'base/elements/platform-elements';
+import { TasksBankDrawer } from '../../../page-elemenst/materials/projects/drawer/tasks-bank.drawer';
 
 export class ProjectsSetPage extends BasePage {
   baseURL: string;
   base: BaseElement;
+  tasksBankDrawer: TasksBankDrawer;
 
   constructor(page: Page, baseURL: string) {
     super(page);
     this.baseURL = baseURL;
     this.base = new BaseElement(page);
+    this.tasksBankDrawer = new TasksBankDrawer(page);
   }
 
   get createProjectButton(): Button {
@@ -76,6 +80,22 @@ export class ProjectsSetPage extends BasePage {
     return new Button(this.page.locator('[data-testid*="EmptyTask.AddFromBankButton"]'), 'Задание из банка');
   }
 
+  get editTaskButton(): Button {
+    return new Button(this.page.locator('[data-testid*="TaskInfo.EditTaskButton"]'), 'Редактировать задание');
+  }
+
+  get deleteTaskButton(): Button {
+    return new Button(this.page.locator('[data-testid*="TaskInfo.DeleteTaskButton"]'), 'Удалить задание');
+  }
+
+  get taskTitleTextBlock(): Block {
+    return new Block(this.page.locator('[data-testid*="TaskInfo.TitleText"]'), 'Наименование задания');
+  }
+
+  get taskXpTextBlock(): Block {
+    return new Block(this.page.locator('[data-testid*="TaskInfo.XpLabel"]'), 'XP задания');
+  }
+
   // Блок «Уровень публикации»
 
   get scopeWarningTextBlock(): Block {
@@ -84,5 +104,9 @@ export class ProjectsSetPage extends BasePage {
 
   get scopeLevelDropdown(): Select {
     return new Select(this.page.locator('[data-testid*="ScopeLevel.ScopeDropdown"]'), 'Уровень публикации');
+  }
+
+  async openMaterialsProjectCard(projectId: string): Promise<void> {
+    await this.open(`${this.baseURL}/admin/materials/projects/${projectId}`);
   }
 }

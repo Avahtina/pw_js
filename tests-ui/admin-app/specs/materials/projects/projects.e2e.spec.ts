@@ -3,6 +3,7 @@ import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, PROJECT_TYPE } from '../../../../../u
 
 import { DataHelper } from '../../../../../utils/helpers';
 import { AttemptsSettingsRequest, ContentTagRequest, ModuleMetaRequest } from '../../../../../tests-api/model/request';
+import { ModuleExecutionType } from '../../../../../utils/graphql/generated/schema.generated';
 
 let tagModel: ContentTagRequest;
 let attemptSettingModel: AttemptsSettingsRequest;
@@ -320,4 +321,35 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(projectsPage.projectCardDescriptionBlock(projectModel.title).getLocator).toHaveText(projectModel.idea);
     await expect.soft(projectsPage.projectCardDurationBlock(projectModel.title).getLocator).toHaveText(`${projectModel.duration} д`);
   });
+
+  test.fail(
+    '#ID-107341 Добавить задание из банка в проект [https://jira.21-school.ru/browse/PFE-700]',
+    async ({ projectsSetIndividualPage, apiHelper }) => {
+      const taskData = await apiHelper.createGitLabTask();
+      const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+      const projectData = await apiHelper.createProject([], projectModel);
+
+      await projectsSetIndividualPage.openMaterialsProjectCard(projectData.id);
+      await expect(projectsSetIndividualPage.base.pageHeaderBlock(projectData.title).getLocator).toBeVisible();
+      await expect(projectsSetIndividualPage.addTaskWarningTextBlock.getLocator).toBeVisible();
+
+      await projectsSetIndividualPage.addFromBankButton.click();
+      await expect(projectsSetIndividualPage.tasksBankDrawer.tasksBankHeaderBlock.getLocator).toBeVisible();
+
+      await projectsSetIndividualPage.tasksBankDrawer.searchTaskFilterFiled.fill(taskData.title);
+      await expect(projectsSetIndividualPage.tasksBankDrawer.taskListItemBlock(taskData.title).getLocator).toBeVisible();
+
+      await projectsSetIndividualPage.tasksBankDrawer.taskListItemCheckbox(taskData.title).click();
+      await expect(projectsSetIndividualPage.tasksBankDrawer.addButton.getLocator).toBeEnabled();
+
+      await projectsSetIndividualPage.tasksBankDrawer.addButton.click();
+      await expect(projectsSetIndividualPage.tasksBankDrawer.tasksBankHeaderBlock.getLocator).toBeHidden();
+      await expect(projectsSetIndividualPage.taskTitleTextBlock.getLocator).toHaveText(taskData.title);
+      await expect(projectsSetIndividualPage.taskXpTextBlock.getLocator).toHaveText('100 XP');
+
+      await expect.soft(projectsSetIndividualPage.addTaskWarningTextBlock.getLocator).toBeHidden();
+      await expect.soft(projectsSetIndividualPage.deleteTaskButton.getLocator).toBeVisible();
+      await expect.soft(projectsSetIndividualPage.editTaskButton.getLocator).toBeVisible();
+    },
+  );
 });
