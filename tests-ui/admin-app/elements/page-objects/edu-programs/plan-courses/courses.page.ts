@@ -43,6 +43,7 @@ export class CoursesPage extends BasePage {
       `Значения курса «${title}»`,
     );
   }
+
   courseFilterDropdown(filterName: 'Статус публикации' | 'Тип курса' | 'Тип дедлайна' | 'Теги'): Select {
     return new Select(this.page.locator(`[class*="dropdownWrapper"]:has-text("${filterName}")`).locator('[class*="MuiInputBase-root"]'), filterName);
   }

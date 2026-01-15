@@ -1,9 +1,29 @@
-import { ProjectsSetPage } from './projects.set.page';
-import { Block, Input, Select, Switch } from '../../../../../base/locators';
+import { Page } from '@playwright/test';
+import { BaseElement } from 'base/elements/platform-elements';
 
-export class ProjectsSetExamsPage extends ProjectsSetPage {
+import { BasePage } from '../../../../../base/elements/page-objects/base-page';
+import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
+
+export class ProjectsExamsPage extends BasePage {
+  baseURL: string;
+  base: BaseElement;
+
+  constructor(page: Page, baseURL: string) {
+    super(page);
+    this.baseURL = baseURL;
+    this.base = new BaseElement(page);
+  }
+
   get createProjectHeaderBlock(): Block {
     return this.base.pageHeaderBlock('Новый экзаменационный проект');
+  }
+
+  get createProjectButton(): Button {
+    return new Button(this.page.locator('button', { hasText: 'Создать проект' }), 'Создать проект');
+  }
+
+  get breadcrumbProjectsButton(): Button {
+    return new Button(this.page.locator('[class*="breadcrumb"]:text-is("Проекты")'), 'Хлебная крошка «Проекты»');
   }
 
   // Общая информация
@@ -61,5 +81,9 @@ export class ProjectsSetExamsPage extends ProjectsSetPage {
       this.publicationInfoBlock.getLocator.locator('[data-testid*="publicationError.text"]'),
       'Уровень публикации должен быть глобальный',
     );
+  }
+
+  async openMaterialsProjectCard(projectId: string): Promise<void> {
+    await this.open(`${this.baseURL}/admin/materials/exams/${projectId}/project`);
   }
 }

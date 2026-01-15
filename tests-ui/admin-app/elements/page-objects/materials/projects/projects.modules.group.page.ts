@@ -1,7 +1,7 @@
 import { Block } from '../../../../../base/locators';
-import { ProjectsSetPage } from './projects.set.page';
+import { ProjectsModulesPage } from './projects.modules.page';
 
-export class ProjectsSetGroupPage extends ProjectsSetPage {
+export class ProjectsModulesGroupPage extends ProjectsModulesPage {
   get createProjectHeaderBlock(): Block {
     return this.base.pageHeaderBlock('Новый групповой проект');
   }

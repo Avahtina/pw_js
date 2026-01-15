@@ -2,7 +2,8 @@ import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { Block, Button } from '../../../../../base/locators';
+
+import { Block, Button, Select } from '../../../../../base/locators';
 import { ProjectModal } from '../../../page-elemenst/materials/projects/modal/project.modal';
 
 export class ProjectsPage extends BasePage {
@@ -23,6 +24,31 @@ export class ProjectsPage extends BasePage {
 
   get createProjectButton(): Button {
     return new Button(this.page.locator('button:has-text("Создать проект")'), 'Создать проект');
+  }
+
+  // TODO Добавить data-testid
+  get typeFilterDropdown(): Select {
+    return new Select(this.page.locator('[class*="makeStyles-root"]:has-text("Тип")').locator('[class*="dropdown"]'), 'Тип');
+  }
+
+  // TODO Добавить data-testid
+  get isTaskFilterDropdown(): Select {
+    return new Select(this.page.locator('[class*="makeStyles-root"]:has-text("Наличие заданий")').locator('[class*="dropdown"]'), 'Наличие заданий');
+  }
+
+  // TODO Добавить data-testid
+  get sortFilterDropdown(): Select {
+    return new Select(this.page.locator('[class*="makeStyles-root"]:has-text("Сортировка")').locator('[class*="dropdown"]'), 'Сортировка');
+  }
+
+  // TODO Добавить data-testid
+  get skillsFilterDropdown(): Select {
+    return new Select(this.page.locator('[class*="makeStyles-root"]:has-text("Навыки")').locator('[class*="dropdown"]'), 'Навыки');
+  }
+
+  // TODO Добавить data-testid
+  get tagsFilterDropdown(): Select {
+    return new Select(this.page.locator('[class*="tags"]:has-text("Теги")').locator('[class*="inputRoot"]'), 'Теги');
   }
 
   projectCardButton(title: string): Button {

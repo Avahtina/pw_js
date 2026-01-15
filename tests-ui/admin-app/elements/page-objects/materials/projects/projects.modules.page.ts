@@ -6,7 +6,7 @@ import { Block, Button, Input, Select, Switch } from '../../../../../base/locato
 import { BaseElement } from 'base/elements/platform-elements';
 import { TasksBankDrawer } from '../../../page-elemenst/materials/projects/drawer/tasks-bank.drawer';
 
-export class ProjectsSetPage extends BasePage {
+export class ProjectsModulesPage extends BasePage {
   baseURL: string;
   base: BaseElement;
   tasksBankDrawer: TasksBankDrawer;

@@ -15,11 +15,11 @@ import { DeadlinesManagementPage } from '../elements/page-objects/edu-activities
 import { StudyProgramsPage } from '../elements/page-objects/edu-programs/study-programs/study-programs.page';
 import { StudyProgramsCardPage } from '../elements/page-objects/edu-programs/study-programs/study-programs.card.page';
 import { ProjectsPage } from '../elements/page-objects/materials/projects/projects.page';
-import { ProjectsSetExamsPage } from '../elements/page-objects/materials/projects/projects.set.exams.page';
-import { ProjectsSetGenericPage } from '../elements/page-objects/materials/projects/projects.set.generic.page';
-import { ProjectsSetGroupPage } from '../elements/page-objects/materials/projects/projects.set.group.page';
-import { ProjectsSetIndividualPage } from '../elements/page-objects/materials/projects/projects.set.individual.page';
-import { ProjectsSetInternshipPage } from '../elements/page-objects/materials/projects/projects.set.internship.page';
+import { ProjectsExamsPage } from '../elements/page-objects/materials/projects/projects.exams.page';
+import { ProjectsModulesGenericPage } from '../elements/page-objects/materials/projects/projects.modules.generic.page';
+import { ProjectsModulesGroupPage } from '../elements/page-objects/materials/projects/projects.modules.group.page';
+import { ProjectsModulesIndividualPage } from '../elements/page-objects/materials/projects/projects.modules.individual.page';
+import { ProjectsModulesInternshipPage } from '../elements/page-objects/materials/projects/projects.modules.internship.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -35,11 +35,11 @@ interface EmployeeFixtures {
   coursesConfiguratorPage: CoursesConfiguratorPage;
 
   projectsPage: ProjectsPage;
-  projectsSetExamsPage: ProjectsSetExamsPage;
-  projectsSetGroupPage: ProjectsSetGroupPage;
-  projectsSetGenericPage: ProjectsSetGenericPage;
-  projectsSetIndividualPage: ProjectsSetIndividualPage;
-  projectsSetInternshipPage: ProjectsSetInternshipPage;
+  projectsExamsPage: ProjectsExamsPage;
+  projectsModulesGroupPage: ProjectsModulesGroupPage;
+  projectsModulesGenericPage: ProjectsModulesGenericPage;
+  projectsModulesIndividualPage: ProjectsModulesIndividualPage;
+  projectsModulesInternshipPage: ProjectsModulesInternshipPage;
 
   studyProgramsPage: StudyProgramsPage;
   studyProgramsCardPage: StudyProgramsCardPage;
@@ -88,24 +88,24 @@ export const test = base.extend<EmployeeFixtures>({
     await use(new ProjectsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  projectsSetExamsPage: async ({ employeeInit }, use) => {
-    await use(new ProjectsSetExamsPage(employeeInit.page, ENV.PLATFORM_URL));
+  projectsExamsPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsExamsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  projectsSetGroupPage: async ({ employeeInit }, use) => {
-    await use(new ProjectsSetGroupPage(employeeInit.page, ENV.PLATFORM_URL));
+  projectsModulesGroupPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsModulesGroupPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  projectsSetGenericPage: async ({ employeeInit }, use) => {
-    await use(new ProjectsSetGenericPage(employeeInit.page, ENV.PLATFORM_URL));
+  projectsModulesGenericPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsModulesGenericPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  projectsSetIndividualPage: async ({ employeeInit }, use) => {
-    await use(new ProjectsSetIndividualPage(employeeInit.page, ENV.PLATFORM_URL));
+  projectsModulesIndividualPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsModulesIndividualPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  projectsSetInternshipPage: async ({ employeeInit }, use) => {
-    await use(new ProjectsSetInternshipPage(employeeInit.page, ENV.PLATFORM_URL));
+  projectsModulesInternshipPage: async ({ employeeInit }, use) => {
+    await use(new ProjectsModulesInternshipPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   studyProgramsPage: async ({ employeeInit }, use) => {

@@ -13,6 +13,7 @@ export * from './workshop/tag/content-tag.request';
 export * from './teacher/module/module-meta.request';
 export * from './teacher/module/module-level.request';
 export * from './teacher/module/module-level.request';
+export * from './teacher/exam-module/exam-module-settings.request';
 
 export * from './study-programs/programs/study-program.request';
 

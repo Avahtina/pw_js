@@ -1,4 +1,4 @@
-import { ModuleExecutionType } from '../graphql/generated/schema.generated';
+import { ModuleExecutionType, ScopeEnum } from '../graphql/generated/schema.generated';
 
 export const PROJECT_TYPE: Record<ModuleExecutionType, string> = {
   INDIVIDUAL: 'Индивидуальный проект',
@@ -8,4 +8,10 @@ export const PROJECT_TYPE: Record<ModuleExecutionType, string> = {
   INTERNSHIP: 'Стажировка',
   LITE: '',
   SIMPLE: '',
+};
+
+export const SCOPE_LEVEL_TYPE: Record<ScopeEnum, string> = {
+  GLOBAL: 'Глобальный',
+  PRIVATE: 'Персональный',
+  CUSTOM: '',
 };
