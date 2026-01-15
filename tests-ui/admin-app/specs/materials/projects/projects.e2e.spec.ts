@@ -1,5 +1,5 @@
 import { expect, test } from '../../../fixtures/employee.fixtures';
-import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, PROJECT_TYPE, SCOPE_LEVEL_TYPE } from '../../../../../utils/data';
+import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, PROJECT_TYPE, SCOPE_LEVEL_TYPE, TASK_SOLUTION_TYPE } from '../../../../../utils/data';
 
 import { DataHelper, GeneratorHelper } from '../../../../../utils/helpers';
 import { ModuleExecutionType, ScopeEnum, TaggedEntityTypeEnum } from '../../../../../utils/graphql/generated/schema.generated';
@@ -348,13 +348,42 @@ test.describe('Администратор продукта → Материал�
       await projectsModulesIndividualPage.tasksBankDrawer.addButton.click();
       await expect(projectsModulesIndividualPage.tasksBankDrawer.tasksBankHeaderBlock.getLocator).toBeHidden();
       await expect(projectsModulesIndividualPage.taskTitleTextBlock.getLocator).toHaveText(taskData.title);
-      await expect(projectsModulesIndividualPage.taskXpTextBlock.getLocator).toHaveText('100 XP');
 
+      await expect.soft(projectsModulesIndividualPage.taskXpTextBlock.getLocator).toHaveText('100 XP');
       await expect.soft(projectsModulesIndividualPage.addTaskWarningTextBlock.getLocator).toBeHidden();
       await expect.soft(projectsModulesIndividualPage.deleteTaskButton.getLocator).toBeVisible();
       await expect.soft(projectsModulesIndividualPage.editTaskButton.getLocator).toBeVisible();
     },
   );
+
+  test('#ID-110126 Добавить новое задание в проект', async ({ projectsModulesIndividualPage, tasksSetPage, apiHelper }) => {
+    const taskName = GeneratorHelper.productName();
+    const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+    const projectData = await apiHelper.createProject([], projectModel);
+
+    await projectsModulesIndividualPage.openMaterialsProjectCard(projectData.id);
+    await expect(projectsModulesIndividualPage.base.pageHeaderBlock(projectData.title).getLocator).toBeVisible();
+    await expect(projectsModulesIndividualPage.addTaskWarningTextBlock.getLocator).toBeVisible();
+
+    await projectsModulesIndividualPage.createNewTaskButton.click();
+    await expect(tasksSetPage.createTaskHeaderBlock.getLocator).toBeVisible();
+    await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.INDIVIDUAL);
+
+    await tasksSetPage.titleField.fill(taskName);
+    await tasksSetPage.taskSolutionTypeDropdown.chooseOption(TASK_SOLUTION_TYPE.GITLAB);
+
+    await tasksSetPage.createTaskButton.click();
+    await expect(tasksSetPage.base.pageHeaderBlock(taskName).getLocator).toBeVisible();
+
+    await tasksSetPage.base.backButton.click();
+    await expect(projectsModulesIndividualPage.base.pageHeaderBlock(projectData.title).getLocator).toBeVisible();
+    await expect(projectsModulesIndividualPage.taskTitleTextBlock.getLocator).toHaveText(taskName);
+
+    await expect.soft(projectsModulesIndividualPage.taskXpTextBlock.getLocator).toHaveText('100 XP');
+    await expect.soft(projectsModulesIndividualPage.addTaskWarningTextBlock.getLocator).toBeHidden();
+    await expect.soft(projectsModulesIndividualPage.deleteTaskButton.getLocator).toBeVisible();
+    await expect.soft(projectsModulesIndividualPage.editTaskButton.getLocator).toBeVisible();
+  });
 
   test('#ID-118214 Отредактировать проект', async ({ projectsPage, projectsModulesIndividualPage, apiHelper }) => {
     const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
@@ -496,7 +525,6 @@ test.describe('Администратор продукта → Материал�
     const taskData = await apiHelper.createGitLabTask();
     const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
     const projectData = await apiHelper.createProject([taskData.id], projectModel);
-    await apiHelper.workshop.setContentTags(projectData.id, [tagModel], TaggedEntityTypeEnum.MODULE);
 
     const examModel = new ExamModuleSettingsRequest({ stageId: stageData.id });
     const examData = await apiHelper.teacher.saveExamModuleSettings(examModel);
@@ -580,5 +608,43 @@ test.describe('Администратор продукта → Материал�
 
     projectTitles = await projectsPage.projectCardTitleBlock('').getLocator.allInnerTexts();
     expect(projectTitles, 'Проверка сортировки по новым').toEqual(createdAtSortedTitles);
+  });
+
+  test('#ID-107459 Найти тег при создание проекта', async ({ projectsPage, projectsModulesIndividualPage, apiHelper }) => {
+    const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+    const projectData = await apiHelper.createProject([], projectModel);
+    await apiHelper.workshop.setContentTags(projectData.id, [tagModel], TaggedEntityTypeEnum.MODULE);
+
+    await projectsPage.openMaterialsProjects();
+    await expect(projectsPage.projectsHeaderBlock.getLocator).toBeVisible();
+
+    await projectsPage.createProjectButton.click();
+    await expect(projectsPage.modal.createProjectHeaderBlock.getLocator).toBeVisible();
+
+    await projectsPage.modal.projectTypeDropdown.chooseOption(PROJECT_TYPE.INDIVIDUAL);
+    await projectsPage.modal.createProjectButton.click();
+    await expect(projectsModulesIndividualPage.createProjectHeaderBlock.getLocator).toBeVisible();
+
+    await projectsModulesIndividualPage.tagsDropdown.findAndChooseOption(tagModel.tagName);
+    await expect(projectsModulesIndividualPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
+  });
+
+  test('#ID-107284 Найти тег при создание экзаменационного проекта', async ({ projectsPage, projectsExamsPage, apiHelper }) => {
+    const examModel = new ExamModuleSettingsRequest({ stageId: stageData.id });
+    const examData = await apiHelper.teacher.saveExamModuleSettings(examModel);
+    await apiHelper.workshop.setContentTags(examData.id, [tagModel], TaggedEntityTypeEnum.MODULE);
+
+    await projectsPage.openMaterialsProjects();
+    await expect(projectsPage.projectsHeaderBlock.getLocator).toBeVisible();
+
+    await projectsPage.createProjectButton.click();
+    await expect(projectsPage.modal.createProjectHeaderBlock.getLocator).toBeVisible();
+
+    await projectsPage.modal.projectTypeDropdown.chooseOption(PROJECT_TYPE.EXAM);
+    await projectsPage.modal.createProjectButton.click();
+    await expect(projectsExamsPage.createProjectHeaderBlock.getLocator).toBeVisible();
+
+    await projectsExamsPage.tagsDropdown.findAndChooseOption(tagModel.tagName);
+    await expect(projectsExamsPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
   });
 });

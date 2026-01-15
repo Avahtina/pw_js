@@ -7,6 +7,10 @@ export class BaseElement extends BasePage {
     super(page);
   }
 
+  get backButton(): Button {
+    return new Button(this.page.getByTestId('Header.Button.Back'), 'Вернуться назад');
+  }
+
   get saveButton(): Button {
     return new Button(this.page.locator('button:has-text("Сохранить")'), 'Сохранить');
   }
