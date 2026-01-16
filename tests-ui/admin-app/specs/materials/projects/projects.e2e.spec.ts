@@ -1,12 +1,12 @@
 import { expect, test } from '../../../fixtures/employee.fixtures';
 import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, PROJECT_TYPE, SCOPE_LEVEL_TYPE, TASK_SOLUTION_TYPE } from '../../../../../utils/data';
 
+import * as Model from '../../../../../tests-api/model/request';
 import { DataHelper, GeneratorHelper } from '../../../../../utils/helpers';
 import { ModuleExecutionType, ScopeEnum, TaggedEntityTypeEnum } from '../../../../../utils/graphql/generated/schema.generated';
-import { AttemptsSettingsRequest, ContentTagRequest, ExamModuleSettingsRequest, ModuleMetaRequest } from '../../../../../tests-api/model/request';
 
-let tagModel: ContentTagRequest;
-let attemptSettingModel: AttemptsSettingsRequest;
+let tagModel: Model.ContentTagRequest;
+let attemptSettingModel: Model.AttemptsSettingsRequest;
 
 let stageData: { id: string; name: string };
 let subjectsData: { id: string; name: string }[];
@@ -25,15 +25,15 @@ test.describe('Администратор продукта → Материал�
     stageData = DataHelper.getRandomElement(stagesData);
 
     subjectsData = await apiHelper.dictionary.getSubjects();
-    tagModel = new ContentTagRequest();
-    attemptSettingModel = new AttemptsSettingsRequest();
+    tagModel = new Model.ContentTagRequest();
+    attemptSettingModel = new Model.AttemptsSettingsRequest();
   });
 
   test('#ID-111544 Создать проект типа «Индивидуальный проект»', async ({ projectsPage, projectsModulesIndividualPage }) => {
     const projectType = PROJECT_TYPE.INDIVIDUAL;
     const countFormula = ATTEMPT_COUNT_FORMULA.LAST;
 
-    const projectModel = new ModuleMetaRequest();
+    const projectModel = new Model.ModuleMetaRequest();
     const subjectData = DataHelper.getElementByProperty(subjectsData, 'id', projectModel.subjectId);
 
     await projectsPage.openMaterialsProjects();
@@ -92,7 +92,7 @@ test.describe('Администратор продукта → Материал�
     const projectType = PROJECT_TYPE.GROUP;
     const countFormula = ATTEMPT_COUNT_FORMULA.MAX;
 
-    const projectModel = new ModuleMetaRequest();
+    const projectModel = new Model.ModuleMetaRequest();
     const subjectData = DataHelper.getElementByProperty(subjectsData, 'id', projectModel.subjectId);
 
     await projectsPage.openMaterialsProjects();
@@ -152,7 +152,7 @@ test.describe('Администратор продукта → Материал�
     const projectType = PROJECT_TYPE.EXAM;
     const countFormula = ATTEMPT_COUNT_FORMULA.MAX;
 
-    const projectModel = new ModuleMetaRequest();
+    const projectModel = new Model.ModuleMetaRequest();
     const subjectData = DataHelper.getElementByProperty(subjectsData, 'id', projectModel.subjectId);
 
     await projectsPage.openMaterialsProjects();
@@ -211,7 +211,7 @@ test.describe('Администратор продукта → Материал�
     const projectType = PROJECT_TYPE.EXAM_TEST;
     const countFormula = ATTEMPT_COUNT_FORMULA.LAST;
 
-    const projectModel = new ModuleMetaRequest();
+    const projectModel = new Model.ModuleMetaRequest();
     const subjectData = DataHelper.getElementByProperty(subjectsData, 'id', projectModel.subjectId);
 
     await projectsPage.openMaterialsProjects();
@@ -271,7 +271,7 @@ test.describe('Администратор продукта → Материал�
     const projectType = PROJECT_TYPE.INTERNSHIP;
     const countFormula = ATTEMPT_COUNT_FORMULA.MAX;
 
-    const projectModel = new ModuleMetaRequest();
+    const projectModel = new Model.ModuleMetaRequest();
     const subjectData = DataHelper.getElementByProperty(subjectsData, 'id', projectModel.subjectId);
 
     await projectsPage.openMaterialsProjects();
@@ -329,7 +329,7 @@ test.describe('Администратор продукта → Материал�
     '#ID-107341 Добавить задание из банка в проект [https://jira.21-school.ru/browse/PFE-700]',
     async ({ projectsModulesIndividualPage, apiHelper }) => {
       const taskData = await apiHelper.createGitLabTask();
-      const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+      const projectModel = new Model.ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
       const projectData = await apiHelper.createProject([], projectModel);
 
       await projectsModulesIndividualPage.openMaterialsProjectCard(projectData.id);
@@ -358,7 +358,7 @@ test.describe('Администратор продукта → Материал�
 
   test('#ID-110126 Добавить новое задание в проект', async ({ projectsModulesIndividualPage, tasksSetPage, apiHelper }) => {
     const taskName = GeneratorHelper.productName();
-    const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+    const projectModel = new Model.ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
     const projectData = await apiHelper.createProject([], projectModel);
 
     await projectsModulesIndividualPage.openMaterialsProjectCard(projectData.id);
@@ -386,10 +386,10 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118214 Отредактировать проект', async ({ projectsPage, projectsModulesIndividualPage, apiHelper }) => {
-    const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+    const projectModel = new Model.ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
     const projectData = await apiHelper.createProject([], projectModel);
 
-    const newProjectModel = new ModuleMetaRequest();
+    const newProjectModel = new Model.ModuleMetaRequest();
     const subjectData = DataHelper.getElementByProperty(subjectsData, 'id', projectModel.subjectId);
 
     await projectsPage.openMaterialsProjects();
@@ -430,10 +430,10 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118213 Отредактировать экзаменационный проект', async ({ projectsPage, projectsExamsPage, apiHelper }) => {
-    const examModel = new ExamModuleSettingsRequest({ stageId: stageData.id });
+    const examModel = new Model.ExamModuleSettingsRequest({ stageId: stageData.id });
     const examData = await apiHelper.teacher.saveExamModuleSettings(examModel);
 
-    const newExamModel = new ExamModuleSettingsRequest({ stageId: stageData.id });
+    const newExamModel = new Model.ExamModuleSettingsRequest({ stageId: stageData.id });
     const subjectData = DataHelper.getElementByProperty(subjectsData, 'id', examModel.subjectId);
 
     await projectsPage.openMaterialsProjects();
@@ -476,7 +476,10 @@ test.describe('Администратор продукта → Материал�
   test('#ID-118212 Изменить уровень публикации проекта', async ({ projectsModulesIndividualPage, apiHelper }) => {
     const taskData = await apiHelper.createGitLabTask();
 
-    const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL, scope: { code: ScopeEnum.PRIVATE, schools: [] } });
+    const projectModel = new Model.ModuleMetaRequest({
+      executionType: ModuleExecutionType.INDIVIDUAL,
+      scope: { code: ScopeEnum.PRIVATE, schools: [] },
+    });
     const projectData = await apiHelper.createProject([taskData.id], projectModel);
 
     await projectsModulesIndividualPage.openMaterialsProjectCard(projectData.id);
@@ -499,7 +502,7 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118211 Изменить уровень публикации экзаменационного проекта', async ({ projectsExamsPage, apiHelper }) => {
-    const examModel = new ExamModuleSettingsRequest({ stageId: stageData.id, scope: ScopeEnum.PRIVATE });
+    const examModel = new Model.ExamModuleSettingsRequest({ stageId: stageData.id, scope: ScopeEnum.PRIVATE });
     const examData = await apiHelper.teacher.saveExamModuleSettings(examModel);
 
     await projectsExamsPage.openMaterialsProjectCard(examData.id);
@@ -522,11 +525,16 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-109326 Отфильтровать записи', async ({ projectsPage, apiHelper }) => {
-    const taskData = await apiHelper.createGitLabTask();
-    const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+    const softSkillsData = await apiHelper.systemAdmin.getSoftSkillTypes();
+    const softSkillData = DataHelper.getRandomElement(softSkillsData);
+
+    const taskModel = new Model.TaskMetaRequest({ softSkillTypes: [{ id: softSkillData.id, power: 100 }] });
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+
+    const projectModel = new Model.ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
     const projectData = await apiHelper.createProject([taskData.id], projectModel);
 
-    const examModel = new ExamModuleSettingsRequest({ stageId: stageData.id });
+    const examModel = new Model.ExamModuleSettingsRequest({ stageId: stageData.id });
     const examData = await apiHelper.teacher.saveExamModuleSettings(examModel);
     await apiHelper.workshop.setContentTags(examData.id, [tagModel], TaggedEntityTypeEnum.MODULE);
 
@@ -546,13 +554,6 @@ test.describe('Администратор продукта → Материал�
     await projectsPage.isTaskFilterDropdown.chooseOption('Без заданий');
     await expect(projectsPage.projectCardButton(examData.title).getLocator).toBeVisible();
 
-    await projectsPage.sortFilterDropdown.chooseOption('По алфавиту');
-    await expect(projectsPage.projectCardButton(examData.title).getLocator).toBeVisible();
-
-    // TODO Не понятно как наполнить фильтр «Навыки» для проекта
-    // await projectsPage.skillsFilterDropdown.chooseOption('');
-    // await expect(projectsPage.projectCardButton(examData.title).getLocator).toBeVisible();
-
     await projectsPage.tagsFilterDropdown.findAndChooseOption(tagModel.tagName);
     await expect(projectsPage.projectCardButton(examData.title).getLocator).toBeVisible();
 
@@ -569,17 +570,20 @@ test.describe('Администратор продукта → Материал�
 
     await projectsPage.isTaskFilterDropdown.chooseOption('C заданиями');
     await expect(projectsPage.projectCardButton(projectData.title).getLocator).toBeVisible();
+
+    await projectsPage.skillsFilterDropdown.chooseOption(softSkillData.name);
+    await expect(projectsPage.projectCardButton(projectData.title).getLocator).toBeVisible();
   });
 
   test('#ID-118210 Отсортировать записи', async ({ projectsPage, apiHelper }) => {
     const generalPrefix = `test ${GeneratorHelper.numberStr(4)}`;
 
     const projectName1 = `${generalPrefix} ${GeneratorHelper.productName()}`;
-    const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL, title: projectName1 });
+    const projectModel = new Model.ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL, title: projectName1 });
     await apiHelper.createProject([], projectModel);
 
     const projectName2 = `${generalPrefix} ${GeneratorHelper.productName()}`;
-    const examModel = new ExamModuleSettingsRequest({ stageId: stageData.id, goalName: projectName2 });
+    const examModel = new Model.ExamModuleSettingsRequest({ stageId: stageData.id, goalName: projectName2 });
     await apiHelper.teacher.saveExamModuleSettings(examModel);
 
     const createdAtSortedTitles = [projectName2, projectName1];
@@ -611,7 +615,7 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-107459 Найти тег при создание проекта', async ({ projectsPage, projectsModulesIndividualPage, apiHelper }) => {
-    const projectModel = new ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+    const projectModel = new Model.ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
     const projectData = await apiHelper.createProject([], projectModel);
     await apiHelper.workshop.setContentTags(projectData.id, [tagModel], TaggedEntityTypeEnum.MODULE);
 
@@ -630,7 +634,7 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-107284 Найти тег при создание экзаменационного проекта', async ({ projectsPage, projectsExamsPage, apiHelper }) => {
-    const examModel = new ExamModuleSettingsRequest({ stageId: stageData.id });
+    const examModel = new Model.ExamModuleSettingsRequest({ stageId: stageData.id });
     const examData = await apiHelper.teacher.saveExamModuleSettings(examModel);
     await apiHelper.workshop.setContentTags(examData.id, [tagModel], TaggedEntityTypeEnum.MODULE);
 
@@ -647,4 +651,41 @@ test.describe('Администратор продукта → Материал�
     await projectsExamsPage.tagsDropdown.findAndChooseOption(tagModel.tagName);
     await expect(projectsExamsPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
   });
+
+  test.fail(
+    '#ID-118215 Удалить задание из проекта [https://jira.21-school.ru/browse/PFE-700]',
+    async ({ projectsModulesIndividualPage, apiHelper }) => {
+      const taskData = await apiHelper.createGitLabTask();
+      const projectModel = new Model.ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+      const projectData = await apiHelper.createProject([taskData.id], projectModel);
+
+      await projectsModulesIndividualPage.openMaterialsProjectCard(projectData.id);
+      await expect(projectsModulesIndividualPage.base.pageHeaderBlock(projectData.title).getLocator).toBeVisible();
+      await expect(projectsModulesIndividualPage.taskTitleTextBlock.getLocator).toHaveText(taskData.title);
+
+      await projectsModulesIndividualPage.deleteTaskButton.click();
+      await expect(projectsModulesIndividualPage.modal.deleteTaskFromProjectHeaderBlock.getLocator).toBeVisible();
+
+      await projectsModulesIndividualPage.modal.yesDeleteTaskButton.click();
+      await expect(projectsModulesIndividualPage.addTaskWarningTextBlock.getLocator).toBeVisible();
+      await expect.soft(projectsModulesIndividualPage.createNewTaskButton.getLocator).toBeVisible();
+      await expect.soft(projectsModulesIndividualPage.addFromBankButton.getLocator).toBeVisible();
+    },
+  );
+
+  test.fail(
+    '#ID-118216 Отредактировать задание в проекте [https://jira.21-school.ru/browse/PFE-700]',
+    async ({ projectsModulesIndividualPage, tasksSetPage, apiHelper }) => {
+      const taskData = await apiHelper.createGitLabTask();
+      const projectModel = new Model.ModuleMetaRequest({ executionType: ModuleExecutionType.INDIVIDUAL });
+      const projectData = await apiHelper.createProject([taskData.id], projectModel);
+
+      await projectsModulesIndividualPage.openMaterialsProjectCard(projectData.id);
+      await expect(projectsModulesIndividualPage.base.pageHeaderBlock(projectData.title).getLocator).toBeVisible();
+      await expect(projectsModulesIndividualPage.taskTitleTextBlock.getLocator).toHaveText(taskData.title);
+
+      await projectsModulesIndividualPage.editTaskButton.click();
+      await expect(tasksSetPage.base.pageHeaderBlock(taskData.title).getLocator).toBeVisible();
+    },
+  );
 });

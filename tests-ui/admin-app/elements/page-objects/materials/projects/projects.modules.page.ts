@@ -5,16 +5,19 @@ import { Block, Button, Input, Select, Switch } from '../../../../../base/locato
 
 import { BaseElement } from 'base/elements/platform-elements';
 import { TasksBankDrawer } from '../../../page-elemenst/materials/projects/drawer/tasks-bank.drawer';
+import { ProjectCardModal } from '../../../page-elemenst/materials/projects/modal/project.card.modal';
 
 export class ProjectsModulesPage extends BasePage {
   baseURL: string;
   base: BaseElement;
+  modal: ProjectCardModal;
   tasksBankDrawer: TasksBankDrawer;
 
   constructor(page: Page, baseURL: string) {
     super(page);
     this.baseURL = baseURL;
     this.base = new BaseElement(page);
+    this.modal = new ProjectCardModal(page);
     this.tasksBankDrawer = new TasksBankDrawer(page);
   }
 

@@ -165,4 +165,15 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
       return response.map((image) => ({ id: image.id!, name: image.name! }));
     });
   }
+
+  /**
+   * Запрос: GetSoftSkillTypes
+   * Описание: Получить развиваемые навыки
+   */
+  async getSoftSkillTypes(): Promise<{ id: string; name: string }[]> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getSoftSkillTypes();
+      return response.map((skill) => ({ id: skill.id!, name: skill.name! }));
+    });
+  }
 }
