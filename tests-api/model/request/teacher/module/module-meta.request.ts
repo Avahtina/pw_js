@@ -16,8 +16,8 @@ export class ModuleMetaRequest {
 
   constructor(input: Partial<schema.StudyModuleMetaInput> = {}) {
     this.title = input.title ?? CommonHelper.getUnique(GeneratorHelper.productName());
-    this.idea = input.idea ?? GeneratorHelper.paragraph();
-    this.subjectId = input.subjectId ?? '49';
+    this.idea = input.idea ?? GeneratorHelper.words(8);
+    this.subjectId = input.subjectId ?? '49'; // Используется только предмет «Программирование»
     this.problem = input.problem ?? '1';
     this.landingTemplateId = input.landingTemplateId ?? '1';
     this.stageId = input.stageId ?? 13;

@@ -3,7 +3,7 @@ import { Page } from '@playwright/test';
 import { Block, Button, Input, MoreActions, Select, Switch, Table } from '../../../../../base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { ProjectModal } from '../../../page-elemenst/materials/modal/project.modal';
+import { ProjectModal } from '../../../page-elemenst/materials/projects/modal/project.modal';
 import { CoursesCardModal } from '../../../page-elemenst/edu-programs/plan-courses/modal/courses-card.modal';
 import { AddProjectsDrawer } from '../../../page-elemenst/edu-programs/plan-courses/drawer/add-projects.drawer';
 import { ScaleSettingDrawer } from '../../../page-elemenst/edu-programs/plan-courses/drawer/scale-setting.drawer';
@@ -62,7 +62,7 @@ export class CoursesCardPage extends BasePage {
   }
 
   get noProjectsHereYetStubBlock(): Block {
-    return new Block(this.page.getByTestId('Components.Empty').getByText('Здесь пока нет проектов'), 'Формат курса');
+    return new Block(this.page.getByTestId('Components.Empty').getByText('Здесь пока нет проектов'), 'Здесь пока нет проектов');
   }
 
   get publishStatusInfoBlock(): Block {

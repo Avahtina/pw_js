@@ -17,6 +17,7 @@ export class ApiHelper {
   workshop: Methods.WorkshopGraphqlApi;
   school21: Methods.School21GraphqlApi;
   systemAdmin: Methods.SystemAdminGraphqlApi;
+  businessAdmin: Methods.BusinessAdminGraphqlApi;
   s21StudyProgram: Methods.S21StudyProgramGraphqlApi;
 
   constructor(context: ContextContainer, baseUrl: string) {
@@ -28,6 +29,7 @@ export class ApiHelper {
     this.workshop = new Methods.WorkshopGraphqlApi(context, baseUrl);
     this.school21 = new Methods.School21GraphqlApi(context, baseUrl);
     this.systemAdmin = new Methods.SystemAdminGraphqlApi(context, baseUrl);
+    this.businessAdmin = new Methods.BusinessAdminGraphqlApi(context, baseUrl);
     this.s21StudyProgram = new Methods.S21StudyProgramGraphqlApi(context, baseUrl);
   }
 
@@ -131,14 +133,19 @@ export class ApiHelper {
     const moduleLevelModel = new Models.ModuleLevelRequest();
     const projectData = await this.teacher.saveModule(meta, [moduleLevelModel]);
 
-    const taskSet = DataHelper.getRandomElement(projectData.taskSets);
-    const slot = DataHelper.getElementByProperty(taskSet.slots, 'isCheck', true);
+    const moduleAttemptModel = new Models.AttemptsSettingsRequest();
+    await this.businessAdmin.saveModuleAttemptsSettings(projectData.id, moduleAttemptModel);
 
-    const taskInfoModels = taskIds.map((taskId) => new Models.TaskIntoSlotRequest({ taskId }));
-    const taskSetSlotModel = new Models.TaskSetSlotRequest({ tasks: taskInfoModels, goalElementId: slot.goalElementId });
+    if (taskIds.length !== 0) {
+      const taskSet = DataHelper.getRandomElement(projectData.taskSets);
+      const slot = DataHelper.getElementByProperty(taskSet.slots, 'isCheck', true);
 
-    const taskSetSlotsModel = new Models.TaskSetSlotsRequest({ taskSetId: taskSet.taskSetId, slots: [taskSetSlotModel] });
-    await this.teacher.changeTaskSetSlots(taskSetSlotsModel);
+      const taskInfoModels = taskIds.map((taskId) => new Models.TaskIntoSlotRequest({ taskId }));
+      const taskSetSlotModel = new Models.TaskSetSlotRequest({ tasks: taskInfoModels, goalElementId: slot.goalElementId });
+
+      const taskSetSlotsModel = new Models.TaskSetSlotsRequest({ taskSetId: taskSet.taskSetId, slots: [taskSetSlotModel] });
+      await this.teacher.changeTaskSetSlots(taskSetSlotsModel);
+    }
 
     return projectData;
   }

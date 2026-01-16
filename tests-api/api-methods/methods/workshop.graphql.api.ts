@@ -1,5 +1,5 @@
 import { GraphQLClient } from '../graphql-client';
-import { ContentInput, TaskMetaInput } from '../../../utils/graphql/generated/schema.generated';
+import { ContentInput, ContentTagInput, TaggedEntityTypeEnum, TaskMetaInput } from '../../../utils/graphql/generated/schema.generated';
 
 export class WorkshopGraphqlApi extends GraphQLClient {
   /**
@@ -22,6 +22,24 @@ export class WorkshopGraphqlApi extends GraphQLClient {
         id: response.id!,
         title: response.title!,
       };
+    });
+  }
+
+  /**
+   * Мутация: SetContentTags
+   * Описание: Добавить теги для курса/проекта/задания
+   */
+  async setContentTags(
+    entityId: string,
+    contentTags: ContentTagInput[],
+    taggedEntityType: TaggedEntityTypeEnum,
+  ): Promise<{ id: string; name: string }[]> {
+    return this.mutation((mutation) => {
+      const response = mutation.workshop!.setContentTags({ entityId, contentTags, taggedEntityType });
+      return response.map((entity) => ({
+        id: entity.tagId!,
+        name: entity.tagName!,
+      }));
     });
   }
 }
