@@ -101,7 +101,7 @@ test.describe('Администратор продукта → Образова�
 
     await coursesCardPage.openPlanCoursesCard(courseData.id);
     await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
-    await expect.soft(coursesCardPage.projectItemBlock(projectData.title).getLocator).toBeVisible();
+    await expect(coursesCardPage.projectItemBlock(projectData.title).getLocator).toBeVisible();
     await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
 
     await coursesCardPage.projectItemPeriodActionButton(projectData.title).chooseOption('Выключены');
@@ -166,7 +166,7 @@ test.describe('Администратор продукта → Образова�
 
     await coursesCardPage.openPlanCoursesCard(courseData.id);
     await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData.title);
-    await expect.soft(coursesCardPage.projectItemBlock(projectData.title).getLocator).toBeVisible();
+    await expect(coursesCardPage.projectItemBlock(projectData.title).getLocator).toBeVisible();
     await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
 
     await coursesCardPage.projectItemPeriodActionButton(projectData.title).chooseOption('Начало выполнения и длительность');

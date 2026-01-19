@@ -231,7 +231,7 @@ test.describe('Администратор продукта → Образова�
     await coursesPage.base.filterSearchBarField.fill(courseModel.name);
     await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
 
-    await coursesPage.courseItemContextMenuAction(courseModel.name).chooseOption('Опубликовать');
+    await coursesPage.courseItemContextMenuAction(courseModel.name).chooseOption('Опубликовать курс');
     await expect(coursesPage.base.toastBlock('Курс не опубликован').getLocator).toBeVisible();
     await expect(coursesPage.base.toastBlock('Невозможно сохранить курс без проектов.').getLocator).toBeVisible();
 
@@ -256,7 +256,7 @@ test.describe('Администратор продукта → Образова�
     await coursesPage.base.filterSearchBarField.fill(courseModel.name);
     await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
 
-    await coursesPage.courseItemContextMenuAction(courseModel.name).chooseOption('Опубликовать');
+    await coursesPage.courseItemContextMenuAction(courseModel.name).chooseOption('Опубликовать курс');
     await expect(coursesPage.base.toastBlock(toastMessage.publish).getLocator).toBeVisible();
 
     const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();

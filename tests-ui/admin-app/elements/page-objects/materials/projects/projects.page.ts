@@ -26,29 +26,24 @@ export class ProjectsPage extends BasePage {
     return new Button(this.page.locator('button:has-text("Создать проект")'), 'Создать проект');
   }
 
-  // TODO Добавить data-testid
   get typeFilterDropdown(): Select {
-    return new Select(this.page.locator('[class*="makeStyles-root"]:has-text("Тип")').locator('[class*="dropdown"]'), 'Тип');
+    return new Select(this.page.locator('[data-testid*="typeFilter"]'), 'Тип');
   }
 
-  // TODO Добавить data-testid
   get isTaskFilterDropdown(): Select {
-    return new Select(this.page.locator('[class*="makeStyles-root"]:has-text("Наличие заданий")').locator('[class*="dropdown"]'), 'Наличие заданий');
+    return new Select(this.page.locator('[data-testid*="isTaskFilter"]'), 'Наличие заданий');
   }
 
-  // TODO Добавить data-testid
   get sortFilterDropdown(): Select {
-    return new Select(this.page.locator('[class*="makeStyles-root"]:has-text("Сортировка")').locator('[class*="dropdown"]'), 'Сортировка');
+    return new Select(this.page.locator('[data-testid*="sortFilter"]'), 'Сортировка');
   }
 
-  // TODO Добавить data-testid
   get skillsFilterDropdown(): Select {
-    return new Select(this.page.locator('[class*="makeStyles-root"]:has-text("Навыки")').locator('[class*="dropdown"]'), 'Навыки');
+    return new Select(this.page.locator('[data-testid*="skillsFilter"]'), 'Навыки');
   }
 
-  // TODO Добавить data-testid
   get tagsFilterDropdown(): Select {
-    return new Select(this.page.locator('[class*="tags"]:has-text("Теги")').locator('[class*="inputRoot"]'), 'Теги');
+    return new Select(this.page.locator('[data-testid*="tagsFilter"]'), 'Теги');
   }
 
   projectCardButton(title: string): Button {
