@@ -10,7 +10,7 @@ let courseData: { id: string; title: string };
 let data1: { task: { id: string; model: Models.TaskMetaRequest }; project: { id: string; title: string } };
 let data2: { task: { id: string; model: Models.TaskMetaRequest }; project: { id: string; title: string } };
 
-const toastMessage = { delete: 'Дедлайн удален', update: 'Новый период выполнения сохранен' };
+const toastMessage = { delete: 'Дедлайн удален', update: 'Новый период выполнения сохранён' };
 
 test.describe('Администратор продукта → Учебные активности → Управление дедлайнами', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
@@ -70,7 +70,7 @@ test.describe('Администратор продукта → Учебные а
     await expect(deadlinesManagementPage.table.rowBlock(data2.project.title).getLocator).toBeVisible();
   });
 
-  test.fail('#ID-66551 Отфильтровать дедлайны [https://jira.21-school.ru/browse/PFE-618]', async ({ deadlinesManagementPage, apiHelper }) => {
+  test.fail('#ID-66551 Отфильтровать дедлайны [https://jira.21-school.ru/browse/PFE-726]', async ({ deadlinesManagementPage, apiHelper }) => {
     await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.COURSE, courseGoalModels);
     await apiHelper.systemAdmin.publishGlobalCourse(courseData.id, courseGoalModels);
 
@@ -94,117 +94,111 @@ test.describe('Администратор продукта → Учебные а
     await expect(deadlinesManagementPage.table.rowBlock(courseData.title).getLocator).toBeVisible();
   });
 
-  test.fail(
-    '#ID-66034 Изменить период выполнения проекта [https://jira.21-school.ru/browse/PFE-618]',
-    async ({ deadlinesManagementPage, apiHelper }) => {
-      let completionDays1 = DeadlineHelper.getProjectDeadlineDays(courseGoalModels[0], data1.task.model);
-      let shiftDays1 = DeadlineHelper.getDeadlineShiftDays(completionDays1);
+  test('#ID-66034 Изменить период выполнения проекта', async ({ deadlinesManagementPage, apiHelper }) => {
+    let completionDays1 = DeadlineHelper.getProjectDeadlineDays(courseGoalModels[0], data1.task.model);
+    let shiftDays1 = DeadlineHelper.getDeadlineShiftDays(completionDays1);
 
-      const completionDays2 = DeadlineHelper.getProjectDeadlineDays(courseGoalModels[1], data2.task.model);
-      const shiftDays2 = DeadlineHelper.getDeadlineShiftDays(completionDays1);
+    const completionDays2 = DeadlineHelper.getProjectDeadlineDays(courseGoalModels[1], data2.task.model);
+    const shiftDays2 = DeadlineHelper.getDeadlineShiftDays(completionDays1);
 
-      const deadlineType = DeadlineType.PROJECT;
-      const deadlineTypeLabel = DeadlineHelper.getTypeLabel(deadlineType);
+    const deadlineType = DeadlineType.PROJECT;
+    const deadlineTypeLabel = DeadlineHelper.getTypeLabel(deadlineType);
 
-      await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, deadlineType, courseGoalModels);
-      await apiHelper.systemAdmin.publishGlobalCourse(courseData.id, courseGoalModels);
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, deadlineType, courseGoalModels);
+    await apiHelper.systemAdmin.publishGlobalCourse(courseData.id, courseGoalModels);
 
-      await deadlinesManagementPage.openDeadlinesManagement();
-      await expect(deadlinesManagementPage.deadlinesManagementHeader.getLocator).toBeVisible();
-      await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeDisabled();
+    await deadlinesManagementPage.openDeadlinesManagement();
+    await expect(deadlinesManagementPage.deadlinesManagementHeader.getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeDisabled();
 
-      await deadlinesManagementPage.base.filterSearchBarField.fill(courseData.title);
-      await expect(deadlinesManagementPage.table.rowBlock(data1.project.title).getLocator).toBeVisible();
-      await expect(deadlinesManagementPage.table.rowBlock(data2.project.title).getLocator).toBeVisible();
+    await deadlinesManagementPage.base.filterSearchBarField.fill(courseData.title);
+    await expect(deadlinesManagementPage.table.rowBlock(data1.project.title).getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.table.rowBlock(data2.project.title).getLocator).toBeVisible();
 
-      let deadlineCells1 = await deadlinesManagementPage.table.rowValues(data1.project.title).getAllCells();
-      expect.soft(deadlineCells1[0], 'Проверка колонки «Название»').toContain(data1.project.title);
-      expect.soft(deadlineCells1[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
-      expect.soft(deadlineCells1[2], 'Проверка колонки «Период выполнения»').toEqual(completionDays1.toString());
-      expect.soft(deadlineCells1[3], 'Проверка колонки «Дни продления»').toEqual(shiftDays1.toString());
+    let deadlineCells1 = await deadlinesManagementPage.table.rowValues(data1.project.title).getAllCells();
+    expect.soft(deadlineCells1[0], 'Проверка колонки «Название»').toContain(data1.project.title);
+    expect.soft(deadlineCells1[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
+    expect.soft(deadlineCells1[2], 'Проверка колонки «Период выполнения»').toEqual(`${completionDays1} дн`);
+    expect.soft(deadlineCells1[3], 'Проверка колонки «Дни продления»').toEqual(`${shiftDays1} дн`);
 
-      let deadlineCells2 = await deadlinesManagementPage.table.rowValues(data2.project.title).getAllCells();
-      expect.soft(deadlineCells2[0], 'Проверка колонки «Название»').toContain(data2.project.title);
-      expect.soft(deadlineCells2[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
-      expect.soft(deadlineCells2[2], 'Проверка колонки «Период выполнения»').toEqual(completionDays2.toString());
-      expect.soft(deadlineCells2[3], 'Проверка колонки «Дни продления»').toEqual(shiftDays2.toString());
+    let deadlineCells2 = await deadlinesManagementPage.table.rowValues(data2.project.title).getAllCells();
+    expect.soft(deadlineCells2[0], 'Проверка колонки «Название»').toContain(data2.project.title);
+    expect.soft(deadlineCells2[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
+    expect.soft(deadlineCells2[2], 'Проверка колонки «Период выполнения»').toEqual(`${completionDays2} дн`);
+    expect.soft(deadlineCells2[3], 'Проверка колонки «Дни продления»').toEqual(`${shiftDays2} дн`);
 
-      await deadlinesManagementPage.table.rowCellBlock(data1.project.title, String(completionDays1)).setFocus();
-      completionDays1 = GeneratorHelper.rangeNumber(completionDays1 + 1, 100);
-      shiftDays1 = DeadlineHelper.getDeadlineShiftDays(completionDays1);
+    await deadlinesManagementPage.table.rowCellBlock(data1.project.title, String(completionDays1)).setFocus();
+    completionDays1 = GeneratorHelper.rangeNumber(completionDays1 + 1, 100);
+    shiftDays1 = DeadlineHelper.getDeadlineShiftDays(completionDays1);
 
-      await deadlinesManagementPage.table.rowCellActiveField(data1.project.title).fill(String(completionDays1));
-      await deadlinesManagementPage.base.filterSearchBarField.setFocus();
-      await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeEnabled();
+    await deadlinesManagementPage.table.rowCellActiveField(data1.project.title).fill(String(completionDays1));
+    await deadlinesManagementPage.base.filterSearchBarField.setFocus();
+    await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeEnabled();
 
-      await deadlinesManagementPage.base.saveButton.click();
-      await expect(deadlinesManagementPage.modal.saveChangeHeaderBlock.getLocator).toBeVisible();
+    await deadlinesManagementPage.base.saveButton.click();
+    await expect(deadlinesManagementPage.modal.saveChangeHeaderBlock.getLocator).toBeVisible();
 
-      await deadlinesManagementPage.modal.yesSaveButton.click();
-      await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
+    await deadlinesManagementPage.modal.yesSaveButton.click();
+    await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
 
-      deadlineCells1 = await deadlinesManagementPage.table.rowValues(data1.project.title).getAllCells();
-      expect.soft(deadlineCells1[0], 'Проверка колонки «Название»').toContain(data1.project.title);
-      expect.soft(deadlineCells1[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
-      expect.soft(deadlineCells1[2], 'Проверка колонки «Период выполнения»').toEqual(completionDays1.toString());
-      expect.soft(deadlineCells1[3], 'Проверка колонки «Дни продления»').toEqual(shiftDays1.toString());
+    deadlineCells1 = await deadlinesManagementPage.table.rowValues(data1.project.title).getAllCells();
+    expect.soft(deadlineCells1[0], 'Проверка колонки «Название»').toContain(data1.project.title);
+    expect.soft(deadlineCells1[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
+    expect.soft(deadlineCells1[2], 'Проверка колонки «Период выполнения»').toEqual(`${completionDays1} дн`);
+    expect.soft(deadlineCells1[3], 'Проверка колонки «Дни продления»').toEqual(`${shiftDays1} дн`);
 
-      deadlineCells2 = await deadlinesManagementPage.table.rowValues(data2.project.title).getAllCells();
-      expect.soft(deadlineCells2[0], 'Проверка колонки «Название»').toContain(data2.project.title);
-      expect.soft(deadlineCells2[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
-      expect.soft(deadlineCells2[2], 'Проверка колонки «Период выполнения»').toEqual(completionDays2.toString());
-      expect.soft(deadlineCells2[3], 'Проверка колонки «Дни продления»').toEqual(shiftDays2.toString());
-    },
-  );
+    deadlineCells2 = await deadlinesManagementPage.table.rowValues(data2.project.title).getAllCells();
+    expect.soft(deadlineCells2[0], 'Проверка колонки «Название»').toContain(data2.project.title);
+    expect.soft(deadlineCells2[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
+    expect.soft(deadlineCells2[2], 'Проверка колонки «Период выполнения»').toEqual(`${completionDays2} дн`);
+    expect.soft(deadlineCells2[3], 'Проверка колонки «Дни продления»').toEqual(`${shiftDays2} дн`);
+  });
 
-  test.fail(
-    '#ID-88247 Изменить период выполнения курса [https://jira.21-school.ru/browse/PFE-618]',
-    async ({ deadlinesManagementPage, apiHelper }) => {
-      const pairs = [
-        { project: courseGoalModels[0], task: data1.task.model },
-        { project: courseGoalModels[1], task: data2.task.model },
-      ];
-      let completionDays = DeadlineHelper.getCourseDeadlineDays(pairs);
-      let shiftDays = DeadlineHelper.getDeadlineShiftDays(completionDays);
+  test('#ID-88247 Изменить период выполнения курса', async ({ deadlinesManagementPage, apiHelper }) => {
+    const pairs = [
+      { project: courseGoalModels[0], task: data1.task.model },
+      { project: courseGoalModels[1], task: data2.task.model },
+    ];
+    let completionDays = DeadlineHelper.getCourseDeadlineDays(pairs);
+    let shiftDays = DeadlineHelper.getDeadlineShiftDays(completionDays);
 
-      const deadlineType = DeadlineType.COURSE;
-      const deadlineTypeLabel = DeadlineHelper.getTypeLabel(deadlineType);
+    const deadlineType = DeadlineType.COURSE;
+    const deadlineTypeLabel = DeadlineHelper.getTypeLabel(deadlineType);
 
-      await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, deadlineType, courseGoalModels);
-      await apiHelper.systemAdmin.publishGlobalCourse(courseData.id, courseGoalModels);
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, deadlineType, courseGoalModels);
+    await apiHelper.systemAdmin.publishGlobalCourse(courseData.id, courseGoalModels);
 
-      await deadlinesManagementPage.openDeadlinesManagement();
-      await expect(deadlinesManagementPage.deadlinesManagementHeader.getLocator).toBeVisible();
-      await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeDisabled();
+    await deadlinesManagementPage.openDeadlinesManagement();
+    await expect(deadlinesManagementPage.deadlinesManagementHeader.getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeDisabled();
 
-      await deadlinesManagementPage.base.filterSearchBarField.fill(courseData.title);
-      await expect(deadlinesManagementPage.table.rowBlock(courseData.title).getLocator).toBeVisible();
+    await deadlinesManagementPage.base.filterSearchBarField.fill(courseData.title);
+    await expect(deadlinesManagementPage.table.rowBlock(courseData.title).getLocator).toBeVisible();
 
-      let deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.title).getAllCells();
-      expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.title);
-      expect.soft(deadlineCells[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
-      expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual(completionDays.toString());
-      expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual(shiftDays.toString());
+    let deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.title).getAllCells();
+    expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.title);
+    expect.soft(deadlineCells[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
+    expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual(`${completionDays} дн`);
+    expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual(`${shiftDays} дн`);
 
-      await deadlinesManagementPage.table.rowCellBlock(data1.project.title, String(completionDays)).setFocus();
-      completionDays = GeneratorHelper.rangeNumber(completionDays + 1, 100);
-      shiftDays = DeadlineHelper.getDeadlineShiftDays(completionDays);
+    await deadlinesManagementPage.table.rowCellBlock(courseData.title, String(completionDays)).setFocus();
+    completionDays = GeneratorHelper.rangeNumber(completionDays + 1, 100);
+    shiftDays = DeadlineHelper.getDeadlineShiftDays(completionDays);
 
-      await deadlinesManagementPage.table.rowCellActiveField(data1.project.title).fill(String(completionDays));
-      await deadlinesManagementPage.base.filterSearchBarField.setFocus();
-      await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeEnabled();
+    await deadlinesManagementPage.table.rowCellActiveField(courseData.title).fill(String(completionDays));
+    await deadlinesManagementPage.base.filterSearchBarField.setFocus();
+    await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeEnabled();
 
-      await deadlinesManagementPage.base.saveButton.click();
-      await expect(deadlinesManagementPage.modal.saveChangeHeaderBlock.getLocator).toBeVisible();
+    await deadlinesManagementPage.base.saveButton.click();
+    await expect(deadlinesManagementPage.modal.saveChangeHeaderBlock.getLocator).toBeVisible();
 
-      await deadlinesManagementPage.modal.yesSaveButton.click();
-      await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
+    await deadlinesManagementPage.modal.yesSaveButton.click();
+    await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
 
-      deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.title).getAllCells();
-      expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.title);
-      expect.soft(deadlineCells[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
-      expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual(completionDays.toString());
-      expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual(shiftDays.toString());
-    },
-  );
+    deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.title).getAllCells();
+    expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.title);
+    expect.soft(deadlineCells[1], 'Проверка колонки «Тип»').toEqual(deadlineTypeLabel);
+    expect.soft(deadlineCells[2], 'Проверка колонки «Период выполнения»').toEqual(`${completionDays} дн`);
+    expect.soft(deadlineCells[3], 'Проверка колонки «Дни продления»').toEqual(`${shiftDays} дн`);
+  });
 });

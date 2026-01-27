@@ -31,9 +31,6 @@ export class TableElement extends BasePage {
   }
 
   rowCellBlock(rowTitle: string, cellTitle: string): Block {
-    return new Block(
-      this.rowBlock(rowTitle).getLocator.locator('td').getByText(cellTitle, { exact: true }),
-      `Ячейка «${cellTitle}» в строке «${rowTitle}»`,
-    );
+    return new Block(this.rowBlock(rowTitle).getLocator.locator(`td:has-text("${cellTitle}")`), `Ячейка «${cellTitle}» в строке «${rowTitle}»`);
   }
 }
