@@ -13,6 +13,7 @@ export class ApiHelper {
 
   user: Methods.UserGraphqlApi;
   keycloak: Methods.KeycloakApi;
+  course: Methods.CourseGraphqlApi;
   teacher: Methods.TeacherGraphqlApi;
   workshop: Methods.WorkshopGraphqlApi;
   school21: Methods.School21GraphqlApi;
@@ -25,6 +26,7 @@ export class ApiHelper {
 
     this.user = new Methods.UserGraphqlApi(context, baseUrl);
     this.keycloak = new Methods.KeycloakApi(context, baseUrl);
+    this.course = new Methods.CourseGraphqlApi(context, baseUrl);
     this.teacher = new Methods.TeacherGraphqlApi(context, baseUrl);
     this.workshop = new Methods.WorkshopGraphqlApi(context, baseUrl);
     this.school21 = new Methods.School21GraphqlApi(context, baseUrl);

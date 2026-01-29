@@ -1,5 +1,5 @@
 import { GraphQLClient } from '../graphql-client';
-import { AttemptCountingFormulaEnum, ModuleAttemptsSettingsInput } from '../../../utils/graphql/generated/schema.generated';
+import { AttemptCountingFormulaEnum, ModuleAttemptsSettingsInput, ROLES } from '../../../utils/graphql/generated/schema.generated';
 
 export class BusinessAdminGraphqlApi extends GraphQLClient {
   /**
@@ -21,6 +21,77 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
         isUnlimitedAttempts: response.isUnlimitedAttempts!,
         attemptCountingFormula: response.attemptCountingFormula!,
       };
+    });
+  }
+
+  /**
+   * Запрос: GetUsers
+   * Описание: Получить список пользователей
+   */
+  async getUsers(filterRoles: ROLES, filterStageGroups: string): Promise<{ userId: string; login: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getUsers({ filterRoles: [filterRoles], filterStageGroups: [filterStageGroups] });
+      return response.map((user) => ({
+        userId: user!.id!,
+        login: user!.login!,
+      }));
+    });
+  }
+
+  /**
+   * Запрос: GetStudentsByStageSubjectGroup
+   * Описание: Получить список пользователей в заданном классе
+   */
+  async getStudentsByStageSubjectGroup(stageSubjectGroupId: string): Promise<{ userId: string; studentId: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getStudentsByStageSubjectGroup({ stageSubjectGroupId, pagingInput: { limit: 100, offset: 1 } });
+      return response.map((student) => ({
+        userId: student.studentUserId!,
+        studentId: student.studentId!,
+      }));
+    });
+  }
+
+  /**
+   * Запрос: GetAcademicYears
+   * Описание: Получить список академических лет
+   */
+  async getAcademicYears(): Promise<{ id: string; name: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getAcademicYears({ schoolId: '312' });
+      return response.map((year) => ({
+        id: year.id!,
+        name: year.name!,
+      }));
+    });
+  }
+
+  /**
+   * Запрос: GetStageGroups
+   * Описание: Получить список параллелей
+   * TODO В следствие починки «getAcademicYears» необходимо убрать статичный идентификатор
+   */
+
+  async getStageGroups(academicYearId = '75304'): Promise<
+    {
+      id: string;
+      name: string;
+      studentNumber: number;
+      classSubjects: {
+        id: string;
+      }[];
+    }[]
+  > {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getStageGroups({ academicYearId });
+      return response.map((stageGroup) => ({
+        id: stageGroup.id!,
+        name: stageGroup.name!,
+        studentNumber: stageGroup.studentNumber!,
+        classSubjects: stageGroup.classSubjects!.map((classSubject) => ({
+          id: classSubject.id!,
+        })),
+      }));
     });
   }
 }
