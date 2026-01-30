@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../page-objects/base-page';
-import { Block, Button, Input, Table } from '../../locators';
+import { Block, Button, Input, Switch, Table } from '../../locators';
 
 export class TableElement extends BasePage {
   protected table: Locator;
@@ -16,6 +16,10 @@ export class TableElement extends BasePage {
 
   rowCellActiveField(rowTitle: string): Input {
     return new Input(this.rowBlock(rowTitle).getLocator.getByRole('textbox'), `Активная ячейка в строке «${rowTitle}»`);
+  }
+
+  rowCellCheckbox(rowTitle: string): Switch {
+    return new Switch(this.rowBlock(rowTitle).getLocator.getByRole('checkbox'), `Чекбокс в строке «${rowTitle}»`);
   }
 
   rowValues(rowTitle: string): Table {

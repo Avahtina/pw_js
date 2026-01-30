@@ -19,6 +19,10 @@ export class ShiftDeadlineModal extends ModalElement {
     return new Block(this.modal.getByTestId('Containers.ShiftDeadline.Dialog.CountBlock.count'), 'Количество участников');
   }
 
+  get shiftDaysCountBlock(): Block {
+    return new Block(this.modal.getByTestId('Containers.ShiftDeadline.ConfirmDialog.CountBlock.count'), 'Спишем дней продления');
+  }
+
   get newDeadlineDateField(): Input {
     return new Input(this.modal.getByTestId('Containers.ShiftDeadline.Dialog.DateTimeBlock.Date.input').locator('input'), 'Новый дедлайн (Дата)');
   }
@@ -44,5 +48,9 @@ export class ShiftDeadlineModal extends ModalElement {
 
   studentRowBlock(login: string): Table {
     return new Table(this.modal.locator(`[data-testid*="Table.row"]:has-text("${login}")`), `Участник «${login}»`);
+  }
+
+  studentRowValuesBlock(login: string): Table {
+    return new Table(this.studentRowBlock(login).getLocator.locator('[data-testid*="Cell"]'), `Значения участник «${login}»`);
   }
 }

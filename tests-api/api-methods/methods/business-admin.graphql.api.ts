@@ -39,6 +39,21 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Запрос: GetStageById
+   * Описание: Получить параллель по ID
+   */
+  async getStageById(stageId: string): Promise<{ id: string; name: string }> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getStageById({ stageId });
+
+      return {
+        id: response.id!,
+        name: response.name!,
+      };
+    });
+  }
+
+  /**
    * Запрос: GetStudentsByStageSubjectGroup
    * Описание: Получить список пользователей в заданном классе
    */
@@ -76,6 +91,7 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
     {
       id: string;
       name: string;
+      stage: number;
       studentNumber: number;
       classSubjects: {
         id: string;
@@ -87,6 +103,7 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
       return response.map((stageGroup) => ({
         id: stageGroup.id!,
         name: stageGroup.name!,
+        stage: stageGroup.stage!,
         studentNumber: stageGroup.studentNumber!,
         classSubjects: stageGroup.classSubjects!.map((classSubject) => ({
           id: classSubject.id!,
