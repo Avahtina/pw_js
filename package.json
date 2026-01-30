@@ -35,7 +35,6 @@
     "typescript": "^5.4.2"
   },
   "scripts": {
-    "schema:merge": "ts-node scripts/merge-schemas.ts",
     "test-ui": "cross-env ENV=sd01 npx playwright test --config=tests-ui/playwright.config.ts",
     "test-api": "cross-env ENV=sd01 npx playwright test --config=tests-api/playwright.config.ts",
     "test-all": "yarn run test-api && npm run test-ui",

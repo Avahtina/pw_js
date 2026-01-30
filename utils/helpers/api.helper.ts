@@ -11,6 +11,7 @@ import { DictionaryHelper } from './dictionary.helper';
 export class ApiHelper {
   dictionary: DictionaryHelper;
 
+  course: Methods.CourseGraphqlApi;
   user: Methods.UserGraphqlApi;
   keycloak: Methods.KeycloakApi;
   course: Methods.CourseGraphqlApi;
@@ -24,6 +25,7 @@ export class ApiHelper {
   constructor(context: ContextContainer, baseUrl: string) {
     this.dictionary = new DictionaryHelper();
 
+    this.course = new Methods.CourseGraphqlApi(context, baseUrl);
     this.user = new Methods.UserGraphqlApi(context, baseUrl);
     this.keycloak = new Methods.KeycloakApi(context, baseUrl);
     this.course = new Methods.CourseGraphqlApi(context, baseUrl);
@@ -63,7 +65,7 @@ export class ApiHelper {
     await this.keycloak.postOpenIdConnectToken(username, password);
 
     const userInfo = await this.user.getCurrentUser();
-    const role = userInfo.businessAdminRolesV2.find((item) => item.isDefault)!;
+    const role = userInfo.businessAdminRolesV2[0];
     process.env.PLATFORM_PRODUCT_ID = role.productId!;
     process.env.PLATFORM_ORG_UNIT_ID = role.orgUnitId!;
 

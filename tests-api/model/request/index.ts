@@ -1,6 +1,7 @@
 export * from './system-admin/user/user.request';
 export * from './system-admin/course/course-meta.request';
 export * from './system-admin/course/course-goal.request';
+export * from './system-admin/course/constructor.request';
 export * from './system-admin/deadline/deadline-list.request';
 
 export * from './workshop/task/task-meta.request';

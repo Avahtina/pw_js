@@ -37,6 +37,10 @@ export class CoursesPage extends BasePage {
     return new MoreActions(this.courseItemBlock(title).getLocator.locator('[data-testid*="ContextMenu"]'), `Меню действий у курса «${title}»`);
   }
 
+  courseItemConstructorButton(title: string): Button {
+    return new Button(this.courseItemBlock(title).getLocator.locator('[data-testid*="constructors"]'), `Меню конструктора правил курса «${title}»`);
+  }
+
   courseItemValuesBlock(title: string): Table {
     return new Table(
       this.courseItemBlock(title).getLocator.locator('[data-test-id*="CourseItem"], [data-testid*="CourseItem"]'),
