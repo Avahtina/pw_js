@@ -27,7 +27,8 @@ export class BaseElement {
 
   async getText(): Promise<string> {
     const text = await this.locator.innerText();
-    return text.replace(/\u00A0/g, ' ');
+    // eslint-disable-next-line no-misleading-character-class
+    return text.replace(/[\u00A0\u200B\u200C\u200D\uFEFF]/g, ' '); // убирает неразрывный пробел
   }
 
   async hover(): Promise<void> {

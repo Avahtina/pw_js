@@ -7,3 +7,4 @@ export * from './school21.graphql.api';
 export * from './system-admin.graphql.api';
 export * from './business-admin.graphql.api';
 export * from './s21-study-program.graphql.api';
+export * from './course.graphql.api';

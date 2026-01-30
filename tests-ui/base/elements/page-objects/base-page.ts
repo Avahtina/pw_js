@@ -25,4 +25,8 @@ export class BasePage {
       await this.page.context().clearCookies();
     });
   }
+
+  async getClipboardText(): Promise<string> {
+    return await test.step('Получить текст из буфера обмена', async () => await this.page.evaluate(() => navigator.clipboard.readText()));
+  }
 }

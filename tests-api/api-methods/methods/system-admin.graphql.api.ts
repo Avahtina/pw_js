@@ -176,4 +176,45 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
       return response.map((skill) => ({ id: skill.id!, name: skill.name! }));
     });
   }
+
+  /**
+   * Запрос: loadEvaluationCourseRuleFieldOptions
+   * Описание: Получить настройки для конструктора
+   */
+  async loadEvaluationCourseRuleFieldOptions(
+    planGoalId: string,
+    planTypeForCondition: schema.PlanTypeForCondition,
+  ): Promise<
+    {
+      id: string;
+      name: string;
+      valueType: schema.ClauseValueTypeEnum;
+      values?: schema.KeyValue[] | null;
+      subFields?: schema.KeyValue[] | null;
+      operators: string[];
+    }[]
+  > {
+    return this.query((query) => {
+      const response = query.systemAdmin!.loadEvaluationCourseRuleFieldOptions({
+        planGoalId,
+        planTypeForCondition,
+      });
+      return response.map((rule) => ({
+        id: rule.id!,
+        name: rule.name!,
+        valueType: rule.valueType!,
+        values:
+          rule.values?.map((v) => ({
+            key: v.key,
+            value: v.value,
+          })) ?? null,
+        subFields:
+          rule.subFields?.map((v) => ({
+            key: v.key,
+            value: v.value,
+          })) ?? null,
+        operators: rule.operators!,
+      }));
+    });
+  }
 }
