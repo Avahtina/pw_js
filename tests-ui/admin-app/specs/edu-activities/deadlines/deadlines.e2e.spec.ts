@@ -336,7 +336,7 @@ test.describe('Администратор продукта → Учебные а
     await deadlinesPage.defaultDateToFilterField.fill(deadlineDateTo);
     await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
 
-    await deadlinesPage.entityTypeFilterSelect.chooseOption(deadlineType.PROJECT);
-    await expect(deadlinesPage.base.emptyResultBlock.getLocator).toBeVisible();
+    await deadlinesPage.base.filterResetButton.click();
+    await expect(deadlinesPage.base.filterActiveIconBlock.getLocator).toBeHidden();
   });
 });

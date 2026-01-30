@@ -70,7 +70,7 @@ test.describe('Администратор продукта → Учебные а
     await expect(deadlinesManagementPage.table.rowBlock(data2.project.title).getLocator).toBeVisible();
   });
 
-  test.fail('#ID-66551 Отфильтровать дедлайны [https://jira.21-school.ru/browse/PFE-726]', async ({ deadlinesManagementPage, apiHelper }) => {
+  test('#ID-66551 Отфильтровать дедлайны', async ({ deadlinesManagementPage, apiHelper }) => {
     await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, DeadlineType.COURSE, courseGoalModels);
     await apiHelper.systemAdmin.publishGlobalCourse(courseData.id, courseGoalModels);
 
