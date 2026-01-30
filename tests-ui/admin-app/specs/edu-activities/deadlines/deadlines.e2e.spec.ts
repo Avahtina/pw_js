@@ -33,7 +33,7 @@ test.describe('Администратор продукта → Учебные а
     const globalCourseModel = new Models.CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     globalCourseData = await apiHelper.systemAdmin.saveCourseMeta(globalCourseModel);
 
-    const campusAdminContext = await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+    const campusAdminContext = await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
     await authPage.setAuthCookieContext(campusAdminContext);
 
     const stageGroupsData = await apiHelper.businessAdmin.getStageGroups();
@@ -58,7 +58,7 @@ test.describe('Администратор продукта → Учебные а
       await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
       await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
 
-      await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+      await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
       const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
       await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
@@ -137,12 +137,12 @@ test.describe('Администратор продукта → Учебные а
       await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.PROJECT, [globalCourseGoalModel]);
       await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
 
-      await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+      await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
       const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
       await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
       const completionDays = DeadlineHelper.getProjectDeadlineDays(globalCourseGoalModel, goalData.task.model);
-      const deadlineDate = new Date(localCourseGoalModel.beginDate);
+      const deadlineDate = new Date(localCourseModel.startDate);
 
       deadlineDate.setDate(deadlineDate.getDate() + completionDays);
       deadlineDate.setHours(deadlineDate.getHours() + 3); // Для перевода в часовую зону «МСК»
@@ -213,7 +213,7 @@ test.describe('Администратор продукта → Учебные а
     await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
     await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
 
-    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
     const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
     await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
@@ -258,7 +258,7 @@ test.describe('Администратор продукта → Учебные а
     await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.PROJECT, [globalCourseGoalModel]);
     await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
 
-    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
     const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
     await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
@@ -286,7 +286,7 @@ test.describe('Администратор продукта → Учебные а
     await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
     await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
 
-    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
     const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
     await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
