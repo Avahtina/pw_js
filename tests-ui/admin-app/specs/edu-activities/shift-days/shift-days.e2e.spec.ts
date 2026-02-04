@@ -58,8 +58,12 @@ test.describe('Администратор продукта → Учебные а
     const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
     await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
+    const daysShiftModel = new Models.StudentsDaysShiftRequest({ studentId: userData.studentRoles[0].id });
+    await apiHelper.systemAdmin.updateStudentDeadlineAvailableDays([daysShiftModel]);
+
     const stageData = await apiHelper.businessAdmin.getStageById(stageGroupData.stage.toString());
-    const shiftDays = GeneratorHelper.rangeNumber(1, 999).toString();
+    const shiftDays = GeneratorHelper.rangeNumber(daysShiftModel.availableDays, 999).toString();
+    const totalShiftDays = String(daysShiftModel.availableDays + Number(shiftDays));
 
     await shiftDaysPage.openShiftDays();
     await expect(shiftDaysPage.deadlineShiftDaysHeader.getLocator).toBeVisible();
@@ -69,7 +73,7 @@ test.describe('Администратор продукта → Учебные а
 
     let shiftDaysCells = await shiftDaysPage.table.rowValues(userData.login).getAllCells();
     expect.soft(shiftDaysCells[1], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(shiftDaysCells[2], 'Проверка колонки «Количество дней продления»').toContain('0');
+    expect.soft(shiftDaysCells[2], 'Проверка колонки «Количество дней продления»').toContain(daysShiftModel.availableDays.toString());
     expect.soft(shiftDaysCells[3], 'Проверка колонки «Параллель»').toEqual(stageData.name);
     expect.soft(shiftDaysCells[4], 'Проверка колонки «Класс»').toEqual(stageGroupData.name);
     expect.soft(shiftDaysCells[5], 'Проверка колонки «Статус»').toBeTruthy();
@@ -91,16 +95,16 @@ test.describe('Администратор продукта → Учебные а
 
     const studentCells = await shiftDaysPage.shiftDaysModal.studentRowValuesBlock(userData.login).getAllCells();
     expect.soft(studentCells[0], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(studentCells[1], 'Проверка колонки «До»').toEqual('0');
-    expect.soft(studentCells[2], 'Проверка колонки «После»').toEqual(shiftDays);
+    expect.soft(studentCells[1], 'Проверка колонки «До»').toEqual(daysShiftModel.availableDays.toString());
+    expect.soft(studentCells[2], 'Проверка колонки «После»').toEqual(totalShiftDays);
 
     await shiftDaysPage.shiftDaysModal.yesChangeButton.click();
     await expect(shiftDaysPage.base.toastBlock(toastMessage).getLocator).toBeVisible();
-    await expect(shiftDaysPage.table.rowCellBlock(userData.login, shiftDays).getLocator).toBeVisible();
+    await expect(shiftDaysPage.table.rowCellBlock(userData.login, totalShiftDays).getLocator).toBeVisible();
 
     shiftDaysCells = await shiftDaysPage.table.rowValues(userData.login).getAllCells();
     expect.soft(shiftDaysCells[1], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(shiftDaysCells[2], 'Проверка колонки «Количество дней продления»').toContain(shiftDays);
+    expect.soft(shiftDaysCells[2], 'Проверка колонки «Количество дней продления»').toContain(totalShiftDays);
     expect.soft(shiftDaysCells[3], 'Проверка колонки «Параллель»').toEqual(stageData.name);
     expect.soft(shiftDaysCells[4], 'Проверка колонки «Класс»').toEqual(stageGroupData.name);
     expect.soft(shiftDaysCells[5], 'Проверка колонки «Статус»').toBeTruthy();
