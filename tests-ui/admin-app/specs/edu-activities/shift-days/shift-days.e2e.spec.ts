@@ -14,7 +14,9 @@ let stageGroupData: { id: string; name: string; stage: number; studentNumber: nu
 
 const toastMessage = 'Дни продления изменены';
 
-// TODO После появления возможности заводить студентов необходимо поправить проверку колонки «Статус» и фильтра
+// TODO В следствие реализации хелпера для добавления студента:
+//  1) Поправить проверку колонки «Статус»;
+//  2) Добавить проверку фильтра по статусу студента.
 test.describe('Администратор продукта → Учебные активности → Дни продления дедлайна', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
     await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
