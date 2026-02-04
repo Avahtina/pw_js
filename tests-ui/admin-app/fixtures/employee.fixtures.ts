@@ -22,6 +22,7 @@ import { ProjectsModulesGroupPage } from '../elements/page-objects/materials/pro
 import { ProjectsModulesIndividualPage } from '../elements/page-objects/materials/projects/projects.modules.individual.page';
 import { ProjectsModulesInternshipPage } from '../elements/page-objects/materials/projects/projects.modules.internship.page';
 import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
+import { TasksPage } from '../elements/page-objects/materials/tasks/tasks.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -45,6 +46,7 @@ interface EmployeeFixtures {
   studyProgramsPage: StudyProgramsPage;
   studyProgramsCardPage: StudyProgramsCardPage;
 
+  tasksPage: TasksPage;
   tasksSetPage: TasksSetPage;
   deadlinesPage: DeadlinesPage;
   deadlinesManagementPage: DeadlinesManagementPage;
@@ -118,6 +120,10 @@ export const test = base.extend<EmployeeFixtures>({
 
   studyProgramsCardPage: async ({ employeeInit }, use) => {
     await use(new StudyProgramsCardPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tasksPage: async ({ employeeInit }, use) => {
+    await use(new TasksPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   tasksSetPage: async ({ employeeInit }, use) => {

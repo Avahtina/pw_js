@@ -14,6 +14,10 @@ export class TasksSetPage extends BasePage {
     this.base = new BaseElement(page);
   }
 
+  get breadcrumbTasksButton(): Button {
+    return new Button(this.page.locator('[class*="breadcrumb"]:text-is("Задание")'), 'Хлебная крошка «Задание»');
+  }
+
   get createTaskHeaderBlock(): Block {
     return this.base.pageHeaderBlock('Новое задание');
   }
@@ -38,5 +42,15 @@ export class TasksSetPage extends BasePage {
 
   get taskSolutionTypeDropdown(): Select {
     return new Select(this.page.locator('[data-testid*="taskSolutionType"]'), 'Тип загрузки решения');
+  }
+
+  // GIT
+
+  get masterGitBlock(): Block {
+    return new Block(this.page.locator('[data-testid*="GitInformation.cardRoot"]'), 'Ссылка на мастер GIT-проекта');
+  }
+
+  get masterGitFooterErrorBlock(): Block {
+    return new Block(this.masterGitBlock.getLocator.locator('[data-testid*="GitFooter.error"]'), 'Ссылка на мастер GIT-проекта');
   }
 }
