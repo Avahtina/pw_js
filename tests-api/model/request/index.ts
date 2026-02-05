@@ -9,6 +9,7 @@ export * from './workshop/task/task-content.request';
 export * from './workshop/task/task-into-slot.request';
 export * from './workshop/task/task-set-slots.request';
 export * from './workshop/task/task-set-slot.request';
+export * from './workshop/task/task-team-setting.request';
 export * from './workshop/tag/content-tag.request';
 
 export * from './teacher/module/module-meta.request';
