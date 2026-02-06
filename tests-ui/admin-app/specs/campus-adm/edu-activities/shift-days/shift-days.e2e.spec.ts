@@ -1,9 +1,9 @@
-import { expect, test } from '../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../utils/data';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { AUTH_DATA } from '../../../../../../utils/data';
 
-import * as Models from '../../../../../tests-api/model/request';
-import { CommonHelper, DataHelper, GeneratorHelper } from '../../../../../utils/helpers';
-import { CourseType, DeadlineType, ROLES } from '../../../../../utils/graphql/generated/schema.generated';
+import * as Models from '../../../../../../tests-api/model/request';
+import { CommonHelper, DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
+import { CourseType, DeadlineType, ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
 
 let globalCourseData: { id: string; title: string };
 let globalCourseGoalModel: Models.CourseGoalRequest;
@@ -17,7 +17,7 @@ const toastMessage = 'Дни продления изменены';
 // TODO В следствие реализации хелпера для добавления студента:
 //  1) Поправить проверку колонки «Статус»;
 //  2) Добавить проверку фильтра по статусу студента.
-test.describe('Администратор продукта → Учебные активности → Дни продления дедлайна', () => {
+test.describe('Администратор кампуса → Учебные активности → Дни продления дедлайна', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
     await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
 

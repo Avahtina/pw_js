@@ -3,7 +3,7 @@ import { Page } from '@playwright/test';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
-import { TaskPublishModal } from '../../../page-elemenst/materials/tasks/task-publish.modal';
+import { TaskPublishModal } from '../../../page-elements/materials/tasks/task-publish.modal';
 
 export class TasksSetPage extends BasePage {
   baseURL: string;
@@ -79,20 +79,6 @@ export class TasksSetPage extends BasePage {
     );
   }
 
-  // Дополнительные материалы
-
-  get additionalInfoBlock(): Block {
-    return new Block(this.page.locator('[data-testid*="AdditionalInformation.cardRoot"]'), 'Дополнительные материалы');
-  }
-
-  get additionalInfoFileField(): Input {
-    return new Input(this.additionalInfoBlock.getLocator.locator('input[type="file"]'), 'Загрузить файл');
-  }
-
-  get additionalInfoPreviewFileBlock(): Block {
-    return new Block(this.additionalInfoBlock.getLocator.getByTestId('file-preview-chip-test-id'), 'Превью файла');
-  }
-
   // GIT
 
   get gitBlock(): Block {
@@ -141,6 +127,24 @@ export class TasksSetPage extends BasePage {
 
   get projectsProjectCardButton(): Button {
     return new Button(this.projectsBlock.getLocator.locator('[data-testid*="Project.projectCard"]'), 'Карточка проекта');
+  }
+
+  // Дополнительные материалы
+
+  get additionalInfoBlock(): Block {
+    return new Block(this.page.locator('[data-testid*="AdditionalInformation.cardRoot"]'), 'Дополнительные материалы');
+  }
+
+  get additionalInfoFileField(): Input {
+    return new Input(this.additionalInfoBlock.getLocator.locator('input[type="file"]'), 'Загрузить файл');
+  }
+
+  get additionalInfoPreviewFileBlock(): Block {
+    return new Block(this.additionalInfoBlock.getLocator.getByTestId('file-preview-chip-test-id'), 'Превью файла');
+  }
+
+  get additionalInfoPreviewFileDeleteIconButton(): Button {
+    return new Button(this.additionalInfoPreviewFileBlock.getLocator.locator('#uiKit-close'), 'Удалить файла');
   }
 
   async openMaterialsTaskCard(taskId: string): Promise<void> {

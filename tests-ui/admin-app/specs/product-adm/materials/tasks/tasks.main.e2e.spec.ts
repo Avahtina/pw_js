@@ -18,7 +18,7 @@ test.describe('Администратор продукта → Материал�
     const contentModel = new Models.TaskContentRequest();
 
     const taskModel = new Models.TaskMetaRequest({ taskExecutionType: ModuleExecutionType.INDIVIDUAL });
-    const taskData = await apiHelper.workshop.saveTask(taskModel, contentModel);
+    const taskData = await apiHelper.workshop.saveTask({ taskMeta: taskModel, content: contentModel });
 
     await tasksSetPage.openMaterialsTaskCard(taskData.id);
     await expect(tasksSetPage.base.pageHeaderBlock(taskData.title).getLocator).toBeVisible();
@@ -52,7 +52,7 @@ test.describe('Администратор продукта → Материал�
 
     const contentModel = new Models.TaskContentRequest();
     const taskModel = new Models.TaskMetaRequest({ taskExecutionType: ModuleExecutionType.GROUP });
-    const taskData = await apiHelper.workshop.saveTask(taskModel, contentModel);
+    const taskData = await apiHelper.workshop.saveTask({ taskMeta: taskModel, content: contentModel });
 
     await tasksSetPage.openMaterialsTaskCard(taskData.id);
     await expect(tasksSetPage.base.pageHeaderBlock(taskData.title).getLocator).toBeVisible();
@@ -96,7 +96,7 @@ test.describe('Администратор продукта → Материал�
     const contentModel = new Models.TaskContentRequest();
 
     const taskModel = new Models.TaskMetaRequest({ taskExecutionType: ModuleExecutionType.INDIVIDUAL });
-    const taskData = await apiHelper.workshop.saveTask(taskModel, contentModel);
+    const taskData = await apiHelper.workshop.saveTask({ taskMeta: taskModel, content: contentModel });
 
     const images = await apiHelper.dictionary.getGitlabDockerImagesForAutoQA();
     const image = DataHelper.getRandomElement(images).name;
@@ -161,5 +161,26 @@ test.describe('Администратор продукта → Материал�
 
     await tasksSetPage.projectsProjectCardButton.click();
     await expect(projectsModulesIndividualPage.base.pageHeaderBlock(projectData.title).getLocator).toBeVisible();
+  });
+
+  test.fail('#ID-118238 Удалить дополнительные материалы [не отображается загруженный файл]', async ({ tasksSetPage, apiHelper }) => {
+    const taskData = await apiHelper.createGitLabTask();
+
+    const taskFileModel = new Models.TaskFileRequest();
+    const contentModel = new Models.TaskContentRequest();
+
+    await tasksSetPage.openMaterialsTaskCard(taskData.id);
+    await expect(tasksSetPage.additionalInfoBlock.getLocator).toBeVisible();
+
+    const taskModel = new Models.TaskMetaRequest({ attachmentFiles: [taskFileModel] });
+    await apiHelper.workshop.saveTask({ taskId: taskData.id, taskMeta: taskModel, content: contentModel });
+
+    await expect(tasksSetPage.additionalInfoPreviewFileBlock.getLocator).toBeVisible();
+
+    await tasksSetPage.additionalInfoPreviewFileDeleteIconButton.click();
+    await expect(tasksSetPage.additionalInfoPreviewFileBlock.getLocator).toBeHidden();
+
+    await tasksSetPage.base.saveButton.click();
+    await expect(tasksSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
   });
 });

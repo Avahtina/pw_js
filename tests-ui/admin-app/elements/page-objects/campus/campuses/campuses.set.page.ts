@@ -3,7 +3,7 @@ import { Page } from '@playwright/test';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
-import { CampusesModal } from '../../../page-elemenst/campus/campuses/modal/campuses.modal';
+import { CampusesModal } from '../../../page-elements/campus/campuses/modal/campuses.modal';
 
 export class CampusesSetPage extends BasePage {
   baseURL: string;

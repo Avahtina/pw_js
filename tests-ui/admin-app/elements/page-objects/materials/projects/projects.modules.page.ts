@@ -4,8 +4,8 @@ import { BasePage } from 'base/elements/page-objects/base-page';
 import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
 
 import { BaseElement } from 'base/elements/platform-elements';
-import { TasksBankDrawer } from '../../../page-elemenst/materials/projects/drawer/tasks-bank.drawer';
-import { ProjectCardModal } from '../../../page-elemenst/materials/projects/modal/project.card.modal';
+import { TasksBankDrawer } from '../../../page-elements/materials/projects/drawer/tasks-bank.drawer';
+import { ProjectCardModal } from '../../../page-elements/materials/projects/modal/project.card.modal';
 
 export class ProjectsModulesPage extends BasePage {
   baseURL: string;

@@ -3,7 +3,7 @@ import { BasePage } from 'base/elements/page-objects/base-page';
 
 import { BaseElement, TableElement } from 'base/elements/platform-elements';
 import { Block, Button, Select, Switch } from '../../../../../base/locators';
-import { ShiftDaysModal } from '../../../page-elemenst/edu-activities/shift-days/shift-days.modal';
+import { ShiftDaysModal } from '../../../page-elements/edu-activities/shift-days/shift-days.modal';
 
 export class ShiftDaysPage extends BasePage {
   baseURL: string;

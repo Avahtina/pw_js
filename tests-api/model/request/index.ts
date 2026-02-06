@@ -8,6 +8,7 @@ export * from './system-admin/deadline/student-days-shift.request';
 export * from './workshop/task/task-meta.request';
 export * from './workshop/task/task-content.request';
 export * from './workshop/task/task-into-slot.request';
+export * from './workshop/task/task-file.request';
 export * from './workshop/task/task-set-slots.request';
 export * from './workshop/task/task-set-slot.request';
 export * from './workshop/task/task-team-setting.request';

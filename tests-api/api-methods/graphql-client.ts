@@ -56,6 +56,10 @@ export class GraphQLClient extends BaseRequests {
       'x-edu-org-unit-id': ENV.PLATFORM_ORG_UNIT_ID,
       'x-edu-product-id': ENV.PLATFORM_PRODUCT_ID,
     });
+    console.log('++++++++++++++++++++++++++++++++++++++++++++');
+    console.log(query);
+    console.log(variables);
+    console.log('++++++++++++++++++++++++++++++++++++++++++++');
 
     if (response?.getStatus !== 200) {
       const status = response?.getStatus || 'unknown';
