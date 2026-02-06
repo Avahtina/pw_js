@@ -1,9 +1,9 @@
-import { AUTH_DATA } from '../../../../../utils/data';
-import { expect, test } from '../../../fixtures/employee.fixtures';
+import { AUTH_DATA } from '../../../../../../utils/data';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
 
-import { CommonHelper, GeneratorHelper, PluralHelper } from '../../../../../utils/helpers';
-import { CourseMetaRequest, StudyProgramRequest } from '../../../../../tests-api/model/request';
-import { CourseType, S21StudyProgramCourseInput } from '../../../../../utils/graphql/generated/schema.generated';
+import { CommonHelper, GeneratorHelper, PluralHelper } from '../../../../../../utils/helpers';
+import { CourseMetaRequest, StudyProgramRequest } from '../../../../../../tests-api/model/request';
+import { CourseType, S21StudyProgramCourseInput } from '../../../../../../utils/graphql/generated/schema.generated';
 
 const publishStatus = { publish: 'Опубликована', unpublish: 'Не опубликована' };
 

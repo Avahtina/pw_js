@@ -1,9 +1,9 @@
-import { expect, test } from '../../../fixtures/employee.fixtures';
-import { AUTH_DATA, FILE_DATA, PROJECT_TYPE, TASK_LOCATION_TYPE, TASK_SOLUTION_TYPE, TASK_TEAM_OPTIONS_TYPE } from '../../../../../utils/data';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { AUTH_DATA, FILE_DATA, PROJECT_TYPE, TASK_LOCATION_TYPE, TASK_SOLUTION_TYPE, TASK_TEAM_OPTIONS_TYPE } from '../../../../../../utils/data';
 
-import { DataHelper } from '../../../../../utils/helpers';
-import * as Models from '../../../../../tests-api/model/request';
-import { ModuleExecutionType } from '../../../../../utils/graphql/generated/schema.generated';
+import { DataHelper } from '../../../../../../utils/helpers';
+import * as Models from '../../../../../../tests-api/model/request';
+import { ModuleExecutionType } from '../../../../../../utils/graphql/generated/schema.generated';
 
 const toastMessage = { add: 'Задание сохранено', publish: 'Контент успешно опубликован!' };
 

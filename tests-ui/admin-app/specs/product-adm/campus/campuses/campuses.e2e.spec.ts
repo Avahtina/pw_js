@@ -1,8 +1,8 @@
-import { expect, test } from '../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../utils/data';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { AUTH_DATA } from '../../../../../../utils/data';
 
-import { SchoolRequest } from '../../../../../tests-api/model/request';
-import { DataHelper, GeneratorHelper } from '../../../../../utils/helpers';
+import { SchoolRequest } from '../../../../../../tests-api/model/request';
+import { DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
 
 let timeZone: { zoneId: string; zoneName: string };
 const toastMessage = { add: 'Кампус создан', edit: 'Изменения сохранены', exist: 'Школа с таким названием уже заведена' };

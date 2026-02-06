@@ -1,8 +1,8 @@
-import { expect, test } from '../../../fixtures/employee.fixtures';
-import * as Models from '../../../../../tests-api/model/request';
-import { AUTH_DATA } from '../../../../../utils/data';
-import * as schema from '../../../../../utils/graphql/generated/schema.generated';
-import { DataHelper, GeneratorHelper } from '../../../../../utils/helpers';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
+import * as Models from '../../../../../../tests-api/model/request';
+import { AUTH_DATA } from '../../../../../../utils/data';
+import * as schema from '../../../../../../utils/graphql/generated/schema.generated';
+import { DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
 
 let courseData: { id: string; title: string };
 let rulesInfo: {
