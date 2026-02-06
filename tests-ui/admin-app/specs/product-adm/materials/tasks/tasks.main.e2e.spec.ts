@@ -169,12 +169,11 @@ test.describe('Администратор продукта → Материал�
     const taskFileModel = new Models.TaskFileRequest();
     const contentModel = new Models.TaskContentRequest();
 
-    await tasksSetPage.openMaterialsTaskCard(taskData.id);
-    await expect(tasksSetPage.additionalInfoBlock.getLocator).toBeVisible();
-
     const taskModel = new Models.TaskMetaRequest({ attachmentFiles: [taskFileModel] });
     await apiHelper.workshop.saveTask({ taskId: taskData.id, taskMeta: taskModel, content: contentModel });
 
+    await tasksSetPage.openMaterialsTaskCard(taskData.id);
+    await expect(tasksSetPage.additionalInfoBlock.getLocator).toBeVisible();
     await expect(tasksSetPage.additionalInfoPreviewFileBlock.getLocator).toBeVisible();
 
     await tasksSetPage.additionalInfoPreviewFileDeleteIconButton.click();
