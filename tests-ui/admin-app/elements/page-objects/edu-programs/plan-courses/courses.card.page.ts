@@ -3,10 +3,10 @@ import { Page } from '@playwright/test';
 import { Block, Button, Input, MoreActions, Select, Switch, Table } from '../../../../../base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { ProjectModal } from '../../../page-elemenst/materials/projects/modal/project.modal';
-import { CoursesCardModal } from '../../../page-elemenst/edu-programs/plan-courses/modal/courses-card.modal';
-import { AddProjectsDrawer } from '../../../page-elemenst/edu-programs/plan-courses/drawer/add-projects.drawer';
-import { ScaleSettingDrawer } from '../../../page-elemenst/edu-programs/plan-courses/drawer/scale-setting.drawer';
+import { ProjectModal } from '../../../page-elements/materials/projects/modal/project.modal';
+import { CoursesCardModal } from '../../../page-elements/edu-programs/plan-courses/modal/courses-card.modal';
+import { AddProjectsDrawer } from '../../../page-elements/edu-programs/plan-courses/drawer/add-projects.drawer';
+import { ScaleSettingDrawer } from '../../../page-elements/edu-programs/plan-courses/drawer/scale-setting.drawer';
 
 export class CoursesCardPage extends BasePage {
   baseURL: string;

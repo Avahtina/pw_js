@@ -115,7 +115,7 @@ export class ApiHelper {
     const images = await this.dictionary.getGitlabDockerImagesForAutoQA();
     const image = DataHelper.getRandomElement(images);
 
-    const taskData = await this.workshop.saveTask(task, content);
+    const taskData = await this.workshop.saveTask({ taskMeta: task, content: content, isSchool21: true });
     const refs = await this.systemAdmin.getGitlabRepositoryTags(taskData.id);
     const ref = DataHelper.getRandomElement(refs);
 

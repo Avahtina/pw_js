@@ -1,10 +1,10 @@
-import { expect, test } from '../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../utils/data';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { AUTH_DATA } from '../../../../../../utils/data';
 
-import { DateEnum } from '../../../../../utils/enums';
-import * as Models from '../../../../../tests-api/model/request';
-import { CommonHelper, DataHelper, DeadlineHelper, GeneratorHelper } from '../../../../../utils/helpers';
-import { CourseType, DeadlineType, ROLES } from '../../../../../utils/graphql/generated/schema.generated';
+import { DateEnum } from '../../../../../../utils/enums';
+import * as Models from '../../../../../../tests-api/model/request';
+import { CommonHelper, DataHelper, DeadlineHelper, GeneratorHelper } from '../../../../../../utils/helpers';
+import { CourseType, DeadlineType, ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
 
 let localCourseModel: Models.LocalCourseRequest;
 let localCourseGoalModel: Models.LocalCourseGoalRequest;
@@ -20,7 +20,7 @@ const toastMessage = 'Дедлайн перенесён';
 const deadlineType = { COURSE: 'Курс', PROJECT: 'Проект' };
 const deadlineStatus = { OPEN: 'Предстоит', SHIFTED: 'Перенесён' };
 
-test.describe('Администратор продукта → Учебные активности → Дедлайны', () => {
+test.describe('Администратор кампуса → Учебные активности → Дедлайны', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
     await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
 

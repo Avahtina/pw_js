@@ -1,9 +1,9 @@
-import { expect, test } from '../../../fixtures/employee.fixtures';
-import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, PROJECT_TYPE, SCOPE_LEVEL_TYPE, TASK_SOLUTION_TYPE } from '../../../../../utils/data';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, PROJECT_TYPE, SCOPE_LEVEL_TYPE, TASK_SOLUTION_TYPE } from '../../../../../../utils/data';
 
-import * as Model from '../../../../../tests-api/model/request';
-import { DataHelper, GeneratorHelper } from '../../../../../utils/helpers';
-import { ModuleExecutionType, ScopeEnum, TaggedEntityTypeEnum } from '../../../../../utils/graphql/generated/schema.generated';
+import * as Model from '../../../../../../tests-api/model/request';
+import { DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
+import { ModuleExecutionType, ScopeEnum, TaggedEntityTypeEnum } from '../../../../../../utils/graphql/generated/schema.generated';
 
 let tagModel: Model.ContentTagRequest;
 let attemptSettingModel: Model.AttemptsSettingsRequest;
