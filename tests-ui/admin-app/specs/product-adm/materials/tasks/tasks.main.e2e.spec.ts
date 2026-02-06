@@ -163,7 +163,7 @@ test.describe('Администратор продукта → Материал�
     await expect(projectsModulesIndividualPage.base.pageHeaderBlock(projectData.title).getLocator).toBeVisible();
   });
 
-  test.fail('#ID-118238 Удалить дополнительные материалы [не отображается загруженный файл]', async ({ tasksSetPage, apiHelper }) => {
+  test('#ID-118238 Удалить дополнительные материалы', async ({ tasksSetPage, apiHelper }) => {
     const taskData = await apiHelper.createGitLabTask();
 
     const taskFileModel = new Models.TaskFileRequest();

@@ -6,10 +6,14 @@ export class WorkshopGraphqlApi extends GraphQLClient {
    * Мутация: SaveTask
    * Описание: Добавить задание
    */
-  async saveTask(input: { taskMeta: TaskMetaInput; content: ContentInput; taskId?: string; isSchool21?: boolean }): Promise<{
-    id: string;
-    title: string;
-  }> {
+  async saveTask(input: {
+    taskMeta: TaskMetaInput;
+    content: ContentInput;
+    taskId?: string;
+    isSchool21?: boolean;
+  }): Promise<{ id: string; title: string }> {
+    input.isSchool21 = input.isSchool21 ?? true;
+
     return this.mutation((mutation) => {
       const response = mutation.workshop!.saveTask(input);
       return {
