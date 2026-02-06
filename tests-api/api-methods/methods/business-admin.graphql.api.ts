@@ -28,12 +28,15 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
    * Запрос: GetUsers
    * Описание: Получить список пользователей
    */
-  async getUsers(filterRoles: ROLES, filterStageGroups: string): Promise<{ userId: string; login: string }[]> {
+  async getUsers(filterRoles: ROLES, filterStageGroups: string): Promise<{ userId: string; login: string; studentRoles: { id: string }[] }[]> {
     return this.query((query) => {
       const response = query.businessAdmin!.getUsers({ filterRoles: [filterRoles], filterStageGroups: [filterStageGroups] });
       return response.map((user) => ({
         userId: user!.id!,
         login: user!.login!,
+        studentRoles: user!.studentRoles!.map((studentRole) => ({
+          id: studentRole.id!,
+        })),
       }));
     });
   }
