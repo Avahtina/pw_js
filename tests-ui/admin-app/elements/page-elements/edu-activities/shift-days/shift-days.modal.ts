@@ -28,7 +28,7 @@ export class ShiftDaysModal extends ModalElement {
   }
 
   get yesChangeButton(): Button {
-    return new Button(this.modal.locator('button:has-text("Да,изменить")'), 'Да,изменить');
+    return new Button(this.modal.locator('button:has-text("Да, изменить")'), 'Да,изменить');
   }
 
   get acceptButton(): Button {
