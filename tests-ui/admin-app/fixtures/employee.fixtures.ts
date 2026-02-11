@@ -16,6 +16,7 @@ import { DeadlinesManagementPage } from '../elements/page-objects/edu-activities
 import { ShiftDaysPage } from '../elements/page-objects/edu-activities/shift-days/shift-days.page';
 import { StudyProgramsPage } from '../elements/page-objects/edu-programs/study-programs/study-programs.page';
 import { StudyProgramsCardPage } from '../elements/page-objects/edu-programs/study-programs/study-programs.card.page';
+import { ProfilePage } from '../elements/page-objects/profile/profile.page';
 import { ProjectsPage } from '../elements/page-objects/materials/projects/projects.page';
 import { ProjectsExamsPage } from '../elements/page-objects/materials/projects/projects.exams.page';
 import { ProjectsModulesGenericPage } from '../elements/page-objects/materials/projects/projects.modules.generic.page';
@@ -36,6 +37,8 @@ interface EmployeeFixtures {
   coursesSetPage: CoursesSetPage;
   coursesCardPage: CoursesCardPage;
   coursesConfiguratorPage: CoursesConfiguratorPage;
+
+  profilePage: ProfilePage;
 
   projectsPage: ProjectsPage;
   projectsExamsPage: ProjectsExamsPage;
@@ -90,6 +93,10 @@ export const test = base.extend<EmployeeFixtures>({
 
   coursesConfiguratorPage: async ({ employeeInit }, use) => {
     await use(new CoursesConfiguratorPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  profilePage: async ({ employeeInit }, use) => {
+    await use(new ProfilePage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   projectsPage: async ({ employeeInit }, use) => {

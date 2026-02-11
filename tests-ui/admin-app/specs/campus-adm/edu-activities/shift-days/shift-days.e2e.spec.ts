@@ -314,4 +314,27 @@ test.describe('Администратор кампуса → Учебные ак
     await shiftDaysPage.base.filterResetButton.click();
     await expect(shiftDaysPage.base.filterActiveIconBlock.getLocator).toBeHidden();
   });
+
+  test('#ID-118448 Выбор из списка. Перейти в профиль студента', async ({ shiftDaysPage, profilePage, apiHelper }) => {
+    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+    await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
+    await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
+
+    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
+    const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
+    await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
+    const stageData = await apiHelper.businessAdmin.getStageById(stageGroupData.stage.toString());
+
+    const daysShiftModel = new Models.StudentsDaysShiftRequest({ studentId: userData.studentRoles[0].id });
+    await apiHelper.systemAdmin.updateStudentDeadlineAvailableDays([daysShiftModel]);
+
+    await shiftDaysPage.openShiftDays();
+    await expect(shiftDaysPage.deadlineShiftDaysHeader.getLocator).toBeVisible();
+
+    await shiftDaysPage.base.filterSearchBarField.fill(userData.login);
+    await expect(shiftDaysPage.table.rowBlock(userData.login).getLocator).toBeVisible();
+
+    await shiftDaysPage.table.rowCellButton(stageData.name, userData.login).click();
+    await expect(profilePage.profileHeaderBlock(userData.login).getLocator).toBeVisible();
+  });
 });
