@@ -11,9 +11,9 @@ import { DictionaryHelper } from './dictionary.helper';
 export class ApiHelper {
   dictionary: DictionaryHelper;
 
-  course: Methods.CourseGraphqlApi;
   user: Methods.UserGraphqlApi;
   keycloak: Methods.KeycloakApi;
+  course: Methods.CourseGraphqlApi;
   teacher: Methods.TeacherGraphqlApi;
   workshop: Methods.WorkshopGraphqlApi;
   school21: Methods.School21GraphqlApi;
@@ -27,6 +27,7 @@ export class ApiHelper {
     this.course = new Methods.CourseGraphqlApi(context, baseUrl);
     this.user = new Methods.UserGraphqlApi(context, baseUrl);
     this.keycloak = new Methods.KeycloakApi(context, baseUrl);
+    this.course = new Methods.CourseGraphqlApi(context, baseUrl);
     this.teacher = new Methods.TeacherGraphqlApi(context, baseUrl);
     this.workshop = new Methods.WorkshopGraphqlApi(context, baseUrl);
     this.school21 = new Methods.School21GraphqlApi(context, baseUrl);
@@ -63,7 +64,7 @@ export class ApiHelper {
     await this.keycloak.postOpenIdConnectToken(username, password);
 
     const userInfo = await this.user.getCurrentUser();
-    const role = userInfo.businessAdminRolesV2[0];
+    const role = userInfo.businessAdminRolesV2.find((item) => item.isDefault)!;
     process.env.PLATFORM_PRODUCT_ID = role.productId!;
     process.env.PLATFORM_ORG_UNIT_ID = role.orgUnitId!;
 
@@ -114,7 +115,7 @@ export class ApiHelper {
     const images = await this.dictionary.getGitlabDockerImagesForAutoQA();
     const image = DataHelper.getRandomElement(images);
 
-    const taskData = await this.workshop.saveTask(task, content);
+    const taskData = await this.workshop.saveTask({ taskMeta: task, content: content, isSchool21: true });
     const refs = await this.systemAdmin.getGitlabRepositoryTags(taskData.id);
     const ref = DataHelper.getRandomElement(refs);
 

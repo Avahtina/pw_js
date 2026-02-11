@@ -1,5 +1,5 @@
 import { Page } from '@playwright/test';
-import { StudyProgramModal } from '../../../page-elemenst/edu-programs/study-programs/modal/study-program.modal';
+import { StudyProgramModal } from '../../../page-elements/edu-programs/study-programs/modal/study-program.modal';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 import { Block, Button, MoreActions, Table } from '../../../../../base/locators';
