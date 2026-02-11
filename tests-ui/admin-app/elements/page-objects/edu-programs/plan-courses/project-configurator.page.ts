@@ -2,7 +2,7 @@ import { CoursesConfiguratorPage } from './courses.configurator.page';
 import { Page } from '@playwright/test';
 import { Button, Input, Select, Switch } from '../../../../../base/locators';
 
-export class ProjectCoursesConfiguratorPage extends CoursesConfiguratorPage {
+export class ProjectConfiguratorPage extends CoursesConfiguratorPage {
   constructor(page: Page, baseURL: string) {
     super(page, baseURL);
   }

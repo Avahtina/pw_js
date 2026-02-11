@@ -21,7 +21,7 @@ import { ProjectsModulesGroupPage } from '../elements/page-objects/materials/pro
 import { ProjectsModulesIndividualPage } from '../elements/page-objects/materials/projects/projects.modules.individual.page';
 import { ProjectsModulesInternshipPage } from '../elements/page-objects/materials/projects/projects.modules.internship.page';
 import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
-import { ProjectCoursesConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/project-courses.configurator.page';
+import { ProjectConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/project-configurator.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -34,7 +34,7 @@ interface EmployeeFixtures {
   coursesSetPage: CoursesSetPage;
   coursesCardPage: CoursesCardPage;
   coursesConfiguratorPage: CoursesConfiguratorPage;
-  projectCoursesConfiguratorPage: ProjectCoursesConfiguratorPage;
+  projectConfiguratorPage: ProjectConfiguratorPage;
   projectsPage: ProjectsPage;
   projectsExamsPage: ProjectsExamsPage;
   projectsModulesGroupPage: ProjectsModulesGroupPage;
@@ -87,8 +87,8 @@ export const test = base.extend<EmployeeFixtures>({
     await use(new CoursesConfiguratorPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  projectCoursesConfiguratorPage: async ({ employeeInit }, use) => {
-    await use(new ProjectCoursesConfiguratorPage(employeeInit.page, ENV.PLATFORM_URL));
+  projectConfiguratorPage: async ({ employeeInit }, use) => {
+    await use(new ProjectConfiguratorPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   projectsPage: async ({ employeeInit }, use) => {
