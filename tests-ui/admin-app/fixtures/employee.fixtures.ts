@@ -11,9 +11,12 @@ import { CoursesPage } from '../elements/page-objects/edu-programs/plan-courses/
 import { CoursesSetPage } from '../elements/page-objects/edu-programs/plan-courses/courses.set.page';
 import { CoursesCardPage } from '../elements/page-objects/edu-programs/plan-courses/courses.card.page';
 import { CoursesConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/courses.configurator.page';
+import { DeadlinesPage } from '../elements/page-objects/edu-activities/deadlines/deadlines.page';
 import { DeadlinesManagementPage } from '../elements/page-objects/edu-activities/deadlines-management/deadlines-management.page';
+import { ShiftDaysPage } from '../elements/page-objects/edu-activities/shift-days/shift-days.page';
 import { StudyProgramsPage } from '../elements/page-objects/edu-programs/study-programs/study-programs.page';
 import { StudyProgramsCardPage } from '../elements/page-objects/edu-programs/study-programs/study-programs.card.page';
+import { ProfilePage } from '../elements/page-objects/profile/profile.page';
 import { ProjectsPage } from '../elements/page-objects/materials/projects/projects.page';
 import { ProjectsExamsPage } from '../elements/page-objects/materials/projects/projects.exams.page';
 import { ProjectsModulesGenericPage } from '../elements/page-objects/materials/projects/projects.modules.generic.page';
@@ -22,6 +25,7 @@ import { ProjectsModulesIndividualPage } from '../elements/page-objects/material
 import { ProjectsModulesInternshipPage } from '../elements/page-objects/materials/projects/projects.modules.internship.page';
 import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
 import { ProjectConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/project-configurator.page';
+import { TasksPage } from '../elements/page-objects/materials/tasks/tasks.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -34,6 +38,9 @@ interface EmployeeFixtures {
   coursesSetPage: CoursesSetPage;
   coursesCardPage: CoursesCardPage;
   coursesConfiguratorPage: CoursesConfiguratorPage;
+
+  profilePage: ProfilePage;
+
   projectConfiguratorPage: ProjectConfiguratorPage;
   projectsPage: ProjectsPage;
   projectsExamsPage: ProjectsExamsPage;
@@ -42,10 +49,13 @@ interface EmployeeFixtures {
   projectsModulesIndividualPage: ProjectsModulesIndividualPage;
   projectsModulesInternshipPage: ProjectsModulesInternshipPage;
 
+  shiftDaysPage: ShiftDaysPage;
   studyProgramsPage: StudyProgramsPage;
   studyProgramsCardPage: StudyProgramsCardPage;
 
+  tasksPage: TasksPage;
   tasksSetPage: TasksSetPage;
+  deadlinesPage: DeadlinesPage;
   deadlinesManagementPage: DeadlinesManagementPage;
 }
 
@@ -91,6 +101,10 @@ export const test = base.extend<EmployeeFixtures>({
     await use(new ProjectConfiguratorPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
+  profilePage: async ({ employeeInit }, use) => {
+    await use(new ProfilePage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
   projectsPage: async ({ employeeInit }, use) => {
     await use(new ProjectsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
@@ -115,6 +129,10 @@ export const test = base.extend<EmployeeFixtures>({
     await use(new ProjectsModulesInternshipPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
+  shiftDaysPage: async ({ employeeInit }, use) => {
+    await use(new ShiftDaysPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
   studyProgramsPage: async ({ employeeInit }, use) => {
     await use(new StudyProgramsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
@@ -123,8 +141,16 @@ export const test = base.extend<EmployeeFixtures>({
     await use(new StudyProgramsCardPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
+  tasksPage: async ({ employeeInit }, use) => {
+    await use(new TasksPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
   tasksSetPage: async ({ employeeInit }, use) => {
     await use(new TasksSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  deadlinesPage: async ({ employeeInit }, use) => {
+    await use(new DeadlinesPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   deadlinesManagementPage: async ({ employeeInit }, use) => {
