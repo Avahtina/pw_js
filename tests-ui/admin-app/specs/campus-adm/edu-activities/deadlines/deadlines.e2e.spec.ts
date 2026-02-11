@@ -344,4 +344,24 @@ test.describe('Администратор кампуса → Учебные ак
     await deadlinesPage.base.filterResetButton.click();
     await expect(deadlinesPage.base.filterActiveIconBlock.getLocator).toBeHidden();
   });
+
+  test('#ID-118447 Выбор из списка. Перейти в профиль студента', async ({ deadlinesPage, profilePage, apiHelper }) => {
+    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+    await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
+    await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
+
+    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
+    const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
+    await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
+
+    await deadlinesPage.openDeadlines();
+    await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
+
+    await deadlinesPage.base.filterSearchBarField.fill(userData.login);
+    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.rowBlock(globalCourseData.title).getLocator).toBeVisible();
+
+    await deadlinesPage.table.rowCellButton(globalCourseData.title, userData.login).click();
+    await expect(profilePage.profileHeaderBlock(userData.login).getLocator).toBeVisible();
+  });
 });
