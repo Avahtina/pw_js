@@ -64,3 +64,23 @@ export class TaskMetaRequest {
     };
   }
 }
+
+export class TaskTeamSettingsRequest {
+  durationAutoDisbandment?: number | null;
+  enableSurrenderTeam?: boolean | null;
+  id?: string | null;
+  location: schema.LocationEnum;
+  maxAmountMember: number;
+  minAmountMember: number;
+  teamCreateOption: schema.TeamCreateOptionEnum;
+
+  constructor(input: Partial<schema.TeamSettingTaskInput> = {}) {
+    this.durationAutoDisbandment = input.durationAutoDisbandment ?? null;
+    this.enableSurrenderTeam = input.enableSurrenderTeam ?? null;
+    this.id = input.id ?? null;
+    this.location = input.location ?? schema.LocationEnum.STAGE;
+    this.maxAmountMember = input.maxAmountMember ?? 5;
+    this.minAmountMember = input.minAmountMember ?? 2;
+    this.teamCreateOption = input.teamCreateOption ?? schema.TeamCreateOptionEnum.MANUAL;
+  }
+}

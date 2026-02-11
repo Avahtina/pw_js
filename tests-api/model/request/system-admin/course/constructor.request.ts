@@ -2,7 +2,7 @@ import * as schema from '../../../../../utils/graphql/generated/schema.generated
 import { DataHelper, GeneratorHelper } from '../../../../../utils/helpers';
 
 /**
- * Модель для формирования группы правил оценки
+ * Модель для формирования группы правил оценки курса/проекта
  */
 export class EvaluationRuleGroupRequest {
   logicalOperatorId: schema.LogicalLinkTypeEnum | null;

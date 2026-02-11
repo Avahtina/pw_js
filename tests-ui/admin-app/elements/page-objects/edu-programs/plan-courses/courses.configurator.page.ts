@@ -44,10 +44,6 @@ export class CoursesConfiguratorPage extends BasePage {
     );
   }
 
-  tubRulesButton(rule = 'performing'): Button {
-    return new Button(this.page.getByTestId(`PlanConfigurator.Tabs.${rule}`), `Вкладка на странице "${rule}"`);
-  }
-
   ruleGroupElement(numberId: number): Block {
     return new Block(this.page.getByTestId(`PlanConfigurator.RuleGroup.${numberId}`), `Элемент группы правил под номером ${numberId}`);
   }

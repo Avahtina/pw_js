@@ -14,8 +14,8 @@ export class Select extends BaseElement {
 
   async chooseOption(option: string): Promise<void> {
     await test.step(`Выбрать в списке [${this.name}] значение ${option}`, async () => {
-      await this.locator.click();
-      await this.locator.page().getByRole('listbox').locator(`:text-is("${option}")`).click();
+      await this.locator.nth(0).click();
+      await this.locator.page().getByRole('listbox').locator(`:text-is("${option}")`).nth(0).click();
     });
   }
 

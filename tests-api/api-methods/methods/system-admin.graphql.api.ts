@@ -67,12 +67,17 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
     deadlineType: schema.DeadlineType,
     courseGoalInputModels: schema.GlobalCourseGoalInput[],
     isAutoWeightsSetting = true,
-  ): Promise<{ globalCourseId: string; courseName: string }> {
+  ): Promise<{ globalCourseId: string; courseName: string; courseGoals: { globalCourseGoalId: string; goalId: string }[] }> {
     return this.mutation((mutation) => {
       const response = mutation.systemAdmin!.saveGlobalCourse({ courseGoalInputModels, courseId, deadlineType, isAutoWeightsSetting });
       return {
         globalCourseId: response.globalCourseId!,
         courseName: response.courseName!,
+        courseGoals:
+          response.courseGoals?.map((goal) => ({
+            globalCourseGoalId: goal.globalCourseGoalId!,
+            goalId: goal.goalId!,
+          })) ?? [],
       };
     });
   }
@@ -178,8 +183,48 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Запрос: loadEvaluationRuleFieldOptions
+   * Описание: Получить настройки для конструктора проектов
+   */
+  async loadEvaluationRuleFieldOptions(params: {
+    conditionType: schema.ConditionType;
+    planTypeForCondition?: schema.PlanTypeForCondition;
+    planGoalId?: string;
+    courseGoalId?: string;
+  }): Promise<
+    {
+      id: string;
+      name: string;
+      valueType: schema.ClauseValueTypeEnum;
+      values?: schema.KeyValue[] | null;
+      subFields?: schema.KeyValue[] | null;
+      operators: string[];
+    }[]
+  > {
+    return this.query((query) => {
+      const response = query.systemAdmin!.loadEvaluationRuleFieldOptions(params);
+      return response.map((rule) => ({
+        id: rule.id!,
+        name: rule.name!,
+        valueType: rule.valueType!,
+        values:
+          rule.values?.map((v) => ({
+            key: v.key,
+            value: v.value,
+          })) ?? null,
+        subFields:
+          rule.subFields?.map((v) => ({
+            key: v.key,
+            value: v.value,
+          })) ?? null,
+        operators: rule.operators!,
+      }));
+    });
+  }
+
+  /**
    * Запрос: loadEvaluationCourseRuleFieldOptions
-   * Описание: Получить настройки для конструктора
+   * Описание: Получить настройки для конструктора курса
    */
   async loadEvaluationCourseRuleFieldOptions(
     planGoalId: string,
@@ -215,6 +260,25 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
           })) ?? null,
         operators: rule.operators!,
       }));
+    });
+  }
+
+  /**
+   * Мутация: saveEvaluationRulesForGlobalCourseGoal
+   * Описание: сохраняет настройки выполнения для проекта
+   */
+  async saveEvaluationRulesForGlobalCourseGoal(
+    globalCourseGoalId: string,
+    conditionType: schema.ConditionType,
+    evaluationRules: schema.EvaluationRuleGroupInput[],
+  ): Promise<schema.EvaluationRuleValue[]> {
+    return this.mutation((mutation) => {
+      const response = mutation.systemAdmin!.saveEvaluationRulesForGlobalCourseGoal({
+        conditionType,
+        evaluationRules,
+        globalCourseGoalId,
+      });
+      return response.flatMap((group) => group.rulesInGroup.map((rule) => rule.value));
     });
   }
 }
