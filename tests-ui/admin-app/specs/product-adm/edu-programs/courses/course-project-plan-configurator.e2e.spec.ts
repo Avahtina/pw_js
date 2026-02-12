@@ -5,18 +5,6 @@ import * as schema from '../../../../../../utils/graphql/generated/schema.genera
 import { DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
 
 let courseData: { id: string; title: string };
-let rulesInfo: {
-  id: string;
-  name: string;
-  valueType: schema.ClauseValueTypeEnum;
-  values: schema.KeyValue[] | null;
-  subFields: schema.KeyValue[] | null;
-  operators: string[];
-}[];
-let projectData: { id: string; title: string };
-let taskData: { id: string; title: string };
-let goalCourse: { globalCourseId: string; courseName: string; courseGoals: { globalCourseGoalId: string; goalId: string }[] };
-
 const toastMessage = { successMessage: 'Правила конструктора сохранены', copyBlockMessage: 'Условия скопированы в буфер обмена' };
 
 test.describe('Администратор продукта → Образовательные программы → Курсы -> Конструктор правил проекта', () => {
@@ -29,13 +17,13 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-44699 Переход на страницу управления конструктов проекта', async ({ coursesCardPage, projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
-    projectData = await apiHelper.createProject(
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
     await coursesCardPage.openPlanCoursesCard(courseData.id);
     await coursesCardPage.projectItemConstructorsIconButton(projectData.title).click();
@@ -47,18 +35,18 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-88024 Кто будет выполнять. Добавление условия', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.PERFORMING,
     });
@@ -97,18 +85,18 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-88026 Кто будет выполнять. Отменить', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.PERFORMING,
     });
@@ -151,18 +139,18 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-88031 Кто будет выполнять. Сохранить новое правило', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.PERFORMING,
     });
@@ -236,18 +224,18 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-88034 Кто будет выполнять. Копировать и вставить блок', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.PERFORMING,
     });
@@ -287,18 +275,18 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-88032 Кто будет выполнять. Удаление условия', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.PERFORMING,
     });
@@ -339,18 +327,18 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-88035 Кто будет выполнять. Изменение условия', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.PERFORMING,
     });
@@ -399,16 +387,16 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-118349 Кто будет проверять. Добавление условия', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.CHECKED,
     });
@@ -445,16 +433,16 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-118419 Кто будет проверять. Отменить', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.CHECKED,
     });
@@ -496,16 +484,16 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-118351 Кто будет проверять. Сохранить новое правило', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.CHECKED,
     });
@@ -605,14 +593,17 @@ test.describe('Администратор продукта → Образова�
   });
 
   test('#ID-118420 Кто будет проверять. Копировать и вставить блок', async ({ projectConfiguratorPage, apiHelper }) => {
-    projectData = await apiHelper.createProject(
+    const taskModel = new Models.TaskMetaRequest();
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.CHECKED,
     });
@@ -650,16 +641,16 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-118357 Кто будет проверять. Удаление условия', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.CHECKED,
     });
@@ -698,16 +689,16 @@ test.describe('Администратор продукта → Образова�
 
   test('#ID-118358 Кто будет проверять. Изменение условия', async ({ projectConfiguratorPage, apiHelper }) => {
     const taskModel = new Models.TaskMetaRequest();
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject(
+    const projectData = await apiHelper.createProject(
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
-    rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
+    const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.CHECKED,
     });
@@ -758,10 +749,13 @@ test.describe('Администратор продукта → Образова�
       assignmentType: schema.TaskAssignmentEnum.GROUP,
       teamSettingTask: new Models.TaskTeamSettingsRequest(),
     });
-    taskData = await apiHelper.createGitLabTask(taskModel);
-    projectData = await apiHelper.createProject([taskData.id], new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.GROUP }));
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+    const projectData = await apiHelper.createProject(
+      [taskData.id],
+      new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.GROUP }),
+    );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
     await projectConfiguratorPage.openGroupProjectConfiguratorPage(goalCourse.courseGoals[0].globalCourseGoalId, 'team');
     await expect(projectConfiguratorPage.configuratorNameHeaderBlock.getLocator).toHaveText(`Конструктор ${projectData.title}`);
@@ -782,18 +776,21 @@ test.describe('Администратор продукта → Образова�
       assignmentType: schema.TaskAssignmentEnum.GROUP,
       teamSettingTask: new Models.TaskTeamSettingsRequest({ teamCreateOption: schema.TeamCreateOptionEnum.RANDOM }),
     });
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject([taskData.id], new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.GROUP }));
+    const projectData = await apiHelper.createProject(
+      [taskData.id],
+      new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.GROUP }),
+    );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
     await projectConfiguratorPage.openGroupProjectConfiguratorPage(goalCourse.courseGoals[0].globalCourseGoalId, 'team');
     await expect(projectConfiguratorPage.configuratorNameHeaderBlock.getLocator).toHaveText(`Конструктор ${projectData.title}`);
 
     await projectConfiguratorPage.getTeamCreateOptionSelect().chooseOption('Ручной');
     await expect(projectConfiguratorPage.getTeamLocationSelect().getLocator).toBeEnabled();
-    await projectConfiguratorPage.getTeamLocationSelect().chooseOption(DataHelper.getRandomElement(['Параллель', 'Ручной']));
+    await projectConfiguratorPage.getTeamLocationSelect().chooseOption(DataHelper.getRandomElement(['Параллель', 'Класс']));
     await projectConfiguratorPage.getTeamAmountMinInput().fill(`${GeneratorHelper.rangeNumber(3, 6)}`);
     await projectConfiguratorPage.getTeamAmountMaxInput().fill(`${GeneratorHelper.rangeNumber(6, 15)}`);
 
@@ -808,11 +805,14 @@ test.describe('Администратор продукта → Образова�
       assignmentType: schema.TaskAssignmentEnum.GROUP,
       teamSettingTask: new Models.TaskTeamSettingsRequest(),
     });
-    taskData = await apiHelper.createGitLabTask(taskModel);
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
-    projectData = await apiHelper.createProject([taskData.id], new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.GROUP }));
+    const projectData = await apiHelper.createProject(
+      [taskData.id],
+      new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.GROUP }),
+    );
     const courseGoalModel = new Models.CourseGoalRequest({ goalId: projectData.id });
-    goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    const goalCourse = await apiHelper.systemAdmin.saveGlobalCourse(courseData.id, schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
 
     await projectConfiguratorPage.openGroupProjectConfiguratorPage(goalCourse.courseGoals[0].globalCourseGoalId, 'team');
     await expect(projectConfiguratorPage.configuratorNameHeaderBlock.getLocator).toHaveText(`Конструктор ${projectData.title}`);
