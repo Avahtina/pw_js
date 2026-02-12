@@ -55,6 +55,7 @@ export class GraphQLClient extends BaseRequests {
       'Content-Type': 'application/json',
       'x-edu-org-unit-id': ENV.PLATFORM_ORG_UNIT_ID,
       'x-edu-product-id': ENV.PLATFORM_PRODUCT_ID,
+      schoolid: ENV.PLATFORM_ORG_UNIT_ID,
     });
 
     if (response?.getStatus !== 200) {
