@@ -39,7 +39,7 @@ export class ShiftDeadlineModal extends ModalElement {
   }
 
   get yesShiftButton(): Button {
-    return new Button(this.modal.locator('button:has-text("Да,перенести")'), 'Да, перенести');
+    return new Button(this.modal.locator('button:has-text("Да, перенести")'), 'Да, перенести');
   }
 
   get acceptButton(): Button {
