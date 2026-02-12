@@ -1,19 +1,19 @@
-import { expect, test } from '../../../fixtures/employee.fixtures';
-import * as Models from '../../../../../tests-api/model/request';
-import { ModuleMetaRequest } from '../../../../../tests-api/model/request';
-import { AUTH_DATA } from '../../../../../utils/data';
-import * as schema from '../../../../../utils/graphql/generated/schema.generated';
-import { ModuleExecutionType, TaskAssignmentEnum, TeamCreateOptionEnum } from '../../../../../utils/graphql/generated/schema.generated';
-import { DataHelper, GeneratorHelper } from '../../../../../utils/helpers';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
+import * as Models from '../../../../../../tests-api/model/request';
+import { ModuleMetaRequest } from '../../../../../../tests-api/model/request';
+import { AUTH_DATA } from '../../../../../../utils/data';
+import * as schema from '../../../../../../utils/graphql/generated/schema.generated';
+import { ModuleExecutionType, TaskAssignmentEnum, TeamCreateOptionEnum } from '../../../../../../utils/graphql/generated/schema.generated';
+import { DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
 
 let courseData: { id: string; title: string };
 let rulesInfo: {
   id: string;
   name: string;
   valueType: schema.ClauseValueTypeEnum;
-  values?: schema.KeyValue[] | null;
-  subFields?: schema.KeyValue[] | null;
-  operators?: string[];
+  values: schema.KeyValue[] | null;
+  subFields: schema.KeyValue[] | null;
+  operators: string[];
 }[];
 let projectData: { id: string; title: string };
 let taskData: { id: string; title: string };
@@ -84,7 +84,7 @@ test.describe('Администратор продукта → Образова�
       .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').operators));
     await projectConfiguratorPage
       .ruleValueDropdownSingleSelect(0, 1)
-      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values).value);
+      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values!).value!);
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 0).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await expect(projectConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
@@ -133,7 +133,7 @@ test.describe('Администратор продукта → Образова�
       .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').operators));
     await projectConfiguratorPage
       .ruleValueDropdownSingleSelect(1, 0)
-      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values).value);
+      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values!).value!);
     await projectConfiguratorPage.logicalOperatorGroupSelect(0).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await expect(projectConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
@@ -175,13 +175,13 @@ test.describe('Администратор продукта → Образова�
 
     await projectConfiguratorPage.mainFieldValueSelect(0, 0).chooseOption(dataLevelRule.name);
     await projectConfiguratorPage.selectOperatorSelect(0, 0).chooseOption(DataHelper.getRandomElement(dataLevelRule.operators));
-    await projectConfiguratorPage.ruleValueDropdownSingleSelect(0, 0).chooseOption(DataHelper.getRandomElement(dataLevelRule.values).value);
+    await projectConfiguratorPage.ruleValueDropdownSingleSelect(0, 0).chooseOption(DataHelper.getRandomElement(dataLevelRule.values!).value!);
 
     await projectConfiguratorPage.addRuleButton(0, 0).click();
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 0).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await projectConfiguratorPage.mainFieldValueSelect(0, 1).chooseOption(dataSkillRule.name);
-    await projectConfiguratorPage.subFieldValueSelect(0, 1).chooseOption(DataHelper.getRandomElement(dataSkillRule.subFields).value);
+    await projectConfiguratorPage.subFieldValueSelect(0, 1).chooseOption(DataHelper.getRandomElement(dataSkillRule.subFields!).value!);
     await projectConfiguratorPage.selectOperatorSelect(0, 1).chooseOption(DataHelper.getRandomElement(dataSkillRule.operators));
     await expect(projectConfiguratorPage.ruleValueTextFieldInput(0, 1).getLocator).toBeEnabled();
     await projectConfiguratorPage.ruleValueTextFieldInput(0, 1).fill(`${GeneratorHelper.rangeNumber(1, 100)}`);
@@ -198,9 +198,11 @@ test.describe('Администратор продукта → Образова�
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 2).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await projectConfiguratorPage.mainFieldValueSelect(0, 3).chooseOption(dataProjectStatusRule.name);
-    await projectConfiguratorPage.subFieldValueSelect(0, 3).chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.subFields).value);
+    await projectConfiguratorPage.subFieldValueSelect(0, 3).chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.subFields!).value!);
     await projectConfiguratorPage.selectOperatorSelect(0, 3).chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.operators));
-    await projectConfiguratorPage.ruleValueComboboxMultipleSelect(0, 3).chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.values).value);
+    await projectConfiguratorPage
+      .ruleValueComboboxMultipleSelect(0, 3)
+      .chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.values!).value!);
 
     await projectConfiguratorPage.addRuleButton(0, 3).click();
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 3).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
@@ -214,11 +216,11 @@ test.describe('Администратор продукта → Образова�
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 4).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await projectConfiguratorPage.mainFieldValueSelect(0, 5).chooseOption(dataProjectClusterRule.name);
-    await projectConfiguratorPage.subFieldValueSelect(0, 5).chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.subFields).value);
+    await projectConfiguratorPage.subFieldValueSelect(0, 5).chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.subFields!).value!);
     await projectConfiguratorPage.selectOperatorSelect(0, 5).chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.operators));
     await projectConfiguratorPage
       .ruleValueComboboxMultipleSelect(0, 5)
-      .chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.values).value);
+      .chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.values!).value!);
 
     await expect(projectConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
     await projectConfiguratorPage.headerSaveButton.click();
@@ -373,7 +375,7 @@ test.describe('Администратор продукта → Образова�
       .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').operators));
     await projectConfiguratorPage
       .ruleValueDropdownSingleSelect(0, 0)
-      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values).value);
+      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values!).value!);
 
     await expect(projectConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
     await projectConfiguratorPage.headerSaveButton.click();
@@ -417,7 +419,7 @@ test.describe('Администратор продукта → Образова�
       .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').operators));
     await projectConfiguratorPage
       .ruleValueDropdownSingleSelect(0, 1)
-      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values).value);
+      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values!).value!);
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 0).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await expect(projectConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
@@ -462,7 +464,7 @@ test.describe('Администратор продукта → Образова�
       .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').operators));
     await projectConfiguratorPage
       .ruleValueDropdownSingleSelect(1, 0)
-      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values).value);
+      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values!).value!);
     await projectConfiguratorPage.logicalOperatorGroupSelect(0).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await expect(projectConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
@@ -503,13 +505,13 @@ test.describe('Администратор продукта → Образова�
 
     await projectConfiguratorPage.mainFieldValueSelect(0, 0).chooseOption(dataLevelRule.name);
     await projectConfiguratorPage.selectOperatorSelect(0, 0).chooseOption(DataHelper.getRandomElement(dataLevelRule.operators));
-    await projectConfiguratorPage.ruleValueDropdownSingleSelect(0, 0).chooseOption(DataHelper.getRandomElement(dataLevelRule.values).value);
+    await projectConfiguratorPage.ruleValueDropdownSingleSelect(0, 0).chooseOption(DataHelper.getRandomElement(dataLevelRule.values!).value!);
 
     await projectConfiguratorPage.addRuleButton(0, 0).click();
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 0).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await projectConfiguratorPage.mainFieldValueSelect(0, 1).chooseOption(dataSkillRule.name);
-    await projectConfiguratorPage.subFieldValueSelect(0, 1).chooseOption(DataHelper.getRandomElement(dataSkillRule.subFields).value);
+    await projectConfiguratorPage.subFieldValueSelect(0, 1).chooseOption(DataHelper.getRandomElement(dataSkillRule.subFields!).value!);
     await projectConfiguratorPage.selectOperatorSelect(0, 1).chooseOption(DataHelper.getRandomElement(dataSkillRule.operators));
     await expect(projectConfiguratorPage.ruleValueTextFieldInput(0, 1).getLocator).toBeEnabled();
     await projectConfiguratorPage.ruleValueTextFieldInput(0, 1).fill(`${GeneratorHelper.rangeNumber(1, 100)}`);
@@ -526,9 +528,11 @@ test.describe('Администратор продукта → Образова�
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 2).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await projectConfiguratorPage.mainFieldValueSelect(0, 3).chooseOption(dataProjectStatusRule.name);
-    await projectConfiguratorPage.subFieldValueSelect(0, 3).chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.subFields).value);
+    await projectConfiguratorPage.subFieldValueSelect(0, 3).chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.subFields!).value!);
     await projectConfiguratorPage.selectOperatorSelect(0, 3).chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.operators));
-    await projectConfiguratorPage.ruleValueComboboxMultipleSelect(0, 3).chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.values).value);
+    await projectConfiguratorPage
+      .ruleValueComboboxMultipleSelect(0, 3)
+      .chooseOption(DataHelper.getRandomElement(dataProjectStatusRule.values!).value!);
 
     await projectConfiguratorPage.addRuleButton(0, 3).click();
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 3).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
@@ -542,11 +546,11 @@ test.describe('Администратор продукта → Образова�
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 4).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
 
     await projectConfiguratorPage.mainFieldValueSelect(0, 5).chooseOption(dataProjectClusterRule.name);
-    await projectConfiguratorPage.subFieldValueSelect(0, 5).chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.subFields).value);
+    await projectConfiguratorPage.subFieldValueSelect(0, 5).chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.subFields!).value!);
     await projectConfiguratorPage.selectOperatorSelect(0, 5).chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.operators));
     await projectConfiguratorPage
       .ruleValueComboboxMultipleSelect(0, 5)
-      .chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.values).value);
+      .chooseOption(DataHelper.getRandomElement(dataProjectClusterRule.values!).value!);
 
     await projectConfiguratorPage.addRuleButton(0, 5).click();
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 5).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
@@ -555,7 +559,7 @@ test.describe('Администратор продукта → Образова�
     await projectConfiguratorPage.selectOperatorSelect(0, 6).chooseOption(DataHelper.getRandomElement(dataAllowReerRule.operators));
     await projectConfiguratorPage
       .ruleValueDropdownSingleSelect(0, 6)
-      .findAndChooseOption(DataHelper.getRandomElement(dataAllowReerRule.values).value);
+      .findAndChooseOption(DataHelper.getRandomElement(dataAllowReerRule.values!).value!);
 
     await projectConfiguratorPage.addRuleButton(0, 6).click();
     await projectConfiguratorPage.logicalOperatorInGroupSelect(0, 6).chooseOption(DataHelper.getRandomEnumValue(schema.LogicalLinkTypeEnum));
@@ -708,7 +712,7 @@ test.describe('Администратор продукта → Образова�
       .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').operators));
     await projectConfiguratorPage
       .ruleValueDropdownSingleSelect(0, 0)
-      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values).value);
+      .chooseOption(DataHelper.getRandomElement(DataHelper.getElementByProperty(rulesInfo, 'name', 'Level').values!).value!);
 
     await expect(projectConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
     await projectConfiguratorPage.headerSaveButton.click();

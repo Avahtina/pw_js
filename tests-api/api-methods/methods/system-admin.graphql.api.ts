@@ -210,8 +210,8 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
       id: string;
       name: string;
       valueType: schema.ClauseValueTypeEnum;
-      values?: schema.KeyValue[] | null;
-      subFields?: schema.KeyValue[] | null;
+      values: schema.KeyValue[] | null;
+      subFields: schema.KeyValue[] | null;
       operators: string[];
     }[]
   > {
@@ -248,8 +248,8 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
       id: string;
       name: string;
       valueType: schema.ClauseValueTypeEnum;
-      values?: schema.KeyValue[] | null;
-      subFields?: schema.KeyValue[] | null;
+      values: schema.KeyValue[] | null;
+      subFields: schema.KeyValue[] | null;
       operators: string[];
     }[]
   > {
