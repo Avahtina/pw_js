@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../page-objects/base-page';
-import { Block, Button, Input, Table } from '../../locators';
+import { Block, Button, Input, Switch, Table } from '../../locators';
 
 export class TableElement extends BasePage {
   protected table: Locator;
@@ -18,6 +18,10 @@ export class TableElement extends BasePage {
     return new Input(this.rowBlock(rowTitle).getLocator.getByRole('textbox'), `Активная ячейка в строке «${rowTitle}»`);
   }
 
+  rowCellCheckbox(rowTitle: string): Switch {
+    return new Switch(this.rowBlock(rowTitle).getLocator.getByRole('checkbox'), `Чекбокс в строке «${rowTitle}»`);
+  }
+
   rowValues(rowTitle: string): Table {
     return new Table(this.rowBlock(rowTitle).getLocator.locator('td'), `Значения записи «${rowTitle}»`);
   }
@@ -31,9 +35,10 @@ export class TableElement extends BasePage {
   }
 
   rowCellBlock(rowTitle: string, cellTitle: string): Block {
-    return new Block(
-      this.rowBlock(rowTitle).getLocator.locator('td').getByText(cellTitle, { exact: true }),
-      `Ячейка «${cellTitle}» в строке «${rowTitle}»`,
-    );
+    return new Block(this.rowBlock(rowTitle).getLocator.locator(`td:has-text("${cellTitle}")`), `Ячейка «${cellTitle}» в строке «${rowTitle}»`);
+  }
+
+  rowCellButton(rowTitle: string, cellTitle: string): Button {
+    return new Button(this.rowCellBlock(rowTitle, cellTitle).getLocator.locator('button'), `Ячейка «${cellTitle}» в строке «${rowTitle}»`);
   }
 }

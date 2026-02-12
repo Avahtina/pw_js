@@ -19,6 +19,10 @@ export class BaseElement extends BasePage {
     return new Block(this.page.getByTestId('uiKit.filter'), 'Строка поиска');
   }
 
+  get progressBarBlock(): Block {
+    return new Block(this.page.getByRole('progressbar'), 'Иконка загрузки формы');
+  }
+
   get filterAdditionalButton(): Button {
     return new Button(this.filterBlock.getLocator.locator('button:has-text("Фильтр")'), 'Фильтр');
   }
