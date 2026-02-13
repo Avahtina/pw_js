@@ -46,21 +46,15 @@ export class BadgesPage extends BasePage {
   }
 
   awardTypeSingle(title: string): Block {
-    return new Block(
-      this.singleAwardBlock(title).getLocator.locator('[data-testid="Containers.Badges.List.Badge.Awards.Award.List.Label"]'),
-      'Тип награды',
-    );
+    return new Block(this.singleAwardBlock(title).getLocator.locator('[data-testid*="Awards.Award.List.Label"]'), 'Тип награды');
   }
 
   awardValueSingle(title: string): Block {
-    return new Block(
-      this.singleAwardBlock(title).getLocator.locator('[data-testid="Containers.Badges.List.Badge.Awards.Award.List.Value"]'),
-      'Значение награды',
-    );
+    return new Block(this.singleAwardBlock(title).getLocator.locator('[data-testid*="Awards.Award.List.Value"]'), 'Значение награды');
   }
 
   singleAwardBlock(title: string): Block {
-    return new Block(this.badgeItemBlock(title).getLocator.locator('[data-testid="Containers.Badges.List.Badge.Awards"]'), 'Блок награды без рангов');
+    return new Block(this.badgeItemBlock(title).getLocator.locator('[data-testid*="Badge.Awards"]'), 'Блок награды без рангов');
   }
 
   badgeItemBlock(title: string): Block {
@@ -83,7 +77,7 @@ export class BadgesPage extends BasePage {
 
   badgeItemOpenAward(title: string): Button {
     return new Button(
-      this.badgeItemBlock(title).getLocator.locator('[data-testid*="Containers.Badges.List.Badge.OpenAwardsButton"]'),
+      this.badgeItemBlock(title).getLocator.locator('[data-testid*="Badge.OpenAwardsButton"]'),
       `Открыть список наград у бейджа «${title}»`,
     );
   }
@@ -97,25 +91,17 @@ export class BadgesPage extends BasePage {
 
   rankInListBlock(title: string): Block {
     return new Block(
-      this.page.locator(
-        `[data-testid="Containers.Badges.List.Badge.Awards"]:has([data-testid="Containers.Badges.List.Badge.Awards.RangName"]:text-is("${title}"))`,
-      ),
+      this.page.locator(`[data-testid="Containers.Badges.List.Badge.Awards"]:has([data-testid*="Badge.Awards.RangName"]:text-is("${title}"))`),
       `Ранг в списке: ${title}`,
     );
   }
 
   awardTypeInList(title: string): Block {
-    return new Block(
-      this.rankInListBlock(title).getLocator.locator('[data-testid="Containers.Badges.List.Badge.Awards.Award.List.Label"]'),
-      `Тип награды для ранга ${title}`,
-    );
+    return new Block(this.rankInListBlock(title).getLocator.locator('[data-testid*="Award.List.Label"]'), `Тип награды для ранга ${title}`);
   }
 
   awardValueInList(title: string): Block {
-    return new Block(
-      this.rankInListBlock(title).getLocator.locator('[data-testid="Containers.Badges.List.Badge.Awards.Award.List.Value"]'),
-      `Значение награды для ранга ${title}`,
-    );
+    return new Block(this.rankInListBlock(title).getLocator.locator('[data-testid*="Award.List.Value"]'), `Значение награды для ранга ${title}`);
   }
 
   async openBadges(): Promise<void> {

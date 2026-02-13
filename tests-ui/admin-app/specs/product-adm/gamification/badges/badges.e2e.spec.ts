@@ -8,6 +8,7 @@ import ENV from '../../../../../../utils/ENV';
 import { ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
 import { DateEnum } from '../../../../../../utils/enums';
 
+let badgeModel: BadgeAwardInputModelRequest;
 let badgeKindData: { id: number; name: string; order: number };
 let activeSchoolData: { id: string; shortName: string; organizationHierarchyTypeId: string };
 
@@ -28,14 +29,15 @@ test.describe('Администратор продукта → Геймифик�
 
     const activeSchoolsData = await apiHelper.school21.getActiveS21Campuses();
     activeSchoolData = DataHelper.getRandomElement(activeSchoolsData);
+
+    badgeModel = new BadgeAwardInputModelRequest({
+      badgeKindId: badgeKindData.id,
+    });
   });
 
   test('#ID-70328 Геймификация. Список badges. Найти запись', async ({ apiHelper, badgesPage }) => {
     const notExistBadgeName = GeneratorHelper.productName();
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();
@@ -45,14 +47,10 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.badgeItemBlock(badgeModel.name).getLocator).toBeVisible();
 
     await badgesPage.base.filterSearchBarField.fill(notExistBadgeName);
-    await expect(badgesPage.base.emptyResultBlock.getLocator).toBeVisible();
+    await expect(badgesPage.base.emptyResultTitleBlock.getLocator).toBeVisible();
   });
 
   test('#ID-70597 Геймификация. Список badges. Удалить бейдж', async ({ apiHelper, badgesPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
-
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();
@@ -73,9 +71,6 @@ test.describe('Администратор продукта → Геймифик�
     const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT] });
     const userData = DataHelper.getRandomElement(usersData);
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     const awardId = await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     const addAwardToUsersData = new AwardsGiveBadgeByLoginsModelRequest({
@@ -99,9 +94,6 @@ test.describe('Администратор продукта → Геймифик�
   });
 
   test('#ID-70748 Геймификация. Список badges. Дублировать бейдж', async ({ apiHelper, badgesPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();
@@ -118,9 +110,6 @@ test.describe('Администратор продукта → Геймифик�
     const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT], filterSchools: [ENV.PLATFORM_ORG_UNIT_ID] });
     const userData = DataHelper.getRandomElement(usersData);
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     const awardId = await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     const addAwardToUsersData = new AwardsGiveBadgeByLoginsModelRequest({
@@ -146,9 +135,6 @@ test.describe('Администратор продукта → Геймифик�
 
     const notExistBadgeName = GeneratorHelper.productName();
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     const awardId = await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     const addAwardToUsersData = new AwardsGiveBadgeByLoginsModelRequest({
@@ -169,7 +155,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.issuedToUsersItemBlock(userData.login).getLocator).toBeVisible();
 
     await badgesPage.base.filterSearchBarField.fill(notExistBadgeName);
-    await expect(badgesPage.base.emptyResultBlock.getLocator).toBeVisible();
+    await expect(badgesPage.base.emptyResultTitleBlock.getLocator).toBeVisible();
   });
 
   test('#ID-70968 Геймификация. Список badges. Добавить бейдж с наградами без рангов', async ({ apiHelper, badgesPage, badgesSetPage }) => {
@@ -177,10 +163,6 @@ test.describe('Администратор продукта → Геймифик�
 
     const softSkillTypesData = await apiHelper.school21.getSoftSkillTypes();
     const softSkillTypeData = DataHelper.getRandomElement(softSkillTypesData);
-
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
 
     const rankAwardNumber = `${badgeModel.awardBounties[0].coalitionPoints}`;
 
@@ -227,10 +209,6 @@ test.describe('Администратор продукта → Геймифик�
       strongMiddle: 'Strong Middle',
       senior: 'Senior',
     };
-
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
 
     const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
     const rankJuniorAwardNumber = `${badgeModel.awardBounties[0].coalitionPoints}`;
@@ -306,10 +284,6 @@ test.describe('Администратор продукта → Геймифик�
   test('#ID-70993 Геймификация. Список badges. Добавить бейдж без наград', async ({ badgesPage, badgesSetPage }) => {
     const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
-
     await badgesPage.openBadges();
     await expect(badgesPage.badgesHeaderBlock.getLocator).toBeVisible();
 
@@ -351,15 +325,11 @@ test.describe('Администратор продукта → Геймифик�
 
     const activeSchoolsData = await apiHelper.school21.getActiveS21Campuses();
     const badgesKindData = await apiHelper.gamification.getBadgeKinds();
-    badgeKindData = DataHelper.getRandomElement(badgesKindData);
     const anotherBadgeKindData = DataHelper.getRandomElement(badgesKindData);
     const anotherCampus = DataHelper.getRandomElement(activeSchoolsData);
     const anotherDescription = GeneratorHelper.paragraph();
     const anotherTitle = CommonHelper.getUnique(GeneratorHelper.productName());
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();

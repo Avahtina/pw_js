@@ -89,15 +89,12 @@ export class BadgesSetPage extends BasePage {
   }
 
   rankAwardsDropdown(title: string): Select {
-    return new Select(
-      this.rankItemBlock(title).getLocator.locator(`[data-testid="Containers.Badge.Form.Ranks.Rank.Award.AwardCombobox"]`),
-      'Тип наградыs',
-    );
+    return new Select(this.rankItemBlock(title).getLocator.locator(`[data-testid*="Rank.Award.AwardCombobox"]`), 'Тип наградыs');
   }
 
   rankAwardPointsField(title: string): Input {
     return new Input(
-      this.rankItemBlock(title).getLocator.locator('[data-testid="Containers.Badge.Form.Ranks.Rank.Award.PointsTextField"]').locator('input'),
+      this.rankItemBlock(title).getLocator.locator('[data-testid*="Rank.Award.PointsTextField"]').locator('input'),
       'Кол-во очков награды',
     );
   }

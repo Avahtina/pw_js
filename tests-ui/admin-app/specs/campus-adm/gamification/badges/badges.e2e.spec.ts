@@ -8,6 +8,7 @@ import ENV from '../../../../../../utils/ENV';
 import { ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
 import { DateEnum } from '../../../../../../utils/enums';
 
+let badgeModel: BadgeAwardInputModelRequest;
 let badgeKindData: { id: number; name: string; order: number };
 let activeSchoolData: { id: string; shortName: string; organizationHierarchyTypeId: string };
 let currentSchoolData: {
@@ -40,14 +41,15 @@ test.describe('Администратор кампуса → Геймифика�
 
     const getCurrentSchoolData = await apiHelper.user.getCurrentUserSchoolRoles();
     currentSchoolData = DataHelper.getRandomElement(getCurrentSchoolData);
+
+    badgeModel = new BadgeAwardInputModelRequest({
+      badgeKindId: badgeKindData.id,
+    });
   });
 
   test('#ID-118421 Геймификация. Список badges. Найти запись', async ({ apiHelper, badgesPage }) => {
     const notExistBadgeName = GeneratorHelper.productName();
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     await badgesPage.openBadges();
@@ -57,13 +59,10 @@ test.describe('Администратор кампуса → Геймифика�
     await expect(badgesPage.badgeItemBlock(badgeModel.name).getLocator).toBeVisible();
 
     await badgesPage.base.filterSearchBarField.fill(notExistBadgeName);
-    await expect(badgesPage.base.emptyResultBlock.getLocator).toBeVisible();
+    await expect(badgesPage.base.emptyResultTitleBlock.getLocator).toBeVisible();
   });
 
   test('#ID-118422 Геймификация. Список badges. Удалить бейдж своего кампуса', async ({ apiHelper, badgesPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     await badgesPage.openBadges();
@@ -79,9 +78,6 @@ test.describe('Администратор кампуса → Геймифика�
   });
 
   test('#ID-118423 Геймификация. Список badges. Удалить выданный бейдж своего кампуса', async ({ apiHelper, badgesPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     const awardId = await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     const addAwardToUsersData = new AwardsGiveBadgeByLoginsModelRequest({
@@ -103,9 +99,6 @@ test.describe('Администратор кампуса → Геймифика�
   });
 
   test('#ID-118424 Геймификация. Список badges. Дублировать бейдж своего кампуса', async ({ apiHelper, badgesPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     await badgesPage.openBadges();
@@ -116,9 +109,6 @@ test.describe('Администратор кампуса → Геймифика�
   });
 
   test('#ID-118425 Геймификация. Список badges. Дублировать бейдж чужого кампуса', async ({ apiHelper, badgesPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();
@@ -130,9 +120,6 @@ test.describe('Администратор кампуса → Геймифика�
   });
 
   test('#ID-118426 Геймификация. Список badges. Удалить бейдж чужого кампуса', async ({ apiHelper, badgesPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();
@@ -143,9 +130,6 @@ test.describe('Администратор кампуса → Геймифика�
   });
 
   test('#ID-118427 Геймификация. Список badges. Посмотреть кому выдан бейдж у чужого кампуса', async ({ apiHelper, badgesPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();
@@ -156,9 +140,6 @@ test.describe('Администратор кампуса → Геймифика�
   });
 
   test('#ID-118428 Геймификация. Список badges. Посмотреть кому выдан бейдж у своего кампуса', async ({ apiHelper, badgesPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     const awardId = await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     const addAwardToUsersData = new AwardsGiveBadgeByLoginsModelRequest({
@@ -180,9 +161,6 @@ test.describe('Администратор кампуса → Геймифика�
 
     const notExistBadgeName = GeneratorHelper.productName();
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     const awardId = await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     const addAwardToUsersData = new AwardsGiveBadgeByLoginsModelRequest({
@@ -201,14 +179,10 @@ test.describe('Администратор кампуса → Геймифика�
     await expect(badgesPage.issuedToUsersItemBlock(userData.login).getLocator).toBeVisible();
 
     await badgesPage.base.filterSearchBarField.fill(notExistBadgeName);
-    await expect(badgesPage.base.emptyResultBlock.getLocator).toBeVisible();
+    await expect(badgesPage.base.emptyResultTitleBlock.getLocator).toBeVisible();
   });
 
   test('#ID-118430 Геймификация. Список badges. Добавить бейдж с наградами без рангов', async ({ apiHelper, badgesPage, badgesSetPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
-
     const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
     const rankAwardNumber = `${badgeModel.awardBounties[0].coalitionPoints}`;
 
@@ -258,10 +232,6 @@ test.describe('Администратор кампуса → Геймифика�
       strongMiddle: 'Strong Middle',
       senior: 'Senior',
     };
-
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
 
     const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
     const rankJuniorAwardNumber = `${badgeModel.awardBounties[0].coalitionPoints}`;
@@ -337,10 +307,6 @@ test.describe('Администратор кампуса → Геймифика�
   test('#ID-118432 Геймификация. Список badges. Добавить бейдж без наград', async ({ badgesPage, badgesSetPage }) => {
     const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
-
     await badgesPage.openBadges();
     await expect(badgesPage.badgesHeaderBlock.getLocator).toBeVisible();
 
@@ -385,9 +351,6 @@ test.describe('Администратор кампуса → Геймифика�
     const anotherDescription = GeneratorHelper.paragraph();
     const anotherTitle = CommonHelper.getUnique(GeneratorHelper.productName());
 
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, ENV.PLATFORM_ORG_UNIT_ID);
 
     await badgesPage.openBadges();
@@ -419,9 +382,6 @@ test.describe('Администратор кампуса → Геймифика�
   });
 
   test('#ID-118434 Геймификация. Список badges. Отредактировать бейдж чужого кампуса', async ({ apiHelper, badgesPage, badgesSetPage }) => {
-    const badgeModel = new BadgeAwardInputModelRequest({
-      badgeKindId: badgeKindData.id,
-    });
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();
