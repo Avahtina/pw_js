@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "@back/gql-shema": "1.0.0-feat-PFE-52-deadlines",
+    "@back/gql-shema": "0.0.0-20260211-751-068b8b3a",
     "@faker-js/faker": "^7.6.0",
     "@gqty/cli": "^5.0.0",
     "@graphql-tools/load-files": "^7.0.1",
