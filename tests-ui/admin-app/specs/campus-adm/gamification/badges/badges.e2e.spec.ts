@@ -3,9 +3,8 @@ import { AUTH_DATA, FILE_DATA } from '../../../../../../utils/data';
 
 import { CommonHelper, DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
 
-import { BadgeAwardInputModelRequest } from '../../../../../../tests-api/model/request';
+import { BadgeAwardInputModelRequest, AwardsGiveBadgeByLoginsModelRequest } from '../../../../../../tests-api/model/request';
 import ENV from '../../../../../../utils/ENV';
-import { AwardsGiveBadgeByLoginsModelRequest } from '../../../../../../tests-api/model/request';
 import { ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
 import { DateEnum } from '../../../../../../utils/enums';
 
@@ -252,6 +251,14 @@ test.describe('Администратор кампуса → Геймифика�
   });
 
   test('#ID-118431 Геймификация. Список badges. Добавить бейдж с наградами и рангами', async ({ apiHelper, badgesPage, badgesSetPage }) => {
+    const rank = {
+      junior: 'Junior',
+      strongJunior: 'Strong Junior',
+      middle: 'Middle',
+      strongMiddle: 'Strong Middle',
+      senior: 'Senior',
+    };
+
     const badgeModel = new BadgeAwardInputModelRequest({
       badgeKindId: badgeKindData.id,
     });
@@ -287,16 +294,16 @@ test.describe('Администратор кампуса → Геймифика�
 
     await badgesSetPage.rankingSwitch.click();
 
-    await badgesSetPage.rankAwardsDropdown('Junior').chooseOption(softSkillJuniorTypeData.name);
-    await badgesSetPage.rankAwardPointsField('Junior').fill(rankJuniorAwardNumber);
-    await badgesSetPage.rankAwardsDropdown('Strong Junior').chooseOption(softSkillStrongJuniorTypeData.name);
-    await badgesSetPage.rankAwardPointsField('Strong Junior').fill(rankStrongJuniorAwardNumber);
-    await badgesSetPage.rankAwardsDropdown('Middle').chooseOption(softSkillMiddleTypeData.name);
-    await badgesSetPage.rankAwardPointsField('Middle').fill(rankMiddleAwardNumber);
-    await badgesSetPage.rankAwardsDropdown('Strong Middle').chooseOption(softSkillStrongMiddleTypeData.name);
-    await badgesSetPage.rankAwardPointsField('Strong Middle').fill(rankStrongMiddleAwardNumber);
-    await badgesSetPage.rankAwardsDropdown('Senior').chooseOption(softSkillSeniorTypeData.name);
-    await badgesSetPage.rankAwardPointsField('Senior').fill(rankSeniorAwardNumber);
+    await badgesSetPage.rankAwardsDropdown(rank.junior).chooseOption(softSkillJuniorTypeData.name);
+    await badgesSetPage.rankAwardPointsField(rank.junior).fill(rankJuniorAwardNumber);
+    await badgesSetPage.rankAwardsDropdown(rank.strongJunior).chooseOption(softSkillStrongJuniorTypeData.name);
+    await badgesSetPage.rankAwardPointsField(rank.strongJunior).fill(rankStrongJuniorAwardNumber);
+    await badgesSetPage.rankAwardsDropdown(rank.middle).chooseOption(softSkillMiddleTypeData.name);
+    await badgesSetPage.rankAwardPointsField(rank.middle).fill(rankMiddleAwardNumber);
+    await badgesSetPage.rankAwardsDropdown(rank.strongMiddle).chooseOption(softSkillStrongMiddleTypeData.name);
+    await badgesSetPage.rankAwardPointsField(rank.strongMiddle).fill(rankStrongMiddleAwardNumber);
+    await badgesSetPage.rankAwardsDropdown(rank.senior).chooseOption(softSkillSeniorTypeData.name);
+    await badgesSetPage.rankAwardPointsField(rank.senior).fill(rankSeniorAwardNumber);
 
     await badgesSetPage.saveButton.click();
     await expect(badgesPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
@@ -311,20 +318,20 @@ test.describe('Администратор кампуса → Геймифика�
     expect.soft(badgeCells[6], 'Проверка колонки «Формат выдачи»').toContain('Ручная');
 
     await badgesPage.badgeItemOpenAward(badgeModel.name).click();
-    await expect(badgesPage.awardTypeInList('Junior').getLocator).toContainText(softSkillJuniorTypeData.name);
-    await expect(badgesPage.awardValueInList('Junior').getLocator).toContainText(`+${rankJuniorAwardNumber}`);
+    await expect(badgesPage.awardTypeInList(rank.junior).getLocator).toContainText(softSkillJuniorTypeData.name);
+    await expect(badgesPage.awardValueInList(rank.junior).getLocator).toContainText(`+${rankJuniorAwardNumber}`);
 
-    await expect(badgesPage.awardTypeInList('Strong Junior').getLocator).toContainText(softSkillStrongJuniorTypeData.name);
-    await expect(badgesPage.awardValueInList('Strong Junior').getLocator).toContainText(`+${rankStrongJuniorAwardNumber}`);
+    await expect(badgesPage.awardTypeInList(rank.strongJunior).getLocator).toContainText(softSkillStrongJuniorTypeData.name);
+    await expect(badgesPage.awardValueInList(rank.strongJunior).getLocator).toContainText(`+${rankStrongJuniorAwardNumber}`);
 
-    await expect(badgesPage.awardTypeInList('Middle').getLocator).toContainText(softSkillMiddleTypeData.name);
-    await expect(badgesPage.awardValueInList('Middle').getLocator).toContainText(`+${rankMiddleAwardNumber}`);
+    await expect(badgesPage.awardTypeInList(rank.middle).getLocator).toContainText(softSkillMiddleTypeData.name);
+    await expect(badgesPage.awardValueInList(rank.middle).getLocator).toContainText(`+${rankMiddleAwardNumber}`);
 
-    await expect(badgesPage.awardTypeInList('Strong Middle').getLocator).toContainText(softSkillStrongMiddleTypeData.name);
-    await expect(badgesPage.awardValueInList('Strong Middle').getLocator).toContainText(`+${rankStrongMiddleAwardNumber}`);
+    await expect(badgesPage.awardTypeInList(rank.strongMiddle).getLocator).toContainText(softSkillStrongMiddleTypeData.name);
+    await expect(badgesPage.awardValueInList(rank.strongMiddle).getLocator).toContainText(`+${rankStrongMiddleAwardNumber}`);
 
-    await expect(badgesPage.awardTypeInList('Senior').getLocator).toContainText(softSkillSeniorTypeData.name);
-    await expect(badgesPage.awardValueInList('Senior').getLocator).toContainText(`+${rankSeniorAwardNumber}`);
+    await expect(badgesPage.awardTypeInList(rank.senior).getLocator).toContainText(softSkillSeniorTypeData.name);
+    await expect(badgesPage.awardValueInList(rank.senior).getLocator).toContainText(`+${rankSeniorAwardNumber}`);
   });
 
   test('#ID-118432 Геймификация. Список badges. Добавить бейдж без наград', async ({ badgesPage, badgesSetPage }) => {
