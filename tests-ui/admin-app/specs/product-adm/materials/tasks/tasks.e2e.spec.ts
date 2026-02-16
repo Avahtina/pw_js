@@ -1,9 +1,9 @@
-import { expect, test } from '../../../fixtures/employee.fixtures';
-import { AUTH_DATA, PROJECT_TYPE, TASK_SOLUTION_TYPE } from '../../../../../utils/data';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { AUTH_DATA, PROJECT_TYPE, TASK_SOLUTION_TYPE } from '../../../../../../utils/data';
 
-import * as Model from '../../../../../tests-api/model/request';
-import { DataHelper } from '../../../../../utils/helpers';
-import { ContentTagTypeEnum, ModuleExecutionType, TaggedEntityTypeEnum } from '../../../../../utils/graphql/generated/schema.generated';
+import * as Model from '../../../../../../tests-api/model/request';
+import { DataHelper } from '../../../../../../utils/helpers';
+import { ContentTagTypeEnum, ModuleExecutionType, TaggedEntityTypeEnum } from '../../../../../../utils/graphql/generated/schema.generated';
 
 const toastMessage = { add: 'Задание сохранено' };
 
@@ -36,7 +36,7 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.INDIVIDUAL);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
-    await expect.soft(tasksSetPage.masterGitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
+    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
 
     await tasksSetPage.breadcrumbTasksButton.click();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -74,7 +74,7 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.GROUP);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
-    await expect.soft(tasksSetPage.masterGitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
+    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
 
     await tasksSetPage.breadcrumbTasksButton.click();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -110,7 +110,7 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.EXAM);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
-    await expect.soft(tasksSetPage.masterGitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
+    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
 
     await tasksSetPage.breadcrumbTasksButton.click();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -147,7 +147,7 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.EXAM_TEST);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.PLATFORM);
-    // await expect.soft(tasksSetPage.masterGitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
+    // await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
 
     await tasksSetPage.breadcrumbTasksButton.click();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -184,7 +184,7 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.INTERNSHIP);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
-    await expect.soft(tasksSetPage.masterGitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
+    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
 
     await tasksSetPage.breadcrumbTasksButton.click();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -219,7 +219,7 @@ test.describe('Администратор продукта → Материал�
     });
     // let tagModel: Model.ContentTagRequest;
     // await apiHelper.workshop.setContentTags(taskData.id, [tagModel], TaggedEntityTypeEnum.TASK);
-    const taskData = await apiHelper.workshop.saveTask(taskModel, contentModel);
+    const taskData = await apiHelper.workshop.saveTask({ taskMeta: taskModel, content: contentModel });
     const tagModel = new Model.ContentTagRequest({
       tagName: `test-tag-${Date.now()}`,
       tagType: ContentTagTypeEnum.CUSTOM,
@@ -230,7 +230,7 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
 
     await tasksPage.base.filterSearchBarField.fill(taskData.title);
-    await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardBlock(taskData.title).getLocator).toBeVisible();
 
     await tasksPage.base.filterAdditionalButton.click();
     await expect(tasksPage.base.filterAdditionalContainerBlock.getLocator).toBeVisible();
@@ -239,23 +239,23 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksPage.taskCardTitleBlock(taskData.title).getLocator).toBeVisible();
 
     await tasksPage.presentInProjectFilterDropdown.chooseOption('Вне проекта');
-    await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardBlock(taskData.title).getLocator).toBeVisible();
 
     // await tasksPage.tagsFilterDropdown.findAndChooseOption(tagModel.tagName);
-    // await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
+    // await expect(tasksPage.taskCardBlock(taskData.title).getLocator).toBeVisible();
 
     await tasksPage.skillFilterDropdown.chooseOption(softSkillData.name);
-    // await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
+    // await expect(tasksPage.taskCardBlock(taskData.title).getLocator).toBeVisible();
   });
 
   test('#ID-118219 Отсортировать задания', async ({ tasksPage, apiHelper }) => {
     const contentModel1 = new Model.TaskContentRequest();
     const taskModel1 = new Model.TaskMetaRequest({ taskExecutionType: ModuleExecutionType.GROUP });
-    const taskData1 = await apiHelper.workshop.saveTask(taskModel1, contentModel1);
+    const taskData1 = await apiHelper.workshop.saveTask({ taskMeta: taskModel1, content: contentModel1 });
 
     const contentModel2 = new Model.TaskContentRequest();
     const taskModel2 = new Model.TaskMetaRequest({ taskExecutionType: ModuleExecutionType.INDIVIDUAL });
-    const taskData2 = await apiHelper.workshop.saveTask(taskModel2, contentModel2);
+    const taskData2 = await apiHelper.workshop.saveTask({ taskMeta: taskModel2, content: contentModel2 });
 
     const createdAtSortedTitles = [taskData1.title, taskData2.title];
     const alphabeticallySortedTitles = [taskData1.title, taskData2.title].sort((a, b) => a.localeCompare(b));
@@ -264,24 +264,24 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
 
     // await tasksPage.base.filterSearchBarField.fill(taskData1.title);
-    // await expect(tasksPage.taskCardButton(taskData1.title).getLocator).toBeVisible();
+    // await expect(tasksPage.taskCardBlock(taskData1.title).getLocator).toBeVisible();
 
     // await tasksPage.base.filterSearchBarField.fill(taskData2.title);
-    // await expect(tasksPage.taskCardButton(taskData2.title).getLocator).toBeVisible();
+    // await expect(tasksPage.taskCardBlock(taskData2.title).getLocator).toBeVisible();
 
     await tasksPage.base.filterAdditionalButton.click();
     await expect(tasksPage.base.filterAdditionalContainerBlock.getLocator).toBeVisible();
 
     await tasksPage.sortingFilterDropdown.chooseOption('Сначала новые');
-    await expect(tasksPage.taskCardButton(taskData1.title).getLocator).toBeVisible();
-    await expect(tasksPage.taskCardButton(taskData2.title).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardBlock(taskData1.title).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardBlock(taskData2.title).getLocator).toBeVisible();
 
     let taskTitles = await tasksPage.taskCardTitleBlock('').getLocator.allInnerTexts();
     expect(taskTitles, 'Проверка сортировки по новым').toEqual(createdAtSortedTitles);
 
     await tasksPage.sortingFilterDropdown.chooseOption('По алфавиту');
-    await expect(tasksPage.taskCardButton(taskData1.title).getLocator).toBeVisible();
-    await expect(tasksPage.taskCardButton(taskData2.title).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardBlock(taskData1.title).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardBlock(taskData2.title).getLocator).toBeVisible();
 
     taskTitles = await tasksPage.taskCardTitleBlock('').getLocator.allInnerTexts();
     expect(taskTitles, 'Проверка сортировки по алфавиту').toEqual(alphabeticallySortedTitles);
