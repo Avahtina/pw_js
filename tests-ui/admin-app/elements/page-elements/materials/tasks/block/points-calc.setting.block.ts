@@ -26,6 +26,10 @@ export class PointsCalcSettingBlock extends BasePage {
     return new Input(this.block.locator('[data-testid*="percentageOfCompletion"]').locator('input'), 'Порог прохождения задания');
   }
 
+  get errorBlock(): Block {
+    return new Block(this.block.locator('[data-testid*="error"]'), 'Ошибка в блоке «Расчет оценки за задание»');
+  }
+
   skillsDropdown(position: number): Select {
     return new Select(this.block.locator('[data-testid*="skillsCombobox"]').nth(position - 1), 'Развиваемые навыки');
   }

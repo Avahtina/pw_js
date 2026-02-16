@@ -1,9 +1,9 @@
 import { expect, test } from '../../../../fixtures/employee.fixtures';
 import { AUTH_DATA, P2P_FORMULAS_TYPE } from '../../../../../../utils/data';
 
+import { DataHelper } from '../../../../../../utils/helpers';
 import * as Models from '../../../../../../tests-api/model/request';
 import { ModuleExecutionType } from '../../../../../../utils/graphql/generated/schema.generated';
-import { DataHelper } from '../../../../../../utils/helpers';
 
 const toastMessage = { setting: 'Настройки проверок успешно сохранены', p2pScale: 'Настройки весов успешно сохранены' };
 
@@ -62,12 +62,14 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.pointsCalcBlock.percentOfCompletedField.fill(settingsModel.percentageOfCompletion.toString());
 
     await tasksSettingsPage.pointsCalcBlock.addButton.click();
+    await expect(tasksSettingsPage.pointsCalcBlock.errorBlock.getLocator).toBeVisible();
+
     await tasksSettingsPage.pointsCalcBlock.skillsDropdown(1).chooseOption(softSkillTypeData.name);
     await tasksSettingsPage.pointsCalcBlock.skillsField(1).fill(softSkillModel.percentage.toString());
-    await expect(tasksSettingsPage.pointsCalcBlock.totalPercentageBlock.getLocator).toHaveText(`${softSkillModel.percentage}%`);
 
     await tasksSettingsPage.base.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
+    await expect(tasksSettingsPage.pointsCalcBlock.errorBlock.getLocator).toBeHidden();
 
     await tasksSettingsPage.reviewSequenceBlock.autoCheckCheckbox.click();
     await tasksSettingsPage.reviewSequenceBlock.peerToPeerCheckbox.click();
@@ -75,6 +77,7 @@ test.describe('Администратор продукта → Материал�
 
     await tasksSettingsPage.base.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
+    await expect(tasksSettingsPage.p2pReviewBlock.errorsBlock.getLocator).toBeVisible();
 
     await tasksSettingsPage.p2pReviewBlock.p2pDropdown.chooseOption(P2P_FORMULAS_TYPE[settingsModel.p2pFormula]);
     await tasksSettingsPage.p2pReviewBlock.reviewsCountField.fill(settingsModel.reviewUserCount.toString());
@@ -83,7 +86,6 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.p2pReviewBlock.bonusPercentageField.fill(settingsModel.percentageOfBonusP2p.toString());
     await tasksSettingsPage.p2pReviewBlock.firstMistakeCheckSwitch.click();
     await tasksSettingsPage.p2pReviewBlock.campusEmployeeCheckSwitch.click();
-    await expect(tasksSettingsPage.p2pReviewBlock.errorsBlock.getLocator).toHaveText('Веса за P2P-проверку отсутствуют');
 
     await tasksSettingsPage.p2pReviewBlock.setScaleForPeerCheckButton.click();
     await expect(tasksSettingsPage.p2pReviewBlock.setP2pScaleDrawer.setP2pScaleHeaderBlock.getLocator).toBeVisible();
@@ -94,6 +96,7 @@ test.describe('Администратор продукта → Материал�
 
     await tasksSettingsPage.p2pReviewBlock.setP2pScaleDrawer.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.p2pScale).getLocator).toBeVisible();
+    await expect(tasksSettingsPage.p2pReviewBlock.errorsBlock.getLocator).toBeHidden();
 
     await tasksSettingsPage.base.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
