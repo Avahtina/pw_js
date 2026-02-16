@@ -1,0 +1,32 @@
+import { Page } from '@playwright/test';
+
+import { BasePage } from 'base/elements/page-objects/base-page';
+import { BaseElement } from 'base/elements/platform-elements';
+import { Block, Button, Input, Select } from '../../../../../base/locators';
+
+export class CheckListPage extends BasePage {
+  baseURL: string;
+  base: BaseElement;
+
+  constructor(page: Page, baseURL: string) {
+    super(page);
+    this.baseURL = baseURL;
+    this.base = new BaseElement(page);
+  }
+
+  get checkListHeaderBlock(): Block {
+    return this.base.pageHeaderBlock('Создание чек-листа');
+  }
+  get exportButton(): Button {
+    return new Button(this.page.locator('button', { hasText: 'Экспортировать' }), 'Экспортировать');
+  }
+  // Общая информация
+
+  get titleField(): Input {
+    return new Input(this.page.locator('[name="name"]'), 'Язык');
+  }
+
+  get tagsDropdown(): Select {
+    return new Select(this.page.locator('[data-testid*="LanguageDropdown"]'), 'Языки');
+  }
+}

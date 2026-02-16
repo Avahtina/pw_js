@@ -40,6 +40,14 @@ export class TasksSetPage extends BasePage {
     return new Select(this.page.locator('[data-testid*="assignmentType"]'), 'Тип проекта');
   }
 
+  get teamLocationDropdown(): Select {
+    return new Select(this.page.locator('[data-testid*="teamLocationDropdown"]'), 'Локация команды');
+  }
+
+  get commandTypeDropdown(): Select {
+    return new Select(this.page.locator('[data-testid*="teamCreateOptionDropdown"]'), 'Вид формирования команды');
+  }
+
   get taskSolutionTypeDropdown(): Select {
     return new Select(this.page.locator('[data-testid*="taskSolutionType"]'), 'Тип загрузки решения');
   }
