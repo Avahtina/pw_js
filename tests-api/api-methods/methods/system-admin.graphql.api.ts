@@ -18,6 +18,20 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Мутация: UpdateStudentDeadlineAvailableDays
+   * Описание: Обновить количество дней продления дедлайна у студентов
+   */
+  async updateStudentDeadlineAvailableDays(studentsDaysShift: schema.StudentsDaysShift[]): Promise<{ success: boolean; message: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.systemAdmin!.updateStudentDeadlineAvailableDays({ studentDeadlineDaysUpdateInput: { students: studentsDaysShift } });
+      return {
+        success: response.success!,
+        message: response.message!,
+      };
+    });
+  }
+
+  /**
    * Запрос: GetDeadlineListGlobalAdmin
    * Описание: Получить список дедлайнов для администратора продукта
    */

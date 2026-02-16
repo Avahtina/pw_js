@@ -44,18 +44,34 @@ export class ProjectsExamsPage extends BasePage {
     return new Select(this.page.locator('[data-testid*="subjectDropdown"]'), 'Предмет');
   }
 
+  get subjectField(): Input {
+    return new Input(this.page.locator('[data-testid*="subjectDropdown"]').locator('input'), 'Предмет');
+  }
+
   get stageDropdown(): Select {
     return new Select(this.page.locator('[data-testid*="stageDropdown"]'), 'Параллель');
+  }
+
+  get stageField(): Input {
+    return new Input(this.page.locator('[data-testid*="stageDropdown"]').locator('input'), 'Параллель');
   }
 
   get tagsDropdown(): Select {
     return new Select(this.page.locator('[data-testid*="examTagsCombobox"]'), 'Теги');
   }
 
+  get tagsField(): Input {
+    return new Input(this.page.locator('[data-testid*="examTagsCombobox"]').locator('input'), 'Теги');
+  }
+
   // Настройки повторного прохождения
 
   get attemptCountingFormulaDropdown(): Select {
     return new Select(this.page.locator('[data-testid*="attemptCountingFormulaDropdown"]'), 'Вид формулы финальной сборки');
+  }
+
+  get attemptCountingFormulaField(): Input {
+    return new Input(this.page.locator('[data-testid*="attemptCountingFormulaDropdown"]').locator('input'), 'Вид формулы финальной сборки');
   }
 
   get limitedAttemptsSwitch(): Switch {
@@ -74,6 +90,10 @@ export class ProjectsExamsPage extends BasePage {
 
   get publicationLevelDropdown(): Select {
     return new Select(this.publicationInfoBlock.getLocator.locator('[class*="scopeDropdown"]'), 'Уровень публикации');
+  }
+
+  get publicationLevelField(): Input {
+    return new Input(this.publicationInfoBlock.getLocator.locator('[class*="scopeDropdown"]').locator('input'), 'Уровень публикации');
   }
 
   get publicationInfoErrorTextBlock(): Block {

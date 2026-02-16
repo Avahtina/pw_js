@@ -54,20 +54,6 @@ export class TasksPage extends BasePage {
     return new Button(this.page.locator('button', { hasText: 'Отменить создание' }), 'Отменить создание');
   }
 
-  taskCardButton(title: string): Button {
-    return new Button(
-      this.page.locator(`[data-testid="Containers.Materials.Tasks.TaskList.TaskCard"]:has-text("${title}")`),
-      `Карточка задания «${title}»`,
-    );
-  }
-
-  taskCardTitleBlock(title: string): Block {
-    return new Block(
-      this.taskCardButton(title).getLocator.locator('[data-testid*="Containers.Materials.Tasks.TaskList.TaskCard.Title"]'),
-      `Наименование карточки задания ${title}`,
-    );
-  }
-
   taskCardBlock(title: string): Block {
     return new Button(
       this.page.locator(`[data-testid="Containers.Materials.Tasks.TaskList.TaskCard"]:has-text("${title}")`),
@@ -75,16 +61,14 @@ export class TasksPage extends BasePage {
     );
   }
 
-  taskItemBlock(title: string): Block {
-    return new Block(
-      this.page.locator(`[data-testid="Containers.Materials.Tasks.TaskList.TaskCard.Title"]:has-text("${title}")`),
-      `Задание: ${title}`,
-    );
+  taskCardTitleBlock(title: string): Block {
+    return new Button(this.taskCardBlock(title).getLocator.locator('[data-testid*="TaskCard.Title"]'), `Наименование задания «${title}»`);
   }
 
   taskCardTagsBlock(title: string): Block {
     return new Button(this.taskCardBlock(title).getLocator.locator('[data-testid*="TagList.TagName"]'), `Теги задания «${title}»`);
   }
+
   taskCardXpBlock(title: string): Block {
     return new Button(this.taskCardBlock(title).getLocator.locator('[data-testid*="TaskCard.TaskXP"]'), `XP задания «${title}»`);
   }

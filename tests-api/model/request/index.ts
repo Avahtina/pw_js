@@ -3,12 +3,15 @@ export * from './system-admin/course/course-meta.request';
 export * from './system-admin/course/course-goal.request';
 export * from './system-admin/course/constructor.request';
 export * from './system-admin/deadline/deadline-list.request';
+export * from './system-admin/deadline/student-days-shift.request';
 
 export * from './workshop/task/task-meta.request';
 export * from './workshop/task/task-content.request';
 export * from './workshop/task/task-into-slot.request';
+export * from './workshop/task/task-file.request';
 export * from './workshop/task/task-set-slots.request';
 export * from './workshop/task/task-set-slot.request';
+export * from './workshop/task/task-team-setting.request';
 export * from './workshop/tag/content-tag.request';
 
 export * from './teacher/module/module-meta.request';

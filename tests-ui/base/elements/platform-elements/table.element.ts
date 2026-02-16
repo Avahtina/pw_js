@@ -37,4 +37,8 @@ export class TableElement extends BasePage {
   rowCellBlock(rowTitle: string, cellTitle: string): Block {
     return new Block(this.rowBlock(rowTitle).getLocator.locator(`td:has-text("${cellTitle}")`), `Ячейка «${cellTitle}» в строке «${rowTitle}»`);
   }
+
+  rowCellButton(rowTitle: string, cellTitle: string): Button {
+    return new Button(this.rowCellBlock(rowTitle, cellTitle).getLocator.locator('button'), `Ячейка «${cellTitle}» в строке «${rowTitle}»`);
+  }
 }
