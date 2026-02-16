@@ -154,10 +154,9 @@ export class ApiHelper {
   }
 
   /**
-   * Создаёт глобальный курс с привязкой проекта в качестве цели курса.
-   *
+   * Создаёт глобальный курс с привязкой проекта
    * @param input - Параметры создания глобального курса
-   * @param input.projectDataId - Идентификатор проекта, который будет добавлен в курс как цель (становится `goalId` в courseGoals)
+   * @param input.projectDataId - Идентификатор проекта, который будет добавлен в курс
    * @param input.courseType - Тип курса По умолчанию: `INTENSIVE`
    * @param input.deadlineType - Тип дедлайна для курса По умолчанию: `NO_DEADLINE`
    *
@@ -165,8 +164,8 @@ export class ApiHelper {
    * @returns.globalCourseId - Уникальный идентификатор созданного глобального курса
    * @returns.courseName - Название курса
    * @returns.courseGoals - Массив привязанных целей курса
-   * @returns.courseGoals[].globalCourseGoalId - Идентификатор цели внутри глобального курса
-   * @returns.courseGoals[].goalId - Исходный идентификатор цели (совпадает с переданным `projectDataId`)
+   * @returns.courseGoals[].globalCourseGoalId - Идентификатор внутри глобального курса
+   * @returns.courseGoals[].goalId -
    */
   async createGlobalCourse(input: {
     projectDataId: string;
