@@ -1,20 +1,24 @@
 import { Page } from '@playwright/test';
 
+import { Block } from '../../../../../base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 
 import { CiCdSettingBlock } from '../../../page-elements/materials/tasks/block/ci-cd.setting.block';
-import { PointsCalcSettingBlock } from '../../../page-elements/materials/tasks/block/points-calc.setting.block';
 import { P2pReviewSettingBlock } from '../../../page-elements/materials/tasks/block/p2p-review.setting.block';
+import { PointsCalcSettingBlock } from '../../../page-elements/materials/tasks/block/points-calc.setting.block';
+import { CodeReviewSettingBlock } from '../../../page-elements/materials/tasks/block/code-review.setting.block';
+import { AutoReviewSettingBlock } from '../../../page-elements/materials/tasks/block/auto-review.setting.block';
 import { ReviewSequenceSettingBlock } from '../../../page-elements/materials/tasks/block/review-sequence.setting.block';
-import { Block } from '../../../../../base/locators';
 
 export class TasksSettingsPage extends BasePage {
   baseURL: string;
   base: BaseElement;
   ciCdBlock: CiCdSettingBlock;
   p2pReviewBlock: P2pReviewSettingBlock;
+  autoReviewBlock: AutoReviewSettingBlock;
   pointsCalcBlock: PointsCalcSettingBlock;
+  codeReviewBlock: CodeReviewSettingBlock;
   reviewSequenceBlock: ReviewSequenceSettingBlock;
 
   constructor(page: Page, baseURL: string) {
@@ -23,7 +27,9 @@ export class TasksSettingsPage extends BasePage {
     this.base = new BaseElement(page);
     this.ciCdBlock = new CiCdSettingBlock(page);
     this.p2pReviewBlock = new P2pReviewSettingBlock(page);
+    this.autoReviewBlock = new AutoReviewSettingBlock(page);
     this.pointsCalcBlock = new PointsCalcSettingBlock(page);
+    this.codeReviewBlock = new CodeReviewSettingBlock(page);
     this.reviewSequenceBlock = new ReviewSequenceSettingBlock(page);
   }
 

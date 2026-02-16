@@ -5,7 +5,7 @@ import { DataHelper } from '../../../../../../utils/helpers';
 import * as Models from '../../../../../../tests-api/model/request';
 import { ModuleExecutionType } from '../../../../../../utils/graphql/generated/schema.generated';
 
-const toastMessage = { setting: 'Настройки проверок успешно сохранены', p2pScale: 'Настройки весов успешно сохранены' };
+const toastMessage = { setting: 'Настройки проверок успешно сохранены', scale: 'Настройки весов успешно сохранены' };
 
 test.describe('Администратор продукта → Материалы → Задания → Настройки', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
@@ -39,7 +39,8 @@ test.describe('Администратор продукта → Материал�
 
   test('#ID-118273 Настроить задание типа «Индивидуальный проект»', async ({ tasksSettingsPage, apiHelper }) => {
     const settingsModel = new Models.AdditionalAttributesRequest();
-    const taskData = await apiHelper.createGitLabTask();
+    const taskModel = new Models.TaskMetaRequest({ taskExecutionType: ModuleExecutionType.INDIVIDUAL });
+    const taskData = await apiHelper.createGitLabTask(taskModel);
 
     const softSkillTypesData = await apiHelper.systemAdmin.getSoftSkillTypes();
     const softSkillTypeData = DataHelper.getRandomElement(softSkillTypesData);
@@ -95,8 +96,69 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.p2pReviewBlock.setP2pScaleDrawer.table.rowCellInputField(bonusTaskData.questionList[1].name).fill('50');
 
     await tasksSettingsPage.p2pReviewBlock.setP2pScaleDrawer.saveButton.click();
-    await expect(tasksSettingsPage.base.toastBlock(toastMessage.p2pScale).getLocator).toBeVisible();
+    await expect(tasksSettingsPage.base.toastBlock(toastMessage.scale).getLocator).toBeVisible();
     await expect(tasksSettingsPage.p2pReviewBlock.errorsBlock.getLocator).toBeHidden();
+
+    await tasksSettingsPage.base.saveButton.click();
+    await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
+    await expect(tasksSettingsPage.settingsTabVerifyErrorButton.getLocator).toBeHidden();
+  });
+
+  test('#ID-118276 Настроить задание типа «Экзаменационный проект»', async ({ tasksSettingsPage, apiHelper }) => {
+    const settingsModel = new Models.AdditionalAttributesRequest();
+    const taskModel = new Models.TaskMetaRequest({ taskExecutionType: ModuleExecutionType.EXAM });
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+
+    const softSkillTypesData = await apiHelper.systemAdmin.getSoftSkillTypes();
+    const softSkillTypeData = DataHelper.getRandomElement(softSkillTypesData);
+    const softSkillModel = new Models.SoftSkillPercentageRequest({ softSkillTypeId: softSkillTypeData.id, percentage: 100 });
+
+    await tasksSettingsPage.openMaterialsTaskSettings(taskData.id);
+    await expect(tasksSettingsPage.ciCdBlock.container.getLocator).toBeVisible();
+    await expect(tasksSettingsPage.settingsTabVerifyErrorButton.getLocator).toBeVisible();
+
+    await tasksSettingsPage.pointsCalcBlock.pointTaskField.fill(settingsModel.pointTask.toString());
+    await tasksSettingsPage.pointsCalcBlock.percentOfCompletedField.fill(settingsModel.percentageOfCompletion.toString());
+
+    await tasksSettingsPage.pointsCalcBlock.addButton.click();
+    await expect(tasksSettingsPage.pointsCalcBlock.errorBlock.getLocator).toBeVisible();
+
+    await tasksSettingsPage.pointsCalcBlock.skillsDropdown(1).chooseOption(softSkillTypeData.name);
+    await tasksSettingsPage.pointsCalcBlock.skillsField(1).fill(softSkillModel.percentage.toString());
+
+    await tasksSettingsPage.base.saveButton.click();
+    await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
+    await expect(tasksSettingsPage.pointsCalcBlock.errorBlock.getLocator).toBeHidden();
+
+    await tasksSettingsPage.reviewSequenceBlock.codeReviewCheckbox.click();
+    await expect(tasksSettingsPage.codeReviewBlock.container.getLocator).toBeVisible();
+    await expect(tasksSettingsPage.autoReviewBlock.errorsBlock.getLocator).toBeVisible();
+
+    await tasksSettingsPage.codeReviewBlock.maxCodeReviewCountField.fill(settingsModel.maxCodeReviewCount.toString());
+    await tasksSettingsPage.codeReviewBlock.reviewsDurationField.fill(settingsModel.codeReviewDuration.toString());
+    await tasksSettingsPage.codeReviewBlock.codeReviewCostField.fill(settingsModel.codeReviewCost.toString());
+    await tasksSettingsPage.codeReviewBlock.reviewPercentageField.fill(softSkillModel.percentage.toString());
+    await expect.soft(tasksSettingsPage.codeReviewBlock.roleDropdown.getLocator).toHaveText('Ревьюер');
+
+    await tasksSettingsPage.base.saveButton.click();
+    await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
+
+    await tasksSettingsPage.autoReviewBlock.bonusPercentageField.fill(settingsModel.percentageOfBonusAuto.toString());
+    await tasksSettingsPage.autoReviewBlock.firstMistakeCheckSwitch.click();
+
+    await tasksSettingsPage.autoReviewBlock.setScaleForAutoCheckButton.click();
+    await expect(tasksSettingsPage.autoReviewBlock.setAutoScaleDrawer.setAutoScaleHeaderBlock.getLocator).toBeVisible();
+
+    const autotestsData = await apiHelper.systemAdmin.getAutotestWeights(taskData.id);
+    const autotestData = autotestsData[0].autotests;
+
+    await tasksSettingsPage.autoReviewBlock.setAutoScaleDrawer.table.rowCellInputField(`1. ${autotestData[0].name}`).fill('25');
+    await tasksSettingsPage.autoReviewBlock.setAutoScaleDrawer.table.rowCellInputField(`2. ${autotestData[1].name}`).fill('25');
+    await tasksSettingsPage.autoReviewBlock.setAutoScaleDrawer.table.rowCellInputField(`3. ${autotestData[2].name}`).fill('50');
+
+    await tasksSettingsPage.autoReviewBlock.setAutoScaleDrawer.saveButton.click();
+    await expect(tasksSettingsPage.base.toastBlock(toastMessage.scale).getLocator).toBeVisible();
+    await expect(tasksSettingsPage.autoReviewBlock.errorsBlock.getLocator).toBeHidden();
 
     await tasksSettingsPage.base.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();

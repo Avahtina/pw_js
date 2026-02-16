@@ -140,6 +140,17 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Запрос: GetAutotestWeights
+   * Описание: Получить величину авто тестов
+   */
+  async getAutotestWeights(taskId: string): Promise<{ autotests: { id: string; name: string }[] }[]> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getAutotestWeights({ taskId });
+      return response.map((item) => ({ autotests: item.autotests.map((autotest) => ({ id: autotest.id!, name: autotest.name! })) }));
+    });
+  }
+
+  /**
    * Запрос: LoadDictsForChecklist
    * Описание: Получить значения справочника для заполнения чек-листа
    */
