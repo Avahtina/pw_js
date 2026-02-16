@@ -22,11 +22,11 @@ export class CheckListPage extends BasePage {
   }
   // Общая информация
 
-  get titleField(): Input {
-    return new Input(this.page.locator('[name="name"]'), 'Язык');
+  get mainInfoLanguagesDropdown(): Select {
+    return new Select(this.page.locator('[data-testid*="MainInformation.LanguageDropdown"]'), 'Языки');
   }
 
-  get tagsDropdown(): Select {
-    return new Select(this.page.locator('[data-testid*="LanguageDropdown"]'), 'Языки');
+  get mainInfoTitleField(): Input {
+    return new Input(this.page.locator('[data-testid*="MainInformation.NameTextField"]').locator('input'), 'Название');
   }
 }

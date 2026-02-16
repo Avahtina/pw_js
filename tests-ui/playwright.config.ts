@@ -66,7 +66,7 @@ const config: PlaywrightTestConfig = {
     {
       name: 'AdminApp',
       testDir: 'admin-app/specs',
-      dependencies: ['Preload-dictionaries'],
+      // dependencies: ['Preload-dictionaries'],
     },
     {
       name: 'Preload-dictionaries',

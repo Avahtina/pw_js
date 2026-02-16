@@ -231,4 +231,29 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
       }));
     });
   }
+
+  /**
+   * Запрос: LoadDictsForChecklist
+   * Описание: Получить справочники для формирования чек-листа
+   */
+  async loadDictsForChecklist(): Promise<{
+    language: { value: string }[];
+    criterionScale: { description: string }[];
+    kindQuestions: { description: string }[];
+  }> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.loadDictsForChecklist;
+      return {
+        language: response.language!.map((val) => ({
+          value: val.value!,
+        })),
+        criterionScale: response.criterionScale!.map((val) => ({
+          description: val.description!,
+        })),
+        kindQuestions: response.kindQuestions!.map((val) => ({
+          description: val.description!,
+        })),
+      };
+    });
+  }
 }

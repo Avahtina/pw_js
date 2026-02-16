@@ -2,7 +2,7 @@ import { expect, test } from '../../../../fixtures/employee.fixtures';
 import { AUTH_DATA, PROJECT_TYPE, TASK_SOLUTION_TYPE } from '../../../../../../utils/data';
 
 import * as Model from '../../../../../../tests-api/model/request';
-import { DataHelper } from '../../../../../../utils/helpers';
+import { DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
 import { ContentTagTypeEnum, ModuleExecutionType, TaggedEntityTypeEnum } from '../../../../../../utils/graphql/generated/schema.generated';
 
 const toastMessage = { add: 'Задание сохранено' };
@@ -197,16 +197,27 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksPage.taskCardXpBlock(taskModel.title).getLocator).toHaveText('100 XP');
   });
 
-  test('#ID-118417 Создание чек-листа. Экспортировать запись', async ({ tasksPage, checkListPage }) => {
+  test('#ID-118417 Создание чек-листа. Экспортировать запись', async ({ tasksPage, checkListPage, apiHelper }) => {
+    const directories = await apiHelper.systemAdmin.loadDictsForChecklist();
+    const language = DataHelper.getRandomElement(directories.language);
+    // const criterionScale = DataHelper.getRandomElement(directories.criterionScale);
+    // const kindQuestions = DataHelper.getRandomElement(directories.kindQuestions);
+
+    // Общая информация
+    const mainInfoTitle = GeneratorHelper.productName();
+    // ...
+    // Секция 1
+    // ...
+
     await tasksPage.openMaterialsTasks();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
 
     await tasksPage.createCheckListButton.click();
     await expect(checkListPage.checkListHeaderBlock.getLocator).toBeVisible();
+    await expect.soft(checkListPage.exportButton.getLocator).toBeDisabled();
 
-    await expect(checkListPage.exportButton.getLocator).toBeDisabled();
-
-    // await expect.soft(checkListPage.tagsDropdown.getLocator).toHaveText(LANGUAGE_TYPE.RUSSIA);
+    await checkListPage.mainInfoLanguagesDropdown.chooseOption(language.value);
+    await checkListPage.mainInfoTitleField.fill(mainInfoTitle);
   });
 
   test('#ID-118218 Отфильтровать задания', async ({ apiHelper, tasksPage }) => {
