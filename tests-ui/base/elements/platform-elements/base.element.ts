@@ -47,6 +47,10 @@ export class BaseElement extends BasePage {
     return new Block(this.page.getByTestId('Components.Empty'), 'Ничего не найдено');
   }
 
+  get emptyResultTitleBlock(): Block {
+    return new Block(this.page.locator('[data-testid*="Components.Empty.Title"]'), 'Ничего не найдено');
+  }
+
   pageHeaderBlock(text: string): Block {
     return new Block(this.page.locator('[data-testid*="PageHeader.Title"]').getByText(text), `Заголовок страницы «${text}»`);
   }
