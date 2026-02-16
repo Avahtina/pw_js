@@ -41,7 +41,7 @@ interface EmployeeFixtures {
 
   profilePage: ProfilePage;
 
-  projectConfiguratorPage: ProjectConfiguratorPage;
+  projectCourseCfgPage: ProjectConfiguratorPage;
   projectsPage: ProjectsPage;
   projectsExamsPage: ProjectsExamsPage;
   projectsModulesGroupPage: ProjectsModulesGroupPage;
@@ -101,7 +101,7 @@ export const test = base.extend<EmployeeFixtures>({
     await use(new ProfilePage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  projectConfiguratorPage: async ({ employeeInit }, use) => {
+  projectCourseCfgPage: async ({ employeeInit }, use) => {
     await use(new ProjectConfiguratorPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 

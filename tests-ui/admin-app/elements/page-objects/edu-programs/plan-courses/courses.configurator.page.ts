@@ -21,10 +21,6 @@ export class CoursesConfiguratorPage extends BasePage {
     return new Button(this.page.locator('[data-test-id*="HeaderButtons.saveButton"]'), 'Кнопка сохранение изменений в заголовке');
   }
 
-  get toastMessageTitleBlock(): Block {
-    return new Block(this.page.getByTestId('Snackbar.Toast.Message.title'), 'Сообщения в тосте');
-  }
-
   get undoRuleBlockButton(): Button {
     return new Button(this.page.getByTestId('PlanConfigurator.Undo'), `Кнопка отменить`);
   }

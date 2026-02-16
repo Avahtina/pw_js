@@ -1,7 +1,7 @@
 import { AUTH_DATA } from '../data';
 import { APIRequestContext } from '@playwright/test';
 import { ContextContainer } from '../context/default.context';
-
+import * as schema from '../../utils/graphql/generated/schema.generated';
 import * as Methods from '../../tests-api/api-methods/methods';
 import * as Models from '../../tests-api/model/request';
 import { OtpHelper } from './otp.helper';
@@ -151,5 +151,31 @@ export class ApiHelper {
     }
 
     return projectData;
+  }
+
+  /**
+   * Создаёт глобальный курс с привязкой проекта в качестве цели курса.
+   *
+   * @param input - Параметры создания глобального курса
+   * @param input.projectDataId - Идентификатор проекта, который будет добавлен в курс как цель (становится `goalId` в courseGoals)
+   * @param input.courseType - Тип курса По умолчанию: `INTENSIVE`
+   * @param input.deadlineType - Тип дедлайна для курса По умолчанию: `NO_DEADLINE`
+   *
+   * @returns Объект с данными созданного глобального курса
+   * @returns.globalCourseId - Уникальный идентификатор созданного глобального курса
+   * @returns.courseName - Название курса
+   * @returns.courseGoals - Массив привязанных целей курса
+   * @returns.courseGoals[].globalCourseGoalId - Идентификатор цели внутри глобального курса
+   * @returns.courseGoals[].goalId - Исходный идентификатор цели (совпадает с переданным `projectDataId`)
+   */
+  async createGlobalCourse(input: {
+    projectDataId: string;
+    courseType?: schema.CourseType;
+    deadlineType?: schema.DeadlineType;
+  }): Promise<{ globalCourseId: string; courseName: string; courseGoals: { globalCourseGoalId: string; goalId: string }[] }> {
+    const courseGoalModel = new Models.CourseGoalRequest({ goalId: input.projectDataId });
+    const courseModel = new Models.CourseMetaRequest({ courseType: input.courseType ?? schema.CourseType.INTENSIVE });
+    const courseData = await this.systemAdmin.saveCourseMeta(courseModel);
+    return await this.systemAdmin.saveGlobalCourse(courseData.id, input.deadlineType ?? schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
   }
 }
