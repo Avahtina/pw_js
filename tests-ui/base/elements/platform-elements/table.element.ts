@@ -14,8 +14,12 @@ export class TableElement extends BasePage {
     return new Block(this.table.locator(`tr:has-text("${rowTitle}")`), `Строка «${rowTitle}»`);
   }
 
-  rowCellActiveField(rowTitle: string): Input {
+  rowCellTextBoxField(rowTitle: string): Input {
     return new Input(this.rowBlock(rowTitle).getLocator.getByRole('textbox'), `Активная ячейка в строке «${rowTitle}»`);
+  }
+
+  rowCellInputField(rowTitle: string): Input {
+    return new Input(this.rowBlock(rowTitle).getLocator.locator('input'), `Активная ячейка в строке «${rowTitle}»`);
   }
 
   rowCellCheckbox(rowTitle: string): Switch {

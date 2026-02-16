@@ -140,6 +140,23 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Запрос: LoadDictsForChecklist
+   * Описание: Получить значения справочника для заполнения чек-листа
+   */
+  async loadDictsForChecklist(): Promise<{ kindQuestions: { kindQuestionId: string; description: string; isPrimary: boolean }[] }> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.loadDictsForChecklist;
+      return {
+        kindQuestions: response.kindQuestions!.map((kind) => ({
+          kindQuestionId: kind.kindQuestionId!,
+          description: kind.description!,
+          isPrimary: kind.isPrimary!,
+        })),
+      };
+    });
+  }
+
+  /**
    * Запрос: GetGitlabDockerImagesForAutoQA
    * Описание: Получить образы для контента вида «GitLab»
    */

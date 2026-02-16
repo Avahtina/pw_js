@@ -25,6 +25,7 @@ import { ProjectsModulesIndividualPage } from '../elements/page-objects/material
 import { ProjectsModulesInternshipPage } from '../elements/page-objects/materials/projects/projects.modules.internship.page';
 import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
 import { TasksPage } from '../elements/page-objects/materials/tasks/tasks.page';
+import { TasksSettingsPage } from '../elements/page-objects/materials/tasks/tasks.settings.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -53,6 +54,8 @@ interface EmployeeFixtures {
 
   tasksPage: TasksPage;
   tasksSetPage: TasksSetPage;
+  tasksSettingsPage: TasksSettingsPage;
+
   deadlinesPage: DeadlinesPage;
   deadlinesManagementPage: DeadlinesManagementPage;
 }
@@ -141,6 +144,10 @@ export const test = base.extend<EmployeeFixtures>({
 
   tasksSetPage: async ({ employeeInit }, use) => {
     await use(new TasksSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tasksSettingsPage: async ({ employeeInit }, use) => {
+    await use(new TasksSettingsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   deadlinesPage: async ({ employeeInit }, use) => {

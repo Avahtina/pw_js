@@ -20,6 +20,7 @@ export class ApiHelper {
   systemAdmin: Methods.SystemAdminGraphqlApi;
   businessAdmin: Methods.BusinessAdminGraphqlApi;
   s21StudyProgram: Methods.S21StudyProgramGraphqlApi;
+  sc21BaTaskCheck: Methods.Sc21BaTaskCheckGraphqlApi;
 
   constructor(context: ContextContainer, baseUrl: string) {
     this.dictionary = new DictionaryHelper();
@@ -34,6 +35,7 @@ export class ApiHelper {
     this.systemAdmin = new Methods.SystemAdminGraphqlApi(context, baseUrl);
     this.businessAdmin = new Methods.BusinessAdminGraphqlApi(context, baseUrl);
     this.s21StudyProgram = new Methods.S21StudyProgramGraphqlApi(context, baseUrl);
+    this.sc21BaTaskCheck = new Methods.Sc21BaTaskCheckGraphqlApi(context, baseUrl);
   }
 
   /**
