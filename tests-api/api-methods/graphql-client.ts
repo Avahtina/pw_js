@@ -51,20 +51,22 @@ export class GraphQLClient extends BaseRequests {
    * Используется внутренне библиотекой `graphql-ts-client`.
    */
   private queryFetcher: QueryFetcher = async ({ query, variables, operationName }) => {
-    const response = await this.post<any>('/services/graphql', JSON.stringify({ query, variables, operationName }), {
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       'x-edu-org-unit-id': ENV.PLATFORM_ORG_UNIT_ID,
       'x-edu-product-id': ENV.PLATFORM_PRODUCT_ID,
-      schoolid: ENV.PLATFORM_ORG_UNIT_ID,
-    });
+    };
 
-    if (response?.getStatus !== 200) {
-      const status = response?.getStatus || 'unknown';
-      const body = response?.getBody ? JSON.stringify(response.getBody) : 'empty';
-      const headers = response?.getHeaders ? JSON.stringify(response.getHeaders) : 'empty';
-      throw new Error(`HTTP Error ${status} - Response: ${body} - Headers: ${headers}`);
+    /**
+     * Заголовок schoolid добавляется только для администраторов кампуса.
+     * Условие: orgUnitId !== productId означает, что пользователь работает в контексте кампуса, а не продукта.
+     * Передача schoolid для администраторов продукта приводит к ошибке "GQtyError: Отсутствуют права".
+     */
+    if (ENV.PLATFORM_ORG_UNIT_ID !== ENV.PLATFORM_PRODUCT_ID) {
+      headers.schoolid = ENV.PLATFORM_ORG_UNIT_ID;
     }
 
+    const response = await this.post<any>('/services/graphql', JSON.stringify({ query, variables, operationName }), headers);
     return response.getBody;
   };
 
