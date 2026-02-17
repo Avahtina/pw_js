@@ -4,12 +4,12 @@ import { Block, Button, Input, Select, Switch } from '../../../../../../base/loc
 import { SetP2pScaleDrawer } from '../drawer/set-p2p-scale.drawer';
 
 export class P2pReviewSettingBlock extends BasePage {
-  setP2pScaleDrawer: SetP2pScaleDrawer;
+  p2pScaleDrawer: SetP2pScaleDrawer;
   protected block: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.setP2pScaleDrawer = new SetP2pScaleDrawer(page);
+    this.p2pScaleDrawer = new SetP2pScaleDrawer(page);
     this.block = this.page.getByTestId('Containers.Task.TaskInformation.TaskSettings.P2PReview.container');
   }
 

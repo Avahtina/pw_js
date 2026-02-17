@@ -4,12 +4,12 @@ import { Block, Button, Input, Switch } from '../../../../../../base/locators';
 import { SetAutoScaleDrawer } from '../drawer/set-auto-scale.drawer';
 
 export class AutoReviewSettingBlock extends BasePage {
-  setAutoScaleDrawer: SetAutoScaleDrawer;
+  autoScaleDrawer: SetAutoScaleDrawer;
   protected block: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.setAutoScaleDrawer = new SetAutoScaleDrawer(page);
+    this.autoScaleDrawer = new SetAutoScaleDrawer(page);
     this.block = this.page.getByTestId('Containers.Task.TaskInformation.TaskSettings.AutomaticReview.container');
   }
 

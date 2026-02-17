@@ -45,4 +45,15 @@ export class School21GraphqlApi extends GraphQLClient {
       };
     });
   }
+
+  /**
+   * Мутация: SaveTaskAdditionalAttributesDefaultValues
+   * Описание: Добавить дополнительные настройки для занятия (тип «Стажировка»)
+   */
+  async saveTaskAdditionalAttributesDefaultValues(taskId: string): Promise<{ taskId: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.school21!.saveTaskAdditionalAttributesDefaultValues({ taskId });
+      return { taskId: response.taskId! };
+    });
+  }
 }

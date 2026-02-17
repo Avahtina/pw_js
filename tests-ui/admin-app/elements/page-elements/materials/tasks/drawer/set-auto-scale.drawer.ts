@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
-import { DrawerElement, TableElement } from 'base/elements/platform-elements';
 import { Block } from '../../../../../../base/locators';
+import { DrawerElement, TableElement } from 'base/elements/platform-elements';
 
 export class SetAutoScaleDrawer extends DrawerElement {
   table: TableElement;

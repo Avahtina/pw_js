@@ -1,5 +1,6 @@
 import { DataHelper, GeneratorHelper } from '../../../../../utils/helpers';
 import * as schema from '../../../../../utils/graphql/generated/schema.generated';
+import { MentorCheckRequest } from './mentor-check.request';
 
 export class AdditionalAttributesRequest {
   // Расчет оценки за задание
@@ -20,6 +21,10 @@ export class AdditionalAttributesRequest {
   // Автоматическая проверка
   firstMistakeAuto: boolean;
   percentageOfBonusAuto: number;
+  // Навыки в групповом проекте
+  groupSoftSkillPercentage: schema.SoftSkillPercentageInput[];
+  // Обратная связь наставника
+  percentageOfCompletionMentorCheck: schema.MentorCheckInput[];
 
   constructor(input: Partial<schema.AdditionalAttributesInput> = {}) {
     // Расчет оценки за задание
@@ -40,5 +45,13 @@ export class AdditionalAttributesRequest {
     // Автоматическая проверка
     this.firstMistakeAuto = input.firstMistakeAuto ?? true;
     this.percentageOfBonusAuto = input.percentageOfBonusAuto ?? GeneratorHelper.rangeNumber(1, 100);
+    // Навыки в групповом проекте
+    this.groupSoftSkillPercentage = input.groupSoftSkillPercentage ?? [];
+    // Обратная связь наставника
+    this.percentageOfCompletionMentorCheck =
+      input.percentageOfCompletionMentorCheck ??
+      [GeneratorHelper.rangeNumber(1, 100), GeneratorHelper.rangeNumber(1, 100)].map(
+        (item, index) => new MentorCheckRequest({ orderNumber: index, percentage: item }),
+      );
   }
 }

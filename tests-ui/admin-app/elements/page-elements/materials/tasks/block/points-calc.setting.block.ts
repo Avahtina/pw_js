@@ -14,10 +14,6 @@ export class PointsCalcSettingBlock extends BasePage {
     return new Button(this.block.locator('button:has-text("Добавить")'), 'Добавить');
   }
 
-  get totalPercentageBlock(): Block {
-    return new Block(this.block.locator('[data-testid*="TotalPercentage.percent"]'), 'Суммарный процент навыков');
-  }
-
   get pointTaskField(): Input {
     return new Input(this.block.locator('[data-testid*="pointTask"]').locator('input'), 'XP за задание');
   }

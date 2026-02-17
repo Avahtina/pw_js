@@ -212,9 +212,9 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
    * Запрос: GetSoftSkillTypes
    * Описание: Получить развиваемые навыки
    */
-  async getSoftSkillTypes(): Promise<{ id: string; name: string }[]> {
+  async getSoftSkillTypes(isArchive = false): Promise<{ id: string; name: string }[]> {
     return this.query((query) => {
-      const response = query.systemAdmin!.getSoftSkillTypes();
+      const response = query.systemAdmin!.getSoftSkillTypes({ isArchive });
       return response.map((skill) => ({ id: skill.id!, name: skill.name! }));
     });
   }

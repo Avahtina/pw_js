@@ -10,6 +10,8 @@ import { PointsCalcSettingBlock } from '../../../page-elements/materials/tasks/b
 import { CodeReviewSettingBlock } from '../../../page-elements/materials/tasks/block/code-review.setting.block';
 import { AutoReviewSettingBlock } from '../../../page-elements/materials/tasks/block/auto-review.setting.block';
 import { ReviewSequenceSettingBlock } from '../../../page-elements/materials/tasks/block/review-sequence.setting.block';
+import { MentorFeedbackSettingBlock } from '../../../page-elements/materials/tasks/block/mentor-feedback.setting.block';
+import { GroupProjectsSkillsSettingBlock } from '../../../page-elements/materials/tasks/block/group-projects-skills.setting.block';
 
 export class TasksSettingsPage extends BasePage {
   baseURL: string;
@@ -20,6 +22,8 @@ export class TasksSettingsPage extends BasePage {
   pointsCalcBlock: PointsCalcSettingBlock;
   codeReviewBlock: CodeReviewSettingBlock;
   reviewSequenceBlock: ReviewSequenceSettingBlock;
+  mentorFeedbackBlock: MentorFeedbackSettingBlock;
+  groupProjectsSkillsBlock: GroupProjectsSkillsSettingBlock;
 
   constructor(page: Page, baseURL: string) {
     super(page);
@@ -31,6 +35,8 @@ export class TasksSettingsPage extends BasePage {
     this.pointsCalcBlock = new PointsCalcSettingBlock(page);
     this.codeReviewBlock = new CodeReviewSettingBlock(page);
     this.reviewSequenceBlock = new ReviewSequenceSettingBlock(page);
+    this.mentorFeedbackBlock = new MentorFeedbackSettingBlock(page);
+    this.groupProjectsSkillsBlock = new GroupProjectsSkillsSettingBlock(page);
   }
 
   get settingsTabButton(): Block {
