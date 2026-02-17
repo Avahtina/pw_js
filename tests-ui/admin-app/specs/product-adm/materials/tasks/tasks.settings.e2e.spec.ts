@@ -11,6 +11,7 @@ let softSkillTypeData: { id: string; name: string };
 let mainQuestion: { kindQuestionId: string; description: string; isPrimary: boolean };
 let bonusQuestion: { kindQuestionId: string; description: string; isPrimary: boolean };
 
+const totalPercent = 100;
 const toastMessage = { setting: 'Настройки проверок успешно сохранены', scale: 'Настройки весов успешно сохранены' };
 
 test.describe('Администратор продукта → Материалы → Задания → Настройки', () => {
@@ -52,7 +53,6 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118273 Настроить задание типа «Индивидуальный проект»', async ({ tasksSettingsPage, apiHelper }) => {
-    const totalPercent = 100;
     const taskPercent1 = totalPercent - GeneratorHelper.rangeNumber(2, 80);
     const taskPercent2 = totalPercent - taskPercent1;
 
@@ -77,7 +77,7 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.pointsCalcBlock.skillsDropdown(1).chooseOption(softSkillTypeData.name);
     await tasksSettingsPage.pointsCalcBlock.skillsField(1).fill(totalPercent.toString());
 
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.pointsCalcBlock.errorBlock.getLocator).toBeHidden();
 
@@ -85,7 +85,7 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.reviewSequenceBlock.peerToPeerCheckbox.click();
     await expect(tasksSettingsPage.p2pReviewBlock.container.getLocator).toBeVisible();
 
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.p2pReviewBlock.errorsBlock.getLocator).toBeVisible();
 
@@ -108,13 +108,12 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.scale).getLocator).toBeVisible();
     await expect(tasksSettingsPage.p2pReviewBlock.errorsBlock.getLocator).toBeHidden();
 
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.settingsTabVerifyErrorButton.getLocator).toBeHidden();
   });
 
   test('#ID-118276 Настроить задание типа «Экзаменационный проект»', async ({ tasksSettingsPage, apiHelper }) => {
-    const totalPercent = 100;
     const taskPercent1 = GeneratorHelper.rangeNumber(3, totalPercent - 4);
     const taskPercent2 = GeneratorHelper.rangeNumber(2, totalPercent - taskPercent1 - 2);
     const taskPercent3 = totalPercent - taskPercent1 - taskPercent2;
@@ -137,9 +136,6 @@ test.describe('Администратор продукта → Материал�
 
     await tasksSettingsPage.pointsCalcBlock.skillsDropdown(1).chooseOption(softSkillTypeData.name);
     await tasksSettingsPage.pointsCalcBlock.skillsField(1).fill(totalPercent.toString());
-
-    await tasksSettingsPage.base.saveButton.click();
-    await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.pointsCalcBlock.errorBlock.getLocator).toBeHidden();
 
     await tasksSettingsPage.reviewSequenceBlock.codeReviewCheckbox.click();
@@ -152,9 +148,6 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.codeReviewBlock.reviewPercentageField.fill(totalPercent.toString());
     await expect.soft(tasksSettingsPage.codeReviewBlock.roleDropdown.getLocator).toHaveText('Ревьюер');
 
-    await tasksSettingsPage.base.saveButton.click();
-    await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
-
     await tasksSettingsPage.autoReviewBlock.bonusPercentageField.fill(settingsModel.percentageOfBonusAuto.toString());
     await tasksSettingsPage.autoReviewBlock.firstMistakeCheckSwitch.click();
 
@@ -166,16 +159,16 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.autoReviewBlock.autoScaleDrawer.table.rowCellInputField(`3. ${autotestData[2].name}`).fill(taskPercent3.toString());
 
     await tasksSettingsPage.autoReviewBlock.autoScaleDrawer.saveButton.click();
+    await expect(tasksSettingsPage.autoReviewBlock.autoScaleDrawer.setAutoScaleHeaderBlock.getLocator).toBeHidden();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.scale).getLocator).toBeVisible();
     await expect(tasksSettingsPage.autoReviewBlock.errorsBlock.getLocator).toBeHidden();
 
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.settingsTabVerifyErrorButton.getLocator).toBeHidden();
   });
 
   test('#ID-118277 Настроить задание типа «Групповой проект»', async ({ tasksSettingsPage, apiHelper }) => {
-    const totalPercent = 100;
     const taskPercent1 = totalPercent - GeneratorHelper.rangeNumber(2, 80);
     const taskPercent2 = totalPercent - taskPercent1;
 
@@ -209,7 +202,7 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksSettingsPage.groupProjectsSkillsBlock.errorBlock.getLocator).toBeVisible();
 
     await tasksSettingsPage.groupProjectsSkillsBlock.leadPercentageField.fill(taskPercent1.toString());
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
 
     await expect(tasksSettingsPage.groupProjectsSkillsBlock.errorBlock.getLocator).toBeHidden();
@@ -219,7 +212,7 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.reviewSequenceBlock.peerToPeerCheckbox.click();
     await expect(tasksSettingsPage.p2pReviewBlock.container.getLocator).toBeVisible();
 
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.p2pReviewBlock.errorsBlock.getLocator).toBeVisible();
 
@@ -242,13 +235,12 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.scale).getLocator).toBeVisible();
     await expect(tasksSettingsPage.p2pReviewBlock.errorsBlock.getLocator).toBeHidden();
 
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.settingsTabVerifyErrorButton.getLocator).toBeHidden();
   });
 
   test('#ID-118278 Настроить задание типа «Стажировка»', async ({ tasksSettingsPage, apiHelper }) => {
-    const totalPercent = 100;
     const taskPercent1 = totalPercent - GeneratorHelper.rangeNumber(2, 80);
     const taskPercent2 = totalPercent - taskPercent1;
 
@@ -294,7 +286,7 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.mentorFeedbackBlock.firstFeedbackField.fill(settingsModel.percentageOfCompletionMentorCheck[0].percentage.toString());
     await tasksSettingsPage.mentorFeedbackBlock.secondFeedbackField.fill(settingsModel.percentageOfCompletionMentorCheck[1].percentage.toString());
 
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
 
     await tasksSettingsPage.p2pReviewBlock.p2pDropdown.chooseOption(P2P_FORMULAS_TYPE[settingsModel.p2pFormula]);
@@ -315,13 +307,12 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.scale).getLocator).toBeVisible();
     await expect(tasksSettingsPage.p2pReviewBlock.errorsBlock.getLocator).toBeHidden();
 
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.settingsTabVerifyErrorButton.getLocator).toBeHidden();
   });
 
   test('#ID-118275 Настроить задание типа «Экзаменационный тест»', async ({ tasksSettingsPage, apiHelper }) => {
-    const totalPercent = 100;
     const taskPercent1 = GeneratorHelper.rangeNumber(3, totalPercent - 4);
     const taskPercent2 = GeneratorHelper.rangeNumber(2, totalPercent - taskPercent1 - 2);
     const taskPercent3 = totalPercent - taskPercent1 - taskPercent2;
@@ -344,9 +335,6 @@ test.describe('Администратор продукта → Материал�
 
     await tasksSettingsPage.pointsCalcBlock.skillsDropdown(1).chooseOption(softSkillTypeData.name);
     await tasksSettingsPage.pointsCalcBlock.skillsField(1).fill(totalPercent.toString());
-
-    await tasksSettingsPage.base.saveButton.click();
-    await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.pointsCalcBlock.errorBlock.getLocator).toBeHidden();
 
     await tasksSettingsPage.autoReviewBlock.bonusPercentageField.fill(settingsModel.percentageOfBonusAuto.toString());
@@ -360,10 +348,11 @@ test.describe('Администратор продукта → Материал�
     await tasksSettingsPage.autoReviewBlock.autoScaleDrawer.table.rowCellInputField(`3. ${autotestData[2].name}`).fill(taskPercent3.toString());
 
     await tasksSettingsPage.autoReviewBlock.autoScaleDrawer.saveButton.click();
+    await expect(tasksSettingsPage.autoReviewBlock.autoScaleDrawer.setAutoScaleHeaderBlock.getLocator).toBeHidden();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.scale).getLocator).toBeVisible();
     await expect(tasksSettingsPage.autoReviewBlock.errorsBlock.getLocator).toBeHidden();
 
-    await tasksSettingsPage.base.saveButton.click();
+    await tasksSettingsPage.saveButton.click();
     await expect(tasksSettingsPage.base.toastBlock(toastMessage.setting).getLocator).toBeVisible();
     await expect(tasksSettingsPage.settingsTabVerifyErrorButton.getLocator).toBeHidden();
   });

@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 
-import { Block } from '../../../../../base/locators';
+import { Block, Button } from '../../../../../base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 
@@ -39,8 +39,12 @@ export class TasksSettingsPage extends BasePage {
     this.groupProjectsSkillsBlock = new GroupProjectsSkillsSettingBlock(page);
   }
 
-  get settingsTabButton(): Block {
-    return new Block(this.page.locator(`[role="tab"]:has-text("Настройки")`), 'Вкладка «Настройки»');
+  get saveButton(): Button {
+    return new Button(this.page.getByTestId('Containers.Task.HeaderButtons.saveButton'), 'Сохранить');
+  }
+
+  get settingsTabButton(): Button {
+    return new Button(this.page.locator(`[role="tab"]:has-text("Настройки")`), 'Вкладка «Настройки»');
   }
 
   get settingsTabVerifyErrorButton(): Block {
