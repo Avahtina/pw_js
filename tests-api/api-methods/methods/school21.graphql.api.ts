@@ -47,7 +47,7 @@ export class School21GraphqlApi extends GraphQLClient {
   }
 
   /**
-   * Запрос: getActiveS21Campuses
+   * Запрос: GetActiveS21Campuses
    * Описание: Получить список активных кампусов
    */
   async getActiveS21Campuses(): Promise<
@@ -69,7 +69,7 @@ export class School21GraphqlApi extends GraphQLClient {
   }
 
   /**
-   * Запрос: getSoftSkillTypes
+   * Запрос: GetSoftSkillTypes
    * Описание: Получить список мягких навыков
    */
   async getSoftSkillTypes(): Promise<
