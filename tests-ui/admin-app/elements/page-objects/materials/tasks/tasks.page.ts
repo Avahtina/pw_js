@@ -42,19 +42,23 @@ export class TasksPage extends BasePage {
     return new Select(this.page.locator('input[role="combobox"][placeholder="Теги"]'), 'Теги');
   }
 
-  get skillFilterDropdown(): Select {
-    return new Select(this.page.locator('input[role="combobox"][placeholder="Выберите навык"]'), 'Выберите навык');
+  get skillsFilterDropdown(): Select {
+    return new Select(this.page.locator('[role="combobox"]:has-text("Выберите навык")'), 'Выберите навык');
   }
 
-  get sortingFilterDropdown(): Select {
+  get sortingNewFilterDropdown(): Select {
     return new Select(this.page.locator('[role="combobox"]:has-text("Сначала новые")'), 'Сначала новые');
+  }
+
+  get sortingAscFilterDropdown(): Select {
+    return new Select(this.page.locator('[role="combobox"]:has-text("По алфавиту")'), 'Сначала новые');
   }
 
   get cancelTaskButton(): Button {
     return new Button(this.page.locator('button', { hasText: 'Отменить создание' }), 'Отменить создание');
   }
 
-  taskCardBlock(title: string): Block {
+  taskCardButton(title: string): Button {
     return new Button(
       this.page.locator(`[data-testid="Containers.Materials.Tasks.TaskList.TaskCard"]:has-text("${title}")`),
       `Карточка задания «${title}»`,
@@ -62,15 +66,15 @@ export class TasksPage extends BasePage {
   }
 
   taskCardTitleBlock(title: string): Block {
-    return new Button(this.taskCardBlock(title).getLocator.locator('[data-testid*="TaskCard.Title"]'), `Наименование задания «${title}»`);
+    return new Button(this.taskCardButton(title).getLocator.locator('[data-testid*="TaskCard.Title"]'), `Наименование задания «${title}»`);
   }
 
   taskCardTagsBlock(title: string): Block {
-    return new Button(this.taskCardBlock(title).getLocator.locator('[data-testid*="TagList.TagName"]'), `Теги задания «${title}»`);
+    return new Button(this.taskCardButton(title).getLocator.locator('[data-testid*="TagList.TagName"]'), `Теги задания «${title}»`);
   }
 
   taskCardXpBlock(title: string): Block {
-    return new Button(this.taskCardBlock(title).getLocator.locator('[data-testid*="TaskCard.TaskXP"]'), `XP задания «${title}»`);
+    return new Button(this.taskCardButton(title).getLocator.locator('[data-testid*="TaskCard.TaskXP"]'), `XP задания «${title}»`);
   }
 
   async openMaterialsTasks(): Promise<void> {

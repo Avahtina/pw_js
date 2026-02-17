@@ -29,4 +29,34 @@ export class CheckListPage extends BasePage {
   get mainInfoTitleField(): Input {
     return new Input(this.page.locator('[data-testid*="MainInformation.NameTextField"]').locator('input'), 'Название');
   }
+
+  get mainInfoCommentField(): Input {
+    return new Input(this.page.locator('[data-testid*="MainInformation.CommentTextField"]').locator('input'), 'Комментарий');
+  }
+
+  get mainInfoQuickActionsDropdown(): Select {
+    return new Select(this.page.locator('[data-testid*="MainInformation.QuickActionsCombobox"]'), 'Быстрые действия >');
+  }
+
+  get checklistCreatingDropdown(): Select {
+    return new Select(this.page.locator('[data-testid*="ChecklistCreating.SectionItem.1.CategoryDropdown"]'), 'Категория секции');
+  }
+  get sectionNameTextField(): Input {
+    return new Input(this.page.locator('[data-testid*="ChecklistCreating.SectionItem.1.NameTextField"]').locator('input'), 'Название');
+  }
+
+  get questionNameTextField(): Input {
+    return new Input(this.page.locator('[data-testid*="ChecklistCreating.QuestionItem.1.NameTextField"]').locator('input'), 'Название');
+  }
+
+  get editorContentTextField(): Input {
+    return new Input(this.page.locator('[data-testid*="RichTextEditor.EditorContent"]').locator('input'), 'Описание');
+  }
+
+  get answerTypeDropdown(): Select {
+    return new Select(
+      this.page.locator('[data-testid*="Task.TaskInformation.ChecklistCreating.ChecklistCreating.QuestionItem.1.AnswerTypeDropdown"]'),
+      'Тип ответа на вопрос',
+    );
+  }
 }
