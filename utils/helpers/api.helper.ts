@@ -20,6 +20,8 @@ export class ApiHelper {
   systemAdmin: Methods.SystemAdminGraphqlApi;
   businessAdmin: Methods.BusinessAdminGraphqlApi;
   s21StudyProgram: Methods.S21StudyProgramGraphqlApi;
+  award: Methods.AwardGraphqlApi;
+  gamification: Methods.GamificationGraphqlApi;
   sc21BaTaskCheck: Methods.Sc21BaTaskCheckGraphqlApi;
 
   constructor(context: ContextContainer, baseUrl: string) {
@@ -35,6 +37,8 @@ export class ApiHelper {
     this.systemAdmin = new Methods.SystemAdminGraphqlApi(context, baseUrl);
     this.businessAdmin = new Methods.BusinessAdminGraphqlApi(context, baseUrl);
     this.s21StudyProgram = new Methods.S21StudyProgramGraphqlApi(context, baseUrl);
+    this.award = new Methods.AwardGraphqlApi(context, baseUrl);
+    this.gamification = new Methods.GamificationGraphqlApi(context, baseUrl);
     this.sc21BaTaskCheck = new Methods.Sc21BaTaskCheckGraphqlApi(context, baseUrl);
   }
 

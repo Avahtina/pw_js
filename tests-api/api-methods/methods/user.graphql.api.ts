@@ -28,6 +28,36 @@ export class UserGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Запрос: getCurrentUserSchoolRoles
+   * Описание: Получить данные по текущему пользователю и его кампусу
+   */
+  async getCurrentUserSchoolRoles(): Promise<
+    {
+      userId: string;
+      roleCode: string;
+      displayableName: string;
+      orgUnitId: string;
+      orgUnitType?: string;
+      orgUnitShortName: string;
+      orgUnitFullName: string;
+    }[]
+  > {
+    return this.query((query) => {
+      const response = query.user!.getCurrentUserRoles;
+
+      return response.map((item) => ({
+        userId: item.userId!,
+        roleCode: item.roleCode!,
+        displayableName: item.displayableName!,
+        orgUnitId: item.orgUnitId!,
+        orgUnitType: item.orgUnitType!,
+        orgUnitShortName: item.orgUnitShortName!,
+        orgUnitFullName: item.orgUnitFullName!,
+      }));
+    });
+  }
+
+  /**
    * Мутация: SetTemporaryPasswordsAndReturnPairs
    * Описание: Установить временные пароли переданным пользователям. Выдает список связок логинов паролей
    */

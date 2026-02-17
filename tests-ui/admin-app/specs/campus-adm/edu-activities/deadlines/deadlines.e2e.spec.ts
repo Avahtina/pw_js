@@ -49,7 +49,7 @@ test.describe('Администратор кампуса → Учебные ак
       assignedEntityId: stageGroupData.classSubjects[0].id,
     });
 
-    const usersData = await apiHelper.businessAdmin.getUsers(ROLES.STUDENT, stageGroupData.id);
+    const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT], filterStageGroups: [stageGroupData.id] });
     userData = DataHelper.getRandomElement(usersData);
   });
 

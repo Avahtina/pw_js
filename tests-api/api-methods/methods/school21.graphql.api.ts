@@ -47,6 +47,50 @@ export class School21GraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Запрос: getActiveS21Campuses
+   * Описание: Получить список активных кампусов
+   */
+  async getActiveS21Campuses(): Promise<
+    {
+      id: string;
+      shortName: string;
+      organizationHierarchyTypeId: string;
+    }[]
+  > {
+    return this.query((query) => {
+      const response = query.school21!.getActiveS21Campuses;
+
+      return response.map((item) => ({
+        id: item.id!,
+        shortName: item.shortName!,
+        organizationHierarchyTypeId: item.organizationHierarchyTypeId!,
+      }));
+    });
+  }
+
+  /**
+   * Запрос: getSoftSkillTypes
+   * Описание: Получить список мягких навыков
+   */
+  async getSoftSkillTypes(): Promise<
+    {
+      id: string;
+      name: string;
+      tenantShortName: string;
+    }[]
+  > {
+    return this.query((query) => {
+      const response = query.school21!.getSoftSkillTypes({ isArchive: false });
+
+      return response.map((item) => ({
+        id: item.id!,
+        name: item.name!,
+        tenantShortName: item.tenantShortName!,
+      }));
+    });
+  }
+
+  /**
    * Мутация: SaveTaskAdditionalAttributesDefaultValues
    * Описание: Добавить дополнительные настройки для занятия (тип «Стажировка»)
    */
