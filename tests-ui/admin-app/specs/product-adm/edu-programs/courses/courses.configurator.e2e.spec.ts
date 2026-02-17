@@ -19,7 +19,7 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     await coursesCardPage.openPlanCoursesCard(goalCourse.globalCourseId);
     await coursesCardPage.projectItemConstructorsIconButton(projectData.title).click();
@@ -39,7 +39,7 @@ test.describe('Администратор продукта → Образова�
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -88,7 +88,7 @@ test.describe('Администратор продукта → Образова�
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -141,7 +141,7 @@ test.describe('Администратор продукта → Образова�
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -210,7 +210,7 @@ test.describe('Администратор продукта → Образова�
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -260,7 +260,7 @@ test.describe('Администратор продукта → Образова�
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -311,7 +311,7 @@ test.describe('Администратор продукта → Образова�
         executionType: DataHelper.getRandomElement([schema.ModuleExecutionType.INDIVIDUAL, schema.ModuleExecutionType.EXAM]),
       }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -368,7 +368,7 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -413,7 +413,7 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
       conditionType: schema.ConditionType.CHECKED,
@@ -462,7 +462,7 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     let rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -531,7 +531,7 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -577,7 +577,7 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -624,7 +624,7 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.INDIVIDUAL }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     const rulesInfo = await apiHelper.systemAdmin.loadEvaluationRuleFieldOptions({
       courseGoalId: projectData.id,
@@ -682,15 +682,15 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.GROUP }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     await projectCourseCfgPage.openGroupProjectConfiguratorPage(goalCourse.courseGoals[0].globalCourseGoalId, 'team');
     await expect(projectCourseCfgPage.configuratorNameHeaderBlock.getLocator).toHaveText(`Конструктор ${projectData.title}`);
 
-    await projectCourseCfgPage.getTeamCreateOptionSelect().chooseOption('Случайный');
-    await expect(projectCourseCfgPage.getTeamLocationSelect().getLocator).toBeVisible();
-    await projectCourseCfgPage.getTeamAmountMinInput().fill(`${GeneratorHelper.rangeNumber(3, 6)}`);
-    await projectCourseCfgPage.getTeamAmountMaxInput().fill(`${GeneratorHelper.rangeNumber(6, 15)}`);
+    await projectCourseCfgPage.teamCreateOptionSelect.chooseOption('Случайный');
+    await expect(projectCourseCfgPage.teamLocationSelect.getLocator).toBeVisible();
+    await projectCourseCfgPage.teamAmountMinInput.fill(`${GeneratorHelper.rangeNumber(3, 6)}`);
+    await projectCourseCfgPage.teamAmountMaxInput.fill(`${GeneratorHelper.rangeNumber(6, 15)}`);
 
     await expect(projectCourseCfgPage.headerSaveButton.getLocator).toBeEnabled();
     await projectCourseCfgPage.headerSaveButton.click();
@@ -709,16 +709,16 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.GROUP }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     await projectCourseCfgPage.openGroupProjectConfiguratorPage(goalCourse.courseGoals[0].globalCourseGoalId, 'team');
     await expect(projectCourseCfgPage.configuratorNameHeaderBlock.getLocator).toHaveText(`Конструктор ${projectData.title}`);
 
-    await projectCourseCfgPage.getTeamCreateOptionSelect().chooseOption('Ручной');
-    await expect(projectCourseCfgPage.getTeamLocationSelect().getLocator).toBeEnabled();
-    await projectCourseCfgPage.getTeamLocationSelect().chooseOption(DataHelper.getRandomElement(['Параллель', 'Класс']));
-    await projectCourseCfgPage.getTeamAmountMinInput().fill(`${GeneratorHelper.rangeNumber(3, 6)}`);
-    await projectCourseCfgPage.getTeamAmountMaxInput().fill(`${GeneratorHelper.rangeNumber(6, 15)}`);
+    await projectCourseCfgPage.teamCreateOptionSelect.chooseOption('Ручной');
+    await expect(projectCourseCfgPage.teamLocationSelect.getLocator).toBeEnabled();
+    await projectCourseCfgPage.teamLocationSelect.chooseOption(DataHelper.getRandomElement(['Параллель', 'Класс']));
+    await projectCourseCfgPage.teamAmountMinInput.fill(`${GeneratorHelper.rangeNumber(3, 6)}`);
+    await projectCourseCfgPage.teamAmountMaxInput.fill(`${GeneratorHelper.rangeNumber(6, 15)}`);
 
     await expect(projectCourseCfgPage.headerSaveButton.getLocator).toBeEnabled();
     await projectCourseCfgPage.headerSaveButton.click();
@@ -737,18 +737,18 @@ test.describe('Администратор продукта → Образова�
       [taskData.id],
       new Models.ModuleMetaRequest({ executionType: schema.ModuleExecutionType.GROUP }),
     );
-    const goalCourse = await apiHelper.createGlobalCourse({ projectDataId: projectData.id });
+    const goalCourse = await apiHelper.createGlobalCourse({ projectDataIds: [projectData.id] });
 
     await projectCourseCfgPage.openGroupProjectConfiguratorPage(goalCourse.courseGoals[0].globalCourseGoalId, 'team');
     await expect(projectCourseCfgPage.configuratorNameHeaderBlock.getLocator).toHaveText(`Конструктор ${projectData.title}`);
-    await expect(projectCourseCfgPage.getEnableSurrenderSwitch().getLocator).toBeEnabled();
-    await expect(projectCourseCfgPage.getSurrenderDaysInput().getLocator).toBeHidden();
+    await expect(projectCourseCfgPage.enableSurrenderSwitch.getLocator).toBeEnabled();
+    await expect(projectCourseCfgPage.surrenderDaysInput.getLocator).toBeHidden();
 
-    await projectCourseCfgPage.getEnableSurrenderSwitch().click();
-    await expect(projectCourseCfgPage.getSurrenderDaysInput().getLocator).toBeVisible();
+    await projectCourseCfgPage.enableSurrenderSwitch.click();
+    await expect(projectCourseCfgPage.surrenderDaysInput.getLocator).toBeVisible();
     await expect(projectCourseCfgPage.headerSaveButton.getLocator).toBeDisabled();
 
-    await projectCourseCfgPage.getSurrenderDaysInput().fill(`${GeneratorHelper.rangeNumber(1, 9)}`);
+    await projectCourseCfgPage.surrenderDaysInput.fill(`${GeneratorHelper.rangeNumber(1, 9)}`);
 
     await expect(projectCourseCfgPage.headerSaveButton.getLocator).toBeEnabled();
     await projectCourseCfgPage.headerSaveButton.click();

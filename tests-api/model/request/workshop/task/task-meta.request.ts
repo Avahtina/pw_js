@@ -79,8 +79,8 @@ export class TaskTeamSettingsRequest {
     this.enableSurrenderTeam = input.enableSurrenderTeam ?? null;
     this.id = input.id ?? null;
     this.location = input.location ?? schema.LocationEnum.STAGE;
-    this.maxAmountMember = input.maxAmountMember ?? 5;
-    this.minAmountMember = input.minAmountMember ?? 2;
+    this.maxAmountMember = input.maxAmountMember ?? GeneratorHelper.rangeNumber(9, 15);
+    this.minAmountMember = input.minAmountMember ?? GeneratorHelper.rangeNumber(2, 8);
     this.teamCreateOption = input.teamCreateOption ?? schema.TeamCreateOptionEnum.MANUAL;
   }
 }

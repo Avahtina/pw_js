@@ -160,7 +160,7 @@ export class ApiHelper {
   /**
    * Создаёт глобальный курс с привязкой проекта
    * @param input - Параметры создания глобального курса
-   * @param input.projectDataId - Идентификатор проекта, который будет добавлен в курс
+   * @param input.projectDataIds - Идентификаторы проекта, который будет добавлен в курс
    * @param input.courseType - Тип курса По умолчанию: `INTENSIVE`
    * @param input.deadlineType - Тип дедлайна для курса По умолчанию: `NO_DEADLINE`
    *
@@ -172,13 +172,13 @@ export class ApiHelper {
    * @returns.courseGoals[].goalId -
    */
   async createGlobalCourse(input: {
-    projectDataId: string;
+    projectDataIds: string[];
     courseType?: schema.CourseType;
     deadlineType?: schema.DeadlineType;
   }): Promise<{ globalCourseId: string; courseName: string; courseGoals: { globalCourseGoalId: string; goalId: string }[] }> {
-    const courseGoalModel = new Models.CourseGoalRequest({ goalId: input.projectDataId });
+    const courseGoalModels = input.projectDataIds.map((projectId) => new Models.CourseGoalRequest({ goalId: projectId }));
     const courseModel = new Models.CourseMetaRequest({ courseType: input.courseType ?? schema.CourseType.INTENSIVE });
     const courseData = await this.systemAdmin.saveCourseMeta(courseModel);
-    return await this.systemAdmin.saveGlobalCourse(courseData.id, input.deadlineType ?? schema.DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    return await this.systemAdmin.saveGlobalCourse(courseData.id, input.deadlineType ?? schema.DeadlineType.NO_DEADLINE, courseGoalModels);
   }
 }
