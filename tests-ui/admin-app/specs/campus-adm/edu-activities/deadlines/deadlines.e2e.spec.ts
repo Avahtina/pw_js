@@ -154,7 +154,7 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    // await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(goalData.project.title).getLocator).toBeVisible();
 
     let deadlineCells = await deadlinesPage.table.rowValues(goalData.project.title).getAllCells();

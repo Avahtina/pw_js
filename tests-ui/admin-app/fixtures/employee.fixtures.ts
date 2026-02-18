@@ -26,6 +26,7 @@ import { ProjectsModulesInternshipPage } from '../elements/page-objects/material
 import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
 import { ProjectConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/project.configurator.page';
 import { TasksPage } from '../elements/page-objects/materials/tasks/tasks.page';
+import { TasksPreviewPage } from '../elements/page-objects/materials/tasks/tasks.preview.page';
 import { TasksSettingsPage } from '../elements/page-objects/materials/tasks/tasks.settings.page';
 import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.page';
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
@@ -61,6 +62,7 @@ interface EmployeeFixtures {
 
   tasksPage: TasksPage;
   tasksSetPage: TasksSetPage;
+  tasksPreviewPage: TasksPreviewPage;
   tasksSettingsPage: TasksSettingsPage;
 
   deadlinesPage: DeadlinesPage;
