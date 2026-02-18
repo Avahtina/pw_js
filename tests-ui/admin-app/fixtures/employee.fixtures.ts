@@ -24,6 +24,7 @@ import { ProjectsModulesGroupPage } from '../elements/page-objects/materials/pro
 import { ProjectsModulesIndividualPage } from '../elements/page-objects/materials/projects/projects.modules.individual.page';
 import { ProjectsModulesInternshipPage } from '../elements/page-objects/materials/projects/projects.modules.internship.page';
 import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
+import { ProjectConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/project.configurator.page';
 import { TasksPage } from '../elements/page-objects/materials/tasks/tasks.page';
 import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.page';
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
@@ -45,6 +46,7 @@ interface EmployeeFixtures {
 
   profilePage: ProfilePage;
 
+  projectCourseCfgPage: ProjectConfiguratorPage;
   projectsPage: ProjectsPage;
   projectsExamsPage: ProjectsExamsPage;
   projectsModulesGroupPage: ProjectsModulesGroupPage;
@@ -110,6 +112,10 @@ export const test = base.extend<EmployeeFixtures>({
 
   profilePage: async ({ employeeInit }, use) => {
     await use(new ProfilePage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  projectCourseCfgPage: async ({ employeeInit }, use) => {
+    await use(new ProjectConfiguratorPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   projectsPage: async ({ employeeInit }, use) => {

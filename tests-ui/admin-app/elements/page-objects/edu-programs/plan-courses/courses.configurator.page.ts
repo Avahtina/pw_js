@@ -21,10 +21,6 @@ export class CoursesConfiguratorPage extends BasePage {
     return new Button(this.page.locator('[data-test-id*="HeaderButtons.saveButton"]'), 'Кнопка сохранение изменений в заголовке');
   }
 
-  get toastMessageTitleBlock(): Block {
-    return new Block(this.page.getByTestId('Snackbar.Toast.Message.title'), 'Сообщения в тосте');
-  }
-
   get undoRuleBlockButton(): Button {
     return new Button(this.page.getByTestId('PlanConfigurator.Undo'), `Кнопка отменить`);
   }
@@ -42,10 +38,6 @@ export class CoursesConfiguratorPage extends BasePage {
       this.ruleGroupElement(numberId).getLocator.locator(`div[aria-label="Скопировать блок"] button`),
       `Скопировать блок группы: ${numberId}`,
     );
-  }
-
-  tubRulesButton(rule = 'performing'): Button {
-    return new Button(this.page.getByTestId(`PlanConfigurator.Tabs.${rule}`), `Вкладка на странице "${rule}"`);
   }
 
   ruleGroupElement(numberId: number): Block {
