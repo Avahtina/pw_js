@@ -236,6 +236,7 @@ test.describe('Администратор продукта → Материал�
     expect(file.language, 'Проверка поля «language»').toBe(language.key);
     expect(file.name, 'Проверка поля «name»').toContain(checklistMainModel.name);
     expect(file.introduction, 'Проверка поля «introduction»').toContain(checklistMainModel.introduction);
+    // TODO Описать оставшиеся поля в yaml файле
   });
 
   test('#ID-118218 Отфильтровать задания', async ({ apiHelper, tasksPage }) => {
