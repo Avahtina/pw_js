@@ -145,6 +145,34 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Запрос: GetAutotestWeights
+   * Описание: Получить величину авто тестов
+   */
+  async getAutotestWeights(taskId: string): Promise<{ autotests: { id: string; name: string }[] }[]> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getAutotestWeights({ taskId });
+      return response.map((item) => ({ autotests: item.autotests.map((autotest) => ({ id: autotest.id!, name: autotest.name! })) }));
+    });
+  }
+
+  /**
+   * Запрос: LoadDictsForChecklist
+   * Описание: Получить значения справочника для заполнения чек-листа
+   */
+  async loadDictsForChecklist(): Promise<{ kindQuestions: { kindQuestionId: string; description: string; isPrimary: boolean }[] }> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.loadDictsForChecklist;
+      return {
+        kindQuestions: response.kindQuestions!.map((kind) => ({
+          kindQuestionId: kind.kindQuestionId!,
+          description: kind.description!,
+          isPrimary: kind.isPrimary!,
+        })),
+      };
+    });
+  }
+
+  /**
    * Запрос: GetGitlabDockerImagesForAutoQA
    * Описание: Получить образы для контента вида «GitLab»
    */
@@ -189,9 +217,9 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
    * Запрос: GetSoftSkillTypes
    * Описание: Получить развиваемые навыки
    */
-  async getSoftSkillTypes(): Promise<{ id: string; name: string }[]> {
+  async getSoftSkillTypes(isArchive = false): Promise<{ id: string; name: string }[]> {
     return this.query((query) => {
-      const response = query.systemAdmin!.getSoftSkillTypes();
+      const response = query.systemAdmin!.getSoftSkillTypes({ isArchive });
       return response.map((skill) => ({ id: skill.id!, name: skill.name! }));
     });
   }

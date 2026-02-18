@@ -47,7 +47,7 @@ export class School21GraphqlApi extends GraphQLClient {
   }
 
   /**
-   * Запрос: getActiveS21Campuses
+   * Запрос: GetActiveS21Campuses
    * Описание: Получить список активных кампусов
    */
   async getActiveS21Campuses(): Promise<
@@ -69,7 +69,7 @@ export class School21GraphqlApi extends GraphQLClient {
   }
 
   /**
-   * Запрос: getSoftSkillTypes
+   * Запрос: GetSoftSkillTypes
    * Описание: Получить список мягких навыков
    */
   async getSoftSkillTypes(): Promise<
@@ -87,6 +87,17 @@ export class School21GraphqlApi extends GraphQLClient {
         name: item.name!,
         tenantShortName: item.tenantShortName!,
       }));
+    });
+  }
+
+  /**
+   * Мутация: SaveTaskAdditionalAttributesDefaultValues
+   * Описание: Добавить дополнительные настройки для занятия (тип «Стажировка»)
+   */
+  async saveTaskAdditionalAttributesDefaultValues(taskId: string): Promise<{ taskId: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.school21!.saveTaskAdditionalAttributesDefaultValues({ taskId });
+      return { taskId: response.taskId! };
     });
   }
 }
