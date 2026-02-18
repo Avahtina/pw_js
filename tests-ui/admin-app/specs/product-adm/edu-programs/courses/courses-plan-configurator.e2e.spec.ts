@@ -62,7 +62,7 @@ test.describe('Администратор продукта → Образова�
 
     await expect(coursesConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
     await coursesConfiguratorPage.headerSaveButton.click();
-    expect(await coursesConfiguratorPage.toastMessageTitleBlock.getText()).toEqual(toastMessage.successMessage);
+    await expect(coursesConfiguratorPage.base.toastBlock(toastMessage.successMessage).getLocator).toBeVisible();
 
     await expect(coursesConfiguratorPage.ruleElement(0, 1).getLocator).toHaveCount(0);
     await expect(coursesConfiguratorPage.selectOperatorSelect(0, 1).getLocator).toHaveCount(0);
@@ -98,7 +98,7 @@ test.describe('Администратор продукта → Образова�
 
     await expect(coursesConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
     await coursesConfiguratorPage.headerSaveButton.click();
-    expect(await coursesConfiguratorPage.toastMessageTitleBlock.getText()).toEqual(toastMessage.successMessage);
+    await expect(coursesConfiguratorPage.base.toastBlock(toastMessage.successMessage).getLocator).toBeVisible();
 
     await expect(coursesConfiguratorPage.ruleElement(0, 1).getLocator).toHaveCount(0);
   });
@@ -129,7 +129,7 @@ test.describe('Администратор продукта → Образова�
 
     await expect(coursesConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
     await coursesConfiguratorPage.headerSaveButton.click();
-    expect(await coursesConfiguratorPage.toastMessageTitleBlock.getText()).toEqual(toastMessage.successMessage);
+    await expect(coursesConfiguratorPage.base.toastBlock(toastMessage.successMessage).getLocator).toBeVisible();
   });
 
   test('#ID-87948 Новое правило', async ({ coursesConfiguratorPage }) => {
@@ -203,7 +203,7 @@ test.describe('Администратор продукта → Образова�
 
     await expect(coursesConfiguratorPage.headerSaveButton.getLocator).toBeEnabled();
     await coursesConfiguratorPage.headerSaveButton.click();
-    expect(await coursesConfiguratorPage.toastMessageTitleBlock.getText()).toEqual(toastMessage.successMessage);
+    await expect(coursesConfiguratorPage.base.toastBlock(toastMessage.successMessage).getLocator).toBeVisible();
   });
 
   test('#ID-87964 Отменить', async ({ coursesConfiguratorPage, apiHelper }) => {
@@ -258,7 +258,7 @@ test.describe('Администратор продукта → Образова�
     await coursesConfiguratorPage.openCoursesConfiguratorPage(courseData.id);
     await expect(coursesConfiguratorPage.copyRuleBlockButton(0).getLocator).toBeVisible();
     await coursesConfiguratorPage.copyRuleBlockButton(0).click();
-    expect(await coursesConfiguratorPage.toastMessageTitleBlock.getText()).toEqual(toastMessage.copyBlockMessage);
+    await expect(coursesConfiguratorPage.base.toastBlock(toastMessage.copyBlockMessage).getLocator).toBeVisible();
     expect(await coursesConfiguratorPage.getClipboardText()).not.toBeUndefined();
 
     await coursesConfiguratorPage.pasteRulesButton.click();
