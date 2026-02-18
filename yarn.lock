@@ -959,6 +959,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/js-yaml@npm:^4.0.9":
+  version: 4.0.9
+  resolution: "@types/js-yaml@npm:4.0.9"
+  checksum: e5e5e49b5789a29fdb1f7d204f82de11cb9e8f6cb24ab064c616da5d6e1b3ccfbf95aa5d1498a9fbd3b9e745564e69b4a20b6c530b5a8bbb2d4eb830cda9bc69
+  languageName: node
+  linkType: hard
+
 "@types/json-schema@npm:^7.0.12":
   version: 7.0.15
   resolution: "@types/json-schema@npm:7.0.15"
@@ -3643,6 +3650,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"js-yaml@npm:^4.1.1":
+  version: 4.1.1
+  resolution: "js-yaml@npm:4.1.1"
+  dependencies:
+    argparse: ^2.0.1
+  bin:
+    js-yaml: bin/js-yaml.js
+  checksum: ea2339c6930fe048ec31b007b3c90be2714ab3e7defcc2c27ebf30c74fd940358f29070b4345af0019ef151875bf3bc3f8644bea1bab0372652b5044813ac02d
+  languageName: node
+  linkType: hard
+
 "jsbn@npm:~0.1.0":
   version: 0.1.1
   resolution: "jsbn@npm:0.1.1"
@@ -4864,6 +4882,7 @@ __metadata:
     "@graphql-tools/merge": ^9.1.5
     "@graphql-tools/schema": ^10.0.29
     "@playwright/test": 1.53.0
+    "@types/js-yaml": ^4.0.9
     "@types/lodash": ^4.17.0
     "@types/node": ^20.11.29
     "@typescript-eslint/eslint-plugin": ^7.3.1
@@ -4881,6 +4900,7 @@ __metadata:
     gqty: ^3.6.0
     graphql: ^16.12.0
     husky: 9.1.7
+    js-yaml: ^4.1.1
     junit-report-merger: ^6.0.3
     jwt-decode: ^4.0.0
     lint-staged: 11.2.6

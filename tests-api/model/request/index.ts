@@ -14,6 +14,10 @@ export * from './workshop/task/task-set-slot.request';
 export * from './workshop/task/task-team-setting.request';
 export * from './workshop/tag/content-tag.request';
 
+export * from './workshop/checklist/checklist-main.request';
+export * from './workshop/checklist/checklist-section.request';
+export * from './workshop/checklist/checklist-question.request';
+
 export * from './teacher/module/module-meta.request';
 export * from './teacher/module/module-level.request';
 export * from './teacher/module/module-level.request';

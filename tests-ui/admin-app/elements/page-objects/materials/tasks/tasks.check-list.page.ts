@@ -17,6 +17,7 @@ export class CheckListPage extends BasePage {
   get checkListHeaderBlock(): Block {
     return this.base.pageHeaderBlock('Создание чек-листа');
   }
+
   get exportButton(): Button {
     return new Button(this.page.locator('button', { hasText: 'Экспортировать' }), 'Экспортировать');
   }
@@ -30,7 +31,17 @@ export class CheckListPage extends BasePage {
     return new Input(this.page.locator('[data-testid*="MainInformation.NameTextField"]').locator('input'), 'Название');
   }
 
-  get mainInfoCommentField(): Input {
+  // TODO Добавить data-testid атрибут
+  get mainInfoIntroductionField(): Input {
+    return new Input(this.page.getByTestId('RichTextEditor.EditorContent').getByRole('textbox').nth(0), 'Введение');
+  }
+
+  // TODO Добавить data-testid атрибут
+  get mainInfoInstructionField(): Input {
+    return new Input(this.page.getByTestId('RichTextEditor.EditorContent').getByRole('textbox').nth(1), 'Инструкция к проверке');
+  }
+
+  get mainInfoDescriptionField(): Input {
     return new Input(this.page.locator('[data-testid*="MainInformation.CommentTextField"]').locator('input'), 'Комментарий');
   }
 
@@ -38,25 +49,48 @@ export class CheckListPage extends BasePage {
     return new Select(this.page.locator('[data-testid*="MainInformation.QuickActionsCombobox"]'), 'Быстрые действия >');
   }
 
-  get checklistCreatingDropdown(): Select {
-    return new Select(this.page.locator('[data-testid*="ChecklistCreating.SectionItem.1.CategoryDropdown"]'), 'Категория секции');
-  }
-  get sectionNameTextField(): Input {
-    return new Input(this.page.locator('[data-testid*="ChecklistCreating.SectionItem.1.NameTextField"]').locator('input'), 'Название');
-  }
-
-  get questionNameTextField(): Input {
-    return new Input(this.page.locator('[data-testid*="ChecklistCreating.QuestionItem.1.NameTextField"]').locator('input'), 'Название');
-  }
-
-  get editorContentTextField(): Input {
-    return new Input(this.page.locator('[data-testid*="RichTextEditor.EditorContent"]').locator('input'), 'Описание');
-  }
-
-  get answerTypeDropdown(): Select {
+  sectionCategoryDropdown(sectionNumber: number): Select {
     return new Select(
-      this.page.locator('[data-testid*="Task.TaskInformation.ChecklistCreating.ChecklistCreating.QuestionItem.1.AnswerTypeDropdown"]'),
-      'Тип ответа на вопрос',
+      this.page.locator(`[data-testid*="SectionItem.${sectionNumber}.CategoryDropdown"]`),
+      `Секция ${sectionNumber}: Категория секции`,
+    );
+  }
+
+  sectionTitleField(sectionNumber: number): Input {
+    return new Input(
+      this.page.locator(`[data-testid*="SectionItem.${sectionNumber}.NameTextField"]`).locator('input'),
+      `Секция ${sectionNumber}: Название`,
+    );
+  }
+
+  // TODO Добавить data-testid атрибут
+  sectionDescriptionField(sectionNumber: number): Input {
+    return new Input(this.page.getByTestId('RichTextEditor.EditorContent').getByRole('textbox').nth(2), `Секция ${sectionNumber}: Описание`);
+  }
+
+  questionBlock(sectionNumber: number): Select {
+    return new Select(
+      this.page.getByTestId(`Task.TaskInformation.ChecklistCreating.ChecklistCreating.QuestionItem.${sectionNumber}.Question`),
+      `Секция ${sectionNumber}`,
+    );
+  }
+
+  questionTitleField(questionNumber: number): Input {
+    return new Input(
+      this.questionBlock(questionNumber).getLocator.locator(`[data-testid*="QuestionItem.${questionNumber}.NameTextField"]`).locator('input'),
+      `Вопрос ${questionNumber}: Название`,
+    );
+  }
+
+  // TODO Добавить data-testid атрибут
+  questionDescriptionField(questionNumber: number): Input {
+    return new Input(this.page.getByTestId('RichTextEditor.EditorContent').getByRole('textbox').nth(3), `Вопрос ${questionNumber}: Описание`);
+  }
+
+  questionAnswerTypeDropdown(questionNumber: number): Select {
+    return new Select(
+      this.page.locator(`[data-testid*="QuestionItem.${questionNumber}.AnswerTypeDropdown"]`),
+      `Вопрос ${questionNumber}: Тип ответа на вопрос`,
     );
   }
 }

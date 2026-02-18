@@ -237,7 +237,7 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
    * Описание: Получить справочники для формирования чек-листа
    */
   async loadDictsForChecklist(): Promise<{
-    language: { value: string }[];
+    language: { value: string; key: string }[];
     criterionScale: { description: string }[];
     kindQuestions: { description: string }[];
   }> {
@@ -245,6 +245,7 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
       const response = query.systemAdmin!.loadDictsForChecklist;
       return {
         language: response.language!.map((val) => ({
+          key: val.key!,
           value: val.value!,
         })),
         criterionScale: response.criterionScale!.map((val) => ({

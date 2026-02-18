@@ -1,4 +1,4 @@
-import { LocationEnum, TaskSolutionTypeEnum, TeamCreateOptionEnum } from '../graphql/generated/schema.generated';
+import { LocationEnum, QuickAction, TaskSolutionTypeEnum, TeamCreateOptionEnum } from '../graphql/generated/schema.generated';
 
 export const TASK_SOLUTION_TYPE: Record<TaskSolutionTypeEnum, string> = {
   GITLAB: 'Gitlab',
@@ -15,4 +15,17 @@ export const TASK_LOCATION_TYPE: Record<LocationEnum, string> = {
   GLOBAL: 'Глобальная',
   CAMPUS: 'Параллель',
   STAGE: 'Класс',
+};
+
+export const TASK_QUICK_ACTION_TYPE: Record<QuickAction, string> = {
+  CHEAT: 'Cheat',
+  EMPTY_WORK: 'Empty work',
+  INVALID_COMPILATION: 'Invalid compilation',
+  CODE_STYLE: 'Code style',
+  LEAKS: 'Leaks',
+  CRASH: 'Crash',
+  FORBIDDEN_FUNCTION: 'Forbidden functions',
+  ABSENCE: '',
+  NORME: '',
+  CHEATING: '',
 };

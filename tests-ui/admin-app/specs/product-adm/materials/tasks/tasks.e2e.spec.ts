@@ -1,7 +1,11 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA, PROJECT_TYPE, TASK_SOLUTION_TYPE } from '../../../../../../utils/data';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import fs from 'fs';
+import yaml from 'js-yaml';
 
-import * as Model from '../../../../../../tests-api/model/request';
+import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { AUTH_DATA, PROJECT_TYPE, TASK_QUICK_ACTION_TYPE, TASK_SOLUTION_TYPE } from '../../../../../../utils/data';
+
+import * as Models from '../../../../../../tests-api/model/request';
 import { DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
 import { ContentTagTypeEnum, ModuleExecutionType, TaggedEntityTypeEnum } from '../../../../../../utils/graphql/generated/schema.generated';
 
@@ -14,8 +18,8 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118221 Новое задание. Создать новое задание типа «Индивидуальный проект»', async ({ tasksPage, tasksSetPage }) => {
-    const tagModel = new Model.ContentTagRequest();
-    const taskModel = new Model.TaskMetaRequest();
+    const tagModel = new Models.ContentTagRequest();
+    const taskModel = new Models.TaskMetaRequest();
 
     await tasksPage.openMaterialsTasks();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -50,8 +54,8 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118239 Новое задание. Создать новое задание типа «Групповой проект»', async ({ tasksPage, tasksSetPage }) => {
-    const tagModel = new Model.ContentTagRequest();
-    const taskModel = new Model.TaskMetaRequest();
+    const tagModel = new Models.ContentTagRequest();
+    const taskModel = new Models.TaskMetaRequest();
 
     await tasksPage.openMaterialsTasks();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -87,8 +91,8 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118240 Новое задание. Создать новое задание типа «Экзаменационный проект»', async ({ tasksPage, tasksSetPage }) => {
-    const tagModel = new Model.ContentTagRequest();
-    const taskModel = new Model.TaskMetaRequest();
+    const tagModel = new Models.ContentTagRequest();
+    const taskModel = new Models.TaskMetaRequest();
 
     await tasksPage.openMaterialsTasks();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -123,8 +127,8 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118241 Новое задание. Создать новое задание типа «Экзаменационный тест»', async ({ tasksPage, tasksSetPage }) => {
-    const tagModel = new Model.ContentTagRequest();
-    const taskModel = new Model.TaskMetaRequest();
+    const tagModel = new Models.ContentTagRequest();
+    const taskModel = new Models.TaskMetaRequest();
 
     await tasksPage.openMaterialsTasks();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -158,8 +162,8 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118242 Новое задание. Создать новое задание типа «Стажировка»', async ({ tasksPage, tasksSetPage }) => {
-    const tagModel = new Model.ContentTagRequest();
-    const taskModel = new Model.TaskMetaRequest();
+    const tagModel = new Models.ContentTagRequest();
+    const taskModel = new Models.TaskMetaRequest();
 
     await tasksPage.openMaterialsTasks();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -194,18 +198,14 @@ test.describe('Администратор продукта → Материал�
   });
 
   test('#ID-118417 Создание чек-листа. Экспортировать запись', async ({ tasksPage, checkListPage, apiHelper }) => {
+    const checklistMainModel = new Models.ChecklistMainRequest();
+    const checklistSectionModel = new Models.ChecklistSectionRequest();
+    const checklistQuestionModel = new Models.ChecklistQuestionRequest();
+
     const directories = await apiHelper.systemAdmin.loadDictsForChecklist();
     const language = DataHelper.getRandomElement(directories.language);
     const criterionScale = DataHelper.getRandomElement(directories.criterionScale);
     const kindQuestions = DataHelper.getRandomElement(directories.kindQuestions);
-    const tagModel = new Model.ContentTagRequest();
-    // Общая информация
-    const mainInfoTitle = GeneratorHelper.productName();
-    const mainCommentTitle = GeneratorHelper.productName();
-    // Секция 1
-    const sectionNameTextField = GeneratorHelper.productName();
-    // Вопрос 1
-    const questionNameTextField = GeneratorHelper.productName();
 
     await tasksPage.openMaterialsTasks();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -215,29 +215,40 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(checkListPage.exportButton.getLocator).toBeDisabled();
 
     await checkListPage.mainInfoLanguagesDropdown.chooseOption(language.value);
-    await checkListPage.mainInfoTitleField.fill(mainInfoTitle);
-    await checkListPage.mainInfoCommentField.fill(mainCommentTitle);
-    await checkListPage.mainInfoQuickActionsDropdown.fillAndChooseOption(tagModel.tagName);
+    await checkListPage.mainInfoTitleField.fill(checklistMainModel.name);
+    await checkListPage.mainInfoDescriptionField.fill(checklistMainModel.comment);
+    await checkListPage.mainInfoIntroductionField.fill(checklistMainModel.introduction);
+    await checkListPage.mainInfoInstructionField.fill(checklistMainModel.guidelines);
+    await checkListPage.mainInfoQuickActionsDropdown.fillAndChooseOption(TASK_QUICK_ACTION_TYPE[checklistMainModel.quickActions[0]]);
 
-    await checkListPage.checklistCreatingDropdown.chooseOption(kindQuestions.description);
-    await checkListPage.sectionNameTextField.fill(sectionNameTextField);
+    await checkListPage.sectionCategoryDropdown(1).chooseOption(kindQuestions.description);
+    await checkListPage.sectionTitleField(1).fill(checklistSectionModel.name);
+    await checkListPage.sectionDescriptionField(1).fill(checklistSectionModel.description);
 
-    await checkListPage.questionNameTextField.fill(questionNameTextField);
-    await checkListPage.answerTypeDropdown.chooseOption(criterionScale.description);
-    // TODO: описать оставшиеся поля/экспорт чек-листа/проверки на соответствие
+    await checkListPage.questionTitleField(1).fill(checklistQuestionModel.name);
+    await checkListPage.questionDescriptionField(1).fill(checklistQuestionModel.description);
+    await checkListPage.questionAnswerTypeDropdown(1).chooseOption(criterionScale.description);
+
+    const [download] = await Promise.all([checkListPage.page.waitForEvent('download'), checkListPage.exportButton.click()]);
+    const content = fs.readFileSync(await download.path(), 'utf8');
+    const file = yaml.load(content) as any;
+
+    expect(file.language, 'Проверка поля «language»').toBe(language.key);
+    expect(file.name, 'Проверка поля «name»').toContain(checklistMainModel.name);
+    expect(file.introduction, 'Проверка поля «introduction»').toContain(checklistMainModel.introduction);
   });
 
   test('#ID-118218 Отфильтровать задания', async ({ apiHelper, tasksPage }) => {
     const softSkillsData = await apiHelper.systemAdmin.getSoftSkillTypes();
     const softSkillData = DataHelper.getRandomElement(softSkillsData);
 
-    const contentModel = new Model.TaskContentRequest();
-    const taskModel = new Model.TaskMetaRequest({
+    const contentModel = new Models.TaskContentRequest();
+    const taskModel = new Models.TaskMetaRequest({
       taskExecutionType: ModuleExecutionType.GROUP,
       softSkillTypes: [{ id: softSkillData.id, power: 100 }],
     });
     const taskData = await apiHelper.workshop.saveTask({ taskMeta: taskModel, content: contentModel });
-    const tagModel = new Model.ContentTagRequest({ tagName: `test-tag-${Date.now()}`, tagType: ContentTagTypeEnum.CUSTOM });
+    const tagModel = new Models.ContentTagRequest({ tagName: `test-tag-${Date.now()}`, tagType: ContentTagTypeEnum.CUSTOM });
     await apiHelper.workshop.setContentTags(taskData.id, [tagModel], TaggedEntityTypeEnum.TASK);
 
     await tasksPage.openMaterialsTasks();
@@ -270,14 +281,14 @@ test.describe('Администратор продукта → Материал�
     const taskName1 = `${generalPrefix} ${GeneratorHelper.productName()}`;
     const taskName2 = `${generalPrefix} ${GeneratorHelper.productName()}`;
 
-    const contentModel1 = new Model.TaskContentRequest();
-    const taskModel1 = new Model.TaskMetaRequest({
+    const contentModel1 = new Models.TaskContentRequest();
+    const taskModel1 = new Models.TaskMetaRequest({
       taskExecutionType: ModuleExecutionType.GROUP,
       title: taskName1,
     });
 
-    const contentModel2 = new Model.TaskContentRequest();
-    const taskModel2 = new Model.TaskMetaRequest({
+    const contentModel2 = new Models.TaskContentRequest();
+    const taskModel2 = new Models.TaskMetaRequest({
       taskExecutionType: ModuleExecutionType.INDIVIDUAL,
       title: taskName2,
     });
