@@ -7,12 +7,13 @@ export class Sc21BaTaskCheckGraphqlApi extends GraphQLClient {
    */
   async getLatestChecklistForTask(
     taskId: string,
-  ): Promise<{ sectionList: { kindQuestionId: string; questionList: { name: string; sectionQuestionId: string }[] }[] }> {
+  ): Promise<{ sectionList: { name: string; kindQuestionId: string; questionList: { name: string; sectionQuestionId: string }[] }[] }> {
     return this.query((query) => {
       const response = query.sc21BaTaskCheck!.getLatestChecklistForTask({ taskId: taskId })!;
 
       return {
         sectionList: response.sectionList.map((section) => ({
+          name: section.name!,
           kindQuestionId: section.kindQuestionId!,
           questionList: section.questionList!.map((question) => ({
             name: question!.name!,
