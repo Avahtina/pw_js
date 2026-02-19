@@ -1,10 +1,11 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../../utils/data';
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
+import { AUTH_DATA } from '@utils/data';
 
-import { DateEnum } from '../../../../../../utils/enums';
-import * as Models from '../../../../../../tests-api/model/request';
-import { CommonHelper, DataHelper, DeadlineHelper, GeneratorHelper } from '../../../../../../utils/helpers';
-import { CourseType, DeadlineType, ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
+import * as Models from '@api/model/request';
+import { DateEnum } from '@utils/enums';
+import { CourseType, DeadlineType, ROLES } from '@utils/graphql/generated/schema.generated';
+import { CommonHelper, DataHelper, DeadlineHelper, GeneratorHelper } from '@utils/helpers';
 
 let localCourseModel: Models.LocalCourseRequest;
 let localCourseGoalModel: Models.LocalCourseGoalRequest;

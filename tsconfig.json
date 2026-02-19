@@ -12,6 +12,11 @@
     "types": [
       "node"
     ],
+    "paths": {
+      "@ui/*":["./*"],
+      "@utils/*":["../utils/*"],
+      "@api/*":["../tests-api/*"]
+    },
     "allowSyntheticDefaultImports": true
   },
   "include": [

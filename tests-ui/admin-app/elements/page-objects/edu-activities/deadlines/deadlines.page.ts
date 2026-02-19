@@ -1,6 +1,5 @@
 import { Page } from '@playwright/test';
 import { BasePage } from 'base/elements/page-objects/base-page';
-
 import { BaseElement, TableElement } from 'base/elements/platform-elements';
 import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
 import { ShiftDeadlineModal } from '../../../page-elements/edu-activities/deadlines/shift-deadline.modal';
@@ -24,18 +23,15 @@ export class DeadlinesPage extends BasePage {
   }
 
   get footerBlock(): Block {
-    return new Select(this.page.getByTestId('Containers.LocalDeadlines.DeadlineList.Footer.container'), 'Футер страницы');
+    return new Select(this.page.locator('[data-testid$="Footer.container"]'), 'Футер страницы');
   }
 
   get selectAllCheckbox(): Switch {
-    return new Switch(this.page.getByTestId('Containers.LocalDeadlines.DeadlineList.Table.Header.Row.Cell.selectAll'), 'Выбрать всех');
+    return new Switch(this.page.getByTestId('Containers.LocalDeadlines.DeadlineList.Table.HeadRow.Cell.select'), 'Выбрать всех');
   }
 
   get footerCountInfoBlock(): Block {
-    return new Select(
-      this.footerBlock.getLocator.getByTestId('Containers.LocalDeadlines.DeadlineList.Footer.countInfo').locator('span'),
-      'Выбрано участников',
-    );
+    return new Select(this.footerBlock.getLocator.locator('[data-testid$="countInfo"]').locator('span'), 'Выбрано участников');
   }
 
   get footerShiftButton(): Button {

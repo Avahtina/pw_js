@@ -1,10 +1,10 @@
 import path from 'path';
 
-export const TEST_FILES_BASE_PATH = '../utils/attachments/';
+export const TEST_FILES_BASE_PATH = path.join(process.cwd(), 'utils/attachments/');
 
 export const FILE_DATA = {
   IMAGE: {
-    JPEG: path.resolve(TEST_FILES_BASE_PATH + 'image/picture.png'),
+    JPEG: path.resolve(TEST_FILES_BASE_PATH + 'image/picture.jpeg'),
     PNG: path.resolve(TEST_FILES_BASE_PATH + 'image/picture.png'),
   },
   FILE: {
