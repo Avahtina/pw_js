@@ -28,9 +28,13 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
    * Запрос: GetUsers
    * Описание: Получить список пользователей
    */
-  async getUsers(filterRoles: ROLES, filterStageGroups: string): Promise<{ userId: string; login: string; studentRoles: { id: string }[] }[]> {
+  async getUsers(input: {
+    filterRoles?: ROLES[];
+    filterStageGroups?: string[];
+    filterSchools?: string[];
+  }): Promise<{ userId: string; login: string; studentRoles: { id: string }[] }[]> {
     return this.query((query) => {
-      const response = query.businessAdmin!.getUsers({ filterRoles: [filterRoles], filterStageGroups: [filterStageGroups] });
+      const response = query.businessAdmin!.getUsers(input);
       return response.map((user) => ({
         userId: user!.id!,
         login: user!.login!,
@@ -112,6 +116,27 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
           id: classSubject.id!,
         })),
       }));
+    });
+  }
+
+  /**
+   * Мутация: s21MassAddAwardToUsers
+   * Описание: Массовое добавление награды для списка пользователей
+   */
+  async s21MassAddAwardToUsers(
+    awardId: string,
+    logins: string[],
+    comment?: string,
+  ): Promise<{
+    message: string;
+    createFile: boolean;
+  }> {
+    return this.mutation((mutation) => {
+      const response = mutation.businessAdmin!.S21MassAddAwardToUsers({ awardId, comment, logins });
+      return {
+        message: response.message!,
+        createFile: response.createFile!,
+      };
     });
   }
 

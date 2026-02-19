@@ -1,10 +1,11 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../../utils/data';
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
+import { AUTH_DATA } from '@utils/data';
 
-import { DateEnum } from '../../../../../../utils/enums';
-import * as Models from '../../../../../../tests-api/model/request';
-import { CommonHelper, DataHelper, DeadlineHelper, GeneratorHelper } from '../../../../../../utils/helpers';
-import { CourseType, DeadlineType, ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
+import * as Models from '@api/model/request';
+import { DateEnum } from '@utils/enums';
+import { CourseType, DeadlineType, ROLES } from '@utils/graphql/generated/schema.generated';
+import { CommonHelper, DataHelper, DeadlineHelper, GeneratorHelper } from '@utils/helpers';
 
 let localCourseModel: Models.LocalCourseRequest;
 let localCourseGoalModel: Models.LocalCourseGoalRequest;
@@ -49,7 +50,7 @@ test.describe('Администратор кампуса → Учебные ак
       assignedEntityId: stageGroupData.classSubjects[0].id,
     });
 
-    const usersData = await apiHelper.businessAdmin.getUsers(ROLES.STUDENT, stageGroupData.id);
+    const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT], filterStageGroups: [stageGroupData.id] });
     userData = DataHelper.getRandomElement(usersData);
   });
 
@@ -154,7 +155,7 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    // await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(goalData.project.title).getLocator).toBeVisible();
 
     let deadlineCells = await deadlinesPage.table.rowValues(goalData.project.title).getAllCells();

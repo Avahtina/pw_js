@@ -1,7 +1,7 @@
 import { AUTH_DATA } from '../data';
 import { APIRequestContext } from '@playwright/test';
 import { ContextContainer } from '../context/default.context';
-
+import * as schema from '../../utils/graphql/generated/schema.generated';
 import * as Methods from '../../tests-api/api-methods/methods';
 import * as Models from '../../tests-api/model/request';
 import { OtpHelper } from './otp.helper';
@@ -20,6 +20,9 @@ export class ApiHelper {
   systemAdmin: Methods.SystemAdminGraphqlApi;
   businessAdmin: Methods.BusinessAdminGraphqlApi;
   s21StudyProgram: Methods.S21StudyProgramGraphqlApi;
+  award: Methods.AwardGraphqlApi;
+  gamification: Methods.GamificationGraphqlApi;
+  sc21BaTaskCheck: Methods.Sc21BaTaskCheckGraphqlApi;
 
   constructor(context: ContextContainer, baseUrl: string) {
     this.dictionary = new DictionaryHelper();
@@ -34,6 +37,9 @@ export class ApiHelper {
     this.systemAdmin = new Methods.SystemAdminGraphqlApi(context, baseUrl);
     this.businessAdmin = new Methods.BusinessAdminGraphqlApi(context, baseUrl);
     this.s21StudyProgram = new Methods.S21StudyProgramGraphqlApi(context, baseUrl);
+    this.award = new Methods.AwardGraphqlApi(context, baseUrl);
+    this.gamification = new Methods.GamificationGraphqlApi(context, baseUrl);
+    this.sc21BaTaskCheck = new Methods.Sc21BaTaskCheckGraphqlApi(context, baseUrl);
   }
 
   /**
@@ -151,5 +157,30 @@ export class ApiHelper {
     }
 
     return projectData;
+  }
+
+  /**
+   * Создаёт глобальный курс с привязкой проекта
+   * @param input - Параметры создания глобального курса
+   * @param input.projectDataIds - Идентификаторы проекта, который будет добавлен в курс
+   * @param input.courseType - Тип курса По умолчанию: `INTENSIVE`
+   * @param input.deadlineType - Тип дедлайна для курса По умолчанию: `NO_DEADLINE`
+   *
+   * @returns Объект с данными созданного глобального курса
+   * @returns.globalCourseId - Уникальный идентификатор созданного глобального курса
+   * @returns.courseName - Название курса
+   * @returns.courseGoals - Массив привязанных целей курса
+   * @returns.courseGoals[].globalCourseGoalId - Идентификатор внутри глобального курса
+   * @returns.courseGoals[].goalId -
+   */
+  async createGlobalCourse(input: {
+    projectDataIds: string[];
+    courseType?: schema.CourseType;
+    deadlineType?: schema.DeadlineType;
+  }): Promise<{ globalCourseId: string; courseName: string; courseGoals: { globalCourseGoalId: string; goalId: string }[] }> {
+    const courseGoalModels = input.projectDataIds.map((projectId) => new Models.CourseGoalRequest({ goalId: projectId }));
+    const courseModel = new Models.CourseMetaRequest({ courseType: input.courseType ?? schema.CourseType.INTENSIVE });
+    const courseData = await this.systemAdmin.saveCourseMeta(courseModel);
+    return await this.systemAdmin.saveGlobalCourse(courseData.id, input.deadlineType ?? schema.DeadlineType.NO_DEADLINE, courseGoalModels);
   }
 }

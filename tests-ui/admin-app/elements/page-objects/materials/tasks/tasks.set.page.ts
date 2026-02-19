@@ -3,7 +3,7 @@ import { Page } from '@playwright/test';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
-import { TaskPublishModal } from '../../../page-elements/materials/tasks/task-publish.modal';
+import { TaskPublishModal } from '../../../page-elements/materials/tasks/modal/task-publish.modal';
 
 export class TasksSetPage extends BasePage {
   baseURL: string;

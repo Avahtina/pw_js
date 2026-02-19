@@ -1,4 +1,4 @@
-import { LocationEnum, QuickAction, TaskSolutionTypeEnum, TeamCreateOptionEnum } from '../graphql/generated/schema.generated';
+import { LocationEnum, QuickAction, TaskSolutionTypeEnum, TeamCreateOptionEnum, P2pFormulasType } from '../graphql/generated/schema.generated';
 
 export const TASK_SOLUTION_TYPE: Record<TaskSolutionTypeEnum, string> = {
   GITLAB: 'Gitlab',
@@ -28,4 +28,10 @@ export const TASK_QUICK_ACTION_TYPE: Record<QuickAction, string> = {
   ABSENCE: '',
   NORME: '',
   CHEATING: '',
+};
+
+export const P2P_FORMULAS_TYPE: Record<P2pFormulasType, string> = {
+  AVG: 'Средняя',
+  MAX: 'Максимальная',
+  MIN: 'Минимальная',
 };

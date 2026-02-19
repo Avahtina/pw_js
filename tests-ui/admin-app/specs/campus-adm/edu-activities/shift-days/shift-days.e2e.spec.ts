@@ -45,7 +45,7 @@ test.describe('Администратор кампуса → Учебные ак
       assignedEntityId: stageGroupData.classSubjects[0].id,
     });
 
-    const usersData = await apiHelper.businessAdmin.getUsers(ROLES.STUDENT, stageGroupData.id);
+    const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT], filterStageGroups: [stageGroupData.id] });
     userData = DataHelper.getRandomElement(usersData);
   });
 
@@ -247,7 +247,7 @@ test.describe('Администратор кампуса → Учебные ак
     expect.soft(shiftDaysCells[5], 'Проверка колонки «Статус»').toBeTruthy();
 
     await shiftDaysPage.table.rowCellBlock(userData.login, currentShiftDays).setFocus();
-    await shiftDaysPage.table.rowCellActiveField(userData.login).fill(newShiftDays);
+    await shiftDaysPage.table.rowCellTextBoxField(userData.login).fill(newShiftDays);
 
     await shiftDaysPage.base.filterSearchBarField.setFocus();
     await expect(shiftDaysPage.base.saveButton.getLocator).toBeEnabled();

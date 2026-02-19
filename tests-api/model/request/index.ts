@@ -4,6 +4,8 @@ export * from './system-admin/course/course-goal.request';
 export * from './system-admin/course/constructor.request';
 export * from './system-admin/deadline/deadline-list.request';
 export * from './system-admin/deadline/student-days-shift.request';
+export * from './system-admin/gamification/badge-award-input-model.request';
+export * from './system-admin/gamification/awards-give-badge-by-logins-model.request';
 
 export * from './workshop/task/task-meta.request';
 export * from './workshop/task/task-content.request';
@@ -28,6 +30,9 @@ export * from './study-programs/programs/study-program.request';
 export * from './school21/school/school.request';
 
 export * from './business-admin/module/attempts-settings.request';
+export * from './business-admin/module/additional-attributes.request';
+export * from './business-admin/module/soft-skill-percentage.request';
+export * from './business-admin/module/mentor-check.request';
 
 export * from './course/local-course.request';
 export * from './course/local-course-goal.request';

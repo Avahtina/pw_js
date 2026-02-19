@@ -131,7 +131,7 @@ test.describe('Администратор продукта → Учебные а
     completionDays1 = GeneratorHelper.rangeNumber(completionDays1 + 1, 100);
     shiftDays1 = DeadlineHelper.getDeadlineShiftDays(completionDays1);
 
-    await deadlinesManagementPage.table.rowCellActiveField(data1.project.title).fill(String(completionDays1));
+    await deadlinesManagementPage.table.rowCellTextBoxField(data1.project.title).fill(String(completionDays1));
     await deadlinesManagementPage.base.filterSearchBarField.setFocus();
     await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeEnabled();
 
@@ -185,7 +185,7 @@ test.describe('Администратор продукта → Учебные а
     completionDays = GeneratorHelper.rangeNumber(completionDays + 1, 100);
     shiftDays = DeadlineHelper.getDeadlineShiftDays(completionDays);
 
-    await deadlinesManagementPage.table.rowCellActiveField(courseData.title).fill(String(completionDays));
+    await deadlinesManagementPage.table.rowCellTextBoxField(courseData.title).fill(String(completionDays));
     await deadlinesManagementPage.base.filterSearchBarField.setFocus();
     await expect(deadlinesManagementPage.base.saveButton.getLocator).toBeEnabled();
 
