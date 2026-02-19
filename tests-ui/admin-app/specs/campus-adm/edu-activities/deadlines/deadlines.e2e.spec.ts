@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
 import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
 import { AUTH_DATA } from '@utils/data';
 
