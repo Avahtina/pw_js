@@ -16,7 +16,7 @@ export class ShiftDeadlineModal extends ModalElement {
   }
 
   get studentCountBlock(): Block {
-    return new Block(this.modal.getByTestId('Containers.ShiftDeadline.Dialog.CountBlock.count'), 'Количество участников');
+    return new Block(this.modal.getByTestId('Containers.ShiftDeadline.Dialog.CountBlock.value'), 'Количество участников');
   }
 
   get shiftDaysCountBlock(): Block {

@@ -24,7 +24,7 @@ export class ShiftDaysPage extends BasePage {
   }
 
   get footerBlock(): Block {
-    return new Select(this.page.getByTestId('Footer'), 'Футер страницы');
+    return new Select(this.page.locator('[data-testid$="Footer.container"]'), 'Футер страницы');
   }
 
   get footerCountInfoBlock(): Block {
