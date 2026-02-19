@@ -31,7 +31,7 @@ export class DeadlinesPage extends BasePage {
   }
 
   get footerCountInfoBlock(): Block {
-    return new Select(this.footerBlock.getLocator.locator('[data-testid$="Footer.countInfo"]').locator('span'), 'Выбрано участников');
+    return new Select(this.footerBlock.getLocator.locator('[data-testid$="countInfo"]').locator('span'), 'Выбрано участников');
   }
 
   get footerShiftButton(): Button {
