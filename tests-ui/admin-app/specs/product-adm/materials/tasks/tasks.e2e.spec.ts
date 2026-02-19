@@ -3,11 +3,11 @@ import fs from 'fs';
 import yaml from 'js-yaml';
 
 import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA, PROJECT_TYPE, TASK_QUICK_ACTION_TYPE, TASK_SOLUTION_TYPE } from '../../../../../../utils/data';
+import { AUTH_DATA, PROJECT_TYPE, TASK_QUICK_ACTION_TYPE, TASK_SOLUTION_TYPE } from '@utils/data';
 
-import * as Models from '../../../../../../tests-api/model/request';
-import { DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
-import { ContentTagTypeEnum, ModuleExecutionType, TaggedEntityTypeEnum } from '../../../../../../utils/graphql/generated/schema.generated';
+import * as Models from '@api/model/request';
+import { DataHelper, GeneratorHelper } from '@utils/helpers';
+import { ContentTagTypeEnum, ModuleExecutionType, TaggedEntityTypeEnum } from '@utils/graphql/generated/schema.generated';
 
 const toastMessage = { add: 'Задание сохранено' };
 
