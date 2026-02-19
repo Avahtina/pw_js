@@ -26,36 +26,36 @@ export class TasksPage extends BasePage {
     return new Button(this.page.locator('button', { hasText: 'Создать чек-лист' }), 'Создать чек-лист');
   }
 
-  get filterButton(): Button {
-    return new Button(this.page.locator('button', { hasText: 'Фильтр' }), 'Фильтр');
-  }
-
-  get typeProjectFilterDropdown(): Select {
-    return new Select(this.page.locator('[role="combobox"]:has-text("Выберите тип")'), 'Выберите тип');
-  }
-
   get presentInProjectFilterDropdown(): Select {
-    return new Select(this.page.locator('[role="combobox"]:has-text("Все типы")'), 'Все типы');
-  }
-
-  get tagsFilterDropdown(): Select {
-    return new Select(this.page.locator('input[role="combobox"][placeholder="Теги"]'), 'Теги');
+    return new Select(
+      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Все типы' }),
+      'Наличие в проекте',
+    );
   }
 
   get skillsFilterDropdown(): Select {
-    return new Select(this.page.locator('[role="combobox"]:has-text("Выберите навык")'), 'Выберите навык');
+    return new Select(
+      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Выберите навык' }),
+      'Навыки',
+    );
   }
 
-  get sortingNewFilterDropdown(): Select {
-    return new Select(this.page.locator('[role="combobox"]:has-text("Сначала новые")'), 'Сначала новые');
+  get sortingFilterDropdown(): Select {
+    return new Select(
+      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Сначала новые' }),
+      'Сортировка',
+    );
   }
 
-  get sortingAscFilterDropdown(): Select {
-    return new Select(this.page.locator('[role="combobox"]:has-text("По алфавиту")'), 'Сначала новые');
+  get typeProjectFilterDropdown(): Select {
+    return new Select(
+      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Выберите тип' }),
+      'Тип проекта',
+    );
   }
 
-  get cancelTaskButton(): Button {
-    return new Button(this.page.locator('button', { hasText: 'Отменить создание' }), 'Отменить создание');
+  get tagsFilterDropdown(): Select {
+    return new Select(this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByPlaceholder('Теги') }), 'Теги');
   }
 
   taskCardButton(title: string): Button {

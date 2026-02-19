@@ -114,4 +114,15 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
       }));
     });
   }
+
+  /**
+   * Запрос: GetSoftSkillTypes
+   * Описание: Получить развиваемые навыки
+   */
+  async getSoftSkillTypes(): Promise<{ id: string; name: string; tenantShortName: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getSoftSkillTypes();
+      return response.map((skill) => ({ id: skill.id!, name: skill.name!, tenantShortName: skill.tenantShortName! }));
+    });
+  }
 }

@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any,@typescript-eslint/no-unsafe-argument */
 import fs from 'fs';
 import yaml from 'js-yaml';
 
@@ -197,7 +197,7 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksPage.taskCardXpBlock(taskModel.title).getLocator).toHaveText('100 XP');
   });
 
-  test('#ID-118417 Создание чек-листа. Экспортировать запись', async ({ tasksPage, checkListPage, apiHelper }) => {
+  test('#ID-118417 Создание чек-листа. Экспортировать запись', async ({ tasksPage, tasksChecklistPage, apiHelper }) => {
     const checklistMainModel = new Models.ChecklistMainRequest();
     const checklistSectionModel = new Models.ChecklistSectionRequest();
     const checklistQuestionModel = new Models.ChecklistQuestionRequest();
@@ -211,25 +211,25 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
 
     await tasksPage.createCheckListButton.click();
-    await expect(checkListPage.checkListHeaderBlock.getLocator).toBeVisible();
-    await expect.soft(checkListPage.exportButton.getLocator).toBeDisabled();
+    await expect(tasksChecklistPage.checkListHeaderBlock.getLocator).toBeVisible();
+    await expect.soft(tasksChecklistPage.exportButton.getLocator).toBeDisabled();
 
-    await checkListPage.mainInfoLanguagesDropdown.chooseOption(language.value);
-    await checkListPage.mainInfoTitleField.fill(checklistMainModel.name);
-    await checkListPage.mainInfoDescriptionField.fill(checklistMainModel.comment);
-    await checkListPage.mainInfoIntroductionField.fill(checklistMainModel.introduction);
-    await checkListPage.mainInfoInstructionField.fill(checklistMainModel.guidelines);
-    await checkListPage.mainInfoQuickActionsDropdown.fillAndChooseOption(TASK_QUICK_ACTION_TYPE[checklistMainModel.quickActions[0]]);
+    await tasksChecklistPage.mainInfoLanguagesDropdown.chooseOption(language.value);
+    await tasksChecklistPage.mainInfoTitleField.fill(checklistMainModel.name);
+    await tasksChecklistPage.mainInfoDescriptionField.fill(checklistMainModel.comment);
+    await tasksChecklistPage.mainInfoIntroductionField.fill(checklistMainModel.introduction);
+    await tasksChecklistPage.mainInfoInstructionField.fill(checklistMainModel.guidelines);
+    await tasksChecklistPage.mainInfoQuickActionsDropdown.fillAndChooseOption(TASK_QUICK_ACTION_TYPE[checklistMainModel.quickActions[0]]);
 
-    await checkListPage.sectionCategoryDropdown(1).chooseOption(kindQuestions.description);
-    await checkListPage.sectionTitleField(1).fill(checklistSectionModel.name);
-    await checkListPage.sectionDescriptionField(1).fill(checklistSectionModel.description);
+    await tasksChecklistPage.sectionCategoryDropdown(1).chooseOption(kindQuestions.description);
+    await tasksChecklistPage.sectionTitleField(1).fill(checklistSectionModel.name);
+    await tasksChecklistPage.sectionDescriptionField(1).fill(checklistSectionModel.description);
 
-    await checkListPage.questionTitleField(1).fill(checklistQuestionModel.name);
-    await checkListPage.questionDescriptionField(1).fill(checklistQuestionModel.description);
-    await checkListPage.questionAnswerTypeDropdown(1).chooseOption(criterionScale.description);
+    await tasksChecklistPage.questionTitleField(1).fill(checklistQuestionModel.name);
+    await tasksChecklistPage.questionDescriptionField(1).fill(checklistQuestionModel.description);
+    await tasksChecklistPage.questionAnswerTypeDropdown(1).chooseOption(criterionScale.description);
 
-    const [download] = await Promise.all([checkListPage.page.waitForEvent('download'), checkListPage.exportButton.click()]);
+    const [download] = await Promise.all([tasksChecklistPage.page.waitForEvent('download'), tasksChecklistPage.exportButton.click()]);
     const content = fs.readFileSync(await download.path(), 'utf8');
     const file = yaml.load(content) as any;
 
@@ -239,65 +239,71 @@ test.describe('Администратор продукта → Материал�
     // TODO Описать оставшиеся поля в yaml файле
   });
 
-  test('#ID-118218 Отфильтровать задания', async ({ apiHelper, tasksPage }) => {
-    const softSkillsData = await apiHelper.systemAdmin.getSoftSkillTypes();
+  test.fail('#ID-118218 Отфильтровать задания [https://jira.21-school.ru/browse/PFE-700]', async ({ apiHelper, tasksPage }) => {
+    const softSkillsData = await apiHelper.businessAdmin.getSoftSkillTypes();
     const softSkillData = DataHelper.getRandomElement(softSkillsData);
 
+    // Задание с навыком и тегом без проекта
     const contentModel = new Models.TaskContentRequest();
-    const taskModel = new Models.TaskMetaRequest({
-      taskExecutionType: ModuleExecutionType.GROUP,
-      softSkillTypes: [{ id: softSkillData.id, power: 100 }],
-    });
-    const taskData = await apiHelper.workshop.saveTask({ taskMeta: taskModel, content: contentModel });
-    const tagModel = new Models.ContentTagRequest({ tagName: `test-tag-${Date.now()}`, tagType: ContentTagTypeEnum.CUSTOM });
-    await apiHelper.workshop.setContentTags(taskData.id, [tagModel], TaggedEntityTypeEnum.TASK);
+    const taskModel1 = new Models.TaskMetaRequest({ softSkillTypes: [{ id: softSkillData.id, power: 100 }] });
+    const taskData1 = await apiHelper.workshop.saveTask({ taskMeta: taskModel1, content: contentModel });
+
+    const tagModel = new Models.ContentTagRequest({ tagType: ContentTagTypeEnum.CUSTOM });
+    await apiHelper.workshop.setContentTags(taskData1.id, [tagModel], TaggedEntityTypeEnum.TASK);
+
+    // Задание без навыков и тегов с проектом
+    const taskModel2 = new Models.TaskMetaRequest({ taskExecutionType: ModuleExecutionType.GROUP });
+    const taskData2 = await apiHelper.createGitLabTask(taskModel2);
+    await apiHelper.createProject([taskData2.id]);
 
     await tasksPage.openMaterialsTasks();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
 
-    await tasksPage.base.filterSearchBarField.fill(taskData.title);
-    await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
+    await tasksPage.base.filterSearchBarField.fill(taskData1.title);
+    await expect(tasksPage.taskCardButton(taskData1.title).getLocator).toBeVisible();
 
     await tasksPage.base.filterAdditionalButton.click();
     await expect(tasksPage.base.filterAdditionalContainerBlock.getLocator).toBeVisible();
 
-    await tasksPage.typeProjectFilterDropdown.chooseOption('Групповой проект');
-    await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
-
     await tasksPage.presentInProjectFilterDropdown.chooseOption('Вне проекта');
-    await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardButton(taskData1.title).getLocator).toBeVisible();
 
-    // await tasksPage.skillsFilterDropdown.chooseOption(softSkillData.name);
-    // await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
+    await tasksPage.skillsFilterDropdown.chooseOption(`${softSkillData.name} (${softSkillData.tenantShortName})`);
+    await expect(tasksPage.taskCardButton(taskData1.title).getLocator).toBeVisible();
 
-    // await tasksPage.tagsFilterDropdown.findAndChooseOption(tagModel.tagName);
-    // await expect(tasksPage.taskCardBlock(taskData.title).getLocator).toBeVisible();
+    await tasksPage.typeProjectFilterDropdown.chooseOption(PROJECT_TYPE.INDIVIDUAL);
+    await expect(tasksPage.taskCardButton(taskData1.title).getLocator).toBeVisible();
 
-    // TODO:добавить фильтрацию по навыкам и тегам
+    await tasksPage.tagsFilterDropdown.findAndChooseOption(tagModel.tagName);
+    await expect(tasksPage.taskCardButton(taskData1.title).getLocator).toBeVisible();
+
+    await tasksPage.base.filterSearchBarField.fill(taskData2.title);
+    await expect(tasksPage.base.emptyResultBlock.getLocator).toBeVisible();
+    await expect(tasksPage.base.filterActiveIconBlock.getLocator).toBeVisible();
+
+    await tasksPage.base.filterResetButton.click();
+    await expect(tasksPage.base.filterActiveIconBlock.getLocator).toBeHidden();
+    await expect(tasksPage.taskCardButton(taskData2.title).getLocator).toBeVisible();
+
+    await tasksPage.presentInProjectFilterDropdown.chooseOption('В проекте');
+    await expect(tasksPage.taskCardButton(taskData2.title).getLocator).toBeVisible();
+
+    await tasksPage.typeProjectFilterDropdown.chooseOption(PROJECT_TYPE.GROUP);
+    await expect(tasksPage.taskCardButton(taskData2.title).getLocator).toBeVisible();
   });
 
   test('#ID-118219 Отсортировать задания', async ({ tasksPage, apiHelper }) => {
     const generalPrefix = `test ${GeneratorHelper.numberStr(4)}`;
-
     const taskName1 = `${generalPrefix} ${GeneratorHelper.productName()}`;
     const taskName2 = `${generalPrefix} ${GeneratorHelper.productName()}`;
 
     const contentModel1 = new Models.TaskContentRequest();
-    const taskModel1 = new Models.TaskMetaRequest({
-      taskExecutionType: ModuleExecutionType.GROUP,
-      title: taskName1,
-    });
+    const taskModel1 = new Models.TaskMetaRequest({ title: taskName1 });
+    await apiHelper.workshop.saveTask({ taskMeta: taskModel1, content: contentModel1 });
 
     const contentModel2 = new Models.TaskContentRequest();
-    const taskModel2 = new Models.TaskMetaRequest({
-      taskExecutionType: ModuleExecutionType.INDIVIDUAL,
-      title: taskName2,
-    });
-
-    const taskData1 = await apiHelper.workshop.saveTask({ taskMeta: taskModel1, content: contentModel1 });
-    const taskData2 = await apiHelper.workshop.saveTask({ taskMeta: taskModel2, content: contentModel2 });
-    expect(taskData1.title).toBe(taskName1);
-    expect(taskData2.title).toBe(taskName2);
+    const taskModel2 = new Models.TaskMetaRequest({ title: taskName2 });
+    await apiHelper.workshop.saveTask({ taskMeta: taskModel2, content: contentModel2 });
 
     const createdAtSortedTitles = [taskName1, taskName2];
     const alphabeticallySortedTitles = createdAtSortedTitles.sort((a, b) => a.localeCompare(b));
@@ -312,24 +318,18 @@ test.describe('Администратор продукта → Материал�
     await tasksPage.base.filterAdditionalButton.click();
     await expect(tasksPage.base.filterAdditionalContainerBlock.getLocator).toBeVisible();
 
-    await tasksPage.sortingNewFilterDropdown.chooseOption('По алфавиту');
+    await tasksPage.sortingFilterDropdown.chooseOption('Сначала новые');
     await expect(tasksPage.taskCardButton(taskName1).getLocator).toBeVisible();
     await expect(tasksPage.taskCardButton(taskName2).getLocator).toBeVisible();
 
-    let taskTitles = await Promise.all([
-      tasksPage.taskCardTitleBlock(taskName1).getLocator.textContent(),
-      tasksPage.taskCardTitleBlock(taskName2).getLocator.textContent(),
-    ]);
-    expect(taskTitles, 'Проверка сортировки по алфавиту').toEqual(alphabeticallySortedTitles);
-
-    await tasksPage.sortingAscFilterDropdown.chooseOption('Сначала новые');
-    await expect(tasksPage.taskCardButton(taskName1).getLocator).toBeVisible();
-    await expect(tasksPage.taskCardButton(taskName2).getLocator).toBeVisible();
-
-    taskTitles = await Promise.all([
-      tasksPage.taskCardTitleBlock(taskName1).getLocator.textContent(),
-      tasksPage.taskCardTitleBlock(taskName2).getLocator.textContent(),
-    ]);
+    let taskTitles = await tasksPage.taskCardTitleBlock('').getLocator.allInnerTexts();
     expect(taskTitles, 'Проверка сортировки по новым').toEqual(createdAtSortedTitles);
+
+    await tasksPage.sortingFilterDropdown.chooseOption('По алфавиту');
+    await expect(tasksPage.taskCardButton(taskName1).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardButton(taskName2).getLocator).toBeVisible();
+
+    taskTitles = await tasksPage.taskCardTitleBlock('').getLocator.allInnerTexts();
+    expect(taskTitles, 'Проверка сортировки по алфавиту').toEqual(alphabeticallySortedTitles);
   });
 });
