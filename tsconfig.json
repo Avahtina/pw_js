@@ -13,9 +13,9 @@
       "node"
     ],
     "paths": {
-      "@ui/*":["./*"],
       "@utils/*":["../utils/*"],
-      "@api/*":["../tests-api/*"]
+      "@api/*":["../tests-api/*"],
+      "@ui/*":["../tests-ui/*"]
     },
     "allowSyntheticDefaultImports": true
   },

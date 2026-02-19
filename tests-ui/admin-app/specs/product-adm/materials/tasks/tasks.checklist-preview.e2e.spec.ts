@@ -1,8 +1,9 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../../utils/data';
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+import { test, expect } from '@ui/admin-app/fixtures/employee.fixtures';
+import { AUTH_DATA } from '@utils/data';
 
-import { ModuleExecutionType } from '../../../../../../utils/graphql/generated/schema.generated';
-import { TaskContentRequest, TaskMetaRequest } from '../../../../../../tests-api/model/request';
+import { ModuleExecutionType } from '@utils/graphql/generated/schema.generated';
+import { TaskContentRequest, TaskMetaRequest } from '@api/model/request';
 
 test.describe('Администратор продукта → Материалы → Задания → Предпросмотр чек-листа', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
@@ -57,12 +58,12 @@ test.describe('Администратор продукта → Материал�
     const taskModel = new TaskMetaRequest({ taskExecutionType: ModuleExecutionType.INDIVIDUAL });
 
     const taskData = await apiHelper.workshop.saveTask({ taskMeta: taskModel, content: contentModel });
-    const gitData = await apiHelper.systemAdmin.getGitlabMasterProjectLink(taskData.id);
+    const { httpsLink } = await apiHelper.systemAdmin.getGitlabMasterProjectLink(taskData.id);
 
     await tasksChecklistPreviewPage.openMaterialsTaskChecklistPreview(taskData.id);
     await expect(tasksChecklistPreviewPage.base.pageHeaderBlock(taskData.title).getLocator, 'Наличие заголовка задания').toBeVisible();
 
     await tasksChecklistPreviewPage.goToGitLabLinkButton.click();
-    await expect(tasksChecklistPreviewPage.page, 'Переход в проект GitLab').toHaveURL(new RegExp(gitData.httpsLink));
+    await expect(tasksChecklistPreviewPage.page, 'Переход в проект GitLab').toHaveURL(new RegExp(httpsLink));
   });
 });

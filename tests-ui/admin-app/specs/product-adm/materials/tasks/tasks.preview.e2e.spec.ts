@@ -1,8 +1,9 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../../utils/data';
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+import { test, expect } from '@ui/admin-app/fixtures/employee.fixtures';
+import { AUTH_DATA } from '@utils/data';
 
-import { ModuleExecutionType } from '../../../../../../utils/graphql/generated/schema.generated';
-import { TaskContentRequest, TaskMetaRequest } from '../../../../../../tests-api/model/request';
+import { ModuleExecutionType } from '@utils/graphql/generated/schema.generated';
+import { TaskContentRequest, TaskMetaRequest } from '@api/model/request';
 
 test.describe('Администратор продукта → Материалы → Задания → Предпросмотр задания', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
@@ -45,7 +46,7 @@ test.describe('Администратор продукта → Материал�
       tasksPreviewPage.page.context().waitForEvent('page'),
       tasksPreviewPage.gitProjectOpenInGitLabButton.click(),
     ]);
-    await expect(newPage, 'Переход в проект GitLab').toHaveURL(new RegExp(gitData.httpsLink));
+    await expect(newPage, 'Переход в проект GitLab').toHaveURL(new RegExp(gitData.httpsLink.toString()));
   });
 
   test('#ID-118248 Скопировать ссылку на публичный GIT-проект', async ({ tasksPreviewPage, apiHelper }) => {
