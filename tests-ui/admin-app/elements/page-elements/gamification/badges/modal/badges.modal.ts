@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
-import { ModalElement } from 'base/elements/platform-elements';
-import { Block, Button } from '../../../../../../base/locators';
+import { ModalElement } from '@ui/base/elements/platform-elements';
+import { Block, Button } from '@ui/base/locators';
 
 export class BadgesModal extends ModalElement {
   constructor(page: Page) {

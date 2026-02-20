@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 
-import { Block, Button } from '../../../../../base/locators';
+import { Block, Button } from '@ui/base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement, TableElement } from 'base/elements/platform-elements';
 

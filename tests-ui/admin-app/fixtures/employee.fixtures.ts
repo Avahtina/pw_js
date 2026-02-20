@@ -1,10 +1,10 @@
 import ENV from '../../../utils/ENV';
 import { expect, test as base } from '../../base/fixtures/base.fixtures';
 
-import { ApiHelper } from '../../../utils/helpers';
+import { ApiHelper } from '@utils/helpers';
 import { EmployeeInit } from '../elements/employee.init';
 
-import { AuthPage } from '../../auth-app/elements/page-objects/auth/auth.page';
+import { AuthPage } from '@ui/auth-app/elements/page-objects/auth/auth.page';
 import { CampusesPage } from '../elements/page-objects/campus/campuses/campuses.page';
 import { CampusesSetPage } from '../elements/page-objects/campus/campuses/campuses.set.page';
 import { CoursesPage } from '../elements/page-objects/edu-programs/plan-courses/courses.page';
