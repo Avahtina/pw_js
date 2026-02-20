@@ -35,9 +35,9 @@ export class TasksPage extends BasePage {
   }
 
   get presentInProjectFilterDropdown(): Select {
-    return new Select(
+          return new Select(
       this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Все типы' }),
-      'Наличие в проекте',
+            'Наличие в проекте',
     );
   }
 
