@@ -22,6 +22,10 @@ export class TasksPage extends BasePage {
     return new Button(this.page.locator('button', { hasText: 'Создать задание' }), 'Создать задание');
   }
 
+  get createTaskButtonDelete(): Button {
+    return new Button(this.page.locator('button', { hasText: 'Создать задание' }), 'Создать задание');
+  }
+
   get createCheckListButton(): Button {
     return new Button(this.page.locator('button', { hasText: 'Создать чек-лист' }), 'Создать чек-лист');
   }
