@@ -34,9 +34,9 @@ export class TasksPage extends BasePage {
               return new Button(this.page.locator('button', { hasText: 'Создать чек-лист' }), 'Создать чек-лист');
   }
 
-  get presentInProjectFilterDropdown(): Select {
+     get presentInProjectFilterDropdown(): Select {
           return new Select(
-      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Все типы' }),
+            this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Все типы' }),
             'Наличие в проекте',
     );
   }
