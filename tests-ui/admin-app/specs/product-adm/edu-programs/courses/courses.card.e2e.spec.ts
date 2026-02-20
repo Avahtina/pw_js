@@ -1,5 +1,5 @@
 import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '@utils/data';
-import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
 
 import { DateEnum } from '@utils/enums';
 import { CommonHelper, DataHelper, GeneratorHelper, PluralHelper } from '@utils/helpers';

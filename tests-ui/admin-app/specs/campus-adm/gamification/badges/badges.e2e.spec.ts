@@ -1,12 +1,12 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA, FILE_DATA } from '../../../../../../utils/data';
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
+import { AUTH_DATA, FILE_DATA } from '@utils/data';
 
-import { CommonHelper, DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
+import { CommonHelper, DataHelper, GeneratorHelper } from '@utils/helpers';
+import { AwardsGiveBadgeByLoginsModelRequest, BadgeAwardInputModelRequest } from '@api/model/request';
 
-import { BadgeAwardInputModelRequest, AwardsGiveBadgeByLoginsModelRequest } from '../../../../../../tests-api/model/request';
-import ENV from '../../../../../../utils/ENV';
-import { ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
-import { DateEnum } from '../../../../../../utils/enums';
+import ENV from '@utils/ENV';
+import { ROLES } from '@utils/graphql/generated/schema.generated';
+import { DateEnum } from '@utils/enums';
 
 let badgeModel: BadgeAwardInputModelRequest;
 let badgeKindData: { id: number; name: string; order: number };

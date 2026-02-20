@@ -1,9 +1,9 @@
-import { expect, test } from '../fixtures/auth.fixtures';
+import { expect, test } from '@ui/auth-app/fixtures/auth.fixtures';
 
-import { AUTH_DATA } from '../../../utils/data';
-import { UserModel } from '../../../tests-api/model/request';
-import { ROLES } from '../../../utils/graphql/generated/schema.generated';
-import { DataHelper, GeneratorHelper, OtpHelper } from '../../../utils/helpers';
+import { AUTH_DATA } from '@utils/data';
+import { UserModel } from '@api/model/request';
+import { ROLES } from '@utils/graphql/generated/schema.generated';
+import { DataHelper, GeneratorHelper, OtpHelper } from '@utils/helpers';
 
 test.describe('Авторизация', () => {
   test('#ID-88047 Войти под студентом', async ({ authPage }) => {
