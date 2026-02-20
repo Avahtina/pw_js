@@ -41,9 +41,9 @@ export class TasksPage extends BasePage {
     );
   }
 
-  get skillsFilterDropdown(): Select {
+  get        skillsFilterDropdown(): Select {
     return new Select(
-      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Выберите навык' }),
+             this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Выберите навык' }),
       'Навыки',
     );
   }
