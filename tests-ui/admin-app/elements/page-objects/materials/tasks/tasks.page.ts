@@ -27,6 +27,7 @@ export class TasksPage extends BasePage {
   }
 ////////рммрплплрп
 ////jhbgjk
+///jb
   get createCheckListButton(): Button {
     return new Button(this.page.locator('button', { hasText: 'Создать чек-лист' }), 'Создать чек-лист');
   }
