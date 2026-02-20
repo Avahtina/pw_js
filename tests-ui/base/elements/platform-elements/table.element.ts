@@ -10,6 +10,10 @@ export class TableElement extends BasePage {
     this.table = this.page.locator('table');
   }
 
+  get skeletonBlock(): Block {
+    return new Block(this.table.locator('[data-testid*="skeleton"]').first(), 'Скелетон');
+  }
+
   rowBlock(rowTitle: string): Block {
     return new Block(this.table.locator(`tr:has-text("${rowTitle}")`), `Строка «${rowTitle}»`);
   }

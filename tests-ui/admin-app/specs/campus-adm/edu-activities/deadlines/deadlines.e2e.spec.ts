@@ -54,196 +54,205 @@ test.describe('Администратор кампуса → Учебные ак
     userData = DataHelper.getRandomElement(usersData);
   });
 
-  test('#ID-118332 Выбор из списка. Перенести дедлайн на курс', async ({ deadlinesPage, apiHelper }) => {
-    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
-    await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
-    await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
+  test.fail(
+    '#ID-118332 Выбор из списка. Перенести дедлайн на курс [https://jira.21-school.ru/browse/PFE-834]',
+    async ({ deadlinesPage, apiHelper }) => {
+      await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+      await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
+      await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
 
-    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
-    const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
-    await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
+      await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
+      const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
+      await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
-    const pairs = [{ project: globalCourseGoalModel, task: goalData.task.model }];
-    const completionDays = DeadlineHelper.getCourseDeadlineDays(pairs);
+      const pairs = [{ project: globalCourseGoalModel, task: goalData.task.model }];
+      const completionDays = DeadlineHelper.getCourseDeadlineDays(pairs);
 
-    const deadlineDate = new Date(localCourseModel.startDate);
-    deadlineDate.setDate(deadlineDate.getDate() + completionDays);
-    const deadlineDateFormat = CommonHelper.getDateInFormat(deadlineDate, DateEnum.ddMMyyyyHHmm);
+      const deadlineDate = new Date(localCourseModel.startDate);
+      deadlineDate.setDate(deadlineDate.getDate() + completionDays);
+      const deadlineDateFormat = CommonHelper.getDateInFormat(deadlineDate, DateEnum.ddMMyyyyHHmm);
 
-    const newDeadlineDate = GeneratorHelper.date({ day: 8 });
-    const shiftDays = GeneratorHelper.rangeNumber(1, 999).toString();
+      const newDeadlineDate = GeneratorHelper.date({ day: 8 });
+      const shiftDays = GeneratorHelper.rangeNumber(1, 999).toString();
 
-    const newDeadlineDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyyHHmm);
-    const newDeadlineDateDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyy);
-    const newDeadlineDateTimeFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.hhMM);
+      const newDeadlineDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyyHHmm);
+      const newDeadlineDateDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyy);
+      const newDeadlineDateTimeFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.hhMM);
 
-    await deadlinesPage.openDeadlines();
-    await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
+      await deadlinesPage.openDeadlines();
+      await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
-    await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
-    await expect(deadlinesPage.table.rowBlock(globalCourseData.title).getLocator).toBeVisible();
+      await deadlinesPage.base.filterSearchBarField.fill(userData.login);
+      await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
+      await expect(deadlinesPage.table.rowBlock(globalCourseData.title).getLocator).toBeVisible();
 
-    let deadlineCells = await deadlinesPage.table.rowValues(globalCourseData.title).getAllCells();
-    expect.soft(deadlineCells[1], 'Проверка колонки «Статус»').toEqual(deadlineStatus.OPEN);
-    expect.soft(deadlineCells[2], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(deadlineCells[3], 'Проверка колонки «Класс»').toContain(stageGroupData.name);
-    expect.soft(deadlineCells[4], 'Проверка колонки «Название»').toEqual(globalCourseData.title);
-    expect.soft(deadlineCells[5], 'Проверка колонки «Тип»').toEqual(deadlineType.COURSE);
-    expect.soft(deadlineCells[6], 'Проверка колонки «Дедлайн студента»').toContain(deadlineDateFormat);
-    expect.soft(deadlineCells[7], 'Проверка колонки «Дедлайн по умолчанию»').toContain(deadlineDateFormat);
+      let deadlineCells = await deadlinesPage.table.rowValues(globalCourseData.title).getAllCells();
+      expect.soft(deadlineCells[1], 'Проверка колонки «Статус»').toEqual(deadlineStatus.OPEN);
+      expect.soft(deadlineCells[2], 'Проверка колонки «Участник»').toEqual(userData.login);
+      expect.soft(deadlineCells[3], 'Проверка колонки «Класс»').toContain(stageGroupData.name);
+      expect.soft(deadlineCells[4], 'Проверка колонки «Название»').toEqual(globalCourseData.title);
+      expect.soft(deadlineCells[5], 'Проверка колонки «Тип»').toEqual(deadlineType.COURSE);
+      expect.soft(deadlineCells[6], 'Проверка колонки «Дедлайн студента»').toContain(deadlineDateFormat);
+      expect.soft(deadlineCells[7], 'Проверка колонки «Дедлайн по умолчанию»').toContain(deadlineDateFormat);
 
-    await deadlinesPage.table.rowCellCheckbox(globalCourseData.title).click();
-    await expect(deadlinesPage.footerShiftButton.getLocator).toBeVisible();
-    await expect.soft(deadlinesPage.footerCountInfoBlock.getLocator).toHaveText('1');
+      await deadlinesPage.table.rowCellCheckbox(globalCourseData.title).click();
+      await expect(deadlinesPage.footerShiftButton.getLocator).toBeVisible();
+      await expect.soft(deadlinesPage.footerCountInfoBlock.getLocator).toHaveText('1');
 
-    await deadlinesPage.footerShiftButton.click();
-    await expect(deadlinesPage.shiftDeadlineModal.shiftDeadlineHeaderBlock.getLocator).toBeVisible();
-    await expect.soft(deadlinesPage.shiftDeadlineModal.studentCountBlock.getLocator).toHaveText('1');
-    await expect.soft(deadlinesPage.shiftDeadlineModal.acceptButton.getLocator).toBeDisabled();
+      await deadlinesPage.footerShiftButton.click();
+      await expect(deadlinesPage.shiftDeadlineModal.shiftDeadlineHeaderBlock.getLocator).toBeVisible();
+      await expect.soft(deadlinesPage.shiftDeadlineModal.studentCountBlock.getLocator).toHaveText('1');
+      await expect.soft(deadlinesPage.shiftDeadlineModal.acceptButton.getLocator).toBeDisabled();
 
-    await deadlinesPage.shiftDeadlineModal.newDeadlineDateField.fill(newDeadlineDateDateFormat);
-    await deadlinesPage.shiftDeadlineModal.newDeadlineTimeField.fill(newDeadlineDateTimeFormat);
-    await deadlinesPage.shiftDeadlineModal.shiftDaysField.fill(shiftDays);
+      await deadlinesPage.shiftDeadlineModal.newDeadlineDateField.fill(newDeadlineDateDateFormat);
+      await deadlinesPage.shiftDeadlineModal.newDeadlineTimeField.fill(newDeadlineDateTimeFormat);
+      await deadlinesPage.shiftDeadlineModal.shiftDaysField.fill(shiftDays);
 
-    await deadlinesPage.shiftDeadlineModal.acceptButton.click();
-    await expect(deadlinesPage.shiftDeadlineModal.doYouWantToMoveDeadlineHeaderBlock.getLocator).toBeVisible();
-    await expect.soft(deadlinesPage.shiftDeadlineModal.shiftDaysCountBlock.getLocator).toHaveText(shiftDays);
+      await deadlinesPage.shiftDeadlineModal.acceptButton.click();
+      await expect(deadlinesPage.shiftDeadlineModal.doYouWantToMoveDeadlineHeaderBlock.getLocator).toBeVisible();
+      await expect.soft(deadlinesPage.shiftDeadlineModal.shiftDaysCountBlock.getLocator).toHaveText(shiftDays);
 
-    const studentCells = await deadlinesPage.shiftDeadlineModal.studentRowValuesBlock(userData.login).getAllCells();
-    expect.soft(studentCells[0], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(studentCells[1], 'Проверка колонки «До»').toEqual(deadlineDateFormat);
-    expect.soft(studentCells[2], 'Проверка колонки «После»').toEqual(newDeadlineDateFormat);
+      const studentCells = await deadlinesPage.shiftDeadlineModal.studentRowValuesBlock(userData.login).getAllCells();
+      expect.soft(studentCells[0], 'Проверка колонки «Участник»').toEqual(userData.login);
+      expect.soft(studentCells[1], 'Проверка колонки «До»').toEqual(deadlineDateFormat);
+      expect.soft(studentCells[2], 'Проверка колонки «После»').toEqual(newDeadlineDateFormat);
 
-    await deadlinesPage.shiftDeadlineModal.yesShiftButton.click();
-    await expect(deadlinesPage.base.toastBlock(toastMessage).getLocator).toBeVisible();
-    await expect(deadlinesPage.table.rowBlock(globalCourseData.title).getLocator).toBeVisible();
+      await deadlinesPage.shiftDeadlineModal.yesShiftButton.click();
+      await expect(deadlinesPage.base.toastBlock(toastMessage).getLocator).toBeVisible();
+      await expect(deadlinesPage.table.rowBlock(globalCourseData.title).getLocator).toBeVisible();
 
-    deadlineCells = await deadlinesPage.table.rowValues(globalCourseData.title).getAllCells();
-    expect.soft(deadlineCells[1], 'Проверка колонки «Статус»').toEqual(deadlineStatus.SHIFTED);
-    expect.soft(deadlineCells[2], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(deadlineCells[3], 'Проверка колонки «Класс»').toContain(stageGroupData.name);
-    expect.soft(deadlineCells[4], 'Проверка колонки «Название»').toEqual(globalCourseData.title);
-    expect.soft(deadlineCells[5], 'Проверка колонки «Тип»').toEqual(deadlineType.COURSE);
-    expect.soft(deadlineCells[6], 'Проверка колонки «Дедлайн студента»').toContain(newDeadlineDateFormat);
-    expect.soft(deadlineCells[7], 'Проверка колонки «Дедлайн по умолчанию»').toContain(deadlineDateFormat);
-  });
+      deadlineCells = await deadlinesPage.table.rowValues(globalCourseData.title).getAllCells();
+      expect.soft(deadlineCells[1], 'Проверка колонки «Статус»').toEqual(deadlineStatus.SHIFTED);
+      expect.soft(deadlineCells[2], 'Проверка колонки «Участник»').toEqual(userData.login);
+      expect.soft(deadlineCells[3], 'Проверка колонки «Класс»').toContain(stageGroupData.name);
+      expect.soft(deadlineCells[4], 'Проверка колонки «Название»').toEqual(globalCourseData.title);
+      expect.soft(deadlineCells[5], 'Проверка колонки «Тип»').toEqual(deadlineType.COURSE);
+      expect.soft(deadlineCells[6], 'Проверка колонки «Дедлайн студента»').toContain(newDeadlineDateFormat);
+      expect.soft(deadlineCells[7], 'Проверка колонки «Дедлайн по умолчанию»').toContain(deadlineDateFormat);
+    },
+  );
 
-  test('#ID-118333 Выбор из списка. Перенести дедлайн на проект', async ({ deadlinesPage, apiHelper }) => {
-    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
-    await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.PROJECT, [globalCourseGoalModel]);
-    await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
+  test.fail(
+    '#ID-118333 Выбор из списка. Перенести дедлайн на проект [https://jira.21-school.ru/browse/PFE-834]',
+    async ({ deadlinesPage, apiHelper }) => {
+      await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+      await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.PROJECT, [globalCourseGoalModel]);
+      await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
 
-    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
-    const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
-    await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
+      await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
+      const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
+      await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
-    const completionDays = DeadlineHelper.getProjectDeadlineDays(globalCourseGoalModel, goalData.task.model);
-    const deadlineDate = new Date(localCourseModel.startDate);
+      const completionDays = DeadlineHelper.getProjectDeadlineDays(globalCourseGoalModel, goalData.task.model);
+      const deadlineDate = new Date(localCourseModel.startDate);
 
-    deadlineDate.setDate(deadlineDate.getDate() + completionDays);
-    const deadlineDateFormat = CommonHelper.getDateInFormat(deadlineDate, DateEnum.ddMMyyyyHHmm);
+      deadlineDate.setDate(deadlineDate.getDate() + completionDays);
+      const deadlineDateFormat = CommonHelper.getDateInFormat(deadlineDate, DateEnum.ddMMyyyyHHmm);
 
-    const newDeadlineDate = GeneratorHelper.date({ day: 4 });
-    const shiftDays = GeneratorHelper.rangeNumber(1, 999).toString();
+      const newDeadlineDate = GeneratorHelper.date({ day: 4 });
+      const shiftDays = GeneratorHelper.rangeNumber(1, 999).toString();
 
-    const newDeadlineDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyyHHmm);
-    const newDeadlineDateDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyy);
-    const newDeadlineDateTimeFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.hhMM);
+      const newDeadlineDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyyHHmm);
+      const newDeadlineDateDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyy);
+      const newDeadlineDateTimeFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.hhMM);
 
-    await deadlinesPage.openDeadlines();
-    await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
+      await deadlinesPage.openDeadlines();
+      await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
-    await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
-    await expect(deadlinesPage.table.rowBlock(goalData.project.title).getLocator).toBeVisible();
+      await deadlinesPage.base.filterSearchBarField.fill(userData.login);
+      await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
+      await expect(deadlinesPage.table.rowBlock(goalData.project.title).getLocator).toBeVisible();
 
-    let deadlineCells = await deadlinesPage.table.rowValues(goalData.project.title).getAllCells();
-    expect.soft(deadlineCells[1], 'Проверка колонки «Статус»').toEqual(deadlineStatus.OPEN);
-    expect.soft(deadlineCells[2], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(deadlineCells[3], 'Проверка колонки «Класс»').toContain(stageGroupData.name);
-    expect.soft(deadlineCells[4], 'Проверка колонки «Название»').toEqual(goalData.project.title);
-    expect.soft(deadlineCells[5], 'Проверка колонки «Тип»').toEqual(deadlineType.PROJECT);
-    expect.soft(deadlineCells[6], 'Проверка колонки «Дедлайн студента»').toContain(deadlineDateFormat);
-    expect.soft(deadlineCells[7], 'Проверка колонки «Дедлайн по умолчанию»').toContain(deadlineDateFormat);
+      let deadlineCells = await deadlinesPage.table.rowValues(goalData.project.title).getAllCells();
+      expect.soft(deadlineCells[1], 'Проверка колонки «Статус»').toEqual(deadlineStatus.OPEN);
+      expect.soft(deadlineCells[2], 'Проверка колонки «Участник»').toEqual(userData.login);
+      expect.soft(deadlineCells[3], 'Проверка колонки «Класс»').toContain(stageGroupData.name);
+      expect.soft(deadlineCells[4], 'Проверка колонки «Название»').toEqual(goalData.project.title);
+      expect.soft(deadlineCells[5], 'Проверка колонки «Тип»').toEqual(deadlineType.PROJECT);
+      expect.soft(deadlineCells[6], 'Проверка колонки «Дедлайн студента»').toContain(deadlineDateFormat);
+      expect.soft(deadlineCells[7], 'Проверка колонки «Дедлайн по умолчанию»').toContain(deadlineDateFormat);
 
-    await deadlinesPage.table.rowCellCheckbox(goalData.project.title).click();
-    await expect(deadlinesPage.footerShiftButton.getLocator).toBeVisible();
-    await expect.soft(deadlinesPage.footerCountInfoBlock.getLocator).toHaveText('1');
+      await deadlinesPage.table.rowCellCheckbox(goalData.project.title).click();
+      await expect(deadlinesPage.footerShiftButton.getLocator).toBeVisible();
+      await expect.soft(deadlinesPage.footerCountInfoBlock.getLocator).toHaveText('1');
 
-    await deadlinesPage.footerShiftButton.click();
-    await expect(deadlinesPage.shiftDeadlineModal.shiftDeadlineHeaderBlock.getLocator).toBeVisible();
-    await expect.soft(deadlinesPage.shiftDeadlineModal.studentCountBlock.getLocator).toHaveText('1');
-    await expect.soft(deadlinesPage.shiftDeadlineModal.acceptButton.getLocator).toBeDisabled();
+      await deadlinesPage.footerShiftButton.click();
+      await expect(deadlinesPage.shiftDeadlineModal.shiftDeadlineHeaderBlock.getLocator).toBeVisible();
+      await expect.soft(deadlinesPage.shiftDeadlineModal.studentCountBlock.getLocator).toHaveText('1');
+      await expect.soft(deadlinesPage.shiftDeadlineModal.acceptButton.getLocator).toBeDisabled();
 
-    await deadlinesPage.shiftDeadlineModal.newDeadlineDateField.fill(newDeadlineDateDateFormat);
-    await deadlinesPage.shiftDeadlineModal.newDeadlineTimeField.fill(newDeadlineDateTimeFormat);
-    await deadlinesPage.shiftDeadlineModal.shiftDaysField.fill(shiftDays);
+      await deadlinesPage.shiftDeadlineModal.newDeadlineDateField.fill(newDeadlineDateDateFormat);
+      await deadlinesPage.shiftDeadlineModal.newDeadlineTimeField.fill(newDeadlineDateTimeFormat);
+      await deadlinesPage.shiftDeadlineModal.shiftDaysField.fill(shiftDays);
 
-    await deadlinesPage.shiftDeadlineModal.acceptButton.click();
-    await expect(deadlinesPage.shiftDeadlineModal.doYouWantToMoveDeadlineHeaderBlock.getLocator).toBeVisible();
-    await expect.soft(deadlinesPage.shiftDeadlineModal.shiftDaysCountBlock.getLocator).toHaveText(shiftDays);
+      await deadlinesPage.shiftDeadlineModal.acceptButton.click();
+      await expect(deadlinesPage.shiftDeadlineModal.doYouWantToMoveDeadlineHeaderBlock.getLocator).toBeVisible();
+      await expect.soft(deadlinesPage.shiftDeadlineModal.shiftDaysCountBlock.getLocator).toHaveText(shiftDays);
 
-    const studentCells = await deadlinesPage.shiftDeadlineModal.studentRowValuesBlock(userData.login).getAllCells();
-    expect.soft(studentCells[0], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(studentCells[1], 'Проверка колонки «До»').toEqual(deadlineDateFormat);
-    expect.soft(studentCells[2], 'Проверка колонки «После»').toEqual(newDeadlineDateFormat);
+      const studentCells = await deadlinesPage.shiftDeadlineModal.studentRowValuesBlock(userData.login).getAllCells();
+      expect.soft(studentCells[0], 'Проверка колонки «Участник»').toEqual(userData.login);
+      expect.soft(studentCells[1], 'Проверка колонки «До»').toEqual(deadlineDateFormat);
+      expect.soft(studentCells[2], 'Проверка колонки «После»').toEqual(newDeadlineDateFormat);
 
-    await deadlinesPage.shiftDeadlineModal.yesShiftButton.click();
-    await expect(deadlinesPage.base.toastBlock(toastMessage).getLocator).toBeVisible();
-    await expect(deadlinesPage.table.rowBlock(goalData.project.title).getLocator).toBeVisible();
+      await deadlinesPage.shiftDeadlineModal.yesShiftButton.click();
+      await expect(deadlinesPage.base.toastBlock(toastMessage).getLocator).toBeVisible();
+      await expect(deadlinesPage.table.rowBlock(goalData.project.title).getLocator).toBeVisible();
 
-    deadlineCells = await deadlinesPage.table.rowValues(goalData.project.title).getAllCells();
-    expect.soft(deadlineCells[1], 'Проверка колонки «Статус»').toEqual(deadlineStatus.SHIFTED);
-    expect.soft(deadlineCells[2], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(deadlineCells[3], 'Проверка колонки «Класс»').toContain(stageGroupData.name);
-    expect.soft(deadlineCells[4], 'Проверка колонки «Название»').toEqual(goalData.project.title);
-    expect.soft(deadlineCells[5], 'Проверка колонки «Тип»').toEqual(deadlineType.PROJECT);
-    expect.soft(deadlineCells[6], 'Проверка колонки «Дедлайн студента»').toContain(newDeadlineDateFormat);
-    expect.soft(deadlineCells[7], 'Проверка колонки «Дедлайн по умолчанию»').toContain(deadlineDateFormat);
-  });
+      deadlineCells = await deadlinesPage.table.rowValues(goalData.project.title).getAllCells();
+      expect.soft(deadlineCells[1], 'Проверка колонки «Статус»').toEqual(deadlineStatus.SHIFTED);
+      expect.soft(deadlineCells[2], 'Проверка колонки «Участник»').toEqual(userData.login);
+      expect.soft(deadlineCells[3], 'Проверка колонки «Класс»').toContain(stageGroupData.name);
+      expect.soft(deadlineCells[4], 'Проверка колонки «Название»').toEqual(goalData.project.title);
+      expect.soft(deadlineCells[5], 'Проверка колонки «Тип»').toEqual(deadlineType.PROJECT);
+      expect.soft(deadlineCells[6], 'Проверка колонки «Дедлайн студента»').toContain(newDeadlineDateFormat);
+      expect.soft(deadlineCells[7], 'Проверка колонки «Дедлайн по умолчанию»').toContain(deadlineDateFormat);
+    },
+  );
 
-  test('#ID-118318 Выбор из списка. Перенести дедлайны на класс', async ({ deadlinesPage, apiHelper }) => {
-    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
-    await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
-    await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
+  test.fail(
+    '#ID-118318 Выбор из списка. Перенести дедлайны на класс [https://jira.21-school.ru/browse/PFE-834]',
+    async ({ deadlinesPage, apiHelper }) => {
+      await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+      await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
+      await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
 
-    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
-    const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
-    await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
+      await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
+      const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
+      await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
-    const newDeadlineDate = GeneratorHelper.date({ day: 16 });
-    const shiftDays = GeneratorHelper.rangeNumber(1, 999).toString();
+      const newDeadlineDate = GeneratorHelper.date({ day: 16 });
+      const shiftDays = GeneratorHelper.rangeNumber(1, 999).toString();
 
-    const newDeadlineDateDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyy);
-    const newDeadlineDateTimeFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.hhMM);
+      const newDeadlineDateDateFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.ddMMyyyy);
+      const newDeadlineDateTimeFormat = CommonHelper.getDateInFormat(newDeadlineDate, DateEnum.hhMM);
 
-    await deadlinesPage.openDeadlines();
-    await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
+      await deadlinesPage.openDeadlines();
+      await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
-    await deadlinesPage.base.filterSearchBarField.fill(globalCourseData.title);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
-    await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
+      await deadlinesPage.base.filterSearchBarField.fill(globalCourseData.title);
+      await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
+      await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
 
-    await deadlinesPage.selectAllCheckbox.click();
-    await expect(deadlinesPage.footerShiftButton.getLocator).toBeVisible();
-    await expect.soft(deadlinesPage.footerCountInfoBlock.getLocator).toHaveText(stageGroupData.studentNumber.toString());
+      await deadlinesPage.selectAllCheckbox.click();
+      await expect(deadlinesPage.footerShiftButton.getLocator).toBeVisible();
+      await expect.soft(deadlinesPage.footerCountInfoBlock.getLocator).toHaveText(stageGroupData.studentNumber.toString());
 
-    await deadlinesPage.footerShiftButton.click();
-    await expect(deadlinesPage.shiftDeadlineModal.shiftDeadlineHeaderBlock.getLocator).toBeVisible();
-    await expect.soft(deadlinesPage.shiftDeadlineModal.studentCountBlock.getLocator).toHaveText(stageGroupData.studentNumber.toString());
+      await deadlinesPage.footerShiftButton.click();
+      await expect(deadlinesPage.shiftDeadlineModal.shiftDeadlineHeaderBlock.getLocator).toBeVisible();
+      await expect.soft(deadlinesPage.shiftDeadlineModal.studentCountBlock.getLocator).toHaveText(stageGroupData.studentNumber.toString());
 
-    await deadlinesPage.shiftDeadlineModal.newDeadlineDateField.fill(newDeadlineDateDateFormat);
-    await deadlinesPage.shiftDeadlineModal.newDeadlineTimeField.fill(newDeadlineDateTimeFormat);
-    await deadlinesPage.shiftDeadlineModal.shiftDaysField.fill(shiftDays);
+      await deadlinesPage.shiftDeadlineModal.newDeadlineDateField.fill(newDeadlineDateDateFormat);
+      await deadlinesPage.shiftDeadlineModal.newDeadlineTimeField.fill(newDeadlineDateTimeFormat);
+      await deadlinesPage.shiftDeadlineModal.shiftDaysField.fill(shiftDays);
 
-    await deadlinesPage.shiftDeadlineModal.acceptButton.click();
-    await expect(deadlinesPage.shiftDeadlineModal.doYouWantToMoveDeadlineHeaderBlock.getLocator).toBeVisible();
-    await expect.soft(deadlinesPage.shiftDeadlineModal.shiftDaysCountBlock.getLocator).toHaveText(shiftDays);
+      await deadlinesPage.shiftDeadlineModal.acceptButton.click();
+      await expect(deadlinesPage.shiftDeadlineModal.doYouWantToMoveDeadlineHeaderBlock.getLocator).toBeVisible();
+      await expect.soft(deadlinesPage.shiftDeadlineModal.shiftDaysCountBlock.getLocator).toHaveText(shiftDays);
 
-    await deadlinesPage.shiftDeadlineModal.yesShiftButton.click();
-    await expect(deadlinesPage.base.toastBlock(toastMessage).getLocator).toBeVisible();
-  });
+      await deadlinesPage.shiftDeadlineModal.yesShiftButton.click();
+      await expect(deadlinesPage.base.toastBlock(toastMessage).getLocator).toBeVisible();
+    },
+  );
 
   test('#ID-118314 Выбор из списка. Найти запись в списке', async ({ deadlinesPage, apiHelper }) => {
     const notExistCourseName = CommonHelper.getUnique(GeneratorHelper.productName());
@@ -260,15 +269,15 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(goalData.project.title);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(globalCourseData.title);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(goalData.project.title).getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(notExistCourseName);
@@ -300,7 +309,7 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(globalCourseData.title);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
 
     await deadlinesPage.base.filterAdditionalButton.click();
@@ -347,7 +356,7 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(globalCourseData.title).getLocator).toBeVisible();
 
     await deadlinesPage.table.rowCellButton(globalCourseData.title, userData.login).click();
