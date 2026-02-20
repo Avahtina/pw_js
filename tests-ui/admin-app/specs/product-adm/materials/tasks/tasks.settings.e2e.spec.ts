@@ -1,9 +1,9 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA, P2P_FORMULAS_TYPE } from '../../../../../../utils/data';
+import { test, expect } from '@ui/admin-app/fixtures/employee.fixtures';
+import { AUTH_DATA, P2P_FORMULAS_TYPE } from '@utils/data';
 
-import * as Models from '../../../../../../tests-api/model/request';
-import { DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
-import { ModuleExecutionType, TaskAssignmentEnum, TaskCheckEnum } from '../../../../../../utils/graphql/generated/schema.generated';
+import * as Models from '@api/model/request';
+import { DataHelper, GeneratorHelper } from '@utils/helpers';
+import { ModuleExecutionType, TaskAssignmentEnum, TaskCheckEnum } from '@utils/graphql/generated/schema.generated';
 
 let settingsModel: Models.AdditionalAttributesRequest;
 let softSkillTypeData: { id: string; name: string };

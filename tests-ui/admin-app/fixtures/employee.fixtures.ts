@@ -26,7 +26,10 @@ import { ProjectsModulesInternshipPage } from '../elements/page-objects/material
 import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
 import { ProjectConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/project.configurator.page';
 import { TasksPage } from '../elements/page-objects/materials/tasks/tasks.page';
+import { TasksPreviewPage } from '../elements/page-objects/materials/tasks/tasks.preview.page';
 import { TasksSettingsPage } from '../elements/page-objects/materials/tasks/tasks.settings.page';
+import { TasksChecklistPage } from '../elements/page-objects/materials/tasks/tasks.checklist.page';
+import { TasksChecklistPreviewPage } from '../elements/page-objects/materials/tasks/tasks.checklist-preview.page';
 import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.page';
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
 
@@ -61,7 +64,10 @@ interface EmployeeFixtures {
 
   tasksPage: TasksPage;
   tasksSetPage: TasksSetPage;
+  tasksPreviewPage: TasksPreviewPage;
   tasksSettingsPage: TasksSettingsPage;
+  tasksChecklistPage: TasksChecklistPage;
+  tasksChecklistPreviewPage: TasksChecklistPreviewPage;
 
   deadlinesPage: DeadlinesPage;
   deadlinesManagementPage: DeadlinesManagementPage;
@@ -163,6 +169,18 @@ export const test = base.extend<EmployeeFixtures>({
 
   tasksSetPage: async ({ employeeInit }, use) => {
     await use(new TasksSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tasksPreviewPage: async ({ employeeInit }, use) => {
+    await use(new TasksPreviewPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tasksChecklistPage: async ({ employeeInit }, use) => {
+    await use(new TasksChecklistPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tasksChecklistPreviewPage: async ({ employeeInit }, use) => {
+    await use(new TasksChecklistPreviewPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   tasksSettingsPage: async ({ employeeInit }, use) => {
