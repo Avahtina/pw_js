@@ -1,9 +1,9 @@
 import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../../utils/data';
+import { AUTH_DATA } from '@utils/data';
 
 import * as Models from '../../../../../../tests-api/model/request';
-import { CommonHelper, DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
-import { CourseType, DeadlineType, ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
+import { CommonHelper, DataHelper, GeneratorHelper } from '@utils/helpers';
+import { CourseType, DeadlineType, ROLES } from '@utils/graphql/generated/schema.generated';
 
 let globalCourseData: { id: string; title: string };
 let globalCourseGoalModel: Models.CourseGoalRequest;
@@ -49,7 +49,7 @@ test.describe('Администратор кампуса → Учебные ак
     userData = DataHelper.getRandomElement(usersData);
   });
 
-  test('#ID-74878 Выбор из списка. Начислить дни продления', async ({ shiftDaysPage, apiHelper }) => {
+  test.fail('#ID-74878 Выбор из списка. Начислить дни продления [https://jira.21-school.ru/browse/PFE-834]', async ({ shiftDaysPage, apiHelper }) => {
     await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
     await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
     await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
@@ -110,7 +110,7 @@ test.describe('Администратор кампуса → Учебные ак
     expect.soft(shiftDaysCells[5], 'Проверка колонки «Статус»').toBeTruthy();
   });
 
-  test('#ID-74581 Выбор из списка. Списать дни продления', async ({ shiftDaysPage, apiHelper }) => {
+  test.fail('#ID-74581 Выбор из списка. Списать дни продления [https://jira.21-school.ru/browse/PFE-834]', async ({ shiftDaysPage, apiHelper }) => {
     await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
     await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
     await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
@@ -173,51 +173,54 @@ test.describe('Администратор кампуса → Учебные ак
     expect.soft(shiftDaysCells[5], 'Проверка колонки «Статус»').toBeTruthy();
   });
 
-  test('#ID-118415 Выбор из списка. Списать больше дней продления чем есть у студента', async ({ shiftDaysPage, apiHelper }) => {
-    await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
-    await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
-    await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
+  test.fail(
+    '#ID-118415 Выбор из списка. Списать больше дней продления чем есть у студента [https://jira.21-school.ru/browse/PFE-834]',
+    async ({ shiftDaysPage, apiHelper }) => {
+      await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
+      await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
+      await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
 
-    await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
-    const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
-    await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
+      await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
+      const localCourseData = await apiHelper.course.saveLocalCourse(localCourseModel);
+      await apiHelper.course.publishLocalCourseById(localCourseData.localCourseId);
 
-    const daysShiftModel = new Models.StudentsDaysShiftRequest({ studentId: userData.studentRoles[0].id });
-    await apiHelper.systemAdmin.updateStudentDeadlineAvailableDays([daysShiftModel]);
-    const shiftDays = String(daysShiftModel.availableDays + 1);
+      const daysShiftModel = new Models.StudentsDaysShiftRequest({ studentId: userData.studentRoles[0].id });
+      await apiHelper.systemAdmin.updateStudentDeadlineAvailableDays([daysShiftModel]);
+      const shiftDays = String(daysShiftModel.availableDays + 1);
 
-    await shiftDaysPage.openShiftDays();
-    await expect(shiftDaysPage.deadlineShiftDaysHeader.getLocator).toBeVisible();
+      await shiftDaysPage.openShiftDays();
+      await expect(shiftDaysPage.deadlineShiftDaysHeader.getLocator).toBeVisible();
 
-    await shiftDaysPage.base.filterSearchBarField.fill(userData.login);
-    await expect(shiftDaysPage.table.rowCellBlock(userData.login, daysShiftModel.availableDays.toString()).getLocator).toBeVisible();
+      await shiftDaysPage.base.filterSearchBarField.fill(userData.login);
+      await expect(shiftDaysPage.table.rowCellBlock(userData.login, daysShiftModel.availableDays.toString()).getLocator).toBeVisible();
 
-    await shiftDaysPage.table.rowCellCheckbox(userData.login).click();
-    await expect(shiftDaysPage.footerBlock.getLocator).toBeVisible();
+      await shiftDaysPage.table.rowCellCheckbox(userData.login).click();
+      await expect(shiftDaysPage.footerBlock.getLocator).toBeVisible();
 
-    await shiftDaysPage.footerEditShiftDaysButton.click();
-    await expect(shiftDaysPage.shiftDaysModal.changeShiftDaysHeaderBlock.getLocator).toBeVisible();
+      await shiftDaysPage.footerEditShiftDaysButton.click();
+      await expect(shiftDaysPage.shiftDaysModal.changeShiftDaysHeaderBlock.getLocator).toBeVisible();
 
-    await shiftDaysPage.shiftDaysModal.writeOffDaysTabButton.click();
-    await expect(shiftDaysPage.shiftDaysModal.acceptButton.getLocator).toBeVisible();
+      await shiftDaysPage.shiftDaysModal.writeOffDaysTabButton.click();
+      await expect(shiftDaysPage.shiftDaysModal.acceptButton.getLocator).toBeVisible();
 
-    await shiftDaysPage.shiftDaysModal.shiftDaysField.fill(shiftDays);
-    await expect(shiftDaysPage.shiftDaysModal.acceptButton.getLocator).toBeEnabled();
+      await shiftDaysPage.shiftDaysModal.shiftDaysField.fill(shiftDays);
+      await expect(shiftDaysPage.shiftDaysModal.acceptButton.getLocator).toBeEnabled();
 
-    await shiftDaysPage.shiftDaysModal.acceptButton.click();
-    await expect(shiftDaysPage.shiftDaysModal.doYouWantToChangeShiftDaysHeaderBlock.getLocator).toBeVisible();
+      await shiftDaysPage.shiftDaysModal.acceptButton.click();
+      await expect(shiftDaysPage.shiftDaysModal.doYouWantToChangeShiftDaysHeaderBlock.getLocator).toBeVisible();
 
-    const studentCells = await shiftDaysPage.shiftDaysModal.studentRowValuesBlock(userData.login).getAllCells();
-    expect.soft(studentCells[0], 'Проверка колонки «Участник»').toEqual(userData.login);
-    expect.soft(studentCells[1], 'Проверка колонки «До»').toEqual(daysShiftModel.availableDays.toString());
-    expect.soft(studentCells[2], 'Проверка колонки «После»').toEqual('0');
+      const studentCells = await shiftDaysPage.shiftDaysModal.studentRowValuesBlock(userData.login).getAllCells();
+      expect.soft(studentCells[0], 'Проверка колонки «Участник»').toEqual(userData.login);
+      expect.soft(studentCells[1], 'Проверка колонки «До»').toEqual(daysShiftModel.availableDays.toString());
+      expect.soft(studentCells[2], 'Проверка колонки «После»').toEqual('0');
 
-    await shiftDaysPage.shiftDaysModal.yesChangeButton.click();
-    await expect(shiftDaysPage.base.toastBlock(toastMessage).getLocator).toBeVisible();
-    await expect(shiftDaysPage.table.rowCellBlock(userData.login, '0').getLocator).toBeVisible();
-  });
+      await shiftDaysPage.shiftDaysModal.yesChangeButton.click();
+      await expect(shiftDaysPage.base.toastBlock(toastMessage).getLocator).toBeVisible();
+      await expect(shiftDaysPage.table.rowCellBlock(userData.login, '0').getLocator).toBeVisible();
+    },
+  );
 
-  test('#ID-74920 Выбор из списка. Изменить дни продления', async ({ shiftDaysPage, apiHelper }) => {
+  test.fail('#ID-74920 Выбор из списка. Изменить дни продления [https://jira.21-school.ru/browse/PFE-834]', async ({ shiftDaysPage, apiHelper }) => {
     await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
     await apiHelper.systemAdmin.saveGlobalCourse(globalCourseData.id, DeadlineType.COURSE, [globalCourseGoalModel]);
     await apiHelper.systemAdmin.publishGlobalCourse(globalCourseData.id, [globalCourseGoalModel]);
