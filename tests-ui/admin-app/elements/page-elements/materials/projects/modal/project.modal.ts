@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 
 import { ModalElement } from 'base/elements/platform-elements';
-import { Block, Button, Select } from '../../../../../../base/locators';
+import { Block, Button, Select } from '@ui/base/locators';
 
 export class ProjectModal extends ModalElement {
   constructor(page: Page) {

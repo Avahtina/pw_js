@@ -2,8 +2,8 @@ import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { Block, Button, MoreActions, Table } from '../../../../../base/locators';
-import { BadgesModal } from '../../../page-elemenst/gamification/badges/modal/badges.modal';
+import { Block, Button, MoreActions, Table } from '@ui/base/locators';
+import { BadgesModal } from '@ui/admin-app/elements/page-elements/gamification/badges/modal/badges.modal';
 
 export class BadgesPage extends BasePage {
   baseURL: string;

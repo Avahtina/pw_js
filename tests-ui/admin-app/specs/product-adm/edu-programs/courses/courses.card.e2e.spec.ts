@@ -1,10 +1,10 @@
-import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '../../../../../../utils/data';
-import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '@utils/data';
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
 
-import { DateEnum } from '../../../../../../utils/enums';
-import { CommonHelper, DataHelper, GeneratorHelper, PluralHelper } from '../../../../../../utils/helpers';
-import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '../../../../../../tests-api/model/request';
-import { CourseType, DeadlineType, TaskCheckEnum } from '../../../../../../utils/graphql/generated/schema.generated';
+import { DateEnum } from '@utils/enums';
+import { CommonHelper, DataHelper, GeneratorHelper, PluralHelper } from '@utils/helpers';
+import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '@api/model/request';
+import { CourseType, DeadlineType, TaskCheckEnum } from '@utils/graphql/generated/schema.generated';
 
 let courseData: { id: string; title: string; experience: number; subjectId: string; courseType: CourseType };
 
@@ -305,7 +305,7 @@ test.describe('Администратор продукта → Образова�
     await expect(coursesCardPage.projectItemOrderBlock(projectData2.title).getLocator).toHaveText('1');
   });
 
-  test.fail('#ID-44705 Настроить вес проектов [https://jira.21-school.ru/browse/PFE-670]', async ({ coursesCardPage, apiHelper }) => {
+  test('#ID-44705 Настроить вес проектов', async ({ coursesCardPage, apiHelper }) => {
     const maxSalePercent = 100;
     const scalePercent1 = GeneratorHelper.rangeNumber(1, maxSalePercent);
     const scalePercent2 = maxSalePercent - scalePercent1;

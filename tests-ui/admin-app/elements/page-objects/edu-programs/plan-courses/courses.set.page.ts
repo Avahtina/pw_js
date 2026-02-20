@@ -2,8 +2,8 @@ import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
-import { CourseType } from '../../../../../../utils/graphql/generated/schema.generated';
+import { Block, Button, Input, Select, Switch } from '@ui/base/locators';
+import { CourseType } from '@utils/graphql/generated/schema.generated';
 
 export class CoursesSetPage extends BasePage {
   baseURL: string;

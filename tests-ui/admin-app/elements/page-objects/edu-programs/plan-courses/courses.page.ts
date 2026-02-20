@@ -2,7 +2,7 @@ import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { Block, Button, MoreActions, Select, Table } from '../../../../../base/locators';
+import { Block, Button, MoreActions, Select, Table } from '@ui/base/locators';
 
 export class CoursesPage extends BasePage {
   baseURL: string;

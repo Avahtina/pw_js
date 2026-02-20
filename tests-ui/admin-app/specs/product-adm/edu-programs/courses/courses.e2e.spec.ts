@@ -1,10 +1,10 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '../../../../../../utils/data';
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
+import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '@utils/data';
 
-import { DateEnum } from '../../../../../../utils/enums';
-import { CommonHelper, DataHelper, PluralHelper } from '../../../../../../utils/helpers';
-import { CourseType, DeadlineType } from '../../../../../../utils/graphql/generated/schema.generated';
-import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '../../../../../../tests-api/model/request';
+import { DateEnum } from '@utils/enums';
+import { CommonHelper, DataHelper, PluralHelper } from '@utils/helpers';
+import { CourseType, DeadlineType } from '@utils/graphql/generated/schema.generated';
+import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '@api/model/request';
 
 let subjects: { id: string; name: string }[];
 

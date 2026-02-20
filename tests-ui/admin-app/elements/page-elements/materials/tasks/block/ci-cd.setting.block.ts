@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../../../../../../base/elements/page-objects/base-page';
-import { Block, Switch } from '../../../../../../base/locators';
+import { Block, Switch } from '@ui/base/locators';
 
 export class CiCdSettingBlock extends BasePage {
   protected block: Locator;

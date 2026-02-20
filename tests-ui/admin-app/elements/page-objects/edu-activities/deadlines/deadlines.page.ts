@@ -1,7 +1,8 @@
 import { Page } from '@playwright/test';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement, TableElement } from 'base/elements/platform-elements';
-import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
+
+import { Block, Button, Input, Select, Switch } from '@ui/base/locators';
 import { ShiftDeadlineModal } from '../../../page-elements/edu-activities/deadlines/shift-deadline.modal';
 
 export class DeadlinesPage extends BasePage {

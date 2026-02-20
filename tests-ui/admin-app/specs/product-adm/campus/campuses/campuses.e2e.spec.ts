@@ -1,4 +1,4 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
 import { AUTH_DATA } from '../../../../../../utils/data';
 
 import { SchoolRequest } from '../../../../../../tests-api/model/request';

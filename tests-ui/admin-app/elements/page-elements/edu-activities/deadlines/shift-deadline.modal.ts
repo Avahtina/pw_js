@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 import { ModalElement } from 'base/elements/platform-elements';
-import { Block, Button, Input, Table } from '../../../../../base/locators';
+import { Block, Button, Input, Table } from '@ui/base/locators';
 
 export class ShiftDeadlineModal extends ModalElement {
   constructor(page: Page) {

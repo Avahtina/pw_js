@@ -1,4 +1,4 @@
-import { Block } from '../../../../../base/locators';
+import { Block } from '@ui/base/locators';
 import { ProjectsModulesPage } from './projects.modules.page';
 
 export class ProjectsModulesGenericPage extends ProjectsModulesPage {

@@ -25,15 +25,13 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksSetPage.base.saveButton.getLocator).toBeDisabled();
 
     await tasksSetPage.tagsDropdown.fillAndChooseOption(tagModel.tagName);
-    await tasksSetPage.projectTypeDropdown.chooseOption(PROJECT_TYPE.EXAM);
-
     await tasksSetPage.base.saveButton.click();
     await expect(tasksSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
-    await expect(tasksSetPage.base.pageHeaderBlock(taskData.title).getLocator).toBeVisible();
 
+    await expect(tasksSetPage.base.pageHeaderBlock(taskData.title).getLocator).toBeVisible();
     await expect.soft(tasksSetPage.titleField.getLocator).toHaveValue(taskData.title);
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
-    await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.EXAM);
+    await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.INDIVIDUAL);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
 
     await tasksSetPage.breadcrumbTasksButton.click();

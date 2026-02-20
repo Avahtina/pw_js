@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 
-import { Block, Button, Input, MoreActions, Select, Switch, Table } from '../../../../../base/locators';
+import { Block, Button, Input, MoreActions, Select, Switch, Table } from '@ui/base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 import { ProjectModal } from '../../../page-elements/materials/projects/modal/project.modal';

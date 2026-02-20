@@ -1,7 +1,7 @@
 import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
-import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
+import { Block, Button, Input, Select, Switch } from '@ui/base/locators';
 
 import { BaseElement } from 'base/elements/platform-elements';
 import { TasksBankDrawer } from '../../../page-elements/materials/projects/drawer/tasks-bank.drawer';

@@ -3,7 +3,7 @@ import { Page } from '@playwright/test';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
 
-import { Block, Button, Select } from '../../../../../base/locators';
+import { Block, Button, Select } from '@ui/base/locators';
 import { ProjectModal } from '../../../page-elements/materials/projects/modal/project.modal';
 
 export class ProjectsPage extends BasePage {
