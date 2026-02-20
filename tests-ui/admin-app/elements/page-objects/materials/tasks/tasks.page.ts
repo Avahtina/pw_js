@@ -25,25 +25,25 @@ export class TasksPage extends BasePage {
   get createTaskButtonDelete(): Button {
     return new Button(this.page.locator('button', { hasText: 'Создать задание' }), 'Создать задание');
   }
-             
-           ////////рммрплплрп
-////jhbgjk
-///jb
+
+  /// /////рммрплплрп
+  /// /jhbgjk
+  /// jb
 
   get createCheckListButton(): Button {
-              return new Button(this.page.locator('button', { hasText: 'Создать чек-лист' }), 'Создать чек-лист');
+    return new Button(this.page.locator('button', { hasText: 'Создать чек-лист' }), 'Создать чек-лист');
   }
 
-     get presentInProjectFilterDropdown(): Select {
-          return new Select(
-            this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Все типы' }),
-            'Наличие в проекте',
+  get presentInProjectFilterDropdown(): Select {
+    return new Select(
+      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Все типы' }),
+      'Наличие в проекте',
     );
   }
 
-  get        skillsFilterDropdown(): Select {
+  get skillsFilterDropdown(): Select {
     return new Select(
-             this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Выберите навык' }),
+      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Выберите навык' }),
       'Навыки',
     );
   }
