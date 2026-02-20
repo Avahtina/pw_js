@@ -41,6 +41,14 @@ export class CoursesPage extends BasePage {
     return new Button(this.courseItemBlock(title).getLocator.locator('[data-testid*="constructors"]'), `Меню конструктора правил курса «${title}»`);
   }
 
+  courseItemPublishedBlock(title: string): Block {
+    return new Block(this.courseItemBlock(title).getLocator.locator('[data-testid*="published"]'), `Курс «${title}» опубликован`);
+  }
+
+  courseItemNotPublishedBlock(title: string): Block {
+    return new Block(this.courseItemBlock(title).getLocator.locator('[data-testid*="notPublished"]'), `Курс «${title}» не опубликован`);
+  }
+
   courseItemValuesBlock(title: string): Table {
     return new Table(
       this.courseItemBlock(title).getLocator.locator('[data-test-id*="CourseItem"], [data-testid*="CourseItem"]'),

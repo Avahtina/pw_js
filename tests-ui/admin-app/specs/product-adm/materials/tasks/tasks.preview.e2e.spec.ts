@@ -19,7 +19,7 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksPreviewPage.taskBlock.getLocator, 'Наличие блока «Задание»').toBeVisible();
 
     await expect.soft(tasksPreviewPage.gitProjectBlock.getLocator, 'Наличие блока «Публичный GIT-проект»').toBeVisible();
-    await expect.soft(tasksPreviewPage.gitProjectLinkBlock.getLocator, 'Наличие «Ссылки на публичный GIT-проект»').toHaveText(gitData.httpsLink);
+    await expect.soft(tasksPreviewPage.gitProjectLinkBlock.getLocator, 'Наличие «Ссылки на публичный GIT-проект»').toHaveText(gitData.sshLink);
 
     await expect.soft(tasksPreviewPage.navigationBlock.getLocator, 'Наличие блока «Навигация»').toBeVisible();
     await expect.soft(tasksPreviewPage.additionalMaterialsBlock.getLocator, 'Наличие блока «Дополнительные материалы»').toBeVisible();

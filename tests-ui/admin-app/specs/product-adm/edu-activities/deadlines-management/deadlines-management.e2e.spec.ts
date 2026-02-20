@@ -140,6 +140,7 @@ test.describe('Администратор продукта → Учебные а
 
     await deadlinesManagementPage.modal.yesSaveButton.click();
     await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeHidden();
 
     deadlineCells1 = await deadlinesManagementPage.table.rowValues(data1.project.title).getAllCells();
     expect.soft(deadlineCells1[0], 'Проверка колонки «Название»').toContain(data1.project.title);
@@ -194,6 +195,7 @@ test.describe('Администратор продукта → Учебные а
 
     await deadlinesManagementPage.modal.yesSaveButton.click();
     await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeHidden();
 
     deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.title).getAllCells();
     expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.title);
