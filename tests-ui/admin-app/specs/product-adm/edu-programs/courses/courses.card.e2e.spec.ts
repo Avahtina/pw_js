@@ -305,7 +305,7 @@ test.describe('Администратор продукта → Образова�
     await expect(coursesCardPage.projectItemOrderBlock(projectData2.title).getLocator).toHaveText('1');
   });
 
-  test.fail('#ID-44705 Настроить вес проектов [https://jira.21-school.ru/browse/PFE-670]', async ({ coursesCardPage, apiHelper }) => {
+  test('#ID-44705 Настроить вес проектов', async ({ coursesCardPage, apiHelper }) => {
     const maxSalePercent = 100;
     const scalePercent1 = GeneratorHelper.rangeNumber(1, maxSalePercent);
     const scalePercent2 = maxSalePercent - scalePercent1;
