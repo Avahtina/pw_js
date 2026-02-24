@@ -19,11 +19,19 @@ export class AddProjectsDrawer extends DrawerElement {
     return new Block(this.drawer.getByTestId('Containers.ProjectsCurtain.ProjectsList'), 'Список проектов');
   }
 
+  get projectListTooltipBlock(): Block {
+    return new Block(this.page.locator(`[role="tooltip"]`), `Тултип ворнинга»`);
+  }
+
   projectListItemBlock(projectTitle: string): Block {
     return new Block(
       this.projectListBlock.getLocator.locator(`[data-testid="Containers.ProjectsCurtain.ProjectsList.ProjectListItem"]:has-text("${projectTitle}")`),
       `Проект «${projectTitle}»`,
     );
+  }
+
+  projectListItemWarningBlock(courseTitle: string): Block {
+    return new Block(this.projectListItemBlock(courseTitle).getLocator.locator('[class*="warningWrapper"]'), `Ворнинг дупликатов «${courseTitle}»`);
   }
 
   projectListItemCheckbox(projectTitle: string): Switch {

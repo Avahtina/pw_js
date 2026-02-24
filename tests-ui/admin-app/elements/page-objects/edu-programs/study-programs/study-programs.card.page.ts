@@ -60,8 +60,16 @@ export class StudyProgramsCardPage extends BasePage {
     return new Button(this.page.locator('li:has-text("Опубликовать")[aria-disabled="true"]'), 'Опубликовать');
   }
 
+  get courseItemTooltipBlock(): Block {
+    return new Block(this.page.locator(`[role="tooltip"]`), `Тултип ворнинга»`);
+  }
+
   courseItemBlock(title: string): Block {
     return new Block(this.coursesWrapperBlock.getLocator.locator(`[data-rbd-draggable-context-id]:has-text("${title}")`), `Курс: ${title}`);
+  }
+
+  courseItemWarningBlock(title: string): Block {
+    return new Block(this.courseItemBlock(title).getLocator.locator(`[class*="warningIcon"]`), `Предупреждение курса`);
   }
 
   projectItemValuesBlock(title: string): Table {

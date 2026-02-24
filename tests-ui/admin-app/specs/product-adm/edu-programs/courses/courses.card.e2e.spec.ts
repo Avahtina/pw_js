@@ -3,9 +3,16 @@ import { expect, test } from '../../../../fixtures/employee.fixtures';
 
 import { DateEnum } from '../../../../../../utils/enums';
 import { CommonHelper, DataHelper, GeneratorHelper, PluralHelper } from '../../../../../../utils/helpers';
-import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '../../../../../../tests-api/model/request';
-import { CourseType, DeadlineType, TaskCheckEnum } from '../../../../../../utils/graphql/generated/schema.generated';
+import {
+  AdditionalAttributesRequest,
+  CourseGoalRequest,
+  CourseMetaRequest,
+  StudyProgramRequest,
+  TaskMetaRequest,
+} from '../../../../../../tests-api/model/request';
+import { CourseType, DeadlineType, S21StudyProgramCourseInput, TaskCheckEnum } from '../../../../../../utils/graphql/generated/schema.generated';
 
+let studyProgramData: { id: string; name: string };
 let courseData: { id: string; title: string; experience: number; subjectId: string; courseType: CourseType };
 
 const toastMessage = { add: 'Курс сохранен', publish: 'Курс опубликован', scale: 'Настройки весов сохранены' };
@@ -16,6 +23,7 @@ test.describe('Администратор продукта → Образова�
     const programAdminContext = await apiHelper.login(AUTH_DATA.PRODUCT_ADM.USERNAME, AUTH_DATA.PRODUCT_ADM.PASSWORD);
     await authPage.setAuthCookieContext(programAdminContext);
 
+    studyProgramData = await apiHelper.s21StudyProgram.createStudyProgram();
     const courseModel = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
     courseData = await apiHelper.systemAdmin.saveCourseMeta(courseModel);
   });
@@ -68,6 +76,9 @@ test.describe('Администратор продукта → Образова�
     await expect(coursesCardPage.addProjectsDrawer.projectListItemBlock(projectData.title).getLocator).toBeVisible();
 
     await coursesCardPage.addProjectsDrawer.projectListItemCheckbox(projectData.title).click();
+    await expect(coursesCardPage.addProjectsDrawer.checkForDuplicatesButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.addProjectsDrawer.checkForDuplicatesButton.click();
     await expect(coursesCardPage.addProjectsDrawer.addButton.getLocator).toBeEnabled();
 
     await coursesCardPage.addProjectsDrawer.addButton.click();
@@ -466,5 +477,282 @@ test.describe('Администратор продукта → Образова�
     expect.soft(courseCells[4], 'Проверка колонки «Количество проектов»').toEqual(projectCountLabel(1));
     expect.soft(courseCells[5], 'Проверка колонки «Время последнего изменения»').toContain(currentDate);
     expect.soft(courseCells[6], 'Проверка колонки «Теги»').toContain(newCourseModel.contentTags[0].tagName);
+  });
+
+  test('#ID-118310 Добавить дубликат проекта в нескольких учебных программах', async ({ coursesCardPage, apiHelper }) => {
+    const modalHeader = 'Найдены повторяющиеся задания';
+    const modalText =
+      'При сохранении курса были обнаружены задания, которые повторяются в учебных программах. Перед публикацией необходимо убрать повторы.';
+
+    const courseModel1 = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseData1 = await apiHelper.systemAdmin.saveCourseMeta(courseModel1);
+    const studyProgramData1 = await apiHelper.s21StudyProgram.createStudyProgram();
+
+    const taskModel1 = new TaskMetaRequest();
+    const taskData1 = await apiHelper.createGitLabTask(taskModel1);
+    const projectData1 = await apiHelper.createProject([taskData1.id]);
+
+    const taskModel = new TaskMetaRequest();
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+    const projectData = await apiHelper.createProject([taskData.id]);
+
+    const autotestsWeightsData = await apiHelper.systemAdmin.getAutotestWeights(taskData1.id);
+    await apiHelper.systemAdmin.updateAutotestWeights([{ id: autotestsWeightsData[0].autotests[0].id, weight: 100 }], taskData1.id);
+
+    const softSkillTypesData = await apiHelper.school21.getSoftSkillTypes();
+    const softSkillTypeData = DataHelper.getRandomElement(softSkillTypesData);
+
+    const settingsModel = new AdditionalAttributesRequest({ softSkillPercentage: [{ softSkillTypeId: softSkillTypeData.id, percentage: 100 }] });
+
+    await apiHelper.businessAdmin.saveTaskAdditionalAttributes({
+      ...settingsModel,
+      taskId: taskData1.id,
+    });
+
+    const courseModel2 = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseData2 = await apiHelper.systemAdmin.saveCourseMeta(courseModel2);
+
+    const tooltipWarningMessage = `Задание ${projectData1.title} повторяется в учебных программах: ${studyProgramData.name}, ${studyProgramData1.name}`;
+    const toastWarningMessage = `Задание - ${projectData1.title} повторяется в : ${studyProgramData.name}, ${studyProgramData1.name}`;
+    const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData1.id, DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    await apiHelper.systemAdmin.publishGlobalCourse(courseData1.id, [courseGoalModel]);
+
+    const courseGoalModel2 = new CourseGoalRequest({ goalId: projectData1.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData2.id, DeadlineType.NO_DEADLINE, [courseGoalModel2]);
+    await apiHelper.systemAdmin.publishGlobalCourse(courseData2.id, [courseGoalModel2]);
+
+    const programCoursesData1: S21StudyProgramCourseInput = { order: 0, globalCourseId: courseData1.id };
+    const programCoursesData2: S21StudyProgramCourseInput = { order: 1, globalCourseId: courseData2.id };
+
+    const studyProgramModel = new StudyProgramRequest({
+      studyProgramId: studyProgramData.id,
+      studyProgramCourses: [programCoursesData1, programCoursesData2],
+    });
+    await apiHelper.s21StudyProgram.saveStudyProgram(studyProgramModel);
+
+    const studyProgramModel1 = new StudyProgramRequest({
+      studyProgramId: studyProgramData1.id,
+      studyProgramCourses: [programCoursesData1, programCoursesData2],
+    });
+    await apiHelper.s21StudyProgram.saveStudyProgram(studyProgramModel1);
+
+    await coursesCardPage.openPlanCoursesCard(courseData1.id);
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData1.title);
+    await expect.soft(coursesCardPage.projectsCounterInfoBlock.getLocator).toHaveText(projectCountLabel(1));
+    await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
+
+    await coursesCardPage.addProjectActionButton.chooseOption('Добавить существующий проект');
+    await expect(coursesCardPage.addProjectsDrawer.addProjectsHeaderBlock.getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.addProjectsDrawer.addButton.getLocator).toBeDisabled();
+
+    await coursesCardPage.addProjectsDrawer.searchProjectsFilterFiled.fill(projectData1.title);
+    await expect(coursesCardPage.addProjectsDrawer.projectListItemBlock(projectData1.title).getLocator).toBeVisible();
+
+    await coursesCardPage.addProjectsDrawer.projectListItemCheckbox(projectData1.title).click();
+    await expect(coursesCardPage.addProjectsDrawer.checkForDuplicatesButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.addProjectsDrawer.checkForDuplicatesButton.click();
+    await expect(coursesCardPage.addProjectsDrawer.addButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.addProjectsDrawer.projectListItemWarningBlock(projectData1.title).setFocus();
+    await expect(coursesCardPage.addProjectsDrawer.projectListTooltipBlock.getLocator).toContainText(tooltipWarningMessage);
+
+    await coursesCardPage.addProjectsDrawer.addButton.click();
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData1.title);
+    await expect.soft(coursesCardPage.projectItemBlock(projectData1.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.projectItemBlock(projectData.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.projectItemBlock(projectData1.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.base.saveButton.click();
+    await expect(coursesCardPage.coursesCardModal.headerBlock(modalHeader).getLocator).toBeVisible();
+    await expect(coursesCardPage.coursesCardModal.textBlock(modalText).getLocator).toBeVisible();
+
+    await coursesCardPage.coursesCardModal.closeButton.click();
+    await expect(coursesCardPage.base.toastBlock(toastWarningMessage).getLocator).toBeVisible();
+
+    await coursesCardPage.projectItemWarningBlock(projectData1.title).setFocus();
+    await expect(coursesCardPage.projectItemTooltipBlock.getLocator.last()).toContainText(tooltipWarningMessage);
+
+    await coursesCardPage.contextMenuActionButton.expandOptions();
+    await expect(coursesCardPage.publishOptionDisabledButton.getLocator).toBeVisible();
+  });
+
+  test('#ID-118460 Добавить дубликат проекта в одной учебной программе', async ({ coursesCardPage, apiHelper }) => {
+    const modalHeader = 'Найдены повторяющиеся задания';
+    const modalText =
+      'При сохранении курса были обнаружены задания, которые повторяются в учебных программах. Перед публикацией необходимо убрать повторы.';
+
+    const courseModel1 = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseData1 = await apiHelper.systemAdmin.saveCourseMeta(courseModel1);
+
+    const taskModel1 = new TaskMetaRequest();
+    const taskData1 = await apiHelper.createGitLabTask(taskModel1);
+    const projectData1 = await apiHelper.createProject([taskData1.id]);
+
+    const taskModel = new TaskMetaRequest();
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+    const projectData = await apiHelper.createProject([taskData.id]);
+
+    const autotestsWeightsData = await apiHelper.systemAdmin.getAutotestWeights(taskData1.id);
+    await apiHelper.systemAdmin.updateAutotestWeights([{ id: autotestsWeightsData[0].autotests[0].id, weight: 100 }], taskData1.id);
+
+    const softSkillTypesData = await apiHelper.school21.getSoftSkillTypes();
+    const softSkillTypeData = DataHelper.getRandomElement(softSkillTypesData);
+
+    const settingsModel = new AdditionalAttributesRequest({ softSkillPercentage: [{ softSkillTypeId: softSkillTypeData.id, percentage: 100 }] });
+
+    await apiHelper.businessAdmin.saveTaskAdditionalAttributes({
+      ...settingsModel,
+      taskId: taskData1.id,
+    });
+
+    const courseModel2 = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseData2 = await apiHelper.systemAdmin.saveCourseMeta(courseModel2);
+
+    const tooltipWarningMessage = `Задание ${projectData1.title} повторяется в учебных программах: ${studyProgramData.name}`;
+    const toastWarningMessage = `Задание - ${projectData1.title} повторяется в : ${studyProgramData.name}`;
+    const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData1.id, DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    await apiHelper.systemAdmin.publishGlobalCourse(courseData1.id, [courseGoalModel]);
+
+    const courseGoalModel2 = new CourseGoalRequest({ goalId: projectData1.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData2.id, DeadlineType.NO_DEADLINE, [courseGoalModel2]);
+    await apiHelper.systemAdmin.publishGlobalCourse(courseData2.id, [courseGoalModel2]);
+
+    const programCoursesData1: S21StudyProgramCourseInput = { order: 0, globalCourseId: courseData1.id };
+    const programCoursesData2: S21StudyProgramCourseInput = { order: 1, globalCourseId: courseData2.id };
+
+    const studyProgramModel = new StudyProgramRequest({
+      studyProgramId: studyProgramData.id,
+      studyProgramCourses: [programCoursesData1, programCoursesData2],
+    });
+    await apiHelper.s21StudyProgram.saveStudyProgram(studyProgramModel);
+
+    await coursesCardPage.openPlanCoursesCard(courseData1.id);
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData1.title);
+    await expect.soft(coursesCardPage.projectsCounterInfoBlock.getLocator).toHaveText(projectCountLabel(1));
+    await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
+
+    await coursesCardPage.addProjectActionButton.chooseOption('Добавить существующий проект');
+    await expect(coursesCardPage.addProjectsDrawer.addProjectsHeaderBlock.getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.addProjectsDrawer.addButton.getLocator).toBeDisabled();
+
+    await coursesCardPage.addProjectsDrawer.searchProjectsFilterFiled.fill(projectData1.title);
+    await expect(coursesCardPage.addProjectsDrawer.projectListItemBlock(projectData1.title).getLocator).toBeVisible();
+
+    await coursesCardPage.addProjectsDrawer.projectListItemCheckbox(projectData1.title).click();
+    await expect(coursesCardPage.addProjectsDrawer.checkForDuplicatesButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.addProjectsDrawer.checkForDuplicatesButton.click();
+    await expect(coursesCardPage.addProjectsDrawer.addButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.addProjectsDrawer.projectListItemWarningBlock(projectData1.title).setFocus();
+    await expect(coursesCardPage.addProjectsDrawer.projectListTooltipBlock.getLocator).toContainText(tooltipWarningMessage);
+
+    await coursesCardPage.addProjectsDrawer.addButton.click();
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData1.title);
+    await expect.soft(coursesCardPage.projectItemBlock(projectData1.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.projectItemBlock(projectData.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.projectItemBlock(projectData1.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.base.saveButton.click();
+    await expect(coursesCardPage.coursesCardModal.headerBlock(modalHeader).getLocator).toBeVisible();
+    await expect(coursesCardPage.coursesCardModal.textBlock(modalText).getLocator).toBeVisible();
+
+    await coursesCardPage.coursesCardModal.closeButton.click();
+    await expect(coursesCardPage.base.toastBlock(toastWarningMessage).getLocator).toBeVisible();
+
+    await coursesCardPage.projectItemWarningBlock(projectData1.title).setFocus();
+    await expect(coursesCardPage.projectItemTooltipBlock.getLocator.last()).toContainText(tooltipWarningMessage);
+
+    await coursesCardPage.contextMenuActionButton.expandOptions();
+    await expect(coursesCardPage.publishOptionDisabledButton.getLocator).toBeVisible();
+  });
+
+  test('#ID-118311 Добавить неконсистентный проект', async ({ coursesCardPage, apiHelper }) => {
+    const modalHeader = 'Найдены повторяющиеся задания';
+    const modalText =
+      'При сохранении курса были обнаружены задания, которые повторяются в учебных программах. Перед публикацией необходимо убрать повторы.';
+
+    const courseModel1 = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseData1 = await apiHelper.systemAdmin.saveCourseMeta(courseModel1);
+    const studyProgramData1 = await apiHelper.s21StudyProgram.createStudyProgram();
+
+    const programCoursesData1: S21StudyProgramCourseInput = { order: 0, globalCourseId: courseData1.id };
+    const studyProgramModel1 = new StudyProgramRequest({ studyProgramId: studyProgramData1.id, studyProgramCourses: [programCoursesData1] });
+    await apiHelper.s21StudyProgram.saveStudyProgram(studyProgramModel1);
+
+    const taskModel = new TaskMetaRequest();
+    const taskData = await apiHelper.createGitLabTask(taskModel);
+    const projectData = await apiHelper.createProject([taskData.id]);
+
+    const taskModel1 = new TaskMetaRequest();
+    const taskData1 = await apiHelper.createGitLabTask(taskModel1);
+    const projectData1 = await apiHelper.createProject([taskData1.id]);
+
+    const courseModel2 = new CourseMetaRequest({ courseType: CourseType.INTENSIVE });
+    const courseData2 = await apiHelper.systemAdmin.saveCourseMeta(courseModel2);
+
+    const tooltipWarningMessage = `1. Неконсистентный проект.2. Задание ${projectData1.title} повторяется в учебных программах: ${studyProgramData.name}`;
+    const tooltipWarningInDrawerMessage = `Задание ${projectData1.title} повторяется в учебных программах: ${studyProgramData.name}`;
+    const toastWarningMessage = `Задание - ${projectData1.title} повторяется в : ${studyProgramData.name}`;
+    const courseGoalModel = new CourseGoalRequest({ goalId: projectData.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData1.id, DeadlineType.NO_DEADLINE, [courseGoalModel]);
+    await apiHelper.systemAdmin.publishGlobalCourse(courseData1.id, [courseGoalModel]);
+
+    const courseGoalModel2 = new CourseGoalRequest({ goalId: projectData1.id });
+    await apiHelper.systemAdmin.saveGlobalCourse(courseData2.id, DeadlineType.NO_DEADLINE, [courseGoalModel2]);
+    await apiHelper.systemAdmin.publishGlobalCourse(courseData2.id, [courseGoalModel2]);
+
+    const programCoursesData2: S21StudyProgramCourseInput = { order: 1, globalCourseId: courseData2.id };
+    const studyProgramModel = new StudyProgramRequest({
+      studyProgramId: studyProgramData.id,
+      studyProgramCourses: [programCoursesData1, programCoursesData2],
+    });
+    await apiHelper.s21StudyProgram.saveStudyProgram(studyProgramModel);
+
+    await coursesCardPage.openPlanCoursesCard(courseData1.id);
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData1.title);
+    await expect.soft(coursesCardPage.projectsCounterInfoBlock.getLocator).toHaveText(projectCountLabel(1));
+    await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeDisabled();
+
+    await coursesCardPage.addProjectActionButton.chooseOption('Добавить существующий проект');
+    await expect(coursesCardPage.addProjectsDrawer.addProjectsHeaderBlock.getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.addProjectsDrawer.addButton.getLocator).toBeDisabled();
+
+    await coursesCardPage.addProjectsDrawer.searchProjectsFilterFiled.fill(projectData1.title);
+    await expect(coursesCardPage.addProjectsDrawer.projectListItemBlock(projectData1.title).getLocator).toBeVisible();
+
+    await coursesCardPage.addProjectsDrawer.projectListItemCheckbox(projectData1.title).click();
+    await expect(coursesCardPage.addProjectsDrawer.checkForDuplicatesButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.addProjectsDrawer.checkForDuplicatesButton.click();
+    await expect(coursesCardPage.addProjectsDrawer.addButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.addProjectsDrawer.projectListItemWarningBlock(projectData1.title).setFocus();
+    await expect(coursesCardPage.addProjectsDrawer.projectListTooltipBlock.getLocator).toContainText(tooltipWarningInDrawerMessage);
+
+    await coursesCardPage.addProjectsDrawer.addButton.click();
+    await expect(coursesCardPage.courseNameHeaderBlock.getLocator).toHaveText(courseData1.title);
+    await expect.soft(coursesCardPage.projectItemBlock(projectData1.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.projectItemBlock(projectData.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.projectItemBlock(projectData1.title).getLocator).toBeVisible();
+    await expect.soft(coursesCardPage.base.saveButton.getLocator).toBeEnabled();
+
+    await coursesCardPage.base.saveButton.click();
+    await expect(coursesCardPage.coursesCardModal.headerBlock(modalHeader).getLocator).toBeVisible();
+    await expect(coursesCardPage.coursesCardModal.textBlock(modalText).getLocator).toBeVisible();
+
+    await coursesCardPage.coursesCardModal.closeButton.click();
+    await expect(coursesCardPage.base.toastBlock(toastWarningMessage).getLocator).toBeVisible();
+
+    await coursesCardPage.projectItemWarningBlock(projectData1.title).setFocus();
+    await expect(coursesCardPage.projectItemTooltipBlock.getLocator.last()).toContainText(tooltipWarningMessage);
+
+    await coursesCardPage.contextMenuActionButton.expandOptions();
+    await expect(coursesCardPage.publishOptionDisabledButton.getLocator).toBeVisible();
   });
 });
