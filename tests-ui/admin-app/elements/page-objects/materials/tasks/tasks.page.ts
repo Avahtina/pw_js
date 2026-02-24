@@ -26,44 +26,28 @@ export class TasksPage extends BasePage {
     return new Button(this.page.locator('button', { hasText: 'Создать задание' }), 'Создать задание');
   }
 
-  /// /////рммрплплрп
-  /// /jhbgjk
-  /// jb
-
   get createCheckListButton(): Button {
     return new Button(this.page.locator('button', { hasText: 'Создать чек-лист' }), 'Создать чек-лист');
   }
 
   get presentInProjectFilterDropdown(): Select {
-    return new Select(
-      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Все типы' }),
-      'Наличие в проекте',
-    );
+    return new Select(this.page.locator('[data-testid="containers.Materials.Tasks.TasksSearchContainer.isInModule"]'), 'Все типы');
   }
 
   get skillsFilterDropdown(): Select {
-    return new Select(
-      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Выберите навык' }),
-      'Навыки',
-    );
+    return new Select(this.page.locator('[data-testid="containers.Materials.Tasks.TasksSearchContainer.skills.filter"]'), 'Навыки');
   }
 
   get sortingFilterDropdown(): Select {
-    return new Select(
-      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Сначала новые' }),
-      'Сортировка',
-    );
+    return new Select(this.page.locator('[data-testid="containers.Materials.Tasks.TasksSearchContainer.sort.filter"]'), 'Сортировка');
   }
 
   get typeProjectFilterDropdown(): Select {
-    return new Select(
-      this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByRole('combobox'), hasText: 'Выберите тип' }),
-      'Тип проекта',
-    );
+    return new Select(this.page.locator('[data-testid="containers.Materials.Tasks.TasksSearchContainer.projectType.filter"]'), 'Тип проекта');
   }
 
   get tagsFilterDropdown(): Select {
-    return new Select(this.page.locator('[class*="MuiInputBase-root"]').filter({ has: this.page.getByPlaceholder('Теги') }), 'Теги');
+    return new Select(this.page.locator('[data-testid="containers.Materials.Tasks.TasksSearchContainer.tags"]'), 'Теги');
   }
 
   taskCardButton(title: string): Button {
