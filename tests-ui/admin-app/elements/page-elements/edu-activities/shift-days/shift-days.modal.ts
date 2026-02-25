@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
-import { ModalElement } from 'base/elements/platform-elements';
 import { Block, Button, Input, Table } from '@ui/base/locators';
+import { ModalElement } from 'base/elements/platform-elements';
 
 export class ShiftDaysModal extends ModalElement {
   constructor(page: Page) {
@@ -16,15 +16,15 @@ export class ShiftDaysModal extends ModalElement {
   }
 
   get studentCountBlock(): Block {
-    return new Block(this.modal.getByTestId('Containers.ShiftDays.Dialog.CountBlock.count'), 'Количество участников');
+    return new Block(this.modal.getByTestId('Containers.ShiftDays.DataDialog.CountBlock.value'), 'Количество участников');
   }
 
   get shiftDaysField(): Input {
-    return new Input(this.modal.getByTestId('Containers.ShiftDays.Dialog.ShiftDaysBlock.input').locator('input'), 'Количество дней');
+    return new Input(this.modal.getByTestId('Containers.ShiftDays.DataDialog.ShiftDaysBlock.input').locator('input'), 'Количество дней');
   }
 
   get writeOffDaysTabButton(): Button {
-    return new Button(this.modal.getByTestId('Containers.ShiftDays.Dialog.Tabs.Minus'), 'Вкладка «Списать»');
+    return new Button(this.modal.getByTestId('Containers.ShiftDays.DataDialog.Tabs.Minus'), 'Вкладка «Списать»');
   }
 
   get yesChangeButton(): Button {
