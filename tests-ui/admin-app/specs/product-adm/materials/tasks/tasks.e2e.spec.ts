@@ -87,7 +87,6 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksPage.taskCardTitleBlock(taskModel.title).getLocator).toHaveText(taskModel.title);
     await expect.soft(tasksPage.taskCardTagsBlock(taskModel.title).getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksPage.taskCardXpBlock(taskModel.title).getLocator).toHaveText('100 XP');
-    // TODO:описать необязательные поля при создании группового проекта(шкала)/уточнить про тост Успеха
   });
 
   test('#ID-118240 Новое задание. Создать новое задание типа «Экзаменационный проект»', async ({ tasksPage, tasksSetPage }) => {
@@ -197,47 +196,50 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksPage.taskCardXpBlock(taskModel.title).getLocator).toHaveText('100 XP');
   });
 
-  test('#ID-118417 Создание чек-листа. Экспортировать запись', async ({ tasksPage, tasksChecklistPage, apiHelper }) => {
-    const checklistMainModel = new Models.ChecklistMainRequest();
-    const checklistSectionModel = new Models.ChecklistSectionRequest();
-    const checklistQuestionModel = new Models.ChecklistQuestionRequest();
+  test.fail(
+    '#ID-118417 Создание чек-листа. Экспортировать запись - https://jira.21-school.ru/browse/PFE-846',
+    async ({ tasksPage, tasksChecklistPage, apiHelper }) => {
+      const checklistMainModel = new Models.ChecklistMainRequest();
+      const checklistSectionModel = new Models.ChecklistSectionRequest();
+      const checklistQuestionModel = new Models.ChecklistQuestionRequest();
 
-    const directories = await apiHelper.systemAdmin.loadDictsForChecklist();
-    const language = DataHelper.getRandomElement(directories.language);
-    const criterionScale = DataHelper.getRandomElement(directories.criterionScale);
-    const kindQuestions = DataHelper.getRandomElement(directories.kindQuestions);
+      const directories = await apiHelper.systemAdmin.loadDictsForChecklist();
+      const language = DataHelper.getRandomElement(directories.language);
+      const criterionScale = DataHelper.getRandomElement(directories.criterionScale);
+      const kindQuestions = DataHelper.getRandomElement(directories.kindQuestions);
 
-    await tasksPage.openMaterialsTasks();
-    await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
+      await tasksPage.openMaterialsTasks();
+      await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
 
-    await tasksPage.createCheckListButton.click();
-    await expect(tasksChecklistPage.checkListHeaderBlock.getLocator).toBeVisible();
-    await expect.soft(tasksChecklistPage.exportButton.getLocator).toBeDisabled();
+      await tasksPage.createCheckListButton.click();
+      await expect(tasksChecklistPage.checkListHeaderBlock.getLocator).toBeVisible();
+      await expect.soft(tasksChecklistPage.exportButton.getLocator).toBeDisabled();
 
-    await tasksChecklistPage.mainInfoLanguagesDropdown.chooseOption(language.value);
-    await tasksChecklistPage.mainInfoTitleField.fill(checklistMainModel.name);
-    await tasksChecklistPage.mainInfoDescriptionField.fill(checklistMainModel.comment);
-    await tasksChecklistPage.mainInfoIntroductionField.fill(checklistMainModel.introduction);
-    await tasksChecklistPage.mainInfoInstructionField.fill(checklistMainModel.guidelines);
-    await tasksChecklistPage.mainInfoQuickActionsDropdown.fillAndChooseOption(TASK_QUICK_ACTION_TYPE[checklistMainModel.quickActions[0]]);
+      await tasksChecklistPage.mainInfoLanguagesDropdown.chooseOption(language.value);
+      await tasksChecklistPage.mainInfoTitleField.fill(checklistMainModel.name);
+      await tasksChecklistPage.mainInfoDescriptionField.fill(checklistMainModel.comment);
+      await tasksChecklistPage.mainInfoIntroductionField.fill(checklistMainModel.introduction);
+      await tasksChecklistPage.mainInfoInstructionField.fill(checklistMainModel.guidelines);
+      await tasksChecklistPage.mainInfoQuickActionsDropdown.fillAndChooseOption(TASK_QUICK_ACTION_TYPE[checklistMainModel.quickActions[0]]);
 
-    await tasksChecklistPage.sectionCategoryDropdown(1).chooseOption(kindQuestions.description);
-    await tasksChecklistPage.sectionTitleField(1).fill(checklistSectionModel.name);
-    await tasksChecklistPage.sectionDescriptionField(1).fill(checklistSectionModel.description);
+      await tasksChecklistPage.sectionCategoryDropdown(1).chooseOption(kindQuestions.description);
+      await tasksChecklistPage.sectionTitleField(1).fill(checklistSectionModel.name);
+      await tasksChecklistPage.sectionDescriptionField(1).fill(checklistSectionModel.description);
 
-    await tasksChecklistPage.questionTitleField(1).fill(checklistQuestionModel.name);
-    await tasksChecklistPage.questionDescriptionField(1).fill(checklistQuestionModel.description);
-    await tasksChecklistPage.questionAnswerTypeDropdown(1).chooseOption(criterionScale.description);
+      await tasksChecklistPage.questionTitleField(1).fill(checklistQuestionModel.name);
+      await tasksChecklistPage.questionDescriptionField(1).fill(checklistQuestionModel.description);
+      await tasksChecklistPage.questionAnswerTypeDropdown(1).chooseOption(criterionScale.description);
 
-    const [download] = await Promise.all([tasksChecklistPage.page.waitForEvent('download'), tasksChecklistPage.exportButton.click()]);
-    const content = fs.readFileSync(await download.path(), 'utf8');
-    const file = yaml.load(content) as any;
+      const [download] = await Promise.all([tasksChecklistPage.page.waitForEvent('download'), tasksChecklistPage.exportButton.click()]);
+      const content = fs.readFileSync(await download.path(), 'utf8');
+      const file = yaml.load(content) as any;
 
-    expect(file.language, 'Проверка поля «language»').toBe(language.key);
-    expect(file.name, 'Проверка поля «name»').toContain(checklistMainModel.name);
-    expect(file.introduction, 'Проверка поля «introduction»').toContain(checklistMainModel.introduction);
-    // TODO Описать оставшиеся поля в yaml файле
-  });
+      expect(file.language, 'Проверка поля «language»').toBe(language.key);
+      expect(file.name, 'Проверка поля «name»').toContain(checklistMainModel.name);
+      expect(file.introduction, 'Проверка поля «introduction»').toContain(checklistMainModel.introduction);
+      // TODO Описать оставшиеся поля в yaml файле
+    },
+  );
 
   test.fail('#ID-118218 Отфильтровать задания [https://jira.21-school.ru/browse/PFE-700]', async ({ apiHelper, tasksPage }) => {
     const softSkillsData = await apiHelper.businessAdmin.getSoftSkillTypes();

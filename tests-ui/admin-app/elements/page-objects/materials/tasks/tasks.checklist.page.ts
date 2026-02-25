@@ -31,14 +31,18 @@ export class TasksChecklistPage extends BasePage {
     return new Input(this.page.locator('[data-testid*="MainInformation.NameTextField"]').locator('input'), 'Название');
   }
 
-  // TODO Добавить data-testid атрибут
   get mainInfoIntroductionField(): Input {
-    return new Input(this.page.getByTestId('RichTextEditor.EditorContent').getByRole('textbox').nth(0), 'Введение');
+    return new Input(
+      this.page.getByTestId('Task.TaskInformation.ChecklistCreating.MainInformation.Introduction.EditorContent').getByRole('textbox'),
+      'Введение',
+    );
   }
 
-  // TODO Добавить data-testid атрибут
   get mainInfoInstructionField(): Input {
-    return new Input(this.page.getByTestId('RichTextEditor.EditorContent').getByRole('textbox').nth(1), 'Инструкция к проверке');
+    return new Input(
+      this.page.getByTestId('Task.TaskInformation.ChecklistCreating.MainInformation.CheckGuide.EditorContent').getByRole('textbox'),
+      'Инструкция к проверке',
+    );
   }
 
   get mainInfoDescriptionField(): Input {
@@ -46,7 +50,10 @@ export class TasksChecklistPage extends BasePage {
   }
 
   get mainInfoQuickActionsDropdown(): Select {
-    return new Select(this.page.locator('[data-testid*="MainInformation.QuickActionsCombobox"]'), 'Быстрые действия >');
+    return new Select(
+      this.page.locator('[data-testid*="Task.TaskInformation.ChecklistCreating.MainInformation.QuickActionsCombobox"]'),
+      'Быстрые действия >',
+    );
   }
 
   sectionCategoryDropdown(sectionNumber: number): Select {
@@ -63,9 +70,13 @@ export class TasksChecklistPage extends BasePage {
     );
   }
 
-  // TODO Добавить data-testid атрибут
   sectionDescriptionField(sectionNumber: number): Input {
-    return new Input(this.page.getByTestId('RichTextEditor.EditorContent').getByRole('textbox').nth(2), `Секция ${sectionNumber}: Описание`);
+    return new Input(
+      this.page
+        .getByTestId(`Task.TaskInformation.ChecklistCreating.ChecklistCreating.SectionItem.${sectionNumber}.Description.EditorContent`)
+        .getByRole('textbox'),
+      'Описание',
+    );
   }
 
   questionBlock(sectionNumber: number): Select {
@@ -82,9 +93,13 @@ export class TasksChecklistPage extends BasePage {
     );
   }
 
-  // TODO Добавить data-testid атрибут
   questionDescriptionField(questionNumber: number): Input {
-    return new Input(this.page.getByTestId('RichTextEditor.EditorContent').getByRole('textbox').nth(3), `Вопрос ${questionNumber}: Описание`);
+    return new Input(
+      this.page
+        .getByTestId(`Task.TaskInformation.ChecklistCreating.ChecklistCreating.QuestionItem.${questionNumber}.Description.EditorContent`)
+        .getByRole('textbox'),
+      'Описание',
+    );
   }
 
   questionAnswerTypeDropdown(questionNumber: number): Select {
