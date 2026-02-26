@@ -16,7 +16,7 @@ export class BaseElement extends BasePage {
   }
 
   get filterBlock(): Block {
-    return new Block(this.page.getByTestId('uiKit.filter'), 'Строка поиска');
+    return new Block(this.page.getByTestId('uiKit.filter').first(), 'Строка поиска');
   }
 
   get progressBarBlock(): Block {
