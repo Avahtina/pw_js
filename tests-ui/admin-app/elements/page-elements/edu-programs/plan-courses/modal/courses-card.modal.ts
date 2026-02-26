@@ -22,4 +22,8 @@ export class CoursesCardModal extends ModalElement {
   get yesPublishButton(): Button {
     return new Button(this.modal.locator('button:has-text("Да, опубликовать")'), 'Да, опубликовать');
   }
+
+  get closeButton(): Button {
+    return new Button(this.page.locator('[class*="modalContent"]').locator('button:has-text("Закрыть")'), 'Закрыть');
+  }
 }

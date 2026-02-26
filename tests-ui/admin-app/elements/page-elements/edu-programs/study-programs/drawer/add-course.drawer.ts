@@ -31,6 +31,10 @@ export class AddCourseDrawer extends DrawerElement {
     return new Block(this.drawer.getByTestId('Containers.ProjectsCurtain.ProjectsList'), 'Список курсов');
   }
 
+  get courseListTooltipBlock(): Block {
+    return new Block(this.page.locator(`[role="tooltip"]`), `Тултип ворнинга»`);
+  }
+
   courseListItemBlock(courseTitle: string): Block {
     return new Block(
       this.courseListBlock.getLocator.locator(`[data-testid="Containers.ProjectsCurtain.ProjectsList.ProjectListItem"]:has-text("${courseTitle}")`),
@@ -40,6 +44,10 @@ export class AddCourseDrawer extends DrawerElement {
 
   courseListItemCheckbox(courseTitle: string): Switch {
     return new Switch(this.courseListItemBlock(courseTitle).getLocator.getByRole('checkbox'), `Курс «${courseTitle}»: Переключатель`);
+  }
+
+  courseListItemWarningBlock(courseTitle: string): Block {
+    return new Block(this.courseListItemBlock(courseTitle).getLocator.locator('[class*="warningWrapper"]'), `Ворнинг дупликатов «${courseTitle}»`);
   }
 
   courseListItemNotPublishBlock(courseTitle: string): Block {
