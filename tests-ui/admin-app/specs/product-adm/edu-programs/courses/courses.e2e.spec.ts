@@ -1,10 +1,10 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '../../../../../../utils/data';
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
+import { ATTEMPT_COUNT_FORMULA, AUTH_DATA, COURSE_TYPE, DEADLINE_TYPE } from '@utils/data';
 
-import { DateEnum } from '../../../../../../utils/enums';
-import { CommonHelper, DataHelper, PluralHelper } from '../../../../../../utils/helpers';
-import { CourseType, DeadlineType } from '../../../../../../utils/graphql/generated/schema.generated';
-import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '../../../../../../tests-api/model/request';
+import { DateEnum } from '@utils/enums';
+import { CommonHelper, DataHelper, PluralHelper } from '@utils/helpers';
+import { CourseType, DeadlineType } from '@utils/graphql/generated/schema.generated';
+import { CourseGoalRequest, CourseMetaRequest, TaskMetaRequest } from '@api/model/request';
 
 let subjects: { id: string; name: string }[];
 
@@ -255,12 +255,11 @@ test.describe('Администратор продукта → Образова�
 
     await coursesPage.base.filterSearchBarField.fill(courseModel.name);
     await expect(coursesPage.courseItemBlock(courseModel.name).getLocator).toBeVisible();
+    await expect(coursesPage.courseItemNotPublishedBlock(courseModel.name).getLocator).toBeVisible();
 
     await coursesPage.courseItemContextMenuAction(courseModel.name).chooseOption('Опубликовать курс');
-    await expect(coursesPage.base.toastBlock(toastMessage.publish).getLocator).toBeVisible();
-
-    const courseCells = await coursesPage.courseItemValuesBlock(courseModel.name).getAllCells();
-    expect.soft(courseCells[0], 'Проверка колонки «Статус публикации»').toEqual(publishStatus.publish);
+    await expect(coursesPage.base.toastBlock(toastMessage.publish).getLocator, 'Проверка наличия тоста').toBeVisible();
+    await expect(coursesPage.courseItemPublishedBlock(courseModel.name).getLocator, 'Проверка колонки «Статус публикации»').toBeVisible();
   });
 
   test('#ID-44603 Отфильтровать курсы', async ({ coursesPage, apiHelper }) => {

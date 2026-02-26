@@ -2,7 +2,7 @@ import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { Block, Button, MoreActions, Select, Table } from '../../../../../base/locators';
+import { Block, Button, MoreActions, Select, Table } from '@ui/base/locators';
 
 export class CoursesPage extends BasePage {
   baseURL: string;
@@ -39,6 +39,14 @@ export class CoursesPage extends BasePage {
 
   courseItemConstructorButton(title: string): Button {
     return new Button(this.courseItemBlock(title).getLocator.locator('[data-testid*="constructors"]'), `Меню конструктора правил курса «${title}»`);
+  }
+
+  courseItemPublishedBlock(title: string): Block {
+    return new Block(this.courseItemBlock(title).getLocator.locator('[data-testid*="published"]'), `Курс «${title}» опубликован`);
+  }
+
+  courseItemNotPublishedBlock(title: string): Block {
+    return new Block(this.courseItemBlock(title).getLocator.locator('[data-testid*="notPublished"]'), `Курс «${title}» не опубликован`);
   }
 
   courseItemValuesBlock(title: string): Table {

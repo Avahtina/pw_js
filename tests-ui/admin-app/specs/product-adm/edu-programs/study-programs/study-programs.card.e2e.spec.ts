@@ -1,9 +1,9 @@
-import { AUTH_DATA, COURSE_TYPE } from '../../../../../../utils/data';
-import { expect, test } from '../../../../fixtures/employee.fixtures';
+import { AUTH_DATA, COURSE_TYPE } from '@utils/data';
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
 
-import { GeneratorHelper, PluralHelper } from '../../../../../../utils/helpers';
-import { CourseType, DeadlineType, S21StudyProgramCourseInput } from '../../../../../../utils/graphql/generated/schema.generated';
-import { CourseGoalRequest, CourseMetaRequest, StudyProgramRequest, TaskMetaRequest } from '../../../../../../tests-api/model/request';
+import { GeneratorHelper, PluralHelper } from '@utils/helpers';
+import { CourseType, DeadlineType, S21StudyProgramCourseInput } from '@utils/graphql/generated/schema.generated';
+import { CourseGoalRequest, CourseMetaRequest, StudyProgramRequest, TaskMetaRequest } from '@api/model/request';
 
 let studyProgramData: { id: string; name: string };
 

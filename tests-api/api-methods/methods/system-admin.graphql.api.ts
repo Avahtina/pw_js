@@ -156,6 +156,21 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Запрос: GetGitlabMasterProjectLink
+   * Описание: Получить информацию о GitLab проекта
+   */
+  async getGitlabMasterProjectLink(taskId: string): Promise<{ id: number; sshLink: string; httpsLink: string }> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getGitlabMasterProjectLink({ taskId });
+      return {
+        id: response.id!,
+        sshLink: response.sshLink!,
+        httpsLink: response.httpsLink!,
+      };
+    });
+  }
+
+  /**
    * Запрос: LoadDictsForChecklist
    * Описание: Получить значения справочника для заполнения чек-листа
    */

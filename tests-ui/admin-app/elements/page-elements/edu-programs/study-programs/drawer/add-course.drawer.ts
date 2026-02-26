@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 import { DrawerElement } from 'base/elements/platform-elements';
-import { Block, Input, Select, Switch } from '../../../../../../base/locators';
+import { Block, Input, Select, Switch } from '@ui/base/locators';
 
 export class AddCourseDrawer extends DrawerElement {
   constructor(page: Page) {

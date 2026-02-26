@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../../../../../../base/elements/page-objects/base-page';
-import { Block, Input, Select } from '../../../../../../base/locators';
+import { Block, Input, Select } from '@ui/base/locators';
 
 export class CodeReviewSettingBlock extends BasePage {
   protected block: Locator;

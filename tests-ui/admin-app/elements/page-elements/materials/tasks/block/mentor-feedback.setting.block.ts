@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../../../../../../base/elements/page-objects/base-page';
-import { Input } from '../../../../../../base/locators';
+import { Input } from '@ui/base/locators';
 
 export class MentorFeedbackSettingBlock extends BasePage {
   protected block: Locator;
