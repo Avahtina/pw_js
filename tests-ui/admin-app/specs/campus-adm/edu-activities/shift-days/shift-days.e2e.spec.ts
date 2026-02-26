@@ -1,9 +1,9 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../../utils/data';
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
+import { AUTH_DATA } from '@utils/data';
 
 import * as Models from '../../../../../../tests-api/model/request';
-import { CommonHelper, DataHelper, GeneratorHelper } from '../../../../../../utils/helpers';
-import { CourseType, DeadlineType, ROLES } from '../../../../../../utils/graphql/generated/schema.generated';
+import { CommonHelper, DataHelper, GeneratorHelper } from '@utils/helpers';
+import { CourseType, DeadlineType, ROLES } from '@utils/graphql/generated/schema.generated';
 
 let globalCourseData: { id: string; title: string };
 let globalCourseGoalModel: Models.CourseGoalRequest;

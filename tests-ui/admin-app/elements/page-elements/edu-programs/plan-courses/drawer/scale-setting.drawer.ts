@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 import { DrawerElement } from 'base/elements/platform-elements';
-import { Block, Input, Table } from '../../../../../../base/locators';
+import { Block, Input, Table } from '@ui/base/locators';
 
 export class ScaleSettingDrawer extends DrawerElement {
   constructor(page: Page) {

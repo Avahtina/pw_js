@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 import { ModalElement } from 'base/elements/platform-elements';
-import { Block, Button, Input } from '../../../../../../base/locators';
+import { Block, Button, Input } from '@ui/base/locators';
 
 export class StudyProgramModal extends ModalElement {
   constructor(page: Page) {

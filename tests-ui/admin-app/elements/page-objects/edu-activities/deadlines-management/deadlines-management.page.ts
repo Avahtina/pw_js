@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 
-import { Block, Select } from '../../../../../base/locators';
+import { Block, Select } from '@ui/base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement, TableElement } from 'base/elements/platform-elements';
 import { DeadlinesManagementModal } from '../../../page-elements/edu-activities/deadlines-management/modal/deadlines-management.modal';

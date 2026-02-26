@@ -2,7 +2,7 @@ import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { Block, Button, Input, Select } from '../../../../../base/locators';
+import { Block, Button, Input, Select } from '@ui/base/locators';
 
 export class TasksChecklistPage extends BasePage {
   baseURL: string;
@@ -107,5 +107,9 @@ export class TasksChecklistPage extends BasePage {
       this.page.locator(`[data-testid*="QuestionItem.${questionNumber}.AnswerTypeDropdown"]`),
       `Вопрос ${questionNumber}: Тип ответа на вопрос`,
     );
+  }
+
+  addCheckListFromTaskHeaderBlock(taskTitle: string): Block {
+    return this.base.pageHeaderBlock(`Чек-лист для ${taskTitle}`);
   }
 }

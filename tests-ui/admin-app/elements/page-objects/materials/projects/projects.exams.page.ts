@@ -1,8 +1,8 @@
 import { Page } from '@playwright/test';
 import { BaseElement } from 'base/elements/platform-elements';
 
-import { BasePage } from '../../../../../base/elements/page-objects/base-page';
-import { Block, Button, Input, Select, Switch } from '../../../../../base/locators';
+import { BasePage } from '@ui/base/elements/page-objects/base-page';
+import { Block, Button, Input, Select, Switch } from '@ui/base/locators';
 
 export class ProjectsExamsPage extends BasePage {
   baseURL: string;

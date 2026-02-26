@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../../../../../../base/elements/page-objects/base-page';
-import { Block, Button, Input, Switch } from '../../../../../../base/locators';
+import { Block, Button, Input, Switch } from '@ui/base/locators';
 import { SetAutoScaleDrawer } from '../drawer/set-auto-scale.drawer';
 
 export class AutoReviewSettingBlock extends BasePage {

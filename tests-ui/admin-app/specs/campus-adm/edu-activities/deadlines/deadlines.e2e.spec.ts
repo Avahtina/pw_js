@@ -81,7 +81,7 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(globalCourseData.title).getLocator).toBeVisible();
 
     let deadlineCells = await deadlinesPage.table.rowValues(globalCourseData.title).getAllCells();
@@ -155,7 +155,7 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(goalData.project.title).getLocator).toBeVisible();
 
     let deadlineCells = await deadlinesPage.table.rowValues(goalData.project.title).getAllCells();
@@ -222,7 +222,7 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(globalCourseData.title);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
 
     await deadlinesPage.selectAllCheckbox.click();
@@ -260,15 +260,15 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(goalData.project.title);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(globalCourseData.title);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(goalData.project.title).getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(notExistCourseName);
@@ -300,7 +300,7 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(globalCourseData.title);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(userData.login).getLocator).toBeVisible();
 
     await deadlinesPage.base.filterAdditionalButton.click();
@@ -347,7 +347,7 @@ test.describe('Администратор кампуса → Учебные ак
     await expect(deadlinesPage.deadlinesHeader.getLocator).toBeVisible();
 
     await deadlinesPage.base.filterSearchBarField.fill(userData.login);
-    await expect(deadlinesPage.base.progressBarBlock.getLocator).toBeVisible();
+    await expect(deadlinesPage.table.skeletonBlock.getLocator).toBeVisible();
     await expect(deadlinesPage.table.rowBlock(globalCourseData.title).getLocator).toBeVisible();
 
     await deadlinesPage.table.rowCellButton(globalCourseData.title, userData.login).click();

@@ -4,7 +4,7 @@ import { AddCourseDrawer } from '../../../page-elements/edu-programs/study-progr
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
-import { Block, Button, MoreActions, Table } from '../../../../../base/locators';
+import { Block, Button, MoreActions, Table } from '@ui/base/locators';
 
 export class StudyProgramsCardPage extends BasePage {
   baseURL: string;

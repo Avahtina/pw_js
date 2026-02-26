@@ -156,6 +156,49 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Запрос: GetGitlabMasterProjectLink
+   * Описание: Получить информацию о GitLab проекта
+   */
+  async getGitlabMasterProjectLink(taskId: string): Promise<{ id: number; sshLink: string; httpsLink: string }> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.getGitlabMasterProjectLink({ taskId });
+      return {
+        id: response.id!,
+        sshLink: response.sshLink!,
+        httpsLink: response.httpsLink!,
+      };
+    });
+  }
+
+  /**
+   * Запрос: LoadDictsForChecklist
+   * Описание: Получить значения справочника для заполнения чек-листа
+   */
+  async loadDictsForChecklist(): Promise<{
+    language: { value: string; key: string }[];
+    criterionScale: { description: string }[];
+    kindQuestions: { kindQuestionId: string; description: string; isPrimary: boolean }[];
+  }> {
+    return this.query((query) => {
+      const response = query.systemAdmin!.loadDictsForChecklist;
+      return {
+        language: response.language!.map((val) => ({
+          key: val.key!,
+          value: val.value!,
+        })),
+        criterionScale: response.criterionScale!.map((val) => ({
+          description: val.description!,
+        })),
+        kindQuestions: response.kindQuestions!.map((kind) => ({
+          kindQuestionId: kind.kindQuestionId!,
+          description: kind.description!,
+          isPrimary: kind.isPrimary!,
+        })),
+      };
+    });
+  }
+
+  /**
    * Запрос: GetGitlabDockerImagesForAutoQA
    * Описание: Получить образы для контента вида «GitLab»
    */
@@ -304,34 +347,6 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
         globalCourseGoalId,
       });
       return response.flatMap((group) => group.rulesInGroup.map((rule) => rule.value));
-    });
-  }
-
-  /**
-   * Запрос: LoadDictsForChecklist
-   * Описание: Получить значения справочника для заполнения чек-листа
-   */
-  async loadDictsForChecklist(): Promise<{
-    language: { value: string; key: string }[];
-    criterionScale: { description: string }[];
-    kindQuestions: { kindQuestionId: string; description: string; isPrimary: boolean }[];
-  }> {
-    return this.query((query) => {
-      const response = query.systemAdmin!.loadDictsForChecklist;
-      return {
-        language: response.language!.map((val) => ({
-          key: val.key!,
-          value: val.value!,
-        })),
-        criterionScale: response.criterionScale!.map((val) => ({
-          description: val.description!,
-        })),
-        kindQuestions: response.kindQuestions!.map((kind) => ({
-          kindQuestionId: kind.kindQuestionId!,
-          description: kind.description!,
-          isPrimary: kind.isPrimary!,
-        })),
-      };
     });
   }
 }

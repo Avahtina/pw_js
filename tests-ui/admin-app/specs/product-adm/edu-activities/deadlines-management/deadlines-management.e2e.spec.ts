@@ -1,9 +1,9 @@
-import { expect, test } from '../../../../fixtures/employee.fixtures';
-import { AUTH_DATA } from '../../../../../../utils/data';
+import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
+import { AUTH_DATA } from '@utils/data';
 
 import * as Models from '../../../../../../tests-api/model/request';
-import { DeadlineHelper, GeneratorHelper } from '../../../../../../utils/helpers';
-import { CourseType, DeadlineType } from '../../../../../../utils/graphql/generated/schema.generated';
+import { DeadlineHelper, GeneratorHelper } from '@utils/helpers';
+import { CourseType, DeadlineType } from '@utils/graphql/generated/schema.generated';
 
 let courseGoalModels: Models.CourseGoalRequest[];
 let courseData: { id: string; title: string };
@@ -140,6 +140,7 @@ test.describe('Администратор продукта → Учебные а
 
     await deadlinesManagementPage.modal.yesSaveButton.click();
     await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeHidden();
 
     deadlineCells1 = await deadlinesManagementPage.table.rowValues(data1.project.title).getAllCells();
     expect.soft(deadlineCells1[0], 'Проверка колонки «Название»').toContain(data1.project.title);
@@ -194,6 +195,7 @@ test.describe('Администратор продукта → Учебные а
 
     await deadlinesManagementPage.modal.yesSaveButton.click();
     await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeVisible();
+    await expect(deadlinesManagementPage.base.toastBlock(toastMessage.update).getLocator).toBeHidden();
 
     deadlineCells = await deadlinesManagementPage.table.rowValues(courseData.title).getAllCells();
     expect.soft(deadlineCells[0], 'Проверка колонки «Название»').toContain(courseData.title);

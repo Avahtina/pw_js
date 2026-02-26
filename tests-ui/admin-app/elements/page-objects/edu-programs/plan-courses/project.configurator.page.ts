@@ -1,6 +1,6 @@
 import { CoursesConfiguratorPage } from './courses.configurator.page';
 import { Page } from '@playwright/test';
-import { Button, Input, Select, Switch } from '../../../../../base/locators';
+import { Button, Input, Select, Switch } from '@ui/base/locators';
 
 export class ProjectConfiguratorPage extends CoursesConfiguratorPage {
   constructor(page: Page, baseURL: string) {

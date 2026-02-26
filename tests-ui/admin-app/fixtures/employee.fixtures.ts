@@ -1,10 +1,10 @@
 import ENV from '../../../utils/ENV';
 import { expect, test as base } from '../../base/fixtures/base.fixtures';
 
-import { ApiHelper } from '../../../utils/helpers';
+import { ApiHelper } from '@utils/helpers';
 import { EmployeeInit } from '../elements/employee.init';
 
-import { AuthPage } from '../../auth-app/elements/page-objects/auth/auth.page';
+import { AuthPage } from '@ui/auth-app/elements/page-objects/auth/auth.page';
 import { CampusesPage } from '../elements/page-objects/campus/campuses/campuses.page';
 import { CampusesSetPage } from '../elements/page-objects/campus/campuses/campuses.set.page';
 import { CoursesPage } from '../elements/page-objects/edu-programs/plan-courses/courses.page';
@@ -26,8 +26,10 @@ import { ProjectsModulesInternshipPage } from '../elements/page-objects/material
 import { ProjectConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/project.configurator.page';
 import { TasksPage } from '../elements/page-objects/materials/tasks/tasks.page';
 import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
+import { TasksPreviewPage } from '../elements/page-objects/materials/tasks/tasks.preview.page';
 import { TasksSettingsPage } from '../elements/page-objects/materials/tasks/tasks.settings.page';
-import { TasksChecklistPage } from 'admin-app/elements/page-objects/materials/tasks/tasks.checklist.page';
+import { TasksChecklistPage } from '../elements/page-objects/materials/tasks/tasks.checklist.page';
+import { TasksChecklistPreviewPage } from '../elements/page-objects/materials/tasks/tasks.checklist-preview.page';
 import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.page';
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
 
@@ -62,8 +64,10 @@ interface EmployeeFixtures {
 
   tasksPage: TasksPage;
   tasksSetPage: TasksSetPage;
+  tasksPreviewPage: TasksPreviewPage;
   tasksSettingsPage: TasksSettingsPage;
   tasksChecklistPage: TasksChecklistPage;
+  tasksChecklistPreviewPage: TasksChecklistPreviewPage;
 
   deadlinesPage: DeadlinesPage;
   deadlinesManagementPage: DeadlinesManagementPage;
@@ -167,12 +171,20 @@ export const test = base.extend<EmployeeFixtures>({
     await use(new TasksSetPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  tasksSettingsPage: async ({ employeeInit }, use) => {
-    await use(new TasksSettingsPage(employeeInit.page, ENV.PLATFORM_URL));
+  tasksPreviewPage: async ({ employeeInit }, use) => {
+    await use(new TasksPreviewPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   tasksChecklistPage: async ({ employeeInit }, use) => {
     await use(new TasksChecklistPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tasksChecklistPreviewPage: async ({ employeeInit }, use) => {
+    await use(new TasksChecklistPreviewPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tasksSettingsPage: async ({ employeeInit }, use) => {
+    await use(new TasksSettingsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   deadlinesPage: async ({ employeeInit }, use) => {

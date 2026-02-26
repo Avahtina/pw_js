@@ -1,7 +1,8 @@
 import { Page } from '@playwright/test';
 
-import { Block, Button, Input, MoreActions, Select, Switch, Table } from '../../../../../base/locators';
 import { BasePage } from 'base/elements/page-objects/base-page';
+import { Block, Button, Input, MoreActions, Select, Switch } from '@ui/base/locators';
+
 import { BaseElement } from 'base/elements/platform-elements';
 import { ProjectModal } from '../../../page-elements/materials/projects/modal/project.modal';
 import { CoursesCardModal } from '../../../page-elements/edu-programs/plan-courses/modal/courses-card.modal';
@@ -80,10 +81,6 @@ export class CoursesCardPage extends BasePage {
     );
   }
 
-  projectItemValuesBlock(title: string): Table {
-    return new Table(this.projectItemBlock(title).getLocator.locator('[data-testid*="GoalItem"]'), `Значения проекта «${title}»`);
-  }
-
   projectItemOrderBlock(title: string): Block {
     return new Block(this.projectItemBlock(title).getLocator.locator('[data-testid*="order"]'), `№ проекта «${title}»`);
   }
@@ -101,7 +98,10 @@ export class CoursesCardPage extends BasePage {
   }
 
   projectItemPeriodActionButton(title: string): MoreActions {
-    return new MoreActions(this.projectItemBlock(title).getLocator.locator('[data-testid*="periodsCheckbox"]'), `Период проекта «${title}»`);
+    return new MoreActions(
+      this.projectItemBlock(title).getLocator.locator('[data-testid*="periodsCheckbox"]').locator('button'),
+      `Период проекта «${title}»`,
+    );
   }
 
   projectItemSignUpFromBlock(title: string): Block {
