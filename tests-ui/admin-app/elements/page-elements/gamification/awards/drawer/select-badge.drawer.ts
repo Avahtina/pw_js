@@ -19,6 +19,10 @@ export class SelectBadgeDrawer extends DrawerElement {
     return new Input(this.drawer.getByTestId('uiKit.filter.searchBar').locator('input'), 'Поиск по названию');
   }
 
+  get emptyResultBlock(): Block {
+    return new Block(this.drawer.getByTestId('Components.Empty'), 'Ничего не найдено');
+  }
+
   itemBlock(title: string): Block {
     return new Block(this.drawer.getByTestId('Containers.Awards.DrawerBadgeSelect.Badge').filter({ hasText: title }), `Бейдж «${title}»`);
   }
