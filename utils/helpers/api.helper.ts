@@ -70,7 +70,7 @@ export class ApiHelper {
     await this.keycloak.postOpenIdConnectToken(username, password);
 
     const userInfo = await this.user.getCurrentUser();
-    const role = userInfo.businessAdminRolesV2[0];
+    const role = userInfo.businessAdminRolesV2.find((item) => item.isDefault)!;
     process.env.PLATFORM_PRODUCT_ID = role.productId!;
     process.env.PLATFORM_ORG_UNIT_ID = role.orgUnitId!;
 
