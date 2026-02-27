@@ -242,6 +242,7 @@ test.describe('Администратор продукта → Материал�
       expect(file.introduction, 'Проверка поля «Введение»').toContain(checklistMainModel.introduction);
       expect(file.guidelines, 'Проверка поля «Инструкция к проверке»').toContain(checklistMainModel.guidelines);
       expect(file.quickActions, 'Проверка поля «Быстрые действия»').toEqual(checklistMainModel.quickActions);
+
       // Секция 1
       expect(file.description, 'Проверка поля «Категория секции»').toBe(kindQuestions.description);
       expect(file.name, 'Проверка поля «Название»').toContain(checklistSectionModel.name);
