@@ -39,7 +39,7 @@ test.describe('Администратор кампуса → Геймифика�
     const activeSchoolsData = await apiHelper.school21.getActiveS21Campuses();
     activeSchoolData = DataHelper.getRandomElement(activeSchoolsData);
 
-    const getCurrentSchoolData = await apiHelper.user.getCurrentUserSchoolRoles();
+    const getCurrentSchoolData = await apiHelper.user.getCurrentUserRoles();
     currentSchoolData = DataHelper.getRandomElement(getCurrentSchoolData);
 
     badgeModel = new BadgeAwardInputModelRequest({

@@ -1,12 +1,14 @@
 import { AUTH_DATA } from '../data';
 import { APIRequestContext } from '@playwright/test';
 import { ContextContainer } from '../context/default.context';
-import * as schema from '../../utils/graphql/generated/schema.generated';
+
 import * as Methods from '../../tests-api/api-methods/methods';
 import * as Models from '../../tests-api/model/request';
+
 import { OtpHelper } from './otp.helper';
 import { DataHelper } from './data.helper';
 import { DictionaryHelper } from './dictionary.helper';
+import { CourseType, DeadlineType } from '@utils/graphql/generated/schema.generated';
 
 export class ApiHelper {
   dictionary: DictionaryHelper;
@@ -69,10 +71,15 @@ export class ApiHelper {
     await this.keycloak.getLoginActionsEduConsistencyCheck(tabId);
     await this.keycloak.postOpenIdConnectToken(username, password);
 
-    const userInfo = await this.user.getCurrentUser();
-    const role = userInfo.businessAdminRolesV2.find((item) => item.isDefault)!;
-    process.env.PLATFORM_PRODUCT_ID = role.productId!;
-    process.env.PLATFORM_ORG_UNIT_ID = role.orgUnitId!;
+    const userSchoolRolesData = await this.user.getCurrentUserSchoolRoles();
+    const schoolId = userSchoolRolesData.find((item) => item.isActive)?.schoolId;
+
+    /**
+     * PLATFORM_PRODUCT_ID задается статично (методика аналогична фронтовой)
+     * https://gitlab.sdp.21-school.ru/S21_MAIN/s21-application/-/blob/master/src/App/ApolloClient/links/context.ts?ref_type=heads#L12
+     */
+    process.env.PLATFORM_PRODUCT_ID = '96098f4b-5708-4c42-a62c-6893419169b3';
+    process.env.PLATFORM_ORG_UNIT_ID = schoolId ?? process.env.PLATFORM_PRODUCT_ID;
 
     return this.keycloak.container.context;
   }
@@ -175,12 +182,12 @@ export class ApiHelper {
    */
   async createGlobalCourse(input: {
     projectDataIds: string[];
-    courseType?: schema.CourseType;
-    deadlineType?: schema.DeadlineType;
+    courseType?: CourseType;
+    deadlineType?: DeadlineType;
   }): Promise<{ globalCourseId: string; courseName: string; courseGoals: { globalCourseGoalId: string; goalId: string }[] }> {
     const courseGoalModels = input.projectDataIds.map((projectId) => new Models.CourseGoalRequest({ goalId: projectId }));
-    const courseModel = new Models.CourseMetaRequest({ courseType: input.courseType ?? schema.CourseType.INTENSIVE });
+    const courseModel = new Models.CourseMetaRequest({ courseType: input.courseType ?? CourseType.INTENSIVE });
     const courseData = await this.systemAdmin.saveCourseMeta(courseModel);
-    return await this.systemAdmin.saveGlobalCourse(courseData.id, input.deadlineType ?? schema.DeadlineType.NO_DEADLINE, courseGoalModels);
+    return await this.systemAdmin.saveGlobalCourse(courseData.id, input.deadlineType ?? DeadlineType.NO_DEADLINE, courseGoalModels);
   }
 }
