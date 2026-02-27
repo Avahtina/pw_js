@@ -9,7 +9,8 @@ import * as Models from '@api/model/request';
 import { DataHelper, GeneratorHelper } from '@utils/helpers';
 import { ContentTagTypeEnum, ModuleExecutionType, TaggedEntityTypeEnum } from '@utils/graphql/generated/schema.generated';
 
-const toastMessage = { add: 'Задание сохранено' };
+const toastAddMessage = 'Задание сохранено';
+const unpublishedTaskText = 'Задание не опубликовано';
 
 test.describe('Администратор продукта → Материалы → Задания', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
@@ -33,14 +34,14 @@ test.describe('Администратор продукта → Материал�
     await tasksSetPage.taskSolutionTypeDropdown.chooseOption(TASK_SOLUTION_TYPE.GITLAB);
 
     await tasksSetPage.createTaskButton.click();
-    await expect(tasksSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(tasksSetPage.base.toastBlock(toastAddMessage).getLocator).toBeVisible();
 
     await expect.soft(tasksSetPage.base.pageHeaderBlock(taskModel.title).getLocator).toBeVisible();
     await expect.soft(tasksSetPage.titleField.getLocator).toHaveValue(taskModel.title);
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.INDIVIDUAL);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
-    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
+    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText(unpublishedTaskText);
 
     await tasksSetPage.breadcrumbTasksButton.click();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -69,14 +70,14 @@ test.describe('Администратор продукта → Материал�
     await tasksSetPage.taskSolutionTypeDropdown.chooseOption(TASK_SOLUTION_TYPE.GITLAB);
 
     await tasksSetPage.createTaskButton.click();
-    // await expect(tasksSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(tasksSetPage.base.toastBlock(toastAddMessage).getLocator).toBeVisible();
 
     await expect.soft(tasksSetPage.base.pageHeaderBlock(taskModel.title).getLocator).toBeVisible();
     await expect.soft(tasksSetPage.titleField.getLocator).toHaveValue(taskModel.title);
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.GROUP);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
-    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
+    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText(unpublishedTaskText);
 
     await tasksSetPage.breadcrumbTasksButton.click();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -105,14 +106,14 @@ test.describe('Администратор продукта → Материал�
     await tasksSetPage.taskSolutionTypeDropdown.chooseOption(TASK_SOLUTION_TYPE.GITLAB);
 
     await tasksSetPage.createTaskButton.click();
-    await expect(tasksSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(tasksSetPage.base.toastBlock(toastAddMessage).getLocator).toBeVisible();
 
     await expect.soft(tasksSetPage.base.pageHeaderBlock(taskModel.title).getLocator).toBeVisible();
     await expect.soft(tasksSetPage.titleField.getLocator).toHaveValue(taskModel.title);
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.EXAM);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
-    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
+    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText(unpublishedTaskText);
 
     await tasksSetPage.breadcrumbTasksButton.click();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -141,7 +142,7 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.PLATFORM);
 
     await tasksSetPage.createTaskButton.click();
-    await expect(tasksSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(tasksSetPage.base.toastBlock(toastAddMessage).getLocator).toBeVisible();
 
     await expect.soft(tasksSetPage.base.pageHeaderBlock(taskModel.title).getLocator).toBeVisible();
     await expect.soft(tasksSetPage.titleField.getLocator).toHaveValue(taskModel.title);
@@ -176,14 +177,14 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
 
     await tasksSetPage.createTaskButton.click();
-    await expect(tasksSetPage.base.toastBlock(toastMessage.add).getLocator).toBeVisible();
+    await expect(tasksSetPage.base.toastBlock(toastAddMessage).getLocator).toBeVisible();
 
     await expect.soft(tasksSetPage.base.pageHeaderBlock(taskModel.title).getLocator).toBeVisible();
     await expect.soft(tasksSetPage.titleField.getLocator).toHaveValue(taskModel.title);
     await expect.soft(tasksSetPage.tagsDropdown.getLocator).toHaveText(tagModel.tagName);
     await expect.soft(tasksSetPage.projectTypeDropdown.getLocator).toHaveText(PROJECT_TYPE.INTERNSHIP);
     await expect.soft(tasksSetPage.taskSolutionTypeDropdown.getLocator).toHaveText(TASK_SOLUTION_TYPE.GITLAB);
-    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText('Задание не опубликовано');
+    await expect.soft(tasksSetPage.gitFooterErrorBlock.getLocator).toHaveText(unpublishedTaskText);
 
     await tasksSetPage.breadcrumbTasksButton.click();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -234,10 +235,21 @@ test.describe('Администратор продукта → Материал�
       const content = fs.readFileSync(await download.path(), 'utf8');
       const file = yaml.load(content) as any;
 
-      expect(file.language, 'Проверка поля «language»').toBe(language.key);
-      expect(file.name, 'Проверка поля «name»').toContain(checklistMainModel.name);
-      expect(file.introduction, 'Проверка поля «introduction»').toContain(checklistMainModel.introduction);
-      // TODO Описать оставшиеся поля в yaml файле
+      // Общая информация
+      expect(file.language, 'Проверка поля «Язык»').toBe(language.key);
+      expect(file.name, 'Проверка поля «Название»').toContain(checklistMainModel.name);
+      expect(file.comment, 'Проверка поля «Комментарий»').toContain(checklistMainModel.comment);
+      expect(file.introduction, 'Проверка поля «Введение»').toContain(checklistMainModel.introduction);
+      expect(file.guidelines, 'Проверка поля «Инструкция к проверке»').toContain(checklistMainModel.guidelines);
+      expect(file.quickActions, 'Проверка поля «Быстрые действия»').toEqual(checklistMainModel.quickActions);
+      // Секция 1
+      expect(file.description, 'Проверка поля «Категория секции»').toBe(kindQuestions.description);
+      expect(file.name, 'Проверка поля «Название»').toContain(checklistSectionModel.name);
+      expect(file.description, 'Проверка поля «Описание»').toContain(checklistSectionModel.description);
+      // Вопрос 1
+      expect(file.name, 'Проверка поля «Название»').toContain(checklistQuestionModel.name);
+      expect(file.description, 'Проверка поля «Описание»').toContain(checklistQuestionModel.description);
+      expect(file.description, 'Проверка поля «Тип ответа на вопрос»').toBe(criterionScale.description);
     },
   );
 
