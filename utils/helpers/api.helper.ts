@@ -73,12 +73,6 @@ export class ApiHelper {
 
     const userSchoolRolesData = await this.user.getCurrentUserSchoolRoles();
     const schoolId = userSchoolRolesData.find((item) => item.isActive)?.schoolId;
-
-    /**
-     * PLATFORM_PRODUCT_ID задается статично (методика аналогична фронтовой)
-     * https://gitlab.sdp.21-school.ru/S21_MAIN/s21-application/-/blob/master/src/App/ApolloClient/links/context.ts?ref_type=heads#L12
-     */
-    process.env.PLATFORM_PRODUCT_ID = '96098f4b-5708-4c42-a62c-6893419169b3';
     process.env.PLATFORM_ORG_UNIT_ID = schoolId ?? process.env.PLATFORM_PRODUCT_ID;
 
     return this.keycloak.container.context;
