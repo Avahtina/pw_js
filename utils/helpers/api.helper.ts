@@ -2,8 +2,10 @@ import { AUTH_DATA } from '../data';
 import { APIRequestContext } from '@playwright/test';
 import { ContextContainer } from '../context/default.context';
 import * as schema from '../../utils/graphql/generated/schema.generated';
+
 import * as Methods from '../../tests-api/api-methods/methods';
 import * as Models from '../../tests-api/model/request';
+
 import { OtpHelper } from './otp.helper';
 import { DataHelper } from './data.helper';
 import { DictionaryHelper } from './dictionary.helper';
@@ -69,10 +71,9 @@ export class ApiHelper {
     await this.keycloak.getLoginActionsEduConsistencyCheck(tabId);
     await this.keycloak.postOpenIdConnectToken(username, password);
 
-    const userInfo = await this.user.getCurrentUser();
-    const role = userInfo.businessAdminRolesV2.find((item) => item.isDefault)!;
-    process.env.PLATFORM_PRODUCT_ID = role.productId!;
-    process.env.PLATFORM_ORG_UNIT_ID = role.orgUnitId!;
+    const userSchoolRolesData = await this.user.getCurrentUserSchoolRoles();
+    const schoolId = userSchoolRolesData.find((item) => item.isActive)?.schoolId;
+    process.env.PLATFORM_ORG_UNIT_ID = schoolId ?? process.env.PLATFORM_PRODUCT_ID;
 
     return this.keycloak.container.context;
   }
