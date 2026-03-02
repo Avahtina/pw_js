@@ -83,7 +83,7 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
     isAutoWeightsSetting = true,
   ): Promise<{ globalCourseId: string; courseName: string; courseGoals: { globalCourseGoalId: string; goalId: string }[] }> {
     return this.mutation((mutation) => {
-      const response = mutation.systemAdmin!.saveGlobalCourse({ courseGoalInputModels, courseId, isAutoWeightsSetting });
+      const response = mutation.systemAdmin!.saveGlobalCourse({ courseGoalInputModels, courseId, isAutoWeightsSetting, deadlineType });
       return {
         globalCourseId: response.globalCourseId!,
         courseName: response.courseName!,
