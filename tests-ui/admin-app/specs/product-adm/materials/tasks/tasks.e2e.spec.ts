@@ -244,13 +244,13 @@ test.describe('Администратор продукта → Материал�
       expect(file.quickActions, 'Проверка поля «Быстрые действия»').toEqual(checklistMainModel.quickActions);
 
       // Секция 1
-      expect(file.description, 'Проверка поля «Категория секции»').toBe(kindQuestions.description);
+      expect(file.category, 'Проверка поля «Категория секции»').toBe(kindQuestions.description);
       expect(file.name, 'Проверка поля «Название»').toContain(checklistSectionModel.name);
       expect(file.description, 'Проверка поля «Описание»').toContain(checklistSectionModel.description);
       // Вопрос 1
       expect(file.name, 'Проверка поля «Название»').toContain(checklistQuestionModel.name);
       expect(file.description, 'Проверка поля «Описание»').toContain(checklistQuestionModel.description);
-      expect(file.description, 'Проверка поля «Тип ответа на вопрос»').toBe(criterionScale.description);
+      expect(file.criterionScale, 'Проверка поля «Тип ответа на вопрос»').toBe(criterionScale.description);
     },
   );
 
