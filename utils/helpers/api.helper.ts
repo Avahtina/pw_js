@@ -1,6 +1,7 @@
 import { AUTH_DATA } from '../data';
 import { APIRequestContext } from '@playwright/test';
 import { ContextContainer } from '../context/default.context';
+import * as schema from '../../utils/graphql/generated/schema.generated';
 
 import * as Methods from '../../tests-api/api-methods/methods';
 import * as Models from '../../tests-api/model/request';
@@ -8,7 +9,6 @@ import * as Models from '../../tests-api/model/request';
 import { OtpHelper } from './otp.helper';
 import { DataHelper } from './data.helper';
 import { DictionaryHelper } from './dictionary.helper';
-import { CourseType, DeadlineType } from '@utils/graphql/generated/schema.generated';
 
 export class ApiHelper {
   dictionary: DictionaryHelper;
@@ -182,12 +182,12 @@ export class ApiHelper {
    */
   async createGlobalCourse(input: {
     projectDataIds: string[];
-    courseType?: CourseType;
-    deadlineType?: DeadlineType;
+    courseType?: schema.CourseType;
+    deadlineType?: schema.DeadlineType;
   }): Promise<{ globalCourseId: string; courseName: string; courseGoals: { globalCourseGoalId: string; goalId: string }[] }> {
     const courseGoalModels = input.projectDataIds.map((projectId) => new Models.CourseGoalRequest({ goalId: projectId }));
-    const courseModel = new Models.CourseMetaRequest({ courseType: input.courseType ?? CourseType.INTENSIVE });
+    const courseModel = new Models.CourseMetaRequest({ courseType: input.courseType ?? schema.CourseType.INTENSIVE });
     const courseData = await this.systemAdmin.saveCourseMeta(courseModel);
-    return await this.systemAdmin.saveGlobalCourse(courseData.id, input.deadlineType ?? DeadlineType.NO_DEADLINE, courseGoalModels);
+    return await this.systemAdmin.saveGlobalCourse(courseData.id, input.deadlineType ?? schema.DeadlineType.NO_DEADLINE, courseGoalModels);
   }
 }
