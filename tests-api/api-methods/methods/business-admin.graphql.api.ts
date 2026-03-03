@@ -1,10 +1,5 @@
 import { GraphQLClient } from '../graphql-client';
-import {
-  AdditionalAttributesInput,
-  AttemptCountingFormulaEnum,
-  ModuleAttemptsSettingsInput,
-  ROLES,
-} from '../../../utils/graphql/generated/schema.generated';
+import * as Schema from '@utils/graphql/generated/schema.generated';
 
 export class BusinessAdminGraphqlApi extends GraphQLClient {
   /**
@@ -13,11 +8,11 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
    */
   async saveModuleAttemptsSettings(
     goalId: string,
-    moduleAttemptSettings: ModuleAttemptsSettingsInput,
+    moduleAttemptSettings: Schema.ModuleAttemptsSettingsInput,
   ): Promise<{
     maxModuleAttempts: number;
     isUnlimitedAttempts: boolean;
-    attemptCountingFormula: AttemptCountingFormulaEnum;
+    attemptCountingFormula: Schema.AttemptCountingFormulaEnum;
   }> {
     return this.mutation((mutation) => {
       const response = mutation.businessAdmin!.saveModuleAttemptsSettings({ goalId, moduleAttemptSettings });
@@ -34,7 +29,7 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
    * Описание: Получить список пользователей
    */
   async getUsers(input: {
-    filterRoles?: ROLES[];
+    filterRoles?: Schema.ROLES[];
     filterStageGroups?: string[];
     filterSchools?: string[];
   }): Promise<{ userId: string; login: string; studentRoles: { id: string }[] }[]> {
@@ -149,10 +144,83 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
    * Мутация: saveTaskAdditionalAttributes
    * Описание: Добавить дополнительные настройки для занятия
    */
-  async saveTaskAdditionalAttributes(additionalAttributes: AdditionalAttributesInput): Promise<{ saveTaskAdditionalAttributes: boolean }> {
+  async saveTaskAdditionalAttributes(additionalAttributes: Schema.AdditionalAttributesInput): Promise<{ saveTaskAdditionalAttributes: boolean }> {
     return this.mutation((mutation) => {
       const response = mutation.businessAdmin!.saveTaskAdditionalAttributes({ additionalAttributes });
       return { saveTaskAdditionalAttributes: response };
+    });
+  }
+
+  /**
+   * Мутация: SaveGameCoalitionV3
+   * Описание: Добавить трайб
+   */
+  async saveGameCoalitionV3(gameCoalition: Schema.GameCoalitionInputV3): Promise<{ id: string; name: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.businessAdmin!.saveGameCoalitionV3({ gameCoalition });
+      return { id: response.id!, name: response.name! };
+    });
+  }
+
+  /**
+   * Мутация: SaveGameTournament
+   * Описание: Добавить турнир
+   */
+  async saveGameTournament(gameTournament: Schema.GameTournamentInput): Promise<{ id: string; name: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.businessAdmin!.saveGameTournament({ gameTournament });
+      return { id: response.id!, name: response.name! };
+    });
+  }
+
+  /**
+   * Мутация: DeleteGameTournament
+   * Описание: Удалить турнир
+   */
+  async deleteGameTournament(gameTournamentId: string): Promise<boolean> {
+    return this.mutation((mutation) => mutation.businessAdmin!.deleteGameTournament({ gameTournamentId }));
+  }
+
+  /**
+   * Запрос: GetStagesWithNames
+   * Описание: Получить список параллелей
+   * TODO В следствие починки «getAcademicYears» необходимо убрать статичный идентификатор
+   */
+  async getStagesWithNames(academicYearId = '75304'): Promise<{ id: string; name: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getStagesWithNames({ academicYearId });
+      return response.map((item) => ({
+        id: item.id!,
+        name: item.name!,
+      }));
+    });
+  }
+
+  /**
+   * Запрос: GetCoalitionBackgrounds
+   * Описание: Получить список обоев для трайба
+   */
+  async getCoalitionBackgrounds(): Promise<{ id: number; smallImg: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getCoalitionBackgrounds;
+      return response.map((item) => ({
+        id: item.coalitionBackgroundId!,
+        smallImg: item.smallImg!,
+      }));
+    });
+  }
+
+  /**
+   * Запрос: GetCoalitionMasterAvatars
+   * Описание: Получить список аватарок для мастера трайба
+   */
+  async getCoalitionMasterAvatars(): Promise<{ id: number; imgUrl: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getCoalitionMasterAvatars;
+      return response.map((item) => ({
+        id: item.coalitionMasterAvatarId!,
+        imgUrl: item.imgUrl!,
+      }));
     });
   }
 }

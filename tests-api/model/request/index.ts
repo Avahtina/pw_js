@@ -30,6 +30,8 @@ export * from './business-admin/module/additional-attributes.request';
 export * from './business-admin/module/soft-skill-percentage.request';
 export * from './business-admin/module/mentor-check.request';
 export * from './business-admin/awards/coins-group.request';
+export * from './business-admin/tribes/game-coalition.request';
+export * from './business-admin/tournaments/game-tournament.request';
 
 export * from './course/local-course.request';
 export * from './course/local-course-goal.request';

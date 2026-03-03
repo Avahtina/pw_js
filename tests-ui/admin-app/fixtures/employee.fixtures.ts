@@ -33,6 +33,7 @@ import { TasksChecklistPage } from '../elements/page-objects/materials/tasks/tas
 import { TasksChecklistPreviewPage } from '../elements/page-objects/materials/tasks/tasks.checklist-preview.page';
 import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.page';
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
+import { TournamentsPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -66,6 +67,7 @@ interface EmployeeFixtures {
 
   tasksPage: TasksPage;
   tasksSetPage: TasksSetPage;
+  tournamentsPage: TournamentsPage;
   tasksPreviewPage: TasksPreviewPage;
   tasksSettingsPage: TasksSettingsPage;
   tasksChecklistPage: TasksChecklistPage;
@@ -167,6 +169,10 @@ export const test = base.extend<EmployeeFixtures>({
 
   studyProgramsCardPage: async ({ employeeInit }, use) => {
     await use(new StudyProgramsCardPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   tasksPage: async ({ employeeInit }, use) => {
