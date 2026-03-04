@@ -10,9 +10,9 @@ export class GameTournamentRequest {
   tournamentAwardDescription: string;
   awardSettings: TournamentAwardSettingInput[];
 
-  constructor(input: Partial<GameTournamentInput> & { stageId: string; gameCoalitionIds: string[] }) {
-    this.stageId = input.stageId;
-    this.gameCoalitionIds = input.gameCoalitionIds;
+  constructor(input: Partial<GameTournamentInput> = {}) {
+    this.stageId = input.stageId ?? '';
+    this.gameCoalitionIds = input.gameCoalitionIds ?? [];
     this.awardSettings = input.awardSettings ?? [];
     this.name = input.name ?? CommonHelper.getUnique(GeneratorHelper.jobTitle());
     this.tournamentAwardDescription = input.tournamentAwardDescription ?? GeneratorHelper.paragraph();

@@ -2,16 +2,20 @@ import { Page } from '@playwright/test';
 
 import { BasePage } from 'base/elements/page-objects/base-page';
 import { BaseElement } from 'base/elements/platform-elements';
+
 import { Block, Button, MoreActions, Select } from '@ui/base/locators';
+import { TournamentsModal } from '@ui/admin-app/elements/page-elements/gamification/tournaments/modal/tournaments.modal';
 
 export class TournamentsPage extends BasePage {
   baseURL: string;
   base: BaseElement;
+  modal: TournamentsModal;
 
   constructor(page: Page, baseURL: string) {
     super(page);
     this.baseURL = baseURL;
     this.base = new BaseElement(page);
+    this.modal = new TournamentsModal(page);
   }
 
   get tournamentsHeaderBlock(): Block {
@@ -27,35 +31,35 @@ export class TournamentsPage extends BasePage {
   }
 
   get stageFilterSelect(): Select {
-    return new Select(this.page.getByRole('combobox').filter({ hasText: 'Выберите из списка' }), 'Фильтр «Параллель»');
+    return new Select(this.page.getByTestId('Containers.Tournaments.Filters.parallelFilter'), 'Фильтр «Параллель»');
   }
 
   tabButton(tabName = 'Предстоящие' || 'Текущие' || 'Завершенные'): Block {
     return new Block(this.page.getByRole('tab').filter({ hasText: tabName }), `Вкладка «${tabName}»`);
   }
 
-  tournamentItemBlock(title: string): Block {
+  tournamentBlock(title: string): Block {
     return new Block(this.tournamentListBlock.getLocator.locator(`[class*="tournamentContainer"]:has-text("${title}")`), `Турнир «${title}»`);
   }
 
-  tournamentItemNameBlock(title: string): Block {
-    return new Block(this.tournamentItemBlock(title).getLocator.locator(`[data-testid*="Tournament.Name"]`), `Турнир «${title}»: Имя`);
+  tournamentNameBlock(title: string): Block {
+    return new Block(this.tournamentBlock(title).getLocator.locator(`[data-testid*="Tournament.Name"]`), `Турнир «${title}»: Имя`);
   }
 
-  tournamentItemStartTimeBlock(title: string): Block {
-    return new Block(this.tournamentItemBlock(title).getLocator.locator(`[data-testid*="Tournament.StartTime"]`), `Турнир «${title}»: Начало`);
+  tournamentStartTimeBlock(title: string): Block {
+    return new Block(this.tournamentBlock(title).getLocator.locator(`[data-testid*="Tournament.StartTime"]`), `Турнир «${title}»: Начало`);
   }
 
-  tournamentItemEndTimeBlock(title: string): Block {
-    return new Block(this.tournamentItemBlock(title).getLocator.locator(`[data-testid*="Tournament.EndTime"]`), `Турнир «${title}»: Окончание`);
+  tournamentEndTimeBlock(title: string): Block {
+    return new Block(this.tournamentBlock(title).getLocator.locator(`[data-testid*="Tournament.EndTime"]`), `Турнир «${title}»: Окончание`);
   }
 
-  tournamentItemStageNameBlock(title: string): Block {
-    return new Block(this.tournamentItemBlock(title).getLocator.locator(`[data-testid*="Tournament.StageName"]`), `Турнир «${title}»: Параллель`);
+  tournamentStageNameBlock(title: string): Block {
+    return new Block(this.tournamentBlock(title).getLocator.locator(`[data-testid*="Tournament.StageName"]`), `Турнир «${title}»: Параллель`);
   }
 
-  tournamentItemActionButton(title: string): MoreActions {
-    return new MoreActions(this.tournamentItemBlock(title).getLocator.locator('button'), `Турнир «${title}»: Действия`);
+  tournamentActionButton(title: string): MoreActions {
+    return new MoreActions(this.tournamentBlock(title).getLocator.locator('button'), `Турнир «${title}»: Действия`);
   }
 
   async openGamificationTournaments(): Promise<void> {

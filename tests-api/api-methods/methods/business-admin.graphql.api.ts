@@ -223,4 +223,17 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
       }));
     });
   }
+
+  /**
+   * Запрос: GetSchoolGameTournamentsV2
+   * Описание: Получить список турниров
+   */
+  async getSchoolGameTournamentsV2(timeStatus: Schema.TimeStatus): Promise<{ id: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getSchoolGameTournamentsV2({ limit: 9999, offset: 0, timeStatus });
+      return response.map((item) => ({
+        id: item.id!,
+      }));
+    });
+  }
 }
