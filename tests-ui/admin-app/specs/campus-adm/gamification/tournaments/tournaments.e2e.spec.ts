@@ -1,30 +1,26 @@
 import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
 import { AUTH_DATA } from '@utils/data';
 
-import { ROLES, TimeStatus } from '@utils/graphql/generated/schema.generated';
-import { GameCoalitionRequest, GameTournamentRequest } from '@api/model/request';
-import { CommonHelper, DataHelper, GeneratorHelper } from '@utils/helpers';
 import { DateEnum } from '@utils/enums';
+import { CommonHelper, DataHelper, GeneratorHelper } from '@utils/helpers';
+import { GameCoalitionRequest, GameTournamentRequest } from '@api/model/request';
+import { ROLES, TimeStatus } from '@utils/graphql/generated/schema.generated';
 
-const toastMessage = { remove: 'Турнир успешно удален!', add: 'Турнир успешно создан!' };
-
-let backgroundData: { id: number; smallImg: string };
-let userData: { userId: string; login: string };
 let avatarData: { id: number; imgUrl: string };
+let backgroundData: { id: number; smallImg: string };
 
 let stageData: { id: string; name: string };
 let tribesData: { id: string; name: string }[];
+let userData: { userId: string; login: string };
+
+const toastMessage = { remove: 'Турнир успешно удален!', add: 'Турнир успешно создан!', edit: 'Турнир успешно изменен!' };
 
 test.describe('Администратор кампуса → Геймификация → Турниры', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
     const campusAdminContext = await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
     await authPage.setAuthCookieContext(campusAdminContext);
 
-    const stageGroupsData = await apiHelper.businessAdmin.getStageGroups();
-    const filterStageGroupsData = stageGroupsData.filter((stage) => stage.studentNumber > 0 && stage.classSubjects.length > 0);
-    const stageGroupData = DataHelper.getRandomElement(filterStageGroupsData);
-
-    const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT], filterStageGroups: [stageGroupData.id] });
+    const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT] });
     userData = DataHelper.getRandomElement(usersData);
 
     const backgroundsData = await apiHelper.dictionary.getCoalitionBackgrounds();
@@ -52,6 +48,7 @@ test.describe('Администратор кампуса → Геймифика�
 
   /**
    * Не допускается одновременное проведение двух турниров на одной параллели
+   * В связи с этим необходимо чистка записей, так как мы не можем создавать параллели
    */
   test.afterEach(async ({ apiHelper }) => {
     const timeStatuses = [TimeStatus.UPCOMING, TimeStatus.ONGOING];
@@ -81,6 +78,15 @@ test.describe('Администратор кампуса → Геймифика�
 
     await tournamentsPage.base.filterSearchBarField.fill(notExistName);
     await expect(tournamentsPage.base.emptyResultTitleBlock.getLocator).toBeVisible();
+  });
+
+  test('#ID-118513 Отфильтровать записи по статусу', async ({ tournamentsPage, apiHelper }) => {
+    const tournamentModel1 = new GameTournamentRequest({ stageId: stageData.id, gameCoalitionIds: [tribesData[0].id, tribesData[1].id] });
+    await apiHelper.businessAdmin.saveGameTournament(tournamentModel1);
+
+    await tournamentsPage.openGamificationTournaments();
+    await expect(tournamentsPage.tournamentsHeaderBlock.getLocator).toBeVisible();
+    await expect(tournamentsPage.tournamentBlock(tournamentModel1.name).getLocator).toBeVisible();
   });
 
   test('#ID-118541 Удалить запись', async ({ tournamentsPage, apiHelper }) => {
@@ -184,5 +190,53 @@ test.describe('Администратор кампуса → Геймифика�
     await tournamentsSetPage.createTournamentButton.click();
     await expect(tournamentsPage.base.toastBlock(warningMessage).getLocator).toBeVisible();
     await expect(tournamentsSetPage.createTournamentHeaderBlock.getLocator).toBeVisible();
+  });
+
+  test('#ID-118542 Редактирование турнира. Отредактировать запись', async ({ tournamentsPage, tournamentsSetPage, apiHelper }) => {
+    const tournamentModel = new GameTournamentRequest({ stageId: stageData.id, gameCoalitionIds: [tribesData[0].id, tribesData[1].id] });
+    const tournamentData = await apiHelper.businessAdmin.saveGameTournament(tournamentModel);
+
+    tribesData = await Promise.all(
+      Array.from({ length: 2 }, async () => {
+        const tribeModel = new GameCoalitionRequest({
+          masterUserId: userData.userId,
+          stageId: Number(stageData.id),
+          coalitionBackgroundId: backgroundData.id,
+          masterAvatarId: avatarData.id,
+        });
+
+        return apiHelper.businessAdmin.saveGameCoalitionV3(tribeModel);
+      }),
+    );
+    const newTournamentModel = new GameTournamentRequest();
+
+    let startDateFormat = CommonHelper.getDateInFormat(new Date(newTournamentModel.timeStart), DateEnum.ddMMyyyy_HHmm);
+    let endDateFormat = CommonHelper.getDateInFormat(new Date(newTournamentModel.timeEnd), DateEnum.ddMMyyyy_HHmm);
+
+    await tournamentsPage.openGamificationTournaments();
+    await expect(tournamentsPage.tournamentsHeaderBlock.getLocator).toBeVisible();
+
+    await tournamentsPage.tournamentActionButton(tournamentData.name).chooseOption('Редактировать');
+    await expect(tournamentsSetPage.editTournamentHeaderBlock.getLocator).toBeVisible();
+
+    await tournamentsSetPage.tournamentNameField.fill(newTournamentModel.name);
+    await tournamentsSetPage.stageDropdown.chooseOption(stageData.name);
+    await tournamentsSetPage.startDateField.fill(startDateFormat);
+    await tournamentsSetPage.endDateField.fill(endDateFormat);
+    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[0].name);
+    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[1].name);
+
+    await tournamentsSetPage.base.saveButton.click();
+    await expect(tournamentsPage.tournamentsHeaderBlock.getLocator).toBeVisible();
+    await expect(tournamentsPage.base.toastBlock(toastMessage.edit).getLocator).toBeVisible();
+
+    startDateFormat = CommonHelper.getDateInFormat(new Date(newTournamentModel.timeStart), DateEnum.ddMMyyyyHHmm);
+    endDateFormat = CommonHelper.getDateInFormat(new Date(newTournamentModel.timeEnd), DateEnum.ddMMyyyyHHmm);
+
+    await expect(tournamentsPage.tournamentBlock(newTournamentModel.name).getLocator).toBeVisible();
+    await expect.soft(tournamentsPage.tournamentNameBlock(newTournamentModel.name).getLocator).toHaveText(newTournamentModel.name);
+    await expect.soft(tournamentsPage.tournamentStartTimeBlock(newTournamentModel.name).getLocator).toHaveText(startDateFormat);
+    await expect.soft(tournamentsPage.tournamentEndTimeBlock(newTournamentModel.name).getLocator).toHaveText(endDateFormat);
+    await expect.soft(tournamentsPage.tournamentStageNameBlock(newTournamentModel.name).getLocator).toHaveText(stageData.name);
   });
 });

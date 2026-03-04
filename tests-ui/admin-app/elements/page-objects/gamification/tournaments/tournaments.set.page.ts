@@ -25,6 +25,10 @@ export class TournamentsSetPage extends BasePage {
     return this.base.pageHeaderBlock('Создание турнира');
   }
 
+  get editTournamentHeaderBlock(): Block {
+    return this.base.pageHeaderBlock('Редактирование турнира');
+  }
+
   get createTournamentButton(): Button {
     return new Button(this.page.locator('button:has-text("Создать турнир")'), 'Создать турнир');
   }
