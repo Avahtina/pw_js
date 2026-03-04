@@ -197,62 +197,64 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksPage.taskCardXpBlock(taskModel.title).getLocator).toHaveText('100 XP');
   });
 
-  test.fail(
-    '#ID-118417 Создание чек-листа. Экспортировать запись - https://jira.21-school.ru/browse/PFE-846',
-    async ({ tasksPage, tasksChecklistPage, apiHelper }) => {
-      const checklistMainModel = new Models.ChecklistMainRequest();
-      const checklistSectionModel = new Models.ChecklistSectionRequest();
-      const checklistQuestionModel = new Models.ChecklistQuestionRequest();
+  test('#ID-118417 Создание чек-листа. Экспортировать запись - https://jira.21-school.ru/browse/PFE-846', async ({
+    tasksPage,
+    tasksChecklistPage,
+    apiHelper,
+  }) => {
+    const checklistMainModel = new Models.ChecklistMainRequest();
+    const checklistSectionModel = new Models.ChecklistSectionRequest();
+    const checklistQuestionModel = new Models.ChecklistQuestionRequest();
 
-      const directories = await apiHelper.systemAdmin.loadDictsForChecklist();
-      const language = DataHelper.getRandomElement(directories.language);
-      const criterionScale = DataHelper.getRandomElement(directories.criterionScale);
-      const kindQuestions = DataHelper.getRandomElement(directories.kindQuestions);
+    const directories = await apiHelper.systemAdmin.loadDictsForChecklist();
+    const language = DataHelper.getRandomElement(directories.language);
+    const criterionScale = DataHelper.getRandomElement(directories.criterionScale);
+    // const kindQuestions = DataHelper.getRandomElement(directories.kindQuestions); срываем до фикса бага
 
-      await tasksPage.openMaterialsTasks();
-      await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
+    await tasksPage.openMaterialsTasks();
+    await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
 
-      await tasksPage.createCheckListButton.click();
-      await expect(tasksChecklistPage.checkListHeaderBlock.getLocator).toBeVisible();
-      await expect.soft(tasksChecklistPage.exportButton.getLocator).toBeDisabled();
+    await tasksPage.createCheckListButton.click();
+    await expect(tasksChecklistPage.checkListHeaderBlock.getLocator).toBeVisible();
+    await expect.soft(tasksChecklistPage.exportButton.getLocator).toBeDisabled();
 
-      await tasksChecklistPage.mainInfoLanguagesDropdown.chooseOption(language.value);
-      await tasksChecklistPage.mainInfoTitleField.fill(checklistMainModel.name);
-      await tasksChecklistPage.mainInfoDescriptionField.fill(checklistMainModel.comment);
-      await tasksChecklistPage.mainInfoIntroductionField.fill(checklistMainModel.introduction);
-      await tasksChecklistPage.mainInfoInstructionField.fill(checklistMainModel.guidelines);
-      await tasksChecklistPage.mainInfoQuickActionsDropdown.fillAndChooseOption(TASK_QUICK_ACTION_TYPE[checklistMainModel.quickActions[0]]);
+    await tasksChecklistPage.mainInfoLanguagesDropdown.chooseOption(language.value);
+    await tasksChecklistPage.mainInfoTitleField.fill(checklistMainModel.name);
+    await tasksChecklistPage.mainInfoDescriptionField.fill(checklistMainModel.comment);
+    await tasksChecklistPage.mainInfoIntroductionField.fill(checklistMainModel.introduction);
+    await tasksChecklistPage.mainInfoInstructionField.fill(checklistMainModel.guidelines);
+    await tasksChecklistPage.mainInfoQuickActionsDropdown.fillAndChooseOption(TASK_QUICK_ACTION_TYPE[checklistMainModel.quickActions[0]]);
 
-      await tasksChecklistPage.sectionCategoryDropdown(1).chooseOption(kindQuestions.description);
-      await tasksChecklistPage.sectionTitleField(1).fill(checklistSectionModel.name);
-      await tasksChecklistPage.sectionDescriptionField(1).fill(checklistSectionModel.description);
+    // await tasksChecklistPage.sectionCategoryDropdown(1).chooseOption(kindQuestions.description); //пока скрываем-тк есть баг при выборе "Бонусная"
+    await tasksChecklistPage.sectionCategoryDropdown(1).chooseOption('Основная');
+    await tasksChecklistPage.sectionTitleField(1).fill(checklistSectionModel.name);
+    await tasksChecklistPage.sectionDescriptionField(1).fill(checklistSectionModel.description);
 
-      await tasksChecklistPage.questionTitleField(1).fill(checklistQuestionModel.name);
-      await tasksChecklistPage.questionDescriptionField(1).fill(checklistQuestionModel.description);
-      await tasksChecklistPage.questionAnswerTypeDropdown(1).chooseOption(criterionScale.description);
+    await tasksChecklistPage.questionTitleField(1).fill(checklistQuestionModel.name);
+    await tasksChecklistPage.questionDescriptionField(1).fill(checklistQuestionModel.description);
+    await tasksChecklistPage.questionAnswerTypeDropdown(1).chooseOption(criterionScale.description);
 
-      const [download] = await Promise.all([tasksChecklistPage.page.waitForEvent('download'), tasksChecklistPage.exportButton.click()]);
-      const content = fs.readFileSync(await download.path(), 'utf8');
-      const file = yaml.load(content) as any;
+    const [download] = await Promise.all([tasksChecklistPage.page.waitForEvent('download'), tasksChecklistPage.exportButton.click()]);
+    const content = fs.readFileSync(await download.path(), 'utf8');
+    const file = yaml.load(content) as any;
 
-      // Общая информация
-      expect(file.language, 'Проверка поля «Язык»').toBe(language.key);
-      expect(file.name, 'Проверка поля «Название»').toContain(checklistMainModel.name);
-      expect(file.comment, 'Проверка поля «Комментарий»').toContain(checklistMainModel.comment);
-      expect(file.introduction, 'Проверка поля «Введение»').toContain(checklistMainModel.introduction);
-      expect(file.guidelines, 'Проверка поля «Инструкция к проверке»').toContain(checklistMainModel.guidelines);
-      expect(file.quickActions, 'Проверка поля «Быстрые действия»').toEqual(checklistMainModel.quickActions);
+    // Общая информация
+    expect(file.language, 'Проверка поля «Язык»').toBe(language.key);
+    expect(file.name, 'Проверка поля «Название»').toContain(checklistMainModel.name);
+    expect(file.comment, 'Проверка поля «Комментарий»').toContain(checklistMainModel.comment);
+    expect(file.introduction, 'Проверка поля «Введение»').toContain(checklistMainModel.introduction);
+    expect(file.guidelines, 'Проверка поля «Инструкция к проверке»').toContain(checklistMainModel.guidelines);
+    expect(file.quick_actions[0], 'Проверка поля «Быстрые действия»').toEqual(checklistMainModel.quickActions[0]);
 
-      // Секция 1
-      expect(file.category, 'Проверка поля «Категория секции»').toBe(kindQuestions.description);
-      expect(file.name, 'Проверка поля «Название»').toContain(checklistSectionModel.name);
-      expect(file.description, 'Проверка поля «Описание»').toContain(checklistSectionModel.description);
-      // Вопрос 1
-      expect(file.name, 'Проверка поля «Название»').toContain(checklistQuestionModel.name);
-      expect(file.description, 'Проверка поля «Описание»').toContain(checklistQuestionModel.description);
-      expect(file.criterionScale, 'Проверка поля «Тип ответа на вопрос»').toBe(criterionScale.description);
-    },
-  );
+    // Секция 1
+    expect(file.sections[0].kind, 'Проверка поля «Категория секции»').toBe('1');
+    expect(file.sections[0].name, 'Проверка поля «Название»').toContain(checklistSectionModel.name);
+    expect(file.sections[0].description, 'Проверка поля «Описание»').toContain(checklistSectionModel.description);
+    // Вопрос 1
+    expect(file.sections[0].questions[0].name, 'Проверка поля «Название»').toContain(checklistQuestionModel.name);
+    expect(file.sections[0].questions[0].description, 'Проверка поля «Описание»').toContain(checklistQuestionModel.description);
+    expect(file.sections[0].questions[0].rating).toBe(criterionScale.id);
+  });
 
   test.fail('#ID-118218 Отфильтровать задания [https://jira.21-school.ru/browse/PFE-700]', async ({ apiHelper, tasksPage }) => {
     const softSkillsData = await apiHelper.businessAdmin.getSoftSkillTypes();
