@@ -196,6 +196,10 @@ test.describe('Администратор кампуса → Геймифика�
     const tournamentModel = new GameTournamentRequest({ stageId: stageData.id, gameCoalitionIds: [tribesData[0].id, tribesData[1].id] });
     const tournamentData = await apiHelper.businessAdmin.saveGameTournament(tournamentModel);
 
+    const stagesData = await apiHelper.businessAdmin.getStagesWithNames();
+    const filterStageData = DataHelper.getAllExceptByProperty(stagesData, 'id', stageData.id);
+    stageData = DataHelper.getRandomElement(filterStageData);
+
     tribesData = await Promise.all(
       Array.from({ length: 2 }, async () => {
         const tribeModel = new GameCoalitionRequest({
