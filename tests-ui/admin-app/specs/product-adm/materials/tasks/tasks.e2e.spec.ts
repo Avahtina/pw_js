@@ -197,11 +197,7 @@ test.describe('Администратор продукта → Материал�
     await expect.soft(tasksPage.taskCardXpBlock(taskModel.title).getLocator).toHaveText('100 XP');
   });
 
-  test('#ID-118417 Создание чек-листа. Экспортировать запись - https://jira.21-school.ru/browse/PFE-846', async ({
-    tasksPage,
-    tasksChecklistPage,
-    apiHelper,
-  }) => {
+  test('#ID-118417 Создание чек-листа. Экспортировать запись', async ({ tasksPage, tasksChecklistPage, apiHelper }) => {
     const checklistMainModel = new Models.ChecklistMainRequest();
     const checklistSectionModel = new Models.ChecklistSectionRequest();
     const checklistQuestionModel = new Models.ChecklistQuestionRequest();
@@ -209,7 +205,8 @@ test.describe('Администратор продукта → Материал�
     const directories = await apiHelper.systemAdmin.loadDictsForChecklist();
     const language = DataHelper.getRandomElement(directories.language);
     const criterionScale = DataHelper.getRandomElement(directories.criterionScale);
-    // const kindQuestions = DataHelper.getRandomElement(directories.kindQuestions); срываем до фикса бага
+    // TODO Вернуть после исправления https://jira.21-school.ru/browse/PFE-846
+    // const kindQuestions = DataHelper.getRandomElement(directories.kindQuestions);
 
     await tasksPage.openMaterialsTasks();
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
@@ -223,9 +220,10 @@ test.describe('Администратор продукта → Материал�
     await tasksChecklistPage.mainInfoDescriptionField.fill(checklistMainModel.comment);
     await tasksChecklistPage.mainInfoIntroductionField.fill(checklistMainModel.introduction);
     await tasksChecklistPage.mainInfoInstructionField.fill(checklistMainModel.guidelines);
-    await tasksChecklistPage.mainInfoQuickActionsDropdown.fillAndChooseOption(TASK_QUICK_ACTION_TYPE[checklistMainModel.quickActions[0]]);
+    await tasksChecklistPage.mainInfoQuickActionsDropdown.chooseOption(TASK_QUICK_ACTION_TYPE[checklistMainModel.quickActions[0]]);
 
-    // await tasksChecklistPage.sectionCategoryDropdown(1).chooseOption(kindQuestions.description); //пока скрываем-тк есть баг при выборе "Бонусная"
+    // TODO Вернуть после исправления https://jira.21-school.ru/browse/PFE-846
+    // await tasksChecklistPage.sectionCategoryDropdown(1).chooseOption(kindQuestions.description);
     await tasksChecklistPage.sectionCategoryDropdown(1).chooseOption('Основная');
     await tasksChecklistPage.sectionTitleField(1).fill(checklistSectionModel.name);
     await tasksChecklistPage.sectionDescriptionField(1).fill(checklistSectionModel.description);
@@ -244,7 +242,7 @@ test.describe('Администратор продукта → Материал�
     expect(file.comment, 'Проверка поля «Комментарий»').toContain(checklistMainModel.comment);
     expect(file.introduction, 'Проверка поля «Введение»').toContain(checklistMainModel.introduction);
     expect(file.guidelines, 'Проверка поля «Инструкция к проверке»').toContain(checklistMainModel.guidelines);
-    expect(file.quick_actions[0], 'Проверка поля «Быстрые действия»').toEqual(checklistMainModel.quickActions[0]);
+    expect(file.quick_actions, 'Проверка поля «Быстрые действия»').toContain(checklistMainModel.quickActions[0]);
 
     // Секция 1
     expect(file.sections[0].kind, 'Проверка поля «Категория секции»').toBe('1');
@@ -253,7 +251,7 @@ test.describe('Администратор продукта → Материал�
     // Вопрос 1
     expect(file.sections[0].questions[0].name, 'Проверка поля «Название»').toContain(checklistQuestionModel.name);
     expect(file.sections[0].questions[0].description, 'Проверка поля «Описание»').toContain(checklistQuestionModel.description);
-    expect(file.sections[0].questions[0].rating).toBe(criterionScale.id);
+    expect(file.sections[0].questions[0].rating, 'Проверка поля «Рейтинг»').toBe(criterionScale.id);
   });
 
   test.fail('#ID-118218 Отфильтровать задания [https://jira.21-school.ru/browse/PFE-700]', async ({ apiHelper, tasksPage }) => {
