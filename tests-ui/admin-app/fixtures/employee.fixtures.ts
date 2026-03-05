@@ -24,9 +24,9 @@ import { ProjectsModulesGenericPage } from '../elements/page-objects/materials/p
 import { ProjectsModulesGroupPage } from '../elements/page-objects/materials/projects/projects.modules.group.page';
 import { ProjectsModulesIndividualPage } from '../elements/page-objects/materials/projects/projects.modules.individual.page';
 import { ProjectsModulesInternshipPage } from '../elements/page-objects/materials/projects/projects.modules.internship.page';
-import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
 import { ProjectConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/project.configurator.page';
 import { TasksPage } from '../elements/page-objects/materials/tasks/tasks.page';
+import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
 import { TasksPreviewPage } from '../elements/page-objects/materials/tasks/tasks.preview.page';
 import { TasksSettingsPage } from '../elements/page-objects/materials/tasks/tasks.settings.page';
 import { TasksChecklistPage } from '../elements/page-objects/materials/tasks/tasks.checklist.page';

@@ -1,10 +1,5 @@
 import { GraphQLClient } from '../graphql-client';
-import {
-  AdditionalAttributesInput,
-  AttemptCountingFormulaEnum,
-  ModuleAttemptsSettingsInput,
-  ROLES,
-} from '../../../utils/graphql/generated/schema.generated';
+import { AdditionalAttributesInput, AttemptCountingFormulaEnum, ModuleAttemptsSettingsInput, ROLES } from '@utils/graphql/generated/schema.generated';
 
 export class BusinessAdminGraphqlApi extends GraphQLClient {
   /**
@@ -142,6 +137,17 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
         message: response.message!,
         createFile: response.createFile!,
       };
+    });
+  }
+
+  /**
+   * Запрос: GetSoftSkillTypes
+   * Описание: Получить развиваемые навыки
+   */
+  async getSoftSkillTypes(): Promise<{ id: string; name: string; tenantShortName: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getSoftSkillTypes();
+      return response.map((skill) => ({ id: skill.id!, name: skill.name!, tenantShortName: skill.tenantShortName! }));
     });
   }
 
