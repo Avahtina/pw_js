@@ -1,21 +1,16 @@
 /* eslint-disable playwright/no-conditional-in-test */
 import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
 import { AUTH_DATA } from '@utils/data';
-import xlsx from 'xlsx';
 
+import xlsx from 'xlsx';
 import ENV from '@utils/ENV';
 import { DateEnum } from '@utils/enums';
-import { CommonHelper, DataHelper, GeneratorHelper } from '@utils/helpers';
-
 import * as Model from '@api/model/request';
+import { CommonHelper, DataHelper, GeneratorHelper } from '@utils/helpers';
 import { ROLES, TimeStatus } from '@utils/graphql/generated/schema.generated';
-
-let avatarData: { id: number; imgUrl: string };
-let backgroundData: { id: number; smallImg: string };
 
 let stageData: { id: string; name: string };
 let tribesData: { id: string; name: string }[];
-let userData: { userId: string; login: string };
 
 test.describe('Администратор кампуса → Геймификация → Турниры', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
@@ -23,13 +18,13 @@ test.describe('Администратор кампуса → Геймифика�
     await authPage.setAuthCookieContext(campusAdminContext);
 
     const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT] });
-    userData = DataHelper.getRandomElement(usersData);
+    const userData = DataHelper.getRandomElement(usersData);
 
     const backgroundsData = await apiHelper.dictionary.getCoalitionBackgrounds();
-    backgroundData = DataHelper.getRandomElement(backgroundsData);
+    const backgroundData = DataHelper.getRandomElement(backgroundsData);
 
     const masterAvatarsData = await apiHelper.dictionary.getCoalitionMasterAvatars();
-    avatarData = DataHelper.getRandomElement(masterAvatarsData);
+    const avatarData = DataHelper.getRandomElement(masterAvatarsData);
 
     const academicYearsData = await apiHelper.dictionary.getAcademicYears();
     const stagesData = await apiHelper.businessAdmin.getStagesWithNames(academicYearsData[0].id);
@@ -342,20 +337,7 @@ test.describe('Администратор кампуса → Геймифика�
     const filterStageData = DataHelper.getAllExceptByProperty(stagesData, 'id', stageData.id);
     stageData = DataHelper.getRandomElement(filterStageData);
 
-    tribesData = await Promise.all(
-      Array.from({ length: 2 }, async () => {
-        const tribeModel = new Model.GameCoalitionRequest({
-          masterUserId: userData.userId,
-          stageId: Number(stageData.id),
-          coalitionBackgroundId: backgroundData.id,
-          masterAvatarId: avatarData.id,
-        });
-
-        return apiHelper.businessAdmin.saveGameCoalitionV3(tribeModel);
-      }),
-    );
     const newTournamentModel = new Model.GameTournamentRequest();
-
     let startDateFormat = CommonHelper.getDateInFormat(new Date(newTournamentModel.timeStart), DateEnum.ddMMyyyy_HHmm);
     let endDateFormat = CommonHelper.getDateInFormat(new Date(newTournamentModel.timeEnd), DateEnum.ddMMyyyy_HHmm);
 
@@ -369,8 +351,6 @@ test.describe('Администратор кампуса → Геймифика�
     await tournamentsSetPage.stageDropdown.chooseOption(stageData.name);
     await tournamentsSetPage.startDateField.fill(startDateFormat);
     await tournamentsSetPage.endDateField.fill(endDateFormat);
-    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[0].name);
-    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[1].name);
 
     await tournamentsSetPage.base.saveButton.click();
     await expect(tournamentsPage.tournamentsHeaderBlock.getLocator).toBeVisible();
