@@ -24,7 +24,7 @@ export class SelectBadgeDrawer extends DrawerElement {
   }
 
   itemBlock(title: string): Block {
-    return new Block(this.drawer.getByTestId('Containers.Awards.DrawerBadgeSelect.Badge').filter({ hasText: title }), `Бейдж «${title}»`);
+    return new Block(this.drawer.locator('[class*="badgeContainer"]').filter({ hasText: title }), `Бейдж «${title}»`);
   }
 
   itemCheckbox(title: string): Switch {

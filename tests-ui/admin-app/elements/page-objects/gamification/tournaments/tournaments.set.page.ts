@@ -61,23 +61,23 @@ export class TournamentsSetPage extends BasePage {
 
   // Награда для трайба
 
-  get tribePositionField(): Input {
+  get rewardPlaceField(): Input {
     return new Input(this.page.getByTestId('Containers.TournamentForm.Common.Reward.place').locator('input'), 'Награда для трайба: Место');
   }
 
-  get tribeIssueCoinsSwitch(): Switch {
+  get rewardIsCoinsCoinsSwitch(): Switch {
     return new Switch(this.page.getByTestId('Containers.TournamentForm.Common.Reward.isCoins').locator('input'), 'Награда для трайба: Выдать coins');
   }
 
-  get tribeCoinsCountField(): Input {
+  get rewardCoinsField(): Input {
     return new Input(this.page.getByTestId('Containers.TournamentForm.Common.Reward.coins').locator('input'), 'Награда для трайба: Количество coins');
   }
 
-  get tribeIssueBadgeSwitch(): Switch {
+  get rewardIsBadgeSwitch(): Switch {
     return new Switch(this.page.getByTestId('Containers.TournamentForm.Common.Reward.isBadge').locator('input'), 'Награда для трайба: Выдать badge');
   }
 
-  get selectBadgeButton(): Button {
+  get rewardAddBadgeButton(): Button {
     return new Button(this.page.getByTestId('Containers.TournamentForm.Common.Reward.addBadge'), 'Награда для трайба: Выбрать badge');
   }
 
@@ -89,4 +89,39 @@ export class TournamentsSetPage extends BasePage {
   }
 
   // Награда для участников трайба
+
+  get rewardMemberPlaceField(): Input {
+    return new Input(
+      this.page.getByTestId('Containers.TournamentForm.Common.Reward.RewardMember.place').locator('input'),
+      'Награда для участников трайба: Место',
+    );
+  }
+
+  get rewardMemberIsCoinsCoinsSwitch(): Switch {
+    return new Switch(
+      this.page.getByTestId('Containers.TournamentForm.Common.Reward.RewardMember.isCoins').locator('input'),
+      'Награда для участников трайба: Выдать coins',
+    );
+  }
+
+  get rewardMemberCoinsField(): Input {
+    return new Input(
+      this.page.getByTestId('Containers.TournamentForm.Common.Reward.RewardMember.coins').locator('input'),
+      'Награда для участников трайба: Количество coins',
+    );
+  }
+
+  get rewardMemberIsBadgeSwitch(): Switch {
+    return new Switch(
+      this.page.getByTestId('Containers.TournamentForm.Common.Reward.RewardMember.isBadge').locator('input'),
+      'Награда для участников трайба: Выдать badge',
+    );
+  }
+
+  get rewardMemberAddBadgeButton(): Button {
+    return new Button(
+      this.page.getByTestId('Containers.TournamentForm.Common.Reward.RewardMember.addBadge'),
+      'Награда для участников трайба: Выбрать badge',
+    );
+  }
 }

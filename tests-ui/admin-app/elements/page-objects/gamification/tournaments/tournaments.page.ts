@@ -34,16 +34,16 @@ export class TournamentsPage extends BasePage {
     return new Select(this.page.getByTestId('Containers.Tournaments.Filters.parallelFilter'), 'Фильтр «Параллель»');
   }
 
-  tabButton(tabName = 'Предстоящие' || 'Текущие' || 'Завершенные'): Block {
-    return new Block(this.page.getByRole('tab').filter({ hasText: tabName }), `Вкладка «${tabName}»`);
+  tabButton(tabName = 'Предстоящие' || 'Текущие' || 'Завершенные'): Button {
+    return new Button(this.page.getByRole('tab').filter({ hasText: tabName }), `Вкладка «${tabName}»`);
   }
 
   tournamentBlock(title: string): Block {
     return new Block(this.tournamentListBlock.getLocator.locator(`[class*="tournamentContainer"]:has-text("${title}")`), `Турнир «${title}»`);
   }
 
-  tournamentNameBlock(title: string): Block {
-    return new Block(this.tournamentBlock(title).getLocator.locator(`[data-testid*="Tournament.Name"]`), `Турнир «${title}»: Имя`);
+  tournamentNameButton(title: string): Button {
+    return new Button(this.tournamentBlock(title).getLocator.locator(`[data-testid*="Tournament.Name"]`), `Турнир «${title}»: Имя`);
   }
 
   tournamentStartTimeBlock(title: string): Block {
@@ -60,6 +60,10 @@ export class TournamentsPage extends BasePage {
 
   tournamentActionButton(title: string): MoreActions {
     return new MoreActions(this.tournamentBlock(title).getLocator.locator('button'), `Турнир «${title}»: Действия`);
+  }
+
+  tournamentUploadLoginsButton(title: string): Button {
+    return new Button(this.tournamentBlock(title).getLocator.locator('[aria-label="Выгрузить логины"]'), `Турнир «${title}»: Выгрузить логины`);
   }
 
   async openGamificationTournaments(): Promise<void> {

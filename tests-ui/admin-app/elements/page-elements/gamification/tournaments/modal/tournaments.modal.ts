@@ -12,6 +12,6 @@ export class TournamentsModal extends ModalElement {
   }
 
   get deleteTournamentHeaderBlock(): Block {
-    return this.headerBlock(`Вы уверены, что хотите удалить турнир?`);
+    return this.headerBlock('Вы уверены, что хотите удалить турнир?');
   }
 }

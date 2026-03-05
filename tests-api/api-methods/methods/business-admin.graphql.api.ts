@@ -182,6 +182,17 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Мутация: CloseTournament
+   * Описание: Завершить турнир
+   */
+  async closeTournament(tournamentId: string): Promise<{ id: string }> {
+    return this.mutation((mutation) => {
+      const response = mutation.businessAdmin!.closeTournament({ tournamentId });
+      return { id: response.id! };
+    });
+  }
+
+  /**
    * Запрос: GetStagesWithNames
    * Описание: Получить список параллелей
    * TODO В следствие починки «getAcademicYears» необходимо убрать статичный идентификатор

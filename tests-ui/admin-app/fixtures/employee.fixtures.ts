@@ -35,6 +35,7 @@ import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
 import { TournamentsPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.page';
 import { TournamentsSetPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.set.page';
+import { TournamentsCardPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.card.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -75,6 +76,7 @@ interface EmployeeFixtures {
 
   tournamentsPage: TournamentsPage;
   tournamentsSetPage: TournamentsSetPage;
+  tournamentsCardPage: TournamentsCardPage;
 
   deadlinesPage: DeadlinesPage;
   deadlinesManagementPage: DeadlinesManagementPage;
@@ -180,6 +182,10 @@ export const test = base.extend<EmployeeFixtures>({
 
   tournamentsSetPage: async ({ employeeInit }, use) => {
     await use(new TournamentsSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsCardPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsCardPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   tasksPage: async ({ employeeInit }, use) => {
