@@ -32,6 +32,8 @@ import { TasksChecklistPage } from '../elements/page-objects/materials/tasks/tas
 import { TasksChecklistPreviewPage } from '../elements/page-objects/materials/tasks/tasks.checklist-preview.page';
 import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.page';
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
+import { TribesSetPage } from '../elements/page-objects/gamification/badges/tribes.set.page';
+import { TribesPage } from '../elements/page-objects/gamification/tribes/tribes.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -47,6 +49,8 @@ interface EmployeeFixtures {
 
   badgesPage: BadgesPage;
   badgesSetPage: BadgesSetPage;
+  tribesPage: TribesPage;
+  tribesSetPage: TribesSetPage;
 
   profilePage: ProfilePage;
 
@@ -94,6 +98,14 @@ export const test = base.extend<EmployeeFixtures>({
   badgesSetPage: async ({ employeeInit }, use) => {
     await use(new BadgesSetPage(employeeInit.page, ENV.PLATFORM_URL));
   },
+
+  tribesPage: async ({ employeeInit }, use) => {
+    await use(new TribesPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  // tribesSetPage: async ({ employeeInit }, use) => {
+  // await use(new TribesSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  // },
 
   campusesPage: async ({ employeeInit }, use) => {
     await use(new CampusesPage(employeeInit.page, ENV.PLATFORM_URL));
