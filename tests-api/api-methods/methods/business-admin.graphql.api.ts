@@ -1,5 +1,5 @@
 import { GraphQLClient } from '../graphql-client';
-import { AttemptCountingFormulaEnum, ModuleAttemptsSettingsInput, ROLES } from '../../../utils/graphql/generated/schema.generated';
+import { AdditionalAttributesInput, AttemptCountingFormulaEnum, ModuleAttemptsSettingsInput, ROLES } from '@utils/graphql/generated/schema.generated';
 
 export class BusinessAdminGraphqlApi extends GraphQLClient {
   /**
@@ -148,6 +148,17 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
     return this.query((query) => {
       const response = query.businessAdmin!.getSoftSkillTypes();
       return response.map((skill) => ({ id: skill.id!, name: skill.name!, tenantShortName: skill.tenantShortName! }));
+    });
+  }
+
+  /**
+   * Мутация: saveTaskAdditionalAttributes
+   * Описание: Добавить дополнительные настройки для занятия
+   */
+  async saveTaskAdditionalAttributes(additionalAttributes: AdditionalAttributesInput): Promise<{ saveTaskAdditionalAttributes: boolean }> {
+    return this.mutation((mutation) => {
+      const response = mutation.businessAdmin!.saveTaskAdditionalAttributes({ additionalAttributes });
+      return { saveTaskAdditionalAttributes: response };
     });
   }
 }

@@ -74,9 +74,17 @@ export class CoursesCardPage extends BasePage {
     return new Block(this.page.locator('[class*="projectsCountInfo"]'), 'Счетчик проектов в курсе');
   }
 
+  get publishOptionDisabledButton(): Button {
+    return new Button(this.page.locator('li:has-text("Опубликовать")[aria-disabled="true"]'), 'Опубликовать');
+  }
+
+  get projectItemTooltipBlock(): Block {
+    return new Block(this.page.locator(`[role="tooltip"]`), `Тултип ворнинга»`);
+  }
+
   projectItemBlock(title: string): Block {
     return new Block(
-      this.projectsWrapperBlock.getLocator.locator(`[data-testid="Containers.GlobalCourse.Projects.GoalItem"]:has-text("${title}")`),
+      this.projectsWrapperBlock.getLocator.locator(`[data-testid="Containers.GlobalCourse.Projects.GoalItem"]:has-text("${title}")`).last(),
       `Проект: ${title}`,
     );
   }
@@ -138,6 +146,10 @@ export class CoursesCardPage extends BasePage {
 
   projectItemNoPeriodsTextBlock(title: string): Block {
     return new Block(this.projectItemBlock(title).getLocator.locator(':text("Период не задан")'), `Период для проекта «${title}» не задан`);
+  }
+
+  projectItemWarningBlock(title: string): Block {
+    return new Block(this.projectItemBlock(title).getLocator.locator(`[class*="warningIcon"]`), `Предупреждение курса`);
   }
 
   async openPlanCoursesCard(globalCourseId: string): Promise<void> {

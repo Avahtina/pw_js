@@ -83,7 +83,7 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
     isAutoWeightsSetting = true,
   ): Promise<{ globalCourseId: string; courseName: string; courseGoals: { globalCourseGoalId: string; goalId: string }[] }> {
     return this.mutation((mutation) => {
-      const response = mutation.systemAdmin!.saveGlobalCourse({ courseGoalInputModels, courseId, deadlineType, isAutoWeightsSetting });
+      const response = mutation.systemAdmin!.saveGlobalCourse({ courseGoalInputModels, courseId, isAutoWeightsSetting, deadlineType });
       return {
         globalCourseId: response.globalCourseId!,
         courseName: response.courseName!,
@@ -348,6 +348,31 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
         globalCourseGoalId,
       });
       return response.flatMap((group) => group.rulesInGroup.map((rule) => rule.value));
+    });
+  }
+
+  /**
+   * Мутация: updateAutotestWeights
+   * Описание: настраивает веса для автопроверку
+   */
+  async updateAutotestWeights(
+    autotests: schema.AutotestWithWeightInput[],
+    taskId: string,
+  ): Promise<{ autotests: { id: string; name: string }[]; kindQuestion: { kindQuestionId: string; description: string; isPrimary: boolean } }> {
+    return this.mutation((mutation) => {
+      const response = mutation.systemAdmin!.updateAutotestWeights({ autotests, taskId });
+      const results = response.map((item) => ({
+        autotests: item.autotests.map((test) => ({
+          id: test.id!,
+          name: test.name!,
+        })),
+        kindQuestion: {
+          kindQuestionId: item.kindQuestion.kindQuestionId!,
+          description: item.kindQuestion.description!,
+          isPrimary: item.kindQuestion.isPrimary!,
+        },
+      }));
+      return results[0];
     });
   }
 }

@@ -14,6 +14,10 @@ export class DrawerElement extends BasePage {
     return new Button(this.drawer.locator('button:has-text("Добавить")'), 'Добавить');
   }
 
+  get checkForDuplicatesButton(): Button {
+    return new Button(this.drawer.locator('button:has-text("Проверить на дубли")'), 'Проверить на дубли');
+  }
+
   get saveButton(): Button {
     return new Button(this.drawer.locator('button:has-text("Сохранить")'), 'Сохранить');
   }

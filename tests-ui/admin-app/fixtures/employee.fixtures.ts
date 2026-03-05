@@ -5,6 +5,7 @@ import { ApiHelper } from '@utils/helpers';
 import { EmployeeInit } from '../elements/employee.init';
 
 import { AuthPage } from '@ui/auth-app/elements/page-objects/auth/auth.page';
+import { AwardsPage } from '@ui/admin-app/elements/page-objects/gamification/awards/awards.page';
 import { CampusesPage } from '../elements/page-objects/campus/campuses/campuses.page';
 import { CampusesSetPage } from '../elements/page-objects/campus/campuses/campuses.set.page';
 import { CoursesPage } from '../elements/page-objects/edu-programs/plan-courses/courses.page';
@@ -38,6 +39,7 @@ interface EmployeeFixtures {
   apiHelper: ApiHelper;
   employeeInit: EmployeeInit;
 
+  awardsPage: AwardsPage;
   campusesPage: CampusesPage;
   campusesSetPage: CampusesSetPage;
   coursesPage: CoursesPage;
@@ -85,6 +87,10 @@ export const test = base.extend<EmployeeFixtures>({
 
   authPage: async ({ employeeInit }, use) => {
     await use(new AuthPage(employeeInit.page, employeeInit.browserContext, ENV.PLATFORM_URL));
+  },
+
+  awardsPage: async ({ employeeInit }, use) => {
+    await use(new AwardsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   badgesPage: async ({ employeeInit }, use) => {
