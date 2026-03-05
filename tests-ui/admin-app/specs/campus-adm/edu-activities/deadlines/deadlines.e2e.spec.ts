@@ -37,7 +37,8 @@ test.describe('Администратор кампуса → Учебные ак
     const campusAdminContext = await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
     await authPage.setAuthCookieContext(campusAdminContext);
 
-    const stageGroupsData = await apiHelper.businessAdmin.getStageGroups();
+    const academicYearsData = await apiHelper.dictionary.getAcademicYears();
+    const stageGroupsData = await apiHelper.businessAdmin.getStageGroups(academicYearsData[0].id);
     const filterStageGroupsData = stageGroupsData.filter(
       (stage) => stage.studentNumber > 0 && stage.studentNumber <= 5 && stage.classSubjects.length > 0,
     );

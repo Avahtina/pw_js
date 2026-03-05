@@ -34,7 +34,8 @@
     "prettier": "^3.2.5",
     "testit-adapter-playwright": "^3.4.5",
     "ts-node": "^10.9.2",
-    "typescript": "^5.4.2"
+    "typescript": "^5.4.2",
+    "xlsx": "^0.18.5"
   },
   "scripts": {
     "test-ui": "cross-env ENV=sd01 npx playwright test --config=tests-ui/playwright.config.ts",

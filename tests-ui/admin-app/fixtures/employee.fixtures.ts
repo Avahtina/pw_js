@@ -33,6 +33,10 @@ import { TasksChecklistPage } from '../elements/page-objects/materials/tasks/tas
 import { TasksChecklistPreviewPage } from '../elements/page-objects/materials/tasks/tasks.checklist-preview.page';
 import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.page';
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
+import { TournamentsPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.page';
+import { TournamentsSetPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.set.page';
+import { TournamentsCardPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.card.page';
+import { TournamentsCardEditPointsPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.card.edit-points.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
@@ -70,6 +74,11 @@ interface EmployeeFixtures {
   tasksSettingsPage: TasksSettingsPage;
   tasksChecklistPage: TasksChecklistPage;
   tasksChecklistPreviewPage: TasksChecklistPreviewPage;
+
+  tournamentsPage: TournamentsPage;
+  tournamentsSetPage: TournamentsSetPage;
+  tournamentsCardPage: TournamentsCardPage;
+  tournamentsCardEditPointsPage: TournamentsCardEditPointsPage;
 
   deadlinesPage: DeadlinesPage;
   deadlinesManagementPage: DeadlinesManagementPage;
@@ -167,6 +176,22 @@ export const test = base.extend<EmployeeFixtures>({
 
   studyProgramsCardPage: async ({ employeeInit }, use) => {
     await use(new StudyProgramsCardPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsSetPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsCardPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsCardPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsCardEditPointsPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsCardEditPointsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   tasksPage: async ({ employeeInit }, use) => {

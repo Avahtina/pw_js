@@ -119,6 +119,14 @@ export class GeneratorHelper {
   }
 
   /**
+   * **Метод для генерации названия кода цвета**
+   * Пример: this.colorRgb(); // #861BE3
+   */
+  static colorRgb(): string {
+    return faker.color.rgb({ prefix: '#', casing: 'upper' });
+  }
+
+  /**
    * **Метод для генерации имени продукта**
    * Пример: this.productName(); // Невероятный Неодимовый Кулон
    */
