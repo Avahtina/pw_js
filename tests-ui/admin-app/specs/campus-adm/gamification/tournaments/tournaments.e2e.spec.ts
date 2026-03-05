@@ -475,9 +475,9 @@ test.describe('Администратор кампуса → Геймифика�
     await expect(tournamentsCardEditPointsPage.modal.changeTribePointsHeaderBlock.getLocator).toBeVisible();
 
     const delta1 = tribePointModel1.delta - tribePointModel2.delta;
-    const delta2 = tribePointModel2.delta - tribePointModel1.delta;
-
     await expect(tournamentsCardEditPointsPage.modal.tribeDeltaBlock(tribesData[0].name).getLocator).toHaveText(format(delta1));
+
+    const delta2 = tribePointModel2.delta - tribePointModel1.delta;
     await expect(tournamentsCardEditPointsPage.modal.tribeDeltaBlock(tribesData[1].name).getLocator).toHaveText(format(delta2));
 
     await tournamentsCardEditPointsPage.modal.yesChangeButton.click();
