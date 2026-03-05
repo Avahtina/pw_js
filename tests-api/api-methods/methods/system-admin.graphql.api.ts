@@ -174,10 +174,22 @@ export class SystemAdminGraphqlApi extends GraphQLClient {
    * Запрос: LoadDictsForChecklist
    * Описание: Получить значения справочника для заполнения чек-листа
    */
-  async loadDictsForChecklist(): Promise<{ kindQuestions: { kindQuestionId: string; description: string; isPrimary: boolean }[] }> {
+  async loadDictsForChecklist(): Promise<{
+    language: { value: string; key: string }[];
+    criterionScale: { description: string; id: string }[];
+    kindQuestions: { kindQuestionId: string; description: string; isPrimary: boolean }[];
+  }> {
     return this.query((query) => {
       const response = query.systemAdmin!.loadDictsForChecklist;
       return {
+        language: response.language!.map((val) => ({
+          key: val.key!,
+          value: val.value!,
+        })),
+        criterionScale: response.criterionScale!.map((val) => ({
+          description: val.description!,
+          id: val.criterionScaleId!,
+        })),
         kindQuestions: response.kindQuestions!.map((kind) => ({
           kindQuestionId: kind.kindQuestionId!,
           description: kind.description!,
