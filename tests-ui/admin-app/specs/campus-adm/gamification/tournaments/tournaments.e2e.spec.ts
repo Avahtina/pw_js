@@ -1,3 +1,4 @@
+/* eslint-disable playwright/no-conditional-in-test */
 import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
 import { AUTH_DATA } from '@utils/data';
 import xlsx from 'xlsx';
@@ -52,11 +53,16 @@ test.describe('Администратор кампуса → Геймифика�
    * В связи с этим необходимо чистка записей, так как мы не можем создавать параллели
    */
   test.afterEach(async ({ apiHelper }) => {
+    // Удаляем все турниры для всех параллелей в статусе «Предстоящие/Текущие»
     const timeStatuses = [TimeStatus.UPCOMING, TimeStatus.ONGOING];
-
     for (const status of timeStatuses) {
       const tournamentsData = await apiHelper.businessAdmin.getSchoolGameTournamentsV2(status);
       await Promise.all(tournamentsData.map((item) => apiHelper.businessAdmin.deleteGameTournament(item.id)));
+    }
+
+    // Удаляем трайбы созданные в рамках «test.beforeEach»
+    for (const item of tribesData) {
+      await apiHelper.businessAdmin.deleteGameCoalition(item.id);
     }
   });
 
@@ -75,10 +81,10 @@ test.describe('Администратор кампуса → Геймифика�
     await expect(tournamentsPage.base.filterAdditionalContainerBlock.getLocator).toBeVisible();
 
     await tournamentsPage.stageFilterSelect.chooseOption(stageData.name);
-    await expect(tournamentsPage.tournamentBlock(tournamentData.name).getLocator).toBeVisible();
+    await expect(tournamentsPage.tournamentBlock(tournamentData.name).getLocator, 'Проверка наличия записи в списке').toBeVisible();
 
     await tournamentsPage.base.filterSearchBarField.fill(notExistName);
-    await expect(tournamentsPage.base.emptyResultTitleBlock.getLocator).toBeVisible();
+    await expect(tournamentsPage.base.emptyResultTitleBlock.getLocator, 'Проверка наличия заглушки в списке').toBeVisible();
   });
 
   test('#ID-118541 Удалить запись', async ({ tournamentsPage, apiHelper }) => {
@@ -93,8 +99,8 @@ test.describe('Администратор кампуса → Геймифика�
     await expect(tournamentsPage.modal.deleteTournamentHeaderBlock.getLocator).toBeVisible();
 
     await tournamentsPage.modal.yesDeleteButton.click();
-    await expect(tournamentsPage.base.toastBlock('Турнир успешно удален!').getLocator).toBeVisible();
-    await expect(tournamentsPage.tournamentBlock(tournamentData.name).getLocator).toBeHidden();
+    await expect(tournamentsPage.base.toastBlock('Турнир успешно удален!').getLocator, 'Проверка наличия тоста').toBeVisible();
+    await expect(tournamentsPage.tournamentBlock(tournamentData.name).getLocator, 'Проверка отсутствия записи в списке').toBeHidden();
   });
 
   test('#ID-118514 Выгрузить логины у завершенного турнира', async ({ tournamentsPage, apiHelper }) => {
@@ -117,13 +123,13 @@ test.describe('Администратор кампуса → Геймифика�
       tournamentsPage.page.waitForEvent('download'),
       tournamentsPage.tournamentUploadLoginsButton(tournamentModel.name).click(),
     ]);
-    await expect(tournamentsPage.base.toastBlock('Отчет успешно скачен!').getLocator).toBeVisible();
+    await expect(tournamentsPage.base.toastBlock('Отчет успешно скачен!').getLocator, 'Проверка наличия тоста').toBeVisible();
 
     const workbook = xlsx.readFile(await download.path());
     const data = xlsx.utils.sheet_to_json<Record<string, unknown>>(workbook.Sheets[workbook.SheetNames[0]]);
 
     const tribeNames = data.map((row) => (row['Название трайба'] as string) ?? '');
-    expect.soft(tribeNames, 'Проверка наличия «Трайба» в отчёте').toEqual([tribesData[0].name, tribesData[1].name]);
+    expect.soft(tribeNames.sort(), 'Проверка наличия «Трайба» в отчёте').toEqual([tribesData[0].name, tribesData[1].name].sort());
   });
 
   test('#ID-118516 Создание турнира. Добавить запись', async ({ tournamentsPage, tournamentsSetPage, apiHelper }) => {
@@ -151,8 +157,8 @@ test.describe('Администратор кампуса → Геймифика�
     await tournamentsSetPage.stageDropdown.chooseOption(stageData.name);
     await tournamentsSetPage.startDateField.fill(startDateFormat);
     await tournamentsSetPage.endDateField.fill(endDateFormat);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[0].name);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[1].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[0].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[1].name);
 
     await tournamentsSetPage.rewardTribesSwitch.click();
     await expect(tournamentsSetPage.rewardPlaceField.getLocator).toBeVisible();
@@ -233,8 +239,8 @@ test.describe('Администратор кампуса → Геймифика�
     await tournamentsSetPage.stageDropdown.chooseOption(stageData.name);
     await tournamentsSetPage.startDateField.fill(startDateFormat);
     await tournamentsSetPage.endDateField.fill(endDateFormat);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[0].name);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[1].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[0].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[1].name);
 
     await tournamentsSetPage.createTournamentButton.click();
     await expect(tournamentsPage.base.toastBlock(warningMessage).getLocator).toBeVisible();
@@ -260,8 +266,8 @@ test.describe('Администратор кампуса → Геймифика�
     await tournamentsSetPage.stageDropdown.chooseOption(stageData.name);
     await tournamentsSetPage.startDateField.fill(startDateFormat);
     await tournamentsSetPage.endDateField.fill(endDateFormat);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[0].name);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[1].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[0].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[1].name);
 
     await tournamentsSetPage.createTournamentButton.click();
     await expect(tournamentsPage.base.toastBlock(warningMessage).getLocator).toBeVisible();
@@ -285,8 +291,8 @@ test.describe('Администратор кампуса → Геймифика�
     await tournamentsSetPage.stageDropdown.chooseOption(stageData.name);
     await tournamentsSetPage.startDateField.fill(startDateFormat);
     await tournamentsSetPage.endDateField.fill(endDateFormat);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[0].name);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[1].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[0].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[1].name);
 
     await tournamentsSetPage.createTournamentButton.click();
     await expect(tournamentsPage.base.toastBlock(warningMessage).getLocator).toBeVisible();
@@ -361,8 +367,8 @@ test.describe('Администратор кампуса → Геймифика�
     await tournamentsSetPage.stageDropdown.chooseOption(stageData.name);
     await tournamentsSetPage.startDateField.fill(startDateFormat);
     await tournamentsSetPage.endDateField.fill(endDateFormat);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[0].name);
-    await tournamentsSetPage.tribesDropdown.fillAndChooseOption(tribesData[1].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[0].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[1].name);
 
     await tournamentsSetPage.base.saveButton.click();
     await expect(tournamentsPage.tournamentsHeaderBlock.getLocator).toBeVisible();
@@ -418,5 +424,65 @@ test.describe('Администратор кампуса → Геймифика�
 
     await expect(tournamentsCardPage.changeTribePointsButton.getLocator, 'Предстоящий турнир нельзя изменить').toBeDisabled();
     await expect(tournamentsCardPage.endTournamentButton.getLocator, 'Предстоящий турнир нельзя завершить').toBeDisabled();
+  });
+
+  test('#ID-118521 Карточка турнира. Изменение TRP. Отредактировать tribe points', async ({
+    tournamentsPage,
+    tournamentsCardPage,
+    tournamentsCardEditPointsPage,
+    apiHelper,
+  }) => {
+    const format = (n: number): string => {
+      const sign = n > 0 ? '+' : '';
+      return `${sign}${n.toLocaleString('ru-RU')} TRP`;
+    };
+
+    const tournamentModel = new Model.GameTournamentRequest({
+      stageId: stageData.id,
+      timeStart: GeneratorHelper.date().toISOString(),
+      gameCoalitionIds: [tribesData[0].id, tribesData[1].id],
+    });
+    await apiHelper.businessAdmin.saveGameTournament(tournamentModel);
+
+    const tribePointModel1 = new Model.ChangeCoalitionPointsRequest();
+    const tribePointModel2 = new Model.ChangeCoalitionPointsRequest();
+
+    await tournamentsPage.openGamificationTournaments();
+    await expect(tournamentsPage.tournamentsHeaderBlock.getLocator).toBeVisible();
+
+    await tournamentsPage.tabButton('Текущие').click();
+    await expect(tournamentsPage.tournamentBlock(tournamentModel.name).getLocator).toBeVisible();
+
+    await tournamentsPage.tournamentNameButton(tournamentModel.name).click();
+    await expect(tournamentsCardPage.base.pageHeaderBlock(tournamentModel.name).getLocator).toBeVisible();
+    await expect.soft(tournamentsCardPage.tribeTotalPointsBlock(tribesData[0].name).getLocator).toHaveText(format(0));
+    await expect.soft(tournamentsCardPage.tribeTotalPointsBlock(tribesData[1].name).getLocator).toHaveText(format(0));
+
+    await tournamentsCardPage.changeTribePointsButton.click();
+    await expect(tournamentsCardEditPointsPage.editTribePointsHeaderBlock.getLocator).toBeVisible();
+
+    await tournamentsCardEditPointsPage.tribeAddPointsField(tribesData[0].name).fill(tribePointModel1.delta.toString());
+    await tournamentsCardEditPointsPage.tribeRemovePointsField(tribesData[0].name).fill(tribePointModel2.delta.toString());
+    await tournamentsCardEditPointsPage.tribeCommentField(tribesData[0].name).fill(tribePointModel1.reasonDescription);
+
+    await tournamentsCardEditPointsPage.tribeAddPointsField(tribesData[1].name).fill(tribePointModel2.delta.toString());
+    await tournamentsCardEditPointsPage.tribeRemovePointsField(tribesData[1].name).fill(tribePointModel1.delta.toString());
+    await tournamentsCardEditPointsPage.tribeCommentField(tribesData[1].name).fill(tribePointModel2.reasonDescription);
+
+    await tournamentsCardEditPointsPage.saveChangesButton.click();
+    await expect(tournamentsCardEditPointsPage.modal.changeTribePointsHeaderBlock.getLocator).toBeVisible();
+
+    const delta1 = tribePointModel1.delta - tribePointModel2.delta;
+    const delta2 = tribePointModel2.delta - tribePointModel1.delta;
+
+    await expect(tournamentsCardEditPointsPage.modal.tribeDeltaBlock(tribesData[0].name).getLocator).toHaveText(format(delta1));
+    await expect(tournamentsCardEditPointsPage.modal.tribeDeltaBlock(tribesData[1].name).getLocator).toHaveText(format(delta2));
+
+    await tournamentsCardEditPointsPage.modal.yesChangeButton.click();
+    await expect(tournamentsCardPage.base.pageHeaderBlock(tournamentModel.name).getLocator).toBeVisible();
+
+    await expect.soft(tournamentsCardPage.base.toastBlock('Tribe points обновлены').getLocator).toBeVisible();
+    await expect.soft(tournamentsCardPage.tribeTotalPointsBlock(tribesData[0].name).getLocator).toHaveText(`${delta1} TRP`);
+    await expect.soft(tournamentsCardPage.tribeTotalPointsBlock(tribesData[1].name).getLocator).toHaveText(`${delta2} TRP`);
   });
 });

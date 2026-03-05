@@ -182,6 +182,14 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
   }
 
   /**
+   * Мутация: DeleteGameCoalition
+   * Описание: Удалить трайб
+   */
+  async deleteGameCoalition(gameCoalitionId: string): Promise<boolean> {
+    return this.mutation((mutation) => mutation.businessAdmin!.deleteGameCoalition({ gameCoalitionId }));
+  }
+
+  /**
    * Мутация: CloseTournament
    * Описание: Завершить турнир
    */
@@ -244,6 +252,20 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
       const response = query.businessAdmin!.getSchoolGameTournamentsV2({ limit: 9999, offset: 0, timeStatus });
       return response.map((item) => ({
         id: item.id!,
+      }));
+    });
+  }
+
+  /**
+   * Запрос: GetSchoolGameCoalitionsV2
+   * Описание: Получить список трайбов
+   */
+  async getSchoolGameCoalitionsV2(schoolId: string, nameSearch?: string): Promise<{ id: string; name: string }[]> {
+    return this.query((query) => {
+      const response = query.businessAdmin!.getSchoolGameCoalitionsV2({ schoolId, nameSearch });
+      return response.map((item) => ({
+        id: item.id!,
+        name: item.name!,
       }));
     });
   }

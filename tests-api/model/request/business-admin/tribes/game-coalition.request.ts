@@ -19,6 +19,6 @@ export class GameCoalitionRequest {
     this.coalitionBackgroundId = input.coalitionBackgroundId;
     this.color = input.color ?? GeneratorHelper.colorRgb();
     this.avatarUrl = input.avatarUrl ?? GeneratorHelper.url();
-    this.name = input.name ?? CommonHelper.getUnique(GeneratorHelper.jobTitle());
+    this.name = input.name ?? CommonHelper.getUnique(GeneratorHelper.words(1));
   }
 }

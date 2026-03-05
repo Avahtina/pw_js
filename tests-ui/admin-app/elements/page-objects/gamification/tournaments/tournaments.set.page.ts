@@ -52,7 +52,7 @@ export class TournamentsSetPage extends BasePage {
   }
 
   get tribesDropdown(): Select {
-    return new Select(this.page.getByTestId('Containers.TournamentForm.Common.tribes'), 'Окончание турнира');
+    return new Select(this.page.getByTestId('Containers.TournamentForm.Common.tribes'), 'Трайбы');
   }
 
   get rewardTribesSwitch(): Switch {
