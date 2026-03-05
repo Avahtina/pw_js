@@ -9,6 +9,8 @@
 /.vscode
 /$CI_PROJECT_DIR
 /.eslintcache
+/utils/graphql
+/utils/data/dictionaries.json
 
 # Created by https://www.toptal.com/developers/gitignore/api/macos
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos
@@ -53,11 +55,9 @@ Temporary Items
 ### GraphQL ###
 *.graphqls
 
-
 .yarn/*
 !.yarn/patches
 !.yarn/releases
 !.yarn/plugins
 !.yarn/sdks
 !.yarn/versions
-utils/graphql/shemas/*
