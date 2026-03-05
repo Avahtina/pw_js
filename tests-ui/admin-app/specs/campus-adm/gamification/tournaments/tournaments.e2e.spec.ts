@@ -337,6 +337,28 @@ test.describe('Администратор кампуса → Геймифика�
     const filterStageData = DataHelper.getAllExceptByProperty(stagesData, 'id', stageData.id);
     stageData = DataHelper.getRandomElement(filterStageData);
 
+    const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT] });
+    const userData = DataHelper.getRandomElement(usersData);
+
+    const backgroundsData = await apiHelper.dictionary.getCoalitionBackgrounds();
+    const backgroundData = DataHelper.getRandomElement(backgroundsData);
+
+    const masterAvatarsData = await apiHelper.dictionary.getCoalitionMasterAvatars();
+    const avatarData = DataHelper.getRandomElement(masterAvatarsData);
+
+    tribesData = await Promise.all(
+      Array.from({ length: 2 }, async () => {
+        const tribeModel = new Model.GameCoalitionRequest({
+          masterUserId: userData.userId,
+          stageId: Number(stageData.id),
+          coalitionBackgroundId: backgroundData.id,
+          masterAvatarId: avatarData.id,
+        });
+
+        return apiHelper.businessAdmin.saveGameCoalitionV3(tribeModel);
+      }),
+    );
+
     const newTournamentModel = new Model.GameTournamentRequest();
     let startDateFormat = CommonHelper.getDateInFormat(new Date(newTournamentModel.timeStart), DateEnum.ddMMyyyy_HHmm);
     let endDateFormat = CommonHelper.getDateInFormat(new Date(newTournamentModel.timeEnd), DateEnum.ddMMyyyy_HHmm);
@@ -351,6 +373,8 @@ test.describe('Администратор кампуса → Геймифика�
     await tournamentsSetPage.stageDropdown.chooseOption(stageData.name);
     await tournamentsSetPage.startDateField.fill(startDateFormat);
     await tournamentsSetPage.endDateField.fill(endDateFormat);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[0].name);
+    await tournamentsSetPage.tribesDropdown.chooseOption(tribesData[1].name);
 
     await tournamentsSetPage.base.saveButton.click();
     await expect(tournamentsPage.tournamentsHeaderBlock.getLocator).toBeVisible();
