@@ -31,7 +31,8 @@ test.describe('Администратор кампуса → Геймифика�
     const masterAvatarsData = await apiHelper.dictionary.getCoalitionMasterAvatars();
     avatarData = DataHelper.getRandomElement(masterAvatarsData);
 
-    const stagesData = await apiHelper.businessAdmin.getStagesWithNames();
+    const academicYearsData = await apiHelper.dictionary.getAcademicYears();
+    const stagesData = await apiHelper.businessAdmin.getStagesWithNames(academicYearsData[0].id);
     stageData = DataHelper.getRandomElement(stagesData);
 
     tribesData = await Promise.all(
@@ -56,8 +57,8 @@ test.describe('Администратор кампуса → Геймифика�
     // Удаляем все турниры для всех параллелей в статусе «Предстоящие/Текущие»
     const timeStatuses = [TimeStatus.UPCOMING, TimeStatus.ONGOING];
     for (const status of timeStatuses) {
-      const tournamentsData = await apiHelper.businessAdmin.getSchoolGameTournamentsV2(status);
-      await Promise.all(tournamentsData.map((item) => apiHelper.businessAdmin.deleteGameTournament(item.id)));
+      const tournaments = await apiHelper.businessAdmin.getSchoolGameTournamentsV2(status);
+      await Promise.all(tournaments.filter((t) => t.id).map((t) => apiHelper.businessAdmin.deleteGameTournament(t.id)));
     }
 
     // Удаляем трайбы созданные в рамках «test.beforeEach»
@@ -336,7 +337,8 @@ test.describe('Администратор кампуса → Геймифика�
     const tournamentModel = new Model.GameTournamentRequest({ stageId: stageData.id, gameCoalitionIds: [tribesData[0].id, tribesData[1].id] });
     const tournamentData = await apiHelper.businessAdmin.saveGameTournament(tournamentModel);
 
-    const stagesData = await apiHelper.businessAdmin.getStagesWithNames();
+    const academicYearsData = await apiHelper.dictionary.getAcademicYears();
+    const stagesData = await apiHelper.businessAdmin.getStagesWithNames(academicYearsData[0].id);
     const filterStageData = DataHelper.getAllExceptByProperty(stagesData, 'id', stageData.id);
     stageData = DataHelper.getRandomElement(filterStageData);
 

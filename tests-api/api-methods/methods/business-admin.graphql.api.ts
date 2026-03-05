@@ -80,7 +80,7 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
    */
   async getAcademicYears(): Promise<{ id: string; name: string }[]> {
     return this.query((query) => {
-      const response = query.businessAdmin!.getAcademicYears({ schoolId: '312' });
+      const response = query.businessAdmin!.getAcademicYears();
       return response.map((year) => ({
         id: year.id!,
         name: year.name!,
@@ -91,10 +91,9 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
   /**
    * Запрос: GetStageGroups
    * Описание: Получить список параллелей
-   * TODO В следствие починки «getAcademicYears» необходимо убрать статичный идентификатор
    */
 
-  async getStageGroups(academicYearId = '75304'): Promise<
+  async getStageGroups(academicYearId: string): Promise<
     {
       id: string;
       name: string;
@@ -203,9 +202,8 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
   /**
    * Запрос: GetStagesWithNames
    * Описание: Получить список параллелей
-   * TODO В следствие починки «getAcademicYears» необходимо убрать статичный идентификатор
    */
-  async getStagesWithNames(academicYearId = '75304'): Promise<{ id: string; name: string }[]> {
+  async getStagesWithNames(academicYearId: string): Promise<{ id: string; name: string }[]> {
     return this.query((query) => {
       const response = query.businessAdmin!.getStagesWithNames({ academicYearId });
       return response.map((item) => ({
@@ -249,7 +247,7 @@ export class BusinessAdminGraphqlApi extends GraphQLClient {
    */
   async getSchoolGameTournamentsV2(timeStatus: Schema.TimeStatus): Promise<{ id: string }[]> {
     return this.query((query) => {
-      const response = query.businessAdmin!.getSchoolGameTournamentsV2({ limit: 9999, offset: 0, timeStatus });
+      const response = query.businessAdmin?.getSchoolGameTournamentsV2({ limit: 9999, offset: 0, timeStatus }) ?? [];
       return response.map((item) => ({
         id: item.id!,
       }));

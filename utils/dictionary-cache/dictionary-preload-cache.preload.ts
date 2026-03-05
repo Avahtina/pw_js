@@ -17,6 +17,7 @@ test('Загрузка справочников', async ({ apiHelper }) => {
 
   await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
   Object.assign(dictionaries, {
+    AcademicYears: () => apiHelper.businessAdmin.getAcademicYears(),
     CoalitionBackgrounds: () => apiHelper.businessAdmin.getCoalitionBackgrounds(),
     CoalitionMasterAvatars: () => apiHelper.businessAdmin.getCoalitionMasterAvatars(),
   });
