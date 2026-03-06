@@ -35,7 +35,7 @@ test.describe('Администратор продукта → Геймифик�
     });
   });
 
-  test('#ID-70328 Геймификация. Список badges. Найти запись', async ({ apiHelper, badgesPage }) => {
+  test('#ID-70328 Найти запись', async ({ apiHelper, badgesPage }) => {
     const notExistBadgeName = GeneratorHelper.productName();
 
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
@@ -50,7 +50,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.base.emptyResultTitleBlock.getLocator).toBeVisible();
   });
 
-  test('#ID-70597 Геймификация. Список badges. Удалить бейдж', async ({ apiHelper, badgesPage }) => {
+  test('#ID-70597 Удалить бейдж', async ({ apiHelper, badgesPage }) => {
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();
@@ -65,7 +65,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.base.toastBlock(toastMessage.delete).getLocator).toBeVisible();
   });
 
-  test('#ID-70327 Геймификация. Список badges. Удалить выданный бейдж', async ({ apiHelper, badgesPage }) => {
+  test('#ID-70327 Удалить выданный бейдж', async ({ apiHelper, badgesPage }) => {
     await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
 
     const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT] });
@@ -93,7 +93,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.base.toastBlock(toastMessage.delete).getLocator).toBeVisible();
   });
 
-  test('#ID-70748 Геймификация. Список badges. Дублировать бейдж', async ({ apiHelper, badgesPage }) => {
+  test('#ID-70748 Дублировать бейдж', async ({ apiHelper, badgesPage }) => {
     await apiHelper.award.createBadgeAward(badgeModel, activeSchoolData.id);
 
     await badgesPage.openBadges();
@@ -104,7 +104,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.badgeItemBlock(badgeModel.name).getLocator).toHaveCount(2);
   });
 
-  test('#ID-70584 Геймификация. Список badges. Посмотреть кому выдан бейдж', async ({ apiHelper, badgesPage }) => {
+  test('#ID-70584 Посмотреть кому выдан бейдж', async ({ apiHelper, badgesPage }) => {
     await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
 
     const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT], filterSchools: [ENV.PLATFORM_ORG_UNIT_ID] });
@@ -127,7 +127,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.issuedToUsersItemBlock(userData.login).getLocator).toBeVisible();
   });
 
-  test('#ID-70337 Геймификация. Список badges. Найти студента в форме «Кому выдан»', async ({ apiHelper, badgesPage }) => {
+  test('#ID-70337 Найти студента в форме «Кому выдан»', async ({ apiHelper, badgesPage }) => {
     await apiHelper.login(AUTH_DATA.CAMPUS_ADM.USERNAME, AUTH_DATA.CAMPUS_ADM.PASSWORD);
 
     const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT] });
@@ -158,7 +158,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.base.emptyResultTitleBlock.getLocator).toBeVisible();
   });
 
-  test('#ID-70968 Геймификация. Список badges. Добавить бейдж с наградами без рангов', async ({ apiHelper, badgesPage, badgesSetPage }) => {
+  test('#ID-70968 Добавить бейдж с наградами без рангов', async ({ apiHelper, badgesPage, badgesSetPage }) => {
     const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
 
     const softSkillTypesData = await apiHelper.school21.getSoftSkillTypes();
@@ -201,7 +201,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.awardValueSingle(badgeModel.name).getLocator).toContainText(`+${rankAwardNumber}`);
   });
 
-  test('#ID-70974 Геймификация. Список badges. Добавить бейдж с наградами и рангами', async ({ apiHelper, badgesPage, badgesSetPage }) => {
+  test('#ID-70974 Добавить бейдж с наградами и рангами', async ({ apiHelper, badgesPage, badgesSetPage }) => {
     const rank = {
       junior: 'Junior',
       strongJunior: 'Strong Junior',
@@ -281,7 +281,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.awardValueInList(rank.senior).getLocator).toContainText(`+${rankSeniorAwardNumber}`);
   });
 
-  test('#ID-70993 Геймификация. Список badges. Добавить бейдж без наград', async ({ badgesPage, badgesSetPage }) => {
+  test('#ID-70993 Добавить бейдж без наград', async ({ badgesPage, badgesSetPage }) => {
     const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
 
     await badgesPage.openBadges();
@@ -320,7 +320,7 @@ test.describe('Администратор продукта → Геймифик�
     await expect(badgesPage.badgeItemOpenAward(badgeModel.name).getLocator).toBeHidden();
   });
 
-  test('#ID-71102 Геймификация. Список badges. Отредактировать бейдж', async ({ apiHelper, badgesPage, badgesSetPage }) => {
+  test('#ID-71102 Отредактировать бейдж', async ({ apiHelper, badgesPage, badgesSetPage }) => {
     const currentDate = CommonHelper.getDateInFormat(new Date(), DateEnum.ddMMyyyy);
 
     const activeSchoolsData = await apiHelper.school21.getActiveS21Campuses();

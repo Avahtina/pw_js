@@ -1,6 +1,7 @@
+import { AUTH_DATA } from '@utils/data';
+
 import { GraphQLClient } from '../graphql-client';
-import { LogoPass } from '../../../utils/graphql/generated/schema.generated';
-import { AUTH_DATA } from '../../../utils/data';
+import { LogoPass } from '@utils/graphql/generated/schema.generated';
 
 export class UserGraphqlApi extends GraphQLClient {
   /**
@@ -28,10 +29,22 @@ export class UserGraphqlApi extends GraphQLClient {
   }
 
   /**
-   * Запрос: getCurrentUserSchoolRoles
-   * Описание: Получить данные по текущему пользователю и его кампусу
+   * Запрос: GetCurrentUserSchoolRoles
+   * Описание: Получить данные по текущему пользователю
    */
-  async getCurrentUserSchoolRoles(): Promise<
+  async getCurrentUserSchoolRoles(): Promise<{ schoolId: string | null; isActive: boolean }[]> {
+    return this.query((query) => {
+      const response = query.user!.getCurrentUserSchoolRoles;
+
+      return response.map((item) => ({ schoolId: item.schoolId!, isActive: item.schoolIsActive! }));
+    });
+  }
+
+  /**
+   * Запрос: GetCurrentUserRoles
+   * Описание: Получить роли текущего пользователя
+   */
+  async getCurrentUserRoles(): Promise<
     {
       userId: string;
       roleCode: string;

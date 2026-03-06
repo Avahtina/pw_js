@@ -6,11 +6,12 @@ export class AwardGraphqlApi extends GraphQLClient {
    * Мутация: createBadgeAward
    * Описание: Создать бейдж
    */
-  async createBadgeAward(badgeAwardInputModel: schema.BadgeAwardInput, schoolId: string): Promise<{ id: string }> {
+  async createBadgeAward(badgeAwardInputModel: schema.BadgeAwardInput, schoolId: string): Promise<{ id: string; name: string }> {
     return this.mutation((mutation) => {
       const response = mutation.award!.createBadgeAward({ badgeAwardInputModel, schoolId });
       return {
         id: response.id!,
+        name: response.badge!.name!,
       };
     });
   }

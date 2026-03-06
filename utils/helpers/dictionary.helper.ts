@@ -25,4 +25,16 @@ export class DictionaryHelper {
   async getGitlabDockerImagesForAutoQA(): Promise<{ id: string; name: string }[]> {
     return DictionaryHelper.get('GitlabDockerImagesForAutoQA');
   }
+
+  async getAcademicYears(): Promise<{ id: string; name: string }[]> {
+    return DictionaryHelper.get('AcademicYears');
+  }
+
+  async getCoalitionBackgrounds(): Promise<{ id: number; smallImg: string }[]> {
+    return DictionaryHelper.get('CoalitionBackgrounds');
+  }
+
+  async getCoalitionMasterAvatars(): Promise<{ id: number; imgUrl: string }[]> {
+    return DictionaryHelper.get('CoalitionMasterAvatars');
+  }
 }

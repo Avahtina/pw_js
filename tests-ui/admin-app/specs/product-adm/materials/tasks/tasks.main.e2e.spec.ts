@@ -38,7 +38,7 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
 
     await tasksPage.base.filterSearchBarField.fill(taskData.title);
-    await expect(tasksPage.taskCardBlock(taskData.title).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
 
     await expect.soft(tasksPage.taskCardTitleBlock(taskData.title).getLocator).toHaveText(taskData.title);
     await expect.soft(tasksPage.taskCardTagsBlock(taskData.title).getLocator).toHaveText(tagModel.tagName);
@@ -83,7 +83,7 @@ test.describe('Администратор продукта → Материал�
     await expect(tasksPage.taskHeaderBlock.getLocator).toBeVisible();
 
     await tasksPage.base.filterSearchBarField.fill(taskData.title);
-    await expect(tasksPage.taskCardBlock(taskData.title).getLocator).toBeVisible();
+    await expect(tasksPage.taskCardButton(taskData.title).getLocator).toBeVisible();
 
     await expect.soft(tasksPage.taskCardTitleBlock(taskData.title).getLocator).toHaveText(taskData.title);
     await expect.soft(tasksPage.taskCardTagsBlock(taskData.title).getLocator).toHaveText(tagModel.tagName);

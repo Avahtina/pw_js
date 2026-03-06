@@ -7,6 +7,7 @@
     "@graphql-tools/merge": "^9.1.5",
     "@graphql-tools/schema": "^10.0.29",
     "@playwright/test": "1.53.0",
+    "@types/js-yaml": "^4.0.9",
     "@types/lodash": "^4.17.0",
     "@types/node": "^20.11.29",
     "@typescript-eslint/eslint-plugin": "^7.3.1",
@@ -24,6 +25,7 @@
     "gqty": "^3.6.0",
     "graphql": "^16.12.0",
     "husky": "9.1.7",
+    "js-yaml": "^4.1.1",
     "junit-report-merger": "^6.0.3",
     "jwt-decode": "^4.0.0",
     "lint-staged": "11.2.6",
@@ -32,7 +34,8 @@
     "prettier": "^3.2.5",
     "testit-adapter-playwright": "^3.4.5",
     "ts-node": "^10.9.2",
-    "typescript": "^5.4.2"
+    "typescript": "^5.4.2",
+    "xlsx": "^0.18.5"
   },
   "scripts": {
     "test-ui": "cross-env ENV=sd01 npx playwright test --config=tests-ui/playwright.config.ts",

@@ -5,6 +5,7 @@ import { ApiHelper } from '@utils/helpers';
 import { EmployeeInit } from '../elements/employee.init';
 
 import { AuthPage } from '@ui/auth-app/elements/page-objects/auth/auth.page';
+import { AwardsPage } from '@ui/admin-app/elements/page-objects/gamification/awards/awards.page';
 import { CampusesPage } from '../elements/page-objects/campus/campuses/campuses.page';
 import { CampusesSetPage } from '../elements/page-objects/campus/campuses/campuses.set.page';
 import { CoursesPage } from '../elements/page-objects/edu-programs/plan-courses/courses.page';
@@ -23,23 +24,28 @@ import { ProjectsModulesGenericPage } from '../elements/page-objects/materials/p
 import { ProjectsModulesGroupPage } from '../elements/page-objects/materials/projects/projects.modules.group.page';
 import { ProjectsModulesIndividualPage } from '../elements/page-objects/materials/projects/projects.modules.individual.page';
 import { ProjectsModulesInternshipPage } from '../elements/page-objects/materials/projects/projects.modules.internship.page';
-import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
 import { ProjectConfiguratorPage } from '../elements/page-objects/edu-programs/plan-courses/project.configurator.page';
 import { TasksPage } from '../elements/page-objects/materials/tasks/tasks.page';
+import { TasksSetPage } from '../elements/page-objects/materials/tasks/tasks.set.page';
 import { TasksPreviewPage } from '../elements/page-objects/materials/tasks/tasks.preview.page';
 import { TasksSettingsPage } from '../elements/page-objects/materials/tasks/tasks.settings.page';
 import { TasksChecklistPage } from '../elements/page-objects/materials/tasks/tasks.checklist.page';
 import { TasksChecklistPreviewPage } from '../elements/page-objects/materials/tasks/tasks.checklist-preview.page';
 import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.page';
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
-import { TribesSetPage } from '../elements/page-objects/gamification/badges/tribes.set.page';
+import { TribesSetPage } from '../elements/page-objects/gamification/tribes/tribes.set.page';
 import { TribesPage } from '../elements/page-objects/gamification/tribes/tribes.page';
+import { TournamentsPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.page';
+import { TournamentsSetPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.set.page';
+import { TournamentsCardPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.card.page';
+import { TournamentsCardEditPointsPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.card.edit-points.page';
 
 interface EmployeeFixtures {
   authPage: AuthPage;
   apiHelper: ApiHelper;
   employeeInit: EmployeeInit;
 
+  awardsPage: AwardsPage;
   campusesPage: CampusesPage;
   campusesSetPage: CampusesSetPage;
   coursesPage: CoursesPage;
@@ -73,6 +79,11 @@ interface EmployeeFixtures {
   tasksChecklistPage: TasksChecklistPage;
   tasksChecklistPreviewPage: TasksChecklistPreviewPage;
 
+  tournamentsPage: TournamentsPage;
+  tournamentsSetPage: TournamentsSetPage;
+  tournamentsCardPage: TournamentsCardPage;
+  tournamentsCardEditPointsPage: TournamentsCardEditPointsPage;
+
   deadlinesPage: DeadlinesPage;
   deadlinesManagementPage: DeadlinesManagementPage;
 }
@@ -89,6 +100,10 @@ export const test = base.extend<EmployeeFixtures>({
 
   authPage: async ({ employeeInit }, use) => {
     await use(new AuthPage(employeeInit.page, employeeInit.browserContext, ENV.PLATFORM_URL));
+  },
+
+  awardsPage: async ({ employeeInit }, use) => {
+    await use(new AwardsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   badgesPage: async ({ employeeInit }, use) => {
@@ -173,6 +188,22 @@ export const test = base.extend<EmployeeFixtures>({
 
   studyProgramsCardPage: async ({ employeeInit }, use) => {
     await use(new StudyProgramsCardPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsSetPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsCardPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsCardPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
+
+  tournamentsCardEditPointsPage: async ({ employeeInit }, use) => {
+    await use(new TournamentsCardEditPointsPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   tasksPage: async ({ employeeInit }, use) => {

@@ -57,6 +57,10 @@ export class TasksSetPage extends BasePage {
     return new Select(this.page.locator('[data-testid*="teamLocationDropdown"]'), 'Локация команды');
   }
 
+  get commandTypeDropdown(): Select {
+    return new Select(this.page.locator('[data-testid*="teamCreateOptionDropdown"]'), 'Вид формирования команды');
+  }
+
   get taskSettingsMinField(): Input {
     return new Input(this.page.locator('[data-testid*="GroupTaskSettings.slider.min-field"]').locator('input'), 'Количество участников (минимум)');
   }

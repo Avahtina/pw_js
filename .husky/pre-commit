@@ -3,4 +3,4 @@
 HUSKY_SH="$(dirname "$0")/_/husky.sh"
 [ -f $HUSKY_SH ] && . $HUSKY_SH
 
-npx lint-staged "$@"
+yarn lint-staged "$@"
