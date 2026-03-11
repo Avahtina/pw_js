@@ -118,9 +118,9 @@ export const test = base.extend<EmployeeFixtures>({
     await use(new TribesPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
-  // tribesSetPage: async ({ employeeInit }, use) => {
-  // await use(new TribesSetPage(employeeInit.page, ENV.PLATFORM_URL));
-  // },
+  tribesSetPage: async ({ employeeInit }, use) => {
+    await use(new TribesSetPage(employeeInit.page, ENV.PLATFORM_URL));
+  },
 
   campusesPage: async ({ employeeInit }, use) => {
     await use(new CampusesPage(employeeInit.page, ENV.PLATFORM_URL));
