@@ -18,8 +18,8 @@ export class TribesSetPage extends BasePage {
     this.modal = new TribesSetModal(page);
   }
 
-  get newTribeHeaderBlock(): Block {
-    return this.base.pageHeaderBlock('Создать трайб');
+  get createTribeHeaderBlock(): Block {
+    return this.base.pageHeaderBlock('Новый трайб');
   }
 
   get saveButton(): Button {
@@ -39,7 +39,34 @@ export class TribesSetPage extends BasePage {
   get typeDropdown(): Select {
     return new Select(this.page.getByTestId('Containers.Tribes.DialogFormTribe.CourseDropdown'), 'Курс');
   }
-  get tribesFileField(): Button {
-    return new Button(this.page.getByTestId('drag-drop-test-id').locator('input[type="file"]'), 'Выбор файла для загрузки');
+
+  get typeColorDropdown(): Select {
+    return new Select(this.page.getByTestId('Containers.Tribes.DialogFormTribe.ColorTextField'), 'Цвет');
+  }
+
+  get tribesFileField(): Input {
+    return new Input(this.page.getByTestId('drag-drop-test-id').locator('input[type="file"]'), 'Выберите файл');
+  }
+
+  // get tribesInfoPreviewFileBlock() {
+  //   return new Block(this.page.locator('[data-testid="Containers.Tribes.DialogFormTribe.PreviewFileBlock"]'));
+  // }
+
+  get typeBackgroundDropdown(): Select {
+    return new Select(this.page.getByTestId('Containers.Tribes.DialogFormTribe.BackgroundItem'), 'Подложка');
+  }
+
+  get avatarMasterDropdown(): Select {
+    return new Select(this.page.getByTestId('Containers.Tribes.DialogFormTribe.BackgroundItem'), 'Подложка');
+  }
+
+  get masterDropdown(): Select {
+    return new Select(this.page.getByTestId('Containers.Tribes.DialogFormTribe.MasterCombobox'), 'Мастер');
+  }
+
+  get createTribeButton(): Button {
+    return new Button(this.page.locator('[data-test-id="Button.Ok"]'), 'Кнопка создания трайба');
   }
 }
+
+export default TribesSetPage;
