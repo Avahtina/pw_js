@@ -33,7 +33,6 @@ import { TasksChecklistPage } from '../elements/page-objects/materials/tasks/tas
 import { TasksChecklistPreviewPage } from '../elements/page-objects/materials/tasks/tasks.checklist-preview.page';
 import { BadgesPage } from '../elements/page-objects/gamification/badges/badges.page';
 import { BadgesSetPage } from '../elements/page-objects/gamification/badges/badges.set.page';
-import { TribesSetPage } from '../elements/page-objects/gamification/tribes/tribes.set.page';
 import { TribesPage } from '../elements/page-objects/gamification/tribes/tribes.page';
 import { TournamentsPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.page';
 import { TournamentsSetPage } from '@ui/admin-app/elements/page-objects/gamification/tournaments/tournaments.set.page';
@@ -56,7 +55,6 @@ interface EmployeeFixtures {
   badgesPage: BadgesPage;
   badgesSetPage: BadgesSetPage;
   tribesPage: TribesPage;
-  tribesSetPage: TribesSetPage;
 
   profilePage: ProfilePage;
 
@@ -116,10 +114,6 @@ export const test = base.extend<EmployeeFixtures>({
 
   tribesPage: async ({ employeeInit }, use) => {
     await use(new TribesPage(employeeInit.page, ENV.PLATFORM_URL));
-  },
-
-  tribesSetPage: async ({ employeeInit }, use) => {
-    await use(new TribesSetPage(employeeInit.page, ENV.PLATFORM_URL));
   },
 
   campusesPage: async ({ employeeInit }, use) => {
@@ -244,4 +238,3 @@ export const test = base.extend<EmployeeFixtures>({
 });
 
 export { expect };
-

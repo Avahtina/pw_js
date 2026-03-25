@@ -7,16 +7,14 @@ export class GameCoalitionRequest {
   color: string;
   avatarUrl: string;
   masterUserId: string;
-  masterAvatarId: number;
-  coalitionBackgroundId: number;
+  masterAvatarId: number | null;
+  coalitionBackgroundId: number | null;
 
-  constructor(
-    input: Partial<GameCoalitionInputV3> & { stageId: number; masterUserId: string; coalitionBackgroundId: number; masterAvatarId: number },
-  ) {
+  constructor(input: Partial<GameCoalitionInputV3> & { stageId: number; masterUserId: string }) {
     this.stageId = input.stageId;
     this.masterUserId = input.masterUserId;
-    this.masterAvatarId = input.masterAvatarId;
-    this.coalitionBackgroundId = input.coalitionBackgroundId;
+    this.masterAvatarId = input.masterAvatarId ?? null;
+    this.coalitionBackgroundId = input.coalitionBackgroundId ?? null;
     this.color = input.color ?? GeneratorHelper.colorRgb();
     this.avatarUrl = input.avatarUrl ?? GeneratorHelper.url();
     this.name = input.name ?? CommonHelper.getUnique(GeneratorHelper.words(1));

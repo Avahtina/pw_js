@@ -33,4 +33,11 @@ export class Select extends BaseElement {
       await this.locator.page().keyboard.press('Enter');
     });
   }
+
+  async fillAndChooseFirstOption(option: string): Promise<void> {
+    await test.step(`Ввести ${option} и выбрать первое значение в списке [${this.name}]`, async () => {
+      await this.locator.locator('input').fill(option);
+      await this.locator.page().getByRole('listbox').first().click();
+    });
+  }
 }

@@ -1,12 +1,9 @@
 import { expect, test } from '@ui/admin-app/fixtures/employee.fixtures';
-import { AUTH_DATA ,FILE_DATA} from '@utils/data';
+import { AUTH_DATA, FILE_DATA } from '@utils/data';
+
 import * as Model from '@api/model/request';
 import { DataHelper, GeneratorHelper } from '@utils/helpers';
-import { ROLES} from '@utils/graphql/generated/schema.generated';
-
-import fs from 'fs';
-import path from 'path';
-
+import { ROLES } from '@utils/graphql/generated/schema.generated';
 
 test.describe('Администратор кампуса → Геймификация → Трайбы', () => {
   test.beforeEach(async ({ authPage, apiHelper }) => {
@@ -14,80 +11,44 @@ test.describe('Администратор кампуса → Геймифика�
     await authPage.setAuthCookieContext(campusAdminContext);
   });
 
-  test('#ID-118537 Создать трайб', async ({ tribesPage, tribesSetPage, apiHelper }) => {
+  test('#ID-118537 Создать трайб', async ({ tribesPage, apiHelper }) => {
     const usersData = await apiHelper.businessAdmin.getUsers({ filterRoles: [ROLES.STUDENT] });
     const userData = DataHelper.getRandomElement(usersData);
-
-    const backgroundsData = await apiHelper.dictionary.getCoalitionBackgrounds();
-    const backgroundData = DataHelper.getRandomElement(backgroundsData);
-
-    const masterAvatarsData = await apiHelper.dictionary.getCoalitionMasterAvatars();
-    const avatarData = DataHelper.getRandomElement(masterAvatarsData);
 
     const academicYearsData = await apiHelper.dictionary.getAcademicYears();
     const stagesData = await apiHelper.businessAdmin.getStagesWithNames(academicYearsData[0].id);
     const stageData = DataHelper.getRandomElement(stagesData);
 
-    const tribeModel = new Model.GameCoalitionRequest({
-      masterUserId: userData.userId,
-      stageId: Number(stageData.id),
-      coalitionBackgroundId: backgroundData.id,
-      masterAvatarId: avatarData.id,
-      color: GeneratorHelper.colorRgb(),
-    });
+    const tribeModel = new Model.GameCoalitionRequest({ masterUserId: userData.userId, stageId: Number(stageData.id) });
+    const backgroundImageNumber = GeneratorHelper.rangeNumber(1, 24);
+    const masterAvatarImageNumber = GeneratorHelper.rangeNumber(1, 8);
 
     await tribesPage.openTribes();
     await expect(tribesPage.tribesHeaderBlock.getLocator).toBeVisible();
 
     await tribesPage.createTribeButton.click();
+    await expect(tribesPage.setModal.createTribeHeaderBlock.getLocator, 'Наличие заголовка').toBeVisible();
+    await expect(tribesPage.setModal.createTribeButton.getLocator, 'Кнопка «Создать трайб» не активна').toBeDisabled();
 
-    await tribesSetPage.titleField.fill(tribeModel.name);
-    await tribesSetPage.typeDropdown.chooseOption(stageData.name);
-    await tribesSetPage.typeColorDropdown.fillAndChooseOption(tribeModel.color);
-    // await tribesSetPage.tribesFileField.setInputFiles(FILE_DATA.IMAGE.JPEG);
-    // await expect(tribesSetPage.tribesInfoPreviewFileBlock.getLocator).toBeVisible();
+    await tribesPage.setModal.titleField.fill(tribeModel.name);
+    await tribesPage.setModal.stageDropdown.chooseOption(stageData.name);
+    await tribesPage.setModal.typeColorDropdown.fillAndChooseOption(tribeModel.color);
+    await tribesPage.setModal.tribesFileField.setInputFiles(FILE_DATA.IMAGE.PNG);
+    await tribesPage.setModal.backgroundCardButton(backgroundImageNumber).click();
+    await tribesPage.setModal.masterDropdown.fillAndChooseFirstOption(userData.login);
+    await tribesPage.setModal.masterAvatarCardButton(masterAvatarImageNumber).click();
+    await expect(tribesPage.setModal.createTribeButton.getLocator, 'Кнопка «Создать трайб» активна').toBeEnabled();
 
-    const pngImagePath = FILE_DATA.IMAGE.PNG;
-    const imageDir = path.dirname(pngImagePath);
+    await tribesPage.setModal.createTribeButton.click();
+    await expect(tribesPage.base.toastBlock('Трайб успешно создан!').getLocator, 'Наличие тоста об успешном создании').toBeVisible();
 
-    if (fs.existsSync(imageDir)) {
-    } else {
-      fs.mkdirSync(imageDir, { recursive: true });
-    }
+    await tribesPage.base.filterSearchBarField.fill(tribeModel.name);
+    await expect(tribesPage.tribeItemBlock(tribeModel.name).getLocator, 'Наличие созданной карточки в списке').toBeVisible();
 
-    if (!fs.existsSync(pngImagePath)) {
-      // Минимальный валидный PNG 1x1 пиксель
-      const minimalPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
-      fs.writeFileSync(pngImagePath, minimalPng);
-    }
-
-    await tribesSetPage.tribesFileField.setInputFiles(pngImagePath);
-    await expect(tribesSetPage.page.locator('text="Недопустимый формат файла"')).toBeHidden({ timeout: 5000 });
-
-    const backgroundItems = tribesSetPage.page.locator('[data-testid="Containers.Tribes.DialogFormTribe.BackgroundItem"]');
-    const backgroundCount = await backgroundItems.count();
-    if (backgroundCount > 0) {
-      const randomBackgroundIndex = Math.floor(Math.random() * backgroundCount);
-      await backgroundItems.nth(randomBackgroundIndex).click();
-    }
-
-    await tribesSetPage.masterDropdown.fillAndChooseOption('Конфигуратор Кампуса');
-    // await expect(tribesSetPage.page.locator('[data-testid="Containers.Tribes.DialogFormTribe.AvatarItem"]').first()).toBeVisible({ timeout: 5000 });
-
-    const avatarItems = tribesSetPage.page.locator('[data-testid="Containers.Tribes.DialogFormTribe.AvatarItem"]');
-    const avatarCount = await avatarItems.count();
-    if (avatarCount > 0) {
-      const randomAvatarIndex = Math.floor(Math.random() * avatarCount);
-      await avatarItems.nth(randomAvatarIndex).click();
-
-      await expect(avatarItems.nth(randomAvatarIndex)).toHaveAttribute('aria-selected', 'true');
-    }
-
-    await tribesSetPage.createTribeButton.click();
-    await expect(tribesPage.tribeItemBlock(tribeModel.name).getLocator).toBeVisible();
+    await expect.soft(tribesPage.tribeItemNameButton(tribeModel.name).getLocator, 'Соответствие наименования').toHaveText(tribeModel.name);
+    await expect.soft(tribesPage.tribeItemStageBlock(tribeModel.name).getLocator, 'Соответствие параллели').toHaveText(stageData.name);
+    await expect.soft(tribesPage.tribeItemPointsBlock(tribeModel.name).getLocator, 'Соответствие баллов').toHaveText('0');
+    await expect.soft(tribesPage.tribeItemTournamentBlock(tribeModel.name).getLocator, 'Соответствие турнира').toHaveText('Не задан');
+    await expect.soft(tribesPage.tribeItemTimeEndBlock(tribeModel.name).getLocator, 'Соответствие времени окончания').toHaveText('-');
   });
 });
-
-
-
-
